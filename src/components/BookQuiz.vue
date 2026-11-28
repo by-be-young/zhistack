@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
 import { clearItem, judge, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
+import { bookMap } from '../data/index.js'
 
 const props = defineProps({
   quiz: { type: Object, required: true },
@@ -12,6 +13,17 @@ const props = defineProps({
 const emit = defineEmits(['answered'])
 
 const md = new MarkdownIt({ html: true, linkify: false })
+// 答案/解析里同样有 img/xxx.png 插图，按书库资源前缀改写，规则与 BookReader 一致
+const imgBase = computed(() => bookMap[props.bookKey]?.text?.base || '')
+const defaultImage = md.renderer.rules.image || ((t, i, o, e, s) => s.renderToken(t, i, o))
+md.renderer.rules.image = (tokens, idx, options, env, self) => {
+  const src = tokens[idx].attrGet('src') || ''
+  if (src.startsWith('img/') && imgBase.value) {
+    tokens[idx].attrSet('src', `${import.meta.env.BASE_URL}${imgBase.value}/img/${src.slice(4)}`)
+  }
+  tokens[idx].attrSet('loading', 'lazy')
+  return defaultImage(tokens, idx, options, env, self)
+}
 const items = reactive({ ...sectionItems(props.bookKey, props.sectionId) })
 const filter = ref('all')
 const confirmReset = ref(false)
@@ -25,8 +37,33 @@ const visible = computed(() => {
   return questions.value
 })
 
+/** 题干/解析来自书稿抽取，行间可能被插了空行；表格块内部不能有空行，表前需要一行空行，否则会被当成普通文字 */
+function tidyTables(text) {
+  const out = []
+  let inRow = false
+  for (const raw of String(text || '').split('\n')) {
+    const t = raw.trim()
+    if (!t) {
+      if (!inRow) out.push('')
+      continue
+    }
+    if (t.startsWith('|')) {
+      if (!inRow && out.length && out[out.length - 1].trim()) out.push('')
+      out.push(t)
+      inRow = true
+    } else {
+      if (inRow) {
+        out.push('')
+        inRow = false
+      }
+      out.push(raw)
+    }
+  }
+  return out.join('\n')
+}
+
 function render(text) {
-  return md.render(text || '')
+  return md.render(tidyTables(text))
 }
 
 function pickOf(q) {

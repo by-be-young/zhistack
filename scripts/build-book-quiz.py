@@ -33,10 +33,31 @@ def split_inline(line):
     return split_options(line)
 
 
+def append_text(text, part, para_sep=" "):
+    """拼接题干/解析：普通行用 para_sep，表格行之间用换行，表格与正文之间留空行，否则表格不会被 markdown 解析。"""
+    head = text.rstrip()
+    p = part.strip()
+    if not head:
+        return p
+    if not p:
+        return head
+    if p.startswith("|"):
+        sep = "\n" if head.endswith("|") else "\n\n"
+    elif head.endswith("|"):
+        sep = "\n\n"
+    elif p.startswith("!["):
+        sep = "\n\n"  # 插图单独成块
+    elif head.endswith(")") and "](img/" in head:
+        sep = "\n\n"  # 图片块之后另起一段，避免文字挤在图片右侧
+    else:
+        sep = para_sep
+    return head + sep + p
+
+
 def add_parts(cur, parts, first_is_stem=False):
     for i, part in enumerate(parts):
         if i == 0 and first_is_stem:
-            cur["stem"] = (cur["stem"] + " " + part).strip()
+            cur["stem"] = append_text(cur["stem"], part)
             continue
         m = OPT_RE.match(part)
         if m and cur["type"] != "subjective":
@@ -44,9 +65,9 @@ def add_parts(cur, parts, first_is_stem=False):
                 continue  # 防御：同一题内重复键不追加
             cur["options"].append({"key": m.group(1).upper(), "text": m.group(2).strip()})
         elif m and cur["type"] == "subjective":
-            cur["stem"] = (cur["stem"] + " " + part).strip()
+            cur["stem"] = append_text(cur["stem"], part)
         else:
-            cur["stem"] = (cur["stem"] + " " + part).strip()
+            cur["stem"] = append_text(cur["stem"], part)
 
 
 def parse_questions(lines):
@@ -92,8 +113,11 @@ def parse_answers(lines):
             cur["buf"].append(l)
     out = []
     for a in ans:
+        text = ""
+        for line in a.pop("buf"):
+            text = append_text(text, line, para_sep="\n\n")
         out.append({"kind": a["kind"], "no": a["no"], "letters": a["letters"],
-                    "text": "\n\n".join(a.pop("buf")).strip()})
+                    "text": text.strip()})
     return out
 
 
