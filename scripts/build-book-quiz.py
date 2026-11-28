@@ -13,16 +13,39 @@ PREFIX = "osw"
 
 SEC_RE = re.compile(r"^##\s*(\d+\.\d+)\s+(.*)$")
 H_RE = re.compile(r"^###\s*(\d+\.\d+\.\d+)?\s*(.*)$")
-STEM_RE = re.compile(r"^(\d{2})\s*[\.．、，,]\s*(.*)$")
+STEM_RE = re.compile(r"^#{0,4}\s*(\d{1,2})\s*[\.．、，,]\s*(.*)$")
 OPT_RE = re.compile(r"^([A-D])\s*[\.．、，,]\s*(.*)$")
-ANS_RE = re.compile(r"^\*{0,2}(\d{2})\.\s*([A-D]+)\s*\*{0,2}$")
-SOL_RE = re.compile(r"^\*{0,2}(\d{2})\.\s*【解答】\s*\*{0,2}$")
+ANS_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*([A-D]+)\s*\*{0,2}$")
+SOL_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*【解答】\s*\*{0,2}$")
 KIND_RE = re.compile(r"^\*\*([一二三四]、.*)\*\*$")
 
 
 def split_options(line):
     parts = re.split(r"(?=[A-D]\s*[\.．、，,]\s)", line)
     return [p.strip() for p in parts if p.strip()]
+
+
+def split_inline(line):
+    """OCR 常把选项粘在题干/选项末尾：'（）A同一…'、'…运行D，对多处理器…'，先把断点补出来再切。"""
+    line = re.sub(r"(?<=）)([A-D])(?=[^\s])", r" \1. ", line)
+    line = re.sub(r"(?<=[^\sA-D])([A-D])[，,、](?=\S)", r" \1. ", line)
+    return split_options(line)
+
+
+def add_parts(cur, parts, first_is_stem=False):
+    for i, part in enumerate(parts):
+        if i == 0 and first_is_stem:
+            cur["stem"] = (cur["stem"] + " " + part).strip()
+            continue
+        m = OPT_RE.match(part)
+        if m and cur["type"] != "subjective":
+            if any(o["key"] == m.group(1) for o in cur["options"]):
+                continue  # 防御：同一题内重复键不追加
+            cur["options"].append({"key": m.group(1), "text": m.group(2).strip()})
+        elif m and cur["type"] == "subjective":
+            cur["stem"] = (cur["stem"] + " " + part).strip()
+        else:
+            cur["stem"] = (cur["stem"] + " " + part).strip()
 
 
 def parse_questions(lines):
@@ -38,24 +61,19 @@ def parse_questions(lines):
             continue
         m = STEM_RE.match(l)
         if m and not OPT_RE.match(l):
-            cur = {"no": m.group(1), "type": kind, "stem": m.group(2).strip(), "options": []}
+            cur = {"no": m.group(1).zfill(2), "type": kind, "stem": "", "options": []}
             qs.append(cur)
+            add_parts(cur, split_inline(m.group(2).strip()), first_is_stem=True)
             continue
         if cur is None:
             continue
-        for part in split_options(l):
-            m = OPT_RE.match(part)
-            if m and cur["type"] != "subjective":
-                cur["options"].append({"key": m.group(1), "text": m.group(2).strip()})
-            elif not m:
-                cur["stem"] += " " + l
-            elif m and cur["type"] == "subjective":
-                cur["stem"] += part
+        add_parts(cur, split_inline(l))
     return qs
 
 
 def parse_answers(lines):
-    ans, cur, buf, kind = {}, None, [], "single"
+    """按出现顺序返回答案条目，便于与同号题目一一对应（同号重复时不会串答案）。"""
+    ans, cur, kind = [], None, "single"
     for raw in lines:
         l = raw.strip()
         m = KIND_RE.match(l)
@@ -65,17 +83,17 @@ def parse_answers(lines):
             continue
         m = ANS_RE.match(l) or SOL_RE.match(l)
         if m:
-            if cur:
-                ans[cur]["text"] = "\n\n".join(buf).strip()
-            cur = (kind, m.group(1))
-            buf = []
-            ans[cur] = {"letters": (m.group(2) if ANS_RE.match(l) else ""), "text": ""}
+            cur = {"kind": kind, "no": m.group(1).zfill(2),
+                   "letters": (m.group(2) if ANS_RE.match(l) else ""), "buf": []}
+            ans.append(cur)
             continue
         if cur is not None and l:
-            buf.append(l)
-    if cur:
-        ans[cur]["text"] = "\n\n".join(buf).strip()
-    return ans
+            cur["buf"].append(l)
+    out = []
+    for a in ans:
+        out.append({"kind": a["kind"], "no": a["no"], "letters": a["letters"],
+                    "text": "\n\n".join(a.pop("buf")).strip()})
+    return out
 
 
 def parse_section(sid, lines):
@@ -98,9 +116,13 @@ def parse_section(sid, lines):
     a_lines = lines[a_start + 1:] if a_start else []
     qs = parse_questions(q_lines)
     ans = parse_answers(a_lines)
+    pools = {}
+    for a in ans:
+        pools.setdefault((a["kind"], a["no"]), []).append(a)
     for q in qs:
         key = ("subjective" if q["type"] == "subjective" else "single", q["no"])
-        a = ans.get(key, {"letters": "", "text": ""})
+        pool = pools.get(key) or []
+        a = pool.pop(0) if pool else {"letters": "", "text": ""}
         found = [c for c in "ABCD" if c in a["letters"]]
         q["explanation"] = a["text"]
         if q["type"] == "subjective":
@@ -109,7 +131,72 @@ def parse_section(sid, lines):
             q["answer"] = found
             if not found:
                 q["answerable"] = False
+    # OCR 偶发把整组选项吞进题干（如 '…分别是（。A.1500μs…B.1550μs…'）：先按 A. 把尾巴重新切出来
+    for q in qs:
+        if q["type"] == "subjective" or len(q["options"]) >= 4:
+            continue
+        m = re.search(r"A\s*[\.．]\s*\S", q["stem"])
+        if not m or m.start() == 0:
+            continue
+        head, tail = q["stem"][: m.start()], q["stem"][m.start():]
+        q["stem"] = head.rstrip("（(。 ")
+        for part in split_inline(tail):
+            pm = OPT_RE.match(part)
+            if pm and not any(o["key"] == pm.group(1) for o in q["options"]):
+                q["options"].append({"key": pm.group(1), "text": pm.group(2).strip()})
+
+    # OCR 偶发把选项粘成一段（缺分隔符，如 '…完成B操作系统为…'）：答案键在选项里找不到时，就地切一刀
+    for q in qs:
+        keys = {o["key"] for o in q["options"]}
+        for a in q.get("answer", []):
+            if a in keys:
+                continue
+            # OCR 把选项键粘进题干中间（如 '1M 3D.2³²B'）
+            m2 = re.search(rf"\s*{a}\s*[\.．]\s*(.+)$", q["stem"])
+            if m2 and len(q["options"]) == 3:
+                q["options"].append({"key": a, "text": m2.group(1).strip()})
+                q["stem"] = q["stem"][: m2.start()].strip()
+                keys.add(a)
+                continue
+            # OCR 丢掉分隔符，选项直接粘在上一行末尾（如 '…文件的名称A仅I、II'）
+            if len(q["options"]) == 3:
+                for mm in reversed(list(re.finditer(rf"(?<=[\u4e00-\u9fa5]){a}(?=[^\s])", q["stem"]))):
+                    tail = q["stem"][mm.end():].strip()
+                    if 2 <= len(tail) <= 40:
+                        q["options"].append({"key": a, "text": tail})
+                        q["stem"] = q["stem"][: mm.start()].strip()
+                        keys.add(a)
+                        break
+                if a in keys:
+                    continue
+            # OCR 丢掉选项键、把短选项粘在题干末尾（如 '（）。 由用户确定'）
+            if len(q["options"]) == 3:
+                m = re.search(r"[）)]\s*([^）)]{1,40})$", q["stem"])
+                if m:
+                    q["options"].append({"key": a, "text": m.group(1).strip()})
+                    q["stem"] = q["stem"][: m.start(1)].strip()
+                    keys.add(a)
+                    continue
+            for i, o in enumerate(q["options"]):
+                idx = o["text"].find(a)
+                if idx > 0 and len(o["text"]) - idx >= 4:
+                    head, tail = o["text"][:idx].strip(), o["text"][idx + 1:].strip()
+                    q["options"][i] = {"key": o["key"], "text": head}
+                    q["options"].insert(i + 1, {"key": a, "text": tail})
+                    keys.add(a)
+                    break
+    for q in qs:
+        if q["type"] != "subjective" and not q["options"]:
+            q["answerable"] = False
+            q["answer"] = []
     qs = [q for q in qs if q["stem"] or q["options"]]
+    # 题内唯一 id：s01/z01（单选/综合各自从 01 编号，必须区分，否则作答记录互相覆盖）
+    seen = {}
+    for q in qs:
+        base = ("z" if q["type"] == "subjective" else "s") + q["no"]
+        n = seen.get(base, 0)
+        seen[base] = n + 1
+        q["id"] = base if n == 0 else f"{base}-{n + 1}"
     return {"id": sid, "questions": qs}
 
 

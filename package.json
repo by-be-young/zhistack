@@ -9,7 +9,8 @@
     "validate": "node scripts/validate-data.mjs",
     "build": "npm run validate && vite build",
     "preview": "vite preview",
-    "test:data": "node scripts/validate-data.mjs"
+    "test:data": "node scripts/validate-data.mjs",
+    "test:quiz": "node --test scripts/test-quiz.mjs"
   },
   "dependencies": {
     "katex": "^0.16.47",

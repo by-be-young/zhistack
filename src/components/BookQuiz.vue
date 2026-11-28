@@ -41,9 +41,14 @@ function isRightKey(q, key) {
 
 const isMulti = q => q.type === 'multiple' || (q.answer || []).length > 1
 
-function choose(q, key) {
+/** 已判定（单选/多选提交后）；多选题勾选中 correct 为 null，不算锁定 */
+const isLocked = q => {
   const it = items[q.id]
-  if (it && it.correct !== null) return // 已判定；重做请用「重做本题」
+  return !!it && typeof it.correct === 'boolean'
+}
+
+function choose(q, key) {
+  if (isLocked(q) || !(q.answer || []).length) return
   let pick = pickOf(q)
   if (isMulti(q)) {
     pick = pick.includes(key) ? pick.filter(k => k !== key) : [...pick, key]
@@ -95,7 +100,7 @@ const optClass = (q, key) => {
   if (!it || (it.pick == null || (Array.isArray(it.pick) && !it.pick.length))) return ''
   const picked = pickOf(q).includes(key)
   if (q.type === 'subjective') return ''
-  const graded = it.correct !== null && it.pick != null
+  const graded = typeof it.correct === 'boolean'
   if (!graded) return picked ? 'is-pick' : ''
   if (isRightKey(q, key) && it.correct === false) return 'is-right'
   if (picked && it.correct) return 'is-right'
@@ -128,26 +133,28 @@ const optClass = (q, key) => {
     </div>
     <div v-if="toast" class="bq-toast">{{ toast }}</div>
 
-    <article v-for="q in visible" :key="q.id" class="bq-q" :class="{ done: !!items[q.id] }">
+    <article v-for="q in visible" :key="q.id" class="bq-q" :class="{ done: !!items[q.id] && items[q.id].pick != null }">
       <div class="bq-stem">
-        <span class="bq-no mono">{{ q.id }}</span>
+        <span class="bq-no mono">{{ q.no }}</span>
         <span class="bq-text" v-html="render(q.stem)" />
       </div>
 
-      <div v-if="q.type !== 'subjective'" class="bq-opts" :class="{ single: q.options.length <= 2 }">
+      <div v-if="q.type !== 'subjective'" class="bq-opts" :class="{ single: q.options.length <= 3 }">
         <button
           v-for="o in q.options" :key="o.key"
           class="bq-opt" :class="optClass(q, o.key)"
-          :disabled="!!items[q.id] && items[q.id].correct !== null"
+          :disabled="isLocked(q) || !q.answer?.length"
           @click="choose(q, o.key)"
         >
           <span class="bq-key mono">{{ o.key }}</span>
           <span class="bq-opt-text">{{ o.text }}</span>
         </button>
-        <p v-if="!q.answer?.length" class="bq-note">本题原书未提供答案，暂不参与统计。</p>
+        <p v-if="!q.answer?.length" class="bq-note">
+          {{ q.options.length ? '本题原书未提供答案，暂不参与统计。' : '本题题干/选项未能从原书识别，暂不参与统计。' }}
+        </p>
       </div>
       <div
-        v-if="q.type !== 'subjective' && isMulti(q) && (!items[q.id] || items[q.id].correct === null)"
+        v-if="q.type !== 'subjective' && isMulti(q) && !isLocked(q)"
         class="bq-submit"
       >
         <button class="btn btn-sm" :disabled="!pickOf(q).length" @click="submitMulti(q)">
@@ -155,19 +162,19 @@ const optClass = (q, key) => {
         </button>
       </div>
 
-      <div v-else class="bq-subjective">
+      <div v-if="q.type === 'subjective'" class="bq-subjective">
         <div class="bq-self">
           <span class="dim">自评：</span>
           <button class="btn btn-ghost btn-sm" :class="{ on: items[q.id]?.pick === 'self-ok' }" @click="selfCheck(q, true)">会</button>
           <button class="btn btn-ghost btn-sm" :class="{ on: items[q.id]?.pick === 'self-ng' }" @click="selfCheck(q, false)">不会</button>
         </div>
-        <details class="bq-sol" open>
-          <summary>参考答案</summary>
+        <details class="bq-sol" :open="!!items[q.id]?.pick">
+          <summary>查看参考答案</summary>
           <div class="bq-expl" v-html="render(q.explanation)" />
         </details>
       </div>
 
-      <div v-if="q.type !== 'subjective' && items[q.id] && items[q.id].correct !== null" class="bq-result">
+      <div v-if="q.type !== 'subjective' && isLocked(q)" class="bq-result">
         <span class="bq-flag" :class="items[q.id].correct ? 'ok' : 'no'">
           {{ items[q.id].correct ? '✓ 正确' : '✗ 错误' }}{{ q.answer?.length ? ' · 正确答案 ' + q.answer.join('') : '' }}
         </span>
