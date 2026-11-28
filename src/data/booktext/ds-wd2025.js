@@ -1,8 +1,9 @@
-// 由 scripts/build-book-text.py 生成，勿手工编辑。
+// 由 scripts/build-book-markdown.py 生成，勿手工编辑。
 export default {
  "book": "ds-wd2025",
  "title": "2025 数据结构考研复习指导",
- "chars": 373591,
+ "chars": 342458,
+ "fmt": "markdown",
  "chapters": [
   {
    "id": "dsw-ch1",

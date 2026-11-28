@@ -102,7 +102,7 @@ def parse_section(sid, lines):
     q_start = a_start = None
     q_end = None
     for i, l in enumerate(lines):
-        if l.startswith("###") and "习题精选" in l and q_start is None:
+        if l.startswith("###") and ("习题精选" in l or "试题精选" in l) and q_start is None:
             q_start = i
         elif q_start is not None and l.startswith("###") and "答案与解析" in l and a_start is None:
             a_start = i

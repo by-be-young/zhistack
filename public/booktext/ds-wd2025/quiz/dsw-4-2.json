@@ -1,0 +1,216 @@
+{
+ "id": "dsw-4-2",
+ "questions": [
+  {
+   "no": "01",
+   "type": "single",
+   "stem": "设有两个串S和S2，求S2在S，中首次出现的位置的运算称为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "求子串"
+    },
+    {
+     "key": "B",
+     "text": "判断是否相等"
+    },
+    {
+     "key": "C",
+     "text": "模式匹配"
+    },
+    {
+     "key": "D",
+     "text": "连接"
+    }
+   ],
+   "explanation": "求子串操作是从串S中截取第i个字符起长度为1的子串，A错误。B、D明显错误。",
+   "answer": [
+    "C"
+   ],
+   "id": "s01"
+  },
+  {
+   "no": "02",
+   "type": "single",
+   "stem": "KMP算法的特点是在模式匹配时，指示主串的指针（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "不会变大"
+    },
+    {
+     "key": "B",
+     "text": "不会变小"
+    },
+    {
+     "key": "C",
+     "text": "都有可能"
+    },
+    {
+     "key": "D",
+     "text": "无法判断"
+    }
+   ],
+   "explanation": "在KMP算法的比较过程中，主串不会回溯，所以主串的指针不会变小。\n\n#### 03. C、D\n\n尽管实际应用中，一般情况下简单的模式匹配算法的时间复杂度近似为O(m+n），但它的理论时间复杂度还是O(mm）。KMP算法的时间复杂度为O(m+n)。",
+   "answer": [
+    "B"
+   ],
+   "id": "s02"
+  },
+  {
+   "no": "03",
+   "type": "single",
+   "stem": "设主串的长度为n，子串的长度为m，则简单的模式匹配算法的时间复杂度为（），KMP 算法的时间复杂度为（）。 比较时，两个字符不相等，则j的位移方式是（）。 比较时，两个字符不相等，则i的位移方式是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "O(m)"
+    },
+    {
+     "key": "B",
+     "text": "O(n)"
+    },
+    {
+     "key": "C",
+     "text": "O(mn)"
+    },
+    {
+     "key": "D",
+     "text": "O(m +n)04.在KMP匹配中，用next数组存放模式串的部分匹配信息，当模式串位j与主串位i"
+    }
+   ],
+   "explanation": "",
+   "answer": [],
+   "answerable": false,
+   "id": "s03"
+  },
+  {
+   "no": "06",
+   "type": "single",
+   "stem": "已知串S='aaab'，其next数组值为（）。 串ababaaababaa的next数组值为（",
+   "options": [
+    {
+     "key": "A",
+     "text": "0123"
+    },
+    {
+     "key": "B",
+     "text": "0112"
+    },
+    {
+     "key": "C",
+     "text": "0231"
+    },
+    {
+     "key": "D",
+     "text": "1211"
+    }
+   ],
+   "explanation": "",
+   "answer": [],
+   "answerable": false,
+   "id": "s06"
+  },
+  {
+   "no": "07",
+   "type": "single",
+   "stem": "A.01234567899",
+   "options": [
+    {
+     "key": "A",
+     "text": "-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8"
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": "011234223456"
+    },
+    {
+     "key": "D",
+     "text": "08.串‘ababaaababaa'的next数组为（）。"
+    }
+   ],
+   "explanation": "这道题采用手工求next数组的方法。先求串S='ababaaababaa，的部分匹配值：a的前后缀都为空，最长相等前后缀长度为0。\n\n'ab'的前缀（an后缀b）=の，最长相等前后缀长度为0。\n\n'aba‘的前缀a，abn后缀（a，ba）=【a】，最长相等前后缀长度为l。\n\n\"ababi的前缀（a，ab，aba】n后缀（b，ab，bab）=（ab），最长相等前后缀长度为2。\n\n依次求出的部分匹配值见下表第3行，将其整体右移一位，低位用-1填充，见下表第4行。\n\n> 编号　·　PM　·　next\n\n-1选项中next[1]等于o，所以将next数组整体加1。",
+   "answer": [
+    "C"
+   ],
+   "id": "s07"
+  },
+  {
+   "no": "09",
+   "type": "single",
+   "stem": "串'ababaaababaa‘的nextval数组为（",
+   "options": [
+    {
+     "key": "A",
+     "text": "0, 1, 0, 1, 1, 2, 0, 1, 0, 1, 0, 2"
+    },
+    {
+     "key": "B",
+     "text": "0, 1, 0, 1,1, 4, 1, 1, 0, 1, 0, 2"
+    },
+    {
+     "key": "C",
+     "text": "0, 1, 0, 1, 0, 4, 2, 1, 0, 1, 0, 4"
+    },
+    {
+     "key": "D",
+     "text": "0, 1, 1, 1, 0, 2, 1, 1, 0, 1, 0, 4"
+    }
+   ],
+   "explanation": "",
+   "answer": [],
+   "answerable": false,
+   "id": "s09"
+  },
+  {
+   "no": "10",
+   "type": "single",
+   "stem": "【2015统考真题】已知字符串S为abaabaabacacaabaabcc!，模式串t为'abaabc 采用KMP算法进行匹配，第一次出现“失配”（s【i]+t[j】）时，i=j=5，则下次开 始匹配时，i和j的值分别是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "i=1,j=0"
+    },
+    {
+     "key": "B",
+     "text": "i=5,j=0"
+    },
+    {
+     "key": "C",
+     "text": "i=5, j=2"
+    },
+    {
+     "key": "D",
+     "text": "i=6, j=2 1l.【2019统考真题】设主串T='abaabaabcabaabc'，模式串S='abaabc'，采用KMP算法进行模式四配，到匹配成功时为止，在匹配过程中进行的单个字符间的比较次数是（）。"
+    }
+   ],
+   "explanation": "由题中“失配s[i]≠t[j]时，i=j=5”，可知题中的主串和模式串的位序都是从0开始的（要注意灵活应变）。按照next数组生成算法，对于t有\n\n编号\n\nnext发生失配时，主串指针i不变，子串指针j回退到next[j]位置重新比较，当s[i]≠t[j]时，i=j=5，由next表得知next[j]=next[5]=2（位序从0 开始）。因此，i=5，j=2。\n\n11. B假设位序从0开始的，按照next数组生成算法，对于s有\n\n编号\n\nnext第一趟连续比较6次，在模式串的5号位和主串的5号位匹配失败，模式串的下一个比较位置为next[5]，即下一次比较从模式串的2号位和主串的5号位开始，然后直到模式串的5号位和主串的8号位匹配，第二趟比较4次，匹配成功。单个字符的比较次数为10次。",
+   "answer": [
+    "C"
+   ],
+   "id": "s10"
+  },
+  {
+   "no": "01",
+   "type": "subjective",
+   "stem": "1当j-l时，为什么要取next【1]=0? 2）为什么要取max（k），k最大是多少？ 3）其他情况是什么情况，为什么取next【j]=1？",
+   "options": [],
+   "explanation": "",
+   "answer": [],
+   "id": "z01"
+  },
+  {
+   "no": "02",
+   "type": "subjective",
+   "stem": "设有字符串S='aabaabaabaac'，P='aabaac' 1）求出P的next数组。 2）若S作主串，P作模式串，试给出KMP算法的匹配过程。",
+   "options": [],
+   "explanation": "",
+   "answer": [],
+   "id": "z02"
+  }
+ ]
+}

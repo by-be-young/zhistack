@@ -18,8 +18,8 @@ export const textBooks = [
     id: 'book-ds-wd2025', subject: 'ds',
     title: '2025 数据结构考研复习指导', author: '王道论坛',
     edition: '2025 版', publisher: '电子工业出版社', pages: 420,
-    note: '整本按原书目录逐页 OCR 录入，非 PDF 挂载；结构图以「主项 ｜ 分支」的文字近似呈现，算法代码保留原行序，个别字符可能有识别误差。',
-    text: { base: 'booktext/ds-wd2025', sections: dsWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: dsWd2025.chars },
+    note: '整本按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），结构图与算法代码保留原行序，插图暂未图形化，个别字符可能有识别误差。',
+    text: { base: 'booktext/ds-wd2025', md: true, sections: dsWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: dsWd2025.chars },
     chapters: dsWd2025.chapters
   },
   {

@@ -1,0 +1,151 @@
+{
+ "id": "dsw-1-2",
+ "questions": [
+  {
+   "no": "01",
+   "type": "single",
+   "stem": "一个算法应该是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "程序"
+    },
+    {
+     "key": "B",
+     "text": "问题求解步骤的描述"
+    },
+    {
+     "key": "C",
+     "text": "要满足五个基本特性"
+    },
+    {
+     "key": "D",
+     "text": "A和C"
+    }
+   ],
+   "explanation": "本题是中山大学往年真题，题目没有问题，考查的是算法的定义。程序不一定满足有穷性，如死循环、操作系统等，而算法必须有穷。算法代表对问题求解步骤的描述，而程序则是算法在计算机上的特定实现。不少读者认为C也对，它只是算法的必要条件，不能成为算法的定义。02. C时间复杂度为O(n)，说明算法的时间复杂度T(n）满足T(n)≤cn（其中c为比例常数），即T(n)=O(n)，时间复杂度T(n）是问题规模n的函数，其问题规模仍然是n而不是n。",
+   "answer": [
+    "B"
+   ],
+   "id": "s01"
+  },
+  {
+   "no": "02",
+   "type": "single",
+   "stem": "某算法的时间复杂度为O(n)，则表示该算法的（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "问题规模是n?"
+    },
+    {
+     "key": "B",
+     "text": "执行时间等于n?"
+    },
+    {
+     "key": "C",
+     "text": "执行时间与n成正比"
+    },
+    {
+     "key": "D",
+     "text": "问题规模与n成正比"
+    }
+   ],
+   "explanation": "",
+   "answer": [],
+   "answerable": false,
+   "id": "s02"
+  },
+  {
+   "no": "03",
+   "type": "single",
+   "stem": "若某算法的空间复杂度为O(1)，则表示该算法（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "不需要任何车辅助空间"
+    },
+    {
+     "key": "B",
+     "text": "所需辅助空间大小与问题规模n无关"
+    },
+    {
+     "key": "C",
+     "text": "不需要任何空间"
+    },
+    {
+     "key": "D",
+     "text": "所需空间大小与问题规模n无关"
+    }
+   ],
+   "explanation": "算法的空间复杂度为O(1)，表示执行该算法所需的辅助空间大小相比输入数据的规模来说是一个常量，而不表示该算法执行时不需要任何空间或辅助空间。\n\n04. D A的最高阶是nlog2n，时间复杂度是O(nlog2n)。B的最高阶是n²，时间复杂度是O(n²)。C的最高阶是nlog2n，时间复杂度是O(nlog2n)。D的最高阶是log2n，时间复杂度是O(log2n)。\n\n05. D找出基本运算i=i*2，设执行次数为t，2'≤n，即≤log2n，故时间复杂度T(n)=O(log2n)。更直观的方法：计算基本运算i=i*2的执行次数（每执行一次i乘以2），其中判断条件可理解为 2'= n,即t=log2n，则T(n)=O(log2n)。",
+   "answer": [
+    "B"
+   ],
+   "id": "s03"
+  },
+  {
+   "no": "04",
+   "type": "single",
+   "stem": "下列关于时间复杂度的函数中，时间复杂度最小的是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "T(n)=nlog2n + 5000n"
+    },
+    {
+     "key": "B",
+     "text": "T2(n)=n² - 8000n"
+    },
+    {
+     "key": "C",
+     "text": "T:(n)=nlog2n - 6000n"
+    },
+    {
+     "key": "D",
+     "text": "T4(n)= 20000log2n"
+    }
+   ],
+   "explanation": "",
+   "answer": [],
+   "answerable": false,
+   "id": "s04"
+  },
+  {
+   "no": "05",
+   "type": "single",
+   "stem": "以下算法的时间复杂度为（）。 void fun(int n) int i-l; while(i<=n) i=i*2; void fun(int n) int i=0; while(i*i*i<=n) i++; for(i=n-l;i>l;i--) for(j=l;j<i;j++) if(A[]>A[j+1]) A【j]与A[j+1】对换； 其中n为正整数，则最后一行语句的频度在最坏情况下是（）。 if(n>=0)( for(int i=0;i<n;i++) for（intj=o;j<n;j++） printf（“输入数据大于或等于零\\n”） elsef for（int j=o;j<nij++） printf（“输入数据小丁零\\n”） intm=o,i,j; for(i=l;i<=n;i++) for（j=l;j<=2*i;j++） mtt; int Func(int n)( if(n==l)return l; elsereturn 2*Func(n/2)+n; X=2; while(x<n/2) X=2*X; intfact(int n) if(n<=1)return1; return n*fact(n-l); count=0; for（k=1ik<=n;k*=2） for(j=l;j<=n;j++) count++; intfunc(int n) int i=0,sum=0; while(sum<n)sum+=++i; return i; X=0; while(n>=(x+l)*(x+1)) X=x+1; intsum=0; for（inti=lii<n;i*=2） for(int j=o;j<i;j++) sum++;",
+   "options": [
+    {
+     "key": "A",
+     "text": "O(n)"
+    },
+    {
+     "key": "B",
+     "text": "O(n)"
+    },
+    {
+     "key": "C",
+     "text": "O(nlog2n)06.有以下算法，其时间复杂度为（）。"
+    },
+    {
+     "key": "D",
+     "text": "O(log2n)"
+    }
+   ],
+   "explanation": "",
+   "answer": [],
+   "answerable": false,
+   "id": "s05"
+  },
+  {
+   "no": "01",
+   "type": "subjective",
+   "stem": "分析以下各程序段，求出算法的时间复杂度。 i=1;k=0; while(i<n-l)( k=k+10*i; i++; y=0; while((y+1)*(y+1)<=n) y=y+l; for(i=0;i<n;i++) for（j=0;j<m;j++） a[i][]=0;",
+   "options": [],
+   "explanation": "基本语句k=k+10+i共执行了n-2次，所以T（n）=0（n）。\n\n设循环体共执行t次，每循环一次，循环变量y加1，最终t=y。故≤n，得T(n)=O(nl2)。内循环执行m次，外循环执行n次，根据乘法原理，共执行了mxn次，故T(m,n）=O(mxn)。\n\n## 2. x3 归纳总结\n\n本章的重点是分析程序的时间复杂度。一定要掌握分析时间复杂度的方法和步骤，很多读者在做题时一眼就能看出程序的时间复杂度，但就是无法规范地表述其推导过程。为此，编者查阅众多资料，总结出了此类题型的两种形式，供大家参考。\n\n#### 1. 循环主体中的变量参与循环条件的判断\n\n在用于递推实现的算法中，首先找出基本运算的执行次数x与问题规模n之间的关系式，解得x=f(n)，f(n）的最高次幂为k，则算法的时间复杂度为O(n)。例如，l. int i=l;\n\n#### 2. int y=5\n\nwhile(i<=n)\n\nwhile((y+l)*(y+l)<n)\n\ny-y+l;.\n\ni=i*2;在例1中，设基本运算i=i*2的执行次数为t，则2≤n，解得≤log2n，故T(n）=O(log2n)。在例2中，设基本运算y=y+1的执行次数为t，则t=y-5，且（t+5+1）(t+5+1)<n，解得t<Vn-6, 即T(n)=O(Vn)。\n\n#### 2. 循环主体中的变量与循环条件无关\n\n此类题可采用数学归纳法或直接累计循环次数。多层循环时从内到外分析，忽略单步语句、条件判断语句，只关注主体语句的执行次数。此类问题又可分为递归程序和非递归程序：递归程序一般使用公式进行递推。时间复杂度的分析如下：\n\n(DI + [ -u=..\"=(z-u)I +I + I = (I -u)I + I = (u)L即T(n)= O(n)。\n\n非递归程序的分析比较简单，可以直接累计次数。本节前面给出了相关的习题。\n\n道计\n\n## 2. x4 思维拓展\n\n求解斐波那契数列\n\nn=0\n\nF(n)=1,n=1\n\nF(n-1)+ F(n -2), n >1有两种常用的算法：递归算法和非递归算法。试分别分析两种算法的时间复杂度（提示：请结合归纳总结中的两种方法进行解答）。",
+   "answer": [],
+   "id": "z01"
+  }
+ ]
+}

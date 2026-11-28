@@ -1,10 +1,7 @@
 {
  "book": "ds-wd2025",
  "title": "2025 数据结构考研复习指导",
- "source": {
-  "ocr": "RapidOCR",
-  "dpi": 200
- },
+ "fmt": "markdown",
  "chapters": [
   {
    "id": "dsw-ch1",
@@ -18,7 +15,7 @@
      "title": "1.1 数据结构的基本概念",
      "page": 15,
      "endPage": 18,
-     "chars": 2929,
+     "chars": 2678,
      "subs": []
     },
     {
@@ -27,7 +24,7 @@
      "title": "1.2 算法和算法评价",
      "page": 18,
      "endPage": 25,
-     "chars": 5896,
+     "chars": 5637,
      "subs": []
     },
     {
@@ -36,7 +33,7 @@
      "title": "归纳总结",
      "page": 25,
      "endPage": 25,
-     "chars": 577,
+     "chars": 565,
      "subs": []
     },
     {
@@ -62,7 +59,7 @@
      "title": "2.1 线性表的定义和基本操作",
      "page": 26,
      "endPage": 28,
-     "chars": 1792,
+     "chars": 1360,
      "subs": []
     },
     {
@@ -71,7 +68,7 @@
      "title": "2.2 线性表的顺序表示",
      "page": 28,
      "endPage": 44,
-     "chars": 16702,
+     "chars": 16031,
      "subs": []
     },
     {
@@ -80,7 +77,7 @@
      "title": "2.3 线性表的链式表示",
      "page": 44,
      "endPage": 76,
-     "chars": 30843,
+     "chars": 29713,
      "subs": []
     },
     {
@@ -89,7 +86,7 @@
      "title": "归纳总结",
      "page": 76,
      "endPage": 77,
-     "chars": 424,
+     "chars": 349,
      "subs": []
     },
     {
@@ -115,7 +112,7 @@
      "title": "3.1 栈",
      "page": 78,
      "endPage": 92,
-     "chars": 13731,
+     "chars": 12519,
      "subs": []
     },
     {
@@ -124,7 +121,7 @@
      "title": "3.2 队列",
      "page": 92,
      "endPage": 106,
-     "chars": 14468,
+     "chars": 13361,
      "subs": []
     },
     {
@@ -133,7 +130,7 @@
      "title": "3.3 栈和队列的应用",
      "page": 106,
      "endPage": 118,
-     "chars": 10240,
+     "chars": 8353,
      "subs": []
     },
     {
@@ -142,7 +139,7 @@
      "title": "3.4 数组和特殊矩阵",
      "page": 118,
      "endPage": 125,
-     "chars": 7501,
+     "chars": 6558,
      "subs": []
     },
     {
@@ -160,7 +157,7 @@
      "title": "思维拓展",
      "page": 126,
      "endPage": 127,
-     "chars": 285,
+     "chars": 284,
      "subs": []
     }
    ]
@@ -177,7 +174,7 @@
      "title": "*4.1 串的定义和实现",
      "page": 127,
      "endPage": 129,
-     "chars": 2360,
+     "chars": 2061,
      "subs": []
     },
     {
@@ -186,7 +183,7 @@
      "title": "4.2 串的模式匹配",
      "page": 129,
      "endPage": 141,
-     "chars": 10336,
+     "chars": 9822,
      "subs": []
     },
     {
@@ -221,7 +218,7 @@
      "title": "5.1 树的基本概念",
      "page": 142,
      "endPage": 148,
-     "chars": 5063,
+     "chars": 4313,
      "subs": []
     },
     {
@@ -230,7 +227,7 @@
      "title": "5.2 二叉树的概念",
      "page": 148,
      "endPage": 159,
-     "chars": 11164,
+     "chars": 10689,
      "subs": []
     },
     {
@@ -239,7 +236,7 @@
      "title": "5.3 二叉树的遍历和线索二叉树",
      "page": 159,
      "endPage": 193,
-     "chars": 31109,
+     "chars": 28731,
      "subs": []
     },
     {
@@ -248,7 +245,7 @@
      "title": "5.4 树、森林",
      "page": 193,
      "endPage": 205,
-     "chars": 9015,
+     "chars": 8080,
      "subs": []
     },
     {
@@ -257,7 +254,7 @@
      "title": "5.5 树与二叉树的应用",
      "page": 205,
      "endPage": 218,
-     "chars": 11036,
+     "chars": 9954,
      "subs": []
     },
     {
@@ -292,7 +289,7 @@
      "title": "6.1 图的基本概念",
      "page": 220,
      "endPage": 228,
-     "chars": 6952,
+     "chars": 5840,
      "subs": []
     },
     {
@@ -301,7 +298,7 @@
      "title": "6.2 图的存储及基本操作",
      "page": 228,
      "endPage": 241,
-     "chars": 10891,
+     "chars": 9847,
      "subs": []
     },
     {
@@ -310,7 +307,7 @@
      "title": "6.3 图的遍历",
      "page": 241,
      "endPage": 253,
-     "chars": 12183,
+     "chars": 11595,
      "subs": []
     },
     {
@@ -319,7 +316,7 @@
      "title": "6.4 图的应用",
      "page": 253,
      "endPage": 289,
-     "chars": 31339,
+     "chars": 28372,
      "subs": []
     },
     {
@@ -328,7 +325,7 @@
      "title": "归纳总结",
      "page": 289,
      "endPage": 290,
-     "chars": 1027,
+     "chars": 1028,
      "subs": []
     },
     {
@@ -354,7 +351,7 @@
      "title": "7.1 查找的基本概念",
      "page": 291,
      "endPage": 292,
-     "chars": 979,
+     "chars": 589,
      "subs": []
     },
     {
@@ -363,7 +360,7 @@
      "title": "7.2 顺序查找和折半查找",
      "page": 292,
      "endPage": 305,
-     "chars": 13645,
+     "chars": 12664,
      "subs": []
     },
     {
@@ -372,7 +369,7 @@
      "title": "7.3 树形查找",
      "page": 305,
      "endPage": 333,
-     "chars": 21344,
+     "chars": 18932,
      "subs": []
     },
     {
@@ -381,7 +378,7 @@
      "title": "7.4 B树和B+树",
      "page": 333,
      "endPage": 345,
-     "chars": 11315,
+     "chars": 10144,
      "subs": []
     },
     {
@@ -390,7 +387,7 @@
      "title": "7.5 散列（Hash）表",
      "page": 345,
      "endPage": 357,
-     "chars": 12113,
+     "chars": 11763,
      "subs": []
     },
     {
@@ -399,7 +396,7 @@
      "title": "归纳总结",
      "page": 357,
      "endPage": 358,
-     "chars": 521,
+     "chars": 519,
      "subs": []
     },
     {
@@ -408,7 +405,7 @@
      "title": "思维拓展",
      "page": 358,
      "endPage": 360,
-     "chars": 700,
+     "chars": 305,
      "subs": []
     }
    ]
@@ -425,7 +422,7 @@
      "title": "8.1 排序的基本概念",
      "page": 360,
      "endPage": 361,
-     "chars": 1626,
+     "chars": 1594,
      "subs": []
     },
     {
@@ -434,7 +431,7 @@
      "title": "8.2 插入排序",
      "page": 361,
      "endPage": 369,
-     "chars": 7918,
+     "chars": 7336,
      "subs": []
     },
     {
@@ -443,7 +440,7 @@
      "title": "8.3 交换排序",
      "page": 369,
      "endPage": 380,
-     "chars": 12065,
+     "chars": 11516,
      "subs": []
     },
     {
@@ -452,7 +449,7 @@
      "title": "8.4 选择排序",
      "page": 380,
      "endPage": 391,
-     "chars": 10051,
+     "chars": 9205,
      "subs": []
     },
     {
@@ -461,7 +458,7 @@
      "title": "8.5 归并排序、基数排序和计数排序",
      "page": 391,
      "endPage": 401,
-     "chars": 10274,
+     "chars": 9143,
      "subs": []
     },
     {
@@ -470,7 +467,7 @@
      "title": "8.6 各种内部排序算法的比较及应用",
      "page": 401,
      "endPage": 408,
-     "chars": 7852,
+     "chars": 6864,
      "subs": []
     },
     {
@@ -479,7 +476,7 @@
      "title": "8.7 外部排序",
      "page": 408,
      "endPage": 418,
-     "chars": 11096,
+     "chars": 9926,
      "subs": []
     },
     {
@@ -497,12 +494,11 @@
      "title": "思维拓展",
      "page": 419,
      "endPage": 420,
-     "chars": 644,
+     "chars": 633,
      "subs": []
     }
    ]
   }
  ],
- "chars": 373591,
- "missing": {}
+ "chars": 342458
 }
