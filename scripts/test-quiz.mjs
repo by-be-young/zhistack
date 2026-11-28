@@ -7,7 +7,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const QUIZ_DIR = path.join(ROOT, 'public/booktext/os-wd2025/quiz')
+const QUIZ_DIR = process.env.QUIZ_DIR ? path.resolve(process.env.QUIZ_DIR) : path.join(ROOT, 'public/booktext/os-wd2025/quiz')
 
 // localStorage 桩
 const store = new Map()

@@ -2,6 +2,7 @@
 
 用法：python scripts/build-book-quiz.py（读取 md/2025操作系统/*.md，输出 public/booktext/os-wd2025/quiz/）
 """
+import argparse
 import json
 import pathlib
 import re
@@ -13,15 +14,15 @@ PREFIX = "osw"
 
 SEC_RE = re.compile(r"^##\s*(\d+\.\d+)\s+(.*)$")
 H_RE = re.compile(r"^###\s*(\d+\.\d+\.\d+)?\s*(.*)$")
-STEM_RE = re.compile(r"^#{0,4}\s*(\d{1,2})\s*[\.．、，,]\s*(.*)$")
-OPT_RE = re.compile(r"^([A-D])\s*[\.．、，,]\s*(.*)$")
+STEM_RE = re.compile(r"^#{0,4}\s*(\d{1,2})\s*[\.．、，,：:]\s*(.*)$")
+OPT_RE = re.compile(r"^([A-D])\s*[\.．、，,：:]\s*(.*)$")
 ANS_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*([A-D]+)\s*\*{0,2}$")
 SOL_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*【解答】\s*\*{0,2}$")
 KIND_RE = re.compile(r"^\*\*([一二三四]、.*)\*\*$")
 
 
 def split_options(line):
-    parts = re.split(r"(?=[A-D]\s*[\.．、，,]\s)", line)
+    parts = re.split(r"(?=[A-D]\s*[\.．、，,：:]\s)", line)
     return [p.strip() for p in parts if p.strip()]
 
 
@@ -41,7 +42,7 @@ def add_parts(cur, parts, first_is_stem=False):
         if m and cur["type"] != "subjective":
             if any(o["key"] == m.group(1) for o in cur["options"]):
                 continue  # 防御：同一题内重复键不追加
-            cur["options"].append({"key": m.group(1), "text": m.group(2).strip()})
+            cur["options"].append({"key": m.group(1).upper(), "text": m.group(2).strip()})
         elif m and cur["type"] == "subjective":
             cur["stem"] = (cur["stem"] + " " + part).strip()
         else:
@@ -186,7 +187,11 @@ def parse_section(sid, lines):
                     keys.add(a)
                     break
     for q in qs:
-        if q["type"] != "subjective" and not q["options"]:
+        if q["type"] != "subjective" and (
+            not q["options"]
+            or len(q["options"]) < 2
+            or any(re.fullmatch(r"[A-Da-d][.．]?", o["text"]) for o in q["options"])
+        ):
             q["answerable"] = False
             q["answer"] = []
     qs = [q for q in qs if q["stem"] or q["options"]]
@@ -201,9 +206,15 @@ def parse_section(sid, lines):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=str(MD_DIR))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--prefix", default=PREFIX)
+    args = ap.parse_args()
+    src, out, prefix = pathlib.Path(args.src), pathlib.Path(args.out), args.prefix
+    out.mkdir(parents=True, exist_ok=True)
     index = []
-    for f in sorted(MD_DIR.glob("第*章*.md")):
+    for f in sorted(src.glob("第*章*.md")):
         lines = f.read_text(encoding="utf-8").splitlines()
         heads = []
         for i, l in enumerate(lines):
@@ -212,14 +223,14 @@ def main():
                 heads.append((i, m.group(1), m.group(2)))
         for k, (i, no, title) in enumerate(heads):
             body = lines[i + 1: heads[k + 1][0] if k + 1 < len(heads) else len(lines)]
-            sid = f"{PREFIX}-{no.replace('.', '-')}"
+            sid = f"{prefix}-{no.replace('.', '-')}"
             quiz = parse_section(sid, body)
             if not quiz or not quiz["questions"]:
                 continue
-            (OUT / f"{sid}.json").write_text(json.dumps(quiz, ensure_ascii=False, indent=1), encoding="utf-8")
+            (out / f"{sid}.json").write_text(json.dumps(quiz, ensure_ascii=False, indent=1), encoding="utf-8")
             index.append(sid)
             print(f"[quiz] {sid}: {len(quiz['questions'])} 题")
-    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    (out / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

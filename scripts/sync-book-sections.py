@@ -3,14 +3,11 @@
 只做拆章与标题降级，不读 OCR、不跑润色，避免覆盖人工改动。
 用法：python scripts/sync-book-sections.py
 """
-import json
+import argparse
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / "md" / "2025操作系统"
-OUT = ROOT / "public" / "booktext" / "os-wd2025" / "md"
-PREFIX = "osw"
 SEC_RE = re.compile(r"^##\s+(\d+\.\d+)\s+(.*)$")
 
 
@@ -23,6 +20,12 @@ def promote(line):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=str(ROOT / "md" / "2025操作系统"))
+    ap.add_argument("--out", default=str(ROOT / "public" / "booktext" / "os-wd2025" / "md"))
+    ap.add_argument("--prefix", default="osw")
+    args = ap.parse_args()
+    SRC, OUT, PREFIX = pathlib.Path(args.src), pathlib.Path(args.out), args.prefix
     OUT.mkdir(parents=True, exist_ok=True)
     index = []
     for f in sorted(SRC.glob("第*章*.md")):

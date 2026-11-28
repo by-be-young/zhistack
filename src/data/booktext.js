@@ -26,8 +26,8 @@ export const textBooks = [
     id: 'book-cn-wd2025', subject: 'cn',
     title: '2025 计算机网络考研复习指导', author: '王道论坛',
     edition: '2025 版', publisher: '电子工业出版社', pages: 310,
-    note: '整本按原书目录逐页 OCR 录入，非 PDF 挂载；协议时序图与表格以文字近似呈现，个别字符可能有识别误差。',
-    text: { base: 'booktext/cn-wd2025', sections: cnWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: cnWd2025.chars },
+    note: '整本按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），插图暂未图形化，个别字符可能有识别误差。',
+    text: { base: 'booktext/cn-wd2025', md: true, sections: cnWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: cnWd2025.chars },
     chapters: cnWd2025.chapters
   },
 ]

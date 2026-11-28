@@ -1,8 +1,9 @@
-// 由 scripts/build-book-text.py 生成，勿手工编辑。
+// 由 scripts/build-book-markdown.py 生成，勿手工编辑。
 export default {
  "book": "cn-wd2025",
  "title": "2025 计算机网络考研复习指导",
- "chars": 320745,
+ "chars": 287767,
+ "fmt": "markdown",
  "chapters": [
   {
    "id": "cnw-ch1",
