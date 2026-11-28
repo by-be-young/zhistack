@@ -722,7 +722,7 @@
      "text": "4"
     }
    ],
-   "explanation": "时刻注意栈的特点是先进后出，下表是出入栈的详细过程。\n\n| 序号 | 说明 | 栈内 | 栈外 | 序号 | 说明 | 栈内 | 栈外 |\n\n| --- | --- | --- | --- | --- | --- | --- | --- |\n\n| 1 | a入栈 | a |  | 8 | e入栈 | ae | bdc |\n\n| 2 | b入栈 | ab |  | 9 | f入栈 | aef | bdc |\n\n| 3 | b出栈 | a | b | 10 | f出栈 | ae | bdcf |\n\n| 4 | c入栈 | ac | b | 11 | e出栈 | a | bdcfe |\n\n| 5 | d入栈 | acd | b | 12 | a出栈 |  | bdcfea |\n\n| 6 | d出栈 | ac | bd | 13 | g入栈 | g | bdcfea |\n\n| 7 | c出栈 | a | bdc | 14 | g出栈 |  | bdcfeag |\n\n栈内的最大深度为 3，所以栈 S 的容量至少是 3。\n\n【另解】因为元素的出队顺序和入队顺序相同，所以元素的出栈顺序就是b,d,c,f,e,a,g，因此元素的出入栈次序为Push(S,a), Push(S, b), Pop(S,b),Push(S,c), Push(S,d), Pop(S, d), Pop(S,c),Push(S,e), Push(S,f),Pop(S,f), Pop(S,e),Pop(S,a),Push(S,g), Pop(S,g)。初始所需容量为 0,每做一次Push操作，容量加1：每做一次Pop操作，容量减1，记录的容量最大值为3。",
+   "explanation": "时刻注意栈的特点是先进后出，下表是出入栈的详细过程。\n\n| 序号 | 说明 | 栈内 | 栈外 | 序号 | 说明 | 栈内 | 栈外 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | a入栈 | a |  | 8 | e入栈 | ae | bdc |\n| 2 | b入栈 | ab |  | 9 | f入栈 | aef | bdc |\n| 3 | b出栈 | a | b | 10 | f出栈 | ae | bdcf |\n| 4 | c入栈 | ac | b | 11 | e出栈 | a | bdcfe |\n| 5 | d入栈 | acd | b | 12 | a出栈 |  | bdcfea |\n| 6 | d出栈 | ac | bd | 13 | g入栈 | g | bdcfea |\n| 7 | c出栈 | a | bdc | 14 | g出栈 |  | bdcfeag |\n\n栈内的最大深度为 3，所以栈 S 的容量至少是 3。\n\n【另解】因为元素的出队顺序和入队顺序相同，所以元素的出栈顺序就是b,d,c,f,e,a,g，因此元素的出入栈次序为Push(S,a), Push(S, b), Pop(S,b),Push(S,c), Push(S,d), Pop(S, d), Pop(S,c),Push(S,e), Push(S,f),Pop(S,f), Pop(S,e),Pop(S,a),Push(S,g), Pop(S,g)。初始所需容量为 0,每做一次Push操作，容量加1：每做一次Pop操作，容量减1，记录的容量最大值为3。",
    "answer": [
     "C"
    ],
@@ -778,7 +778,7 @@
      "text": "6"
     }
    ],
-   "explanation": "d第一个出栈，则c,b,a出栈的相对顺序是确定的，出栈顺序必为dcba，e的顺序不定，在任意一个“”上都有可能。\n\n【另解】d首先出栈，则 abc 停留在栈中，此时栈的状态如下图所示。\n\n*图 栈内剩余元素示意*（待补图，PDF p.74）\n\n此时可以有如下4种操作：①e进栈后出栈，则出栈序列为decba；②c出栈，e进栈后出栈，出栈序列为dceba③cb出栈，e进栈后出栈，出栈序列为dcbea：④cba出栈，e进栈后出栈，出栈序列为dcbae。思路和上面其实一样。",
+   "explanation": "d第一个出栈，则c,b,a出栈的相对顺序是确定的，出栈顺序必为dcba，e的顺序不定，在任意一个“”上都有可能。\n\n【另解】d首先出栈，则 abc 停留在栈中，此时栈的状态如下图所示。\n\n![图 栈内剩余元素示意](img/fig3-u1.png)\n\n*图 栈内剩余元素示意*\n\n此时可以有如下4种操作：①e进栈后出栈，则出栈序列为decba；②c出栈，e进栈后出栈，出栈序列为dceba③cb出栈，e进栈后出栈，出栈序列为dcbea：④cba出栈，e进栈后出栈，出栈序列为dcbae。思路和上面其实一样。",
    "answer": [
     "B"
    ],
@@ -834,7 +834,7 @@
      "text": "b,c,e"
     }
    ],
-   "explanation": "按题意，出入栈操作的过程如下：\n\n| 操作 | 栈内元素 | 出栈元素 |\n\n| --- | --- | --- |\n\n| Push | a |  |\n\n| Push | ab |  |\n\n| Pop | a | b |\n\n| Push | ac |  |\n\n| Pop | c |  |\n\n| Push | ad |  |\n\n| Push | ade |  |\n\n| Pop | ad | e |\n\n因此，出栈序列为 b,c,e。",
+   "explanation": "按题意，出入栈操作的过程如下：\n\n| 操作 | 栈内元素 | 出栈元素 |\n| --- | --- | --- |\n| Push | a |  |\n| Push | ab |  |\n| Pop | a | b |\n| Push | ac |  |\n| Pop | c |  |\n| Push | ad |  |\n| Push | ade |  |\n| Pop | ad | e |\n\n因此，出栈序列为 b,c,e。",
    "answer": [
     "D"
    ],
@@ -873,7 +873,7 @@
    "type": "subjective",
    "stem": "有5个元素，其入栈次序为 A. B. C. D. E，在各种可能的出栈次序中，第一个出栈元素为C且第二个出栈元素为D的出栈序列有哪几个？",
    "options": [],
-   "explanation": "CD 出栈后的状态如下图所示。\n\n*图 CD 出栈后的栈状态*（待补图，PDF p.74）\n\n此时有如下 3 种操作：①E 进栈后出栈，出栈序列为 CDEBA；②B 出栈，E 进栈后出栈，出栈序列为 CDBEA；③B 出栈，A 出栈，E 进栈后出栈，出栈序列为 CDBAE。\n\n所以，以CD开头的出栈序列有CDEBA、CDBEA、CDBAE三种。",
+   "explanation": "CD 出栈后的状态如下图所示。\n\n![图 CD 出栈后的栈状态](img/fig3-u2.png)\n\n*图 CD 出栈后的栈状态*\n\n此时有如下 3 种操作：①E 进栈后出栈，出栈序列为 CDEBA；②B 出栈，E 进栈后出栈，出栈序列为 CDBEA；③B 出栈，A 出栈，E 进栈后出栈，出栈序列为 CDBAE。\n\n所以，以CD开头的出栈序列有CDEBA、CDBEA、CDBAE三种。",
    "answer": [],
    "id": "z01"
   },
