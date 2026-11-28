@@ -90,7 +90,10 @@ def main():
             if txt.startswith("图1.41"):
                 txt = txt.replace("图1.41", "图1.4 ", 1)
                 num = 4
-            if len(txt) > 44 or "中显示" in txt or "所示" in txt:
+            if len(txt) > 32 or any(w in txt for w in ("中显示", "所示", "说明", "如下", "转换如下")):
+                continue
+            # 真图题是居中短行；正文里“图x.y ……”的引用行靠左
+            if ln["x0"] < 0.25 * d["width"]:
                 continue
             used.add(id(ln))
             caps.append((num, ln, txt, bottom))

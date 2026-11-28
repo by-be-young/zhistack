@@ -1,37 +1,487 @@
 {
   "图1.1": {
     "file": "fig1-1.png",
-    "caption": "图1.1 操作系统的发展历程",
+    "caption": "图 1.1",
     "page": 22
   },
   "图1.2": {
     "file": "fig1-2.png",
-    "caption": "图1.2 内中断和外中断的联系与区别",
+    "caption": "图1.2内中断和外中断的联系与区别",
     "page": 29
   },
   "图1.3": {
     "file": "fig1-3.png",
-    "caption": "图1.3 系统调用执行过程",
+    "caption": "图1.3系统调用执行过程",
     "page": 31
-  },
-  "图1.4": {
-    "file": "fig1-4.png",
-    "caption": "图1.4 分层的操作系统",
-    "page": 39
   },
   "图1.5": {
     "file": "fig1-5.png",
-    "caption": "图1.5 由模块、子模块等组成的模块化操作系统结构",
+    "caption": "图1.5",
     "page": 39
   },
   "图1.6": {
     "file": "fig1-6.png",
-    "caption": "图1.6 单机环境下的客户/服务器模式",
+    "caption": "图1.6单机环境下的客户/服务器模式",
     "page": 40
   },
   "图1.7": {
     "file": "fig1-7.png",
-    "caption": "图1.7 两类虚拟机管理程序在系统中的位置",
+    "caption": "图1.7两类虚拟机管理程序在系统中的位置",
     "page": 43
+  },
+  "图1.41": {
+    "file": "fig1-41.png",
+    "caption": "图1.41分层的操作系统",
+    "page": 39
+  },
+  "图2.2": {
+    "file": "fig2-2.png",
+    "caption": "图2.2共享存储",
+    "page": 56
+  },
+  "图2.3": {
+    "file": "fig2-3.png",
+    "caption": "图2.3",
+    "page": 56
+  },
+  "图2.4": {
+    "file": "fig2-4.png",
+    "caption": "图2.4管道通信",
+    "page": 56
+  },
+  "图2.5": {
+    "file": "fig2-5.png",
+    "caption": "图2.5用户级线程和内核级线程",
+    "page": 59
+  },
+  "图2.6": {
+    "file": "fig2-6.png",
+    "caption": "图2.6多线程模型",
+    "page": 61
+  },
+  "图2.7": {
+    "file": "fig2-7.png",
+    "caption": "图2.7CPU的三级调度",
+    "page": 78
+  },
+  "图2.8": {
+    "file": "fig2-8.png",
+    "caption": "图2.8调度程序的结构",
+    "page": 79
+  },
+  "图2.9": {
+    "file": "fig2-9.png",
+    "caption": "图2.9",
+    "page": 86
+  },
+  "图2.10": {
+    "file": "fig2-10.png",
+    "caption": "图2.10",
+    "page": 114
+  },
+  "图2.11": {
+    "file": "fig2-11.png",
+    "caption": "图2.11",
+    "page": 116
+  },
+  "图2.12": {
+    "file": "fig2-12.png",
+    "caption": "图2.12",
+    "page": 120
+  },
+  "图2.13": {
+    "file": "fig2-13.png",
+    "caption": "图2.13循环等待",
+    "page": 162
+  },
+  "图2.14": {
+    "file": "fig2-14.png",
+    "caption": "图2.14满足条件但无死锁",
+    "page": 162
+  },
+  "图2.1": {
+    "file": "fig2-1.png",
+    "caption": "图2.15种进程状态的转换",
+    "page": 54
+  },
+  "图2.15": {
+    "file": "fig2-15.png",
+    "caption": "图2.15资源分配示例",
+    "page": 168
+  },
+  "图3.2": {
+    "file": "fig3-2.png",
+    "caption": "图3.2重定位类型",
+    "page": 190
+  },
+  "图3.3": {
+    "file": "fig3-3.png",
+    "caption": "图3.3　内存中的一个进程",
+    "page": 191
+  },
+  "图3.4": {
+    "file": "fig3-4.png",
+    "caption": "图3.4重定位寄存器和界地址寄存器的硬件支持",
+    "page": 192
+  },
+  "图3.5": {
+    "file": "fig3-5.png",
+    "caption": "图3.5固定分区说明表和内存分配情况",
+    "page": 193
+  },
+  "图3.6": {
+    "file": "fig3-6.png",
+    "caption": "图3.6动态分区分配",
+    "page": 194
+  },
+  "图3.7": {
+    "file": "fig3-7.png",
+    "caption": "图3.7某个分页存储管理的逻辑地址结构",
+    "page": 196
+  },
+  "图3.8": {
+    "file": "fig3-8.png",
+    "caption": "图3.8页表的作用",
+    "page": 196
+  },
+  "图3.9": {
+    "file": "fig3-9.png",
+    "caption": "图 3.9",
+    "page": 197
+  },
+  "图3.10": {
+    "file": "fig3-10.png",
+    "caption": "图3.10具有快表的地址变换机构",
+    "page": 198
+  },
+  "图3.11": {
+    "file": "fig3-11.png",
+    "caption": "图3.11",
+    "page": 199
+  },
+  "图3.12": {
+    "file": "fig3-12.png",
+    "caption": "图3.12两级页表结构示意图",
+    "page": 199
+  },
+  "图3.13": {
+    "file": "fig3-13.png",
+    "caption": "图3.13",
+    "page": 200
+  },
+  "图3.14": {
+    "file": "fig3-14.png",
+    "caption": "图3.14段表的内容",
+    "page": 200
+  },
+  "图3.15": {
+    "file": "fig3-15.png",
+    "caption": "图3.15利用段表实现物理内存区映射",
+    "page": 200
+  },
+  "图3.16": {
+    "file": "fig3-16.png",
+    "caption": "图3.16分段系统的地址变换过程",
+    "page": 201
+  },
+  "图3.17": {
+    "file": "fig3-17.png",
+    "caption": "图3.17",
+    "page": 202
+  },
+  "图3.18": {
+    "file": "fig3-18.png",
+    "caption": "图3.18",
+    "page": 202
+  },
+  "图3.19": {
+    "file": "fig3-19.png",
+    "caption": "图3.19",
+    "page": 203
+  },
+  "图3.20": {
+    "file": "fig3-20.png",
+    "caption": "图3.20请求分页系统中的页表项",
+    "page": 226
+  },
+  "图3.21": {
+    "file": "fig3-21.png",
+    "caption": "图3.21",
+    "page": 227
+  },
+  "图3.22": {
+    "file": "fig3-22.png",
+    "caption": "图 3.22",
+    "page": 229
+  },
+  "图3.23": {
+    "file": "fig3-23.png",
+    "caption": "图 3.23",
+    "page": 230
+  },
+  "图3.24": {
+    "file": "fig3-24.png",
+    "caption": "图3.24Belady异常",
+    "page": 230
+  },
+  "图3.25": {
+    "file": "fig3-25.png",
+    "caption": "图 3.25",
+    "page": 231
+  },
+  "图3.26": {
+    "file": "fig3-26.png",
+    "caption": "图3.26CLOCK算法时的置换图",
+    "page": 231
+  },
+  "图3.27": {
+    "file": "fig3-27.png",
+    "caption": "图3.27",
+    "page": 232
+  },
+  "图3.28": {
+    "file": "fig3-28.png",
+    "caption": "图3.28采用内存映射1/O的共享内存",
+    "page": 233
+  },
+  "图3.29": {
+    "file": "fig3-29.png",
+    "caption": "图3.29",
+    "page": 235
+  },
+  "图4.1": {
+    "file": "fig4-1.png",
+    "caption": "图4.1一个典型的FCB",
+    "page": 264
+  },
+  "图4.2": {
+    "file": "fig4-2.png",
+    "caption": "图 4.2 UNIX 的文件目录结构",
+    "page": 264
+  },
+  "图4.3": {
+    "file": "fig4-3.png",
+    "caption": "图4.3内存中文件的系统结构",
+    "page": 266
+  },
+  "图4.4": {
+    "file": "fig4-4.png",
+    "caption": "图4.4索引文件示意图",
+    "page": 269
+  },
+  "图4.5": {
+    "file": "fig4-5.png",
+    "caption": "图4.5索引顺序文件示意图",
+    "page": 269
+  },
+  "图4.6": {
+    "file": "fig4-6.png",
+    "caption": "图4.6连续分配",
+    "page": 270
+  },
+  "图4.7": {
+    "file": "fig4-7.png",
+    "caption": "图4.7隐式链接分配",
+    "page": 271
+  },
+  "图4.9": {
+    "file": "fig4-9.png",
+    "caption": "图4.9索引分配",
+    "page": 273
+  },
+  "图4.10": {
+    "file": "fig4-10.png",
+    "caption": "图4.10二级索引分配",
+    "page": 273
+  },
+  "图4.11": {
+    "file": "fig4-11.png",
+    "caption": "图4.11 UNIX系统的 inode结构示意图",
+    "page": 274
+  },
+  "图4.12": {
+    "file": "fig4-12.png",
+    "caption": "图4.12",
+    "page": 292
+  },
+  "图4.13": {
+    "file": "fig4-13.png",
+    "caption": "图4.13",
+    "page": 292
+  },
+  "图4.14": {
+    "file": "fig4-14.png",
+    "caption": "图4.14树形目录结构",
+    "page": 293
+  },
+  "图4.15": {
+    "file": "fig4-15.png",
+    "caption": "图4.15无环图目录结构",
+    "page": 294
+  },
+  "图4.16": {
+    "file": "fig4-16.png",
+    "caption": "图4.16基于索引节点的共享方式",
+    "page": 295
+  },
+  "图4.17": {
+    "file": "fig4-17.png",
+    "caption": "图4.17文件共享中的链接计数",
+    "page": 296
+  },
+  "图4.18": {
+    "file": "fig4-18.png",
+    "caption": "图4.18利用符号链的共享方式",
+    "page": 296
+  },
+  "图4.19": {
+    "file": "fig4-19.png",
+    "caption": "图4.19",
+    "page": 305
+  },
+  "图4.20": {
+    "file": "fig4-20.png",
+    "caption": "图4.20",
+    "page": 306
+  },
+  "图4.21": {
+    "file": "fig4-21.png",
+    "caption": "图4.21逻辑卷与物理盘的关系",
+    "page": 306
+  },
+  "图4.22": {
+    "file": "fig4-22.png",
+    "caption": "图4.22",
+    "page": 308
+  },
+  "图4.23": {
+    "file": "fig4-23.png",
+    "caption": "图4.23",
+    "page": 309
+  },
+  "图4.24": {
+    "file": "fig4-24.png",
+    "caption": "图4.24虚拟文件系统的示意图",
+    "page": 309
+  },
+  "图4.25": {
+    "file": "fig4-25.png",
+    "caption": "图4.25write0系统调用操作示意图",
+    "page": 310
+  },
+  "图5.1": {
+    "file": "fig5-1.png",
+    "caption": "图5.1设备控制器的组成",
+    "page": 317
+  },
+  "图5.2": {
+    "file": "fig5-2.png",
+    "caption": "图5.2独立编址I/O和内存映射I/O",
+    "page": 318
+  },
+  "图5.3": {
+    "file": "fig5-3.png",
+    "caption": "图5.3I/O控制方式的操作流程",
+    "page": 319
+  },
+  "图5.4": {
+    "file": "fig5-4.png",
+    "caption": "图5.4DMA控制器的组成",
+    "page": 320
+  },
+  "图5.5": {
+    "file": "fig5-5.png",
+    "caption": "图5.5I/O层次结构",
+    "page": 322
+  },
+  "图5.8": {
+    "file": "fig5-8.png",
+    "caption": "图5.8双机通信时缓冲区的设置",
+    "page": 333
+  },
+  "图5.9": {
+    "file": "fig5-9.png",
+    "caption": "图5.9",
+    "page": 333
+  },
+  "图5.10": {
+    "file": "fig5-10.png",
+    "caption": "图5.10",
+    "page": 333
+  },
+  "图5.11": {
+    "file": "fig5-11.png",
+    "caption": "图 5.11",
+    "page": 334
+  },
+  "图5.12": {
+    "file": "fig5-12.png",
+    "caption": "图 5.12 COCT、CHCT 和 SDT",
+    "page": 335
+  },
+  "图5.13": {
+    "file": "fig5-13.png",
+    "caption": "图5.13逻辑设备表LUT",
+    "page": 336
+  },
+  "图5.14": {
+    "file": "fig5-14.png",
+    "caption": "图5.14SPOOLing系统的组成",
+    "page": 337
+  },
+  "图5.15": {
+    "file": "fig5-15.png",
+    "caption": "图5.15磁盘盘片",
+    "page": 349
+  },
+  "图5.16": {
+    "file": "fig5-16.png",
+    "caption": "图5.16磁盘的结构",
+    "page": 349
+  },
+  "图5.17": {
+    "file": "fig5-17.png",
+    "caption": "图5.17Windows磁盘的引导",
+    "page": 350
+  },
+  "图5.18": {
+    "file": "fig5-18.png",
+    "caption": "图5.18FCFS磁盘调度算法",
+    "page": 352
+  },
+  "图5.19": {
+    "file": "fig5-19.png",
+    "caption": "图5.19",
+    "page": 352
+  },
+  "图5.20": {
+    "file": "fig5-20.png",
+    "caption": "图5.20SCAN磁盘调度算法",
+    "page": 352
+  },
+  "图5.21": {
+    "file": "fig5-21.png",
+    "caption": "图5.21C-SCAN磁盘调度算法",
+    "page": 353
+  },
+  "图5.22": {
+    "file": "fig5-22.png",
+    "caption": "图5.22LOOK磁盘调度算法",
+    "page": 353
+  },
+  "图5.23": {
+    "file": "fig5-23.png",
+    "caption": "图5.23C-LOOK磁盘调度算法",
+    "page": 353
+  },
+  "图5.24": {
+    "file": "fig5-24.png",
+    "caption": "图5.24盘面扇区的交替编号",
+    "page": 354
+  },
+  "图5.26": {
+    "file": "fig5-26.png",
+    "caption": "图5.26固态硬盘（SSD)",
+    "page": 355
   }
 }
