@@ -78,13 +78,11 @@ function showSection(data) {
   let tail = ''
   quiz.value = data?.quiz || null
   if (data?.quiz) {
-    // 把「本节习题精选」整块换成作答视图，答案节仍留在页面下方可查
+    // 「本节习题精选」整块换成作答视图；答案与解析已并入每张题卡，原答案节不再重复渲染
     const m = /<h2[^>]*>[\s\S]{0,80}?习题精选[\s\S]{0,20}?<\/h2>/i.exec(html)
     if (m) {
-      const rest = html.slice(m.index + m[0].length)
-      const t = rest.search(/<h2/i)
       body = html.slice(0, m.index)
-      tail = t >= 0 ? rest.slice(t) : ''
+      tail = ''
     }
   }
   bodyHtml.value = body
