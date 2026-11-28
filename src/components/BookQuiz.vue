@@ -1,0 +1,230 @@
+<script setup>
+import { computed, reactive, ref } from 'vue'
+import MarkdownIt from 'markdown-it'
+import AppIcon from './AppIcon.vue'
+import { clearItem, judge, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
+
+const props = defineProps({
+  quiz: { type: Object, required: true },
+  sectionId: { type: String, required: true },
+  bookKey: { type: String, required: true },
+})
+const emit = defineEmits(['answered'])
+
+const md = new MarkdownIt({ html: true, linkify: false })
+const items = reactive({ ...sectionItems(props.bookKey, props.sectionId) })
+const filter = ref('all')
+const confirmReset = ref(false)
+const toast = ref('')
+
+const questions = computed(() => props.quiz.questions || [])
+const stat = computed(() => stats(questions.value, items))
+const visible = computed(() => {
+  if (filter.value === 'todo') return questions.value.filter(q => !items[q.id])
+  if (filter.value === 'wrong') return questions.value.filter(q => items[q.id] && items[q.id].correct === false)
+  return questions.value
+})
+
+function render(text) {
+  return md.render(text || '')
+}
+
+function pickOf(q) {
+  const it = items[q.id]
+  if (!it) return []
+  return Array.isArray(it.pick) ? it.pick : it.pick ? [it.pick] : []
+}
+
+function isRightKey(q, key) {
+  return (q.answer || []).includes(key)
+}
+
+const isMulti = q => q.type === 'multiple' || (q.answer || []).length > 1
+
+function choose(q, key) {
+  const it = items[q.id]
+  if (it && it.correct !== null) return // 已判定；重做请用「重做本题」
+  let pick = pickOf(q)
+  if (isMulti(q)) {
+    pick = pick.includes(key) ? pick.filter(k => k !== key) : [...pick, key]
+    const r = record(props.bookKey, props.sectionId, q.id, { pick, correct: null })
+    items[q.id] = r.item
+    return
+  }
+  pick = [key]
+  const correct = judge(q, pick)
+  const r = record(props.bookKey, props.sectionId, q.id, { pick, correct })
+  items[q.id] = r.item
+  if (!r.ok) toast.value = '记录未能写入本地存储，本次作答仅保留在当前页面'
+  emit('answered')
+}
+
+function submitMulti(q) {
+  const pick = pickOf(q)
+  if (!pick.length) return
+  const correct = judge(q, pick)
+  const r = record(props.bookKey, props.sectionId, q.id, { pick, correct })
+  items[q.id] = r.item
+  if (!r.ok) toast.value = '记录未能写入本地存储，本次作答仅保留在当前页面'
+  emit('answered')
+}
+
+function toggleMulti(q, key) { choose(q, key) }
+
+function selfCheck(q, ok) {
+  const r = record(props.bookKey, props.sectionId, q.id, { pick: ok ? 'self-ok' : 'self-ng', correct: null })
+  items[q.id] = r.item
+  if (!r.ok) toast.value = '记录未能写入本地存储，本次作答仅保留在当前页面'
+  emit('answered')
+}
+
+function redo(q) {
+  clearItem(props.bookKey, props.sectionId, q.id)
+  delete items[q.id]
+}
+
+function doReset() {
+  resetSection(props.bookKey, props.sectionId)
+  Object.keys(items).forEach(k => delete items[k])
+  confirmReset.value = false
+  emit('answered')
+}
+
+const optClass = (q, key) => {
+  const it = items[q.id]
+  if (!it || (it.pick == null || (Array.isArray(it.pick) && !it.pick.length))) return ''
+  const picked = pickOf(q).includes(key)
+  if (q.type === 'subjective') return ''
+  const graded = it.correct !== null && it.pick != null
+  if (!graded) return picked ? 'is-pick' : ''
+  if (isRightKey(q, key) && it.correct === false) return 'is-right'
+  if (picked && it.correct) return 'is-right'
+  if (picked && it.correct === false) return 'is-wrong'
+  return ''
+}
+</script>
+
+<template>
+  <section class="bookquiz">
+    <header class="bq-head">
+      <div class="bq-title">
+        <AppIcon name="check" :size="16" />
+        <span>本节习题</span>
+        <span class="mono dim">{{ stat.answered }}/{{ stat.total }} 已答 · 正确 {{ stat.correct }} · {{ stat.rate }}%</span>
+      </div>
+      <div class="bq-actions">
+        <div class="bq-tabs">
+          <button :class="{ on: filter === 'all' }" @click="filter = 'all'">全部</button>
+          <button :class="{ on: filter === 'todo' }" @click="filter = 'todo'">未答 {{ stat.total - stat.answered }}</button>
+          <button :class="{ on: filter === 'wrong' }" @click="filter = 'wrong'">错题 {{ stat.wrong }}</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" @click="confirmReset = true">重置本节</button>
+      </div>
+    </header>
+
+    <div v-if="confirmReset" class="bq-confirm">
+      清空本节全部作答记录？<button class="btn btn-sm" @click="doReset">确认清空</button>
+      <button class="btn btn-ghost btn-sm" @click="confirmReset = false">取消</button>
+    </div>
+    <div v-if="toast" class="bq-toast">{{ toast }}</div>
+
+    <article v-for="q in visible" :key="q.id" class="bq-q" :class="{ done: !!items[q.id] }">
+      <div class="bq-stem">
+        <span class="bq-no mono">{{ q.id }}</span>
+        <span class="bq-text" v-html="render(q.stem)" />
+      </div>
+
+      <div v-if="q.type !== 'subjective'" class="bq-opts" :class="{ single: q.options.length <= 2 }">
+        <button
+          v-for="o in q.options" :key="o.key"
+          class="bq-opt" :class="optClass(q, o.key)"
+          :disabled="!!items[q.id] && items[q.id].correct !== null"
+          @click="choose(q, o.key)"
+        >
+          <span class="bq-key mono">{{ o.key }}</span>
+          <span class="bq-opt-text">{{ o.text }}</span>
+        </button>
+        <p v-if="!q.answer?.length" class="bq-note">本题原书未提供答案，暂不参与统计。</p>
+      </div>
+      <div
+        v-if="q.type !== 'subjective' && isMulti(q) && (!items[q.id] || items[q.id].correct === null)"
+        class="bq-submit"
+      >
+        <button class="btn btn-sm" :disabled="!pickOf(q).length" @click="submitMulti(q)">
+          提交答案（{{ pickOf(q).length }}/{{ q.answer.length }}）
+        </button>
+      </div>
+
+      <div v-else class="bq-subjective">
+        <div class="bq-self">
+          <span class="dim">自评：</span>
+          <button class="btn btn-ghost btn-sm" :class="{ on: items[q.id]?.pick === 'self-ok' }" @click="selfCheck(q, true)">会</button>
+          <button class="btn btn-ghost btn-sm" :class="{ on: items[q.id]?.pick === 'self-ng' }" @click="selfCheck(q, false)">不会</button>
+        </div>
+        <details class="bq-sol" open>
+          <summary>参考答案</summary>
+          <div class="bq-expl" v-html="render(q.explanation)" />
+        </details>
+      </div>
+
+      <div v-if="q.type !== 'subjective' && items[q.id] && items[q.id].correct !== null" class="bq-result">
+        <span class="bq-flag" :class="items[q.id].correct ? 'ok' : 'no'">
+          {{ items[q.id].correct ? '✓ 正确' : '✗ 错误' }}{{ q.answer?.length ? ' · 正确答案 ' + q.answer.join('') : '' }}
+        </span>
+        <details class="bq-sol" :open="!items[q.id].correct">
+          <summary>解析</summary>
+          <div class="bq-expl" v-html="render(q.explanation)" />
+        </details>
+        <button class="btn btn-ghost btn-sm" @click="redo(q)">重做本题</button>
+      </div>
+    </article>
+
+    <p v-if="!visible.length" class="dim" style="padding: 8px 0">没有符合条件的题目。</p>
+  </section>
+</template>
+
+<style scoped>
+.bookquiz { margin: 6px 0 18px; }
+.bq-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid var(--doc-rule); border-radius: 10px; background: var(--bg-2); }
+.bq-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92em; }
+.bq-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bq-tabs { display: inline-flex; border: 1px solid var(--doc-rule); border-radius: 8px; overflow: hidden; }
+.bq-tabs button { border: 0; background: transparent; padding: 5px 10px; font-size: 0.78em; color: var(--text-dim); cursor: pointer; }
+.bq-tabs button.on { background: var(--mint); color: #fff; }
+.bq-q { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--doc-rule); border-radius: 12px; background: var(--bg-2); }
+.bq-q.done { border-color: color-mix(in srgb, var(--mint) 45%, var(--doc-rule)); }
+.bq-stem { display: flex; gap: 8px; font-size: 0.95em; line-height: 1.9; }
+.bq-no { color: var(--doc-ink-faint); font-size: 0.85em; padding-top: 2px; }
+.bq-text :deep(p) { margin: 0; }
+.bq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.bq-opts.single { grid-template-columns: 1fr; }
+.bq-opt { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 9px 12px; border: 1px solid var(--doc-rule); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 0.9em; line-height: 1.7; cursor: pointer; transition: border-color .15s, background .15s; }
+.bq-opt:hover:not(:disabled) { border-color: var(--mint); }
+.bq-opt:disabled { cursor: default; opacity: 1; }
+.bq-key { font-weight: 700; color: var(--doc-ink-faint); }
+.bq-opt.is-pick { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 12%, var(--bg)); }
+.bq-opt.is-right { border-color: #3fa66b; background: color-mix(in srgb, #3fa66b 14%, var(--bg)); }
+.bq-opt.is-wrong { border-color: #d4687a; background: color-mix(in srgb, #d4687a 14%, var(--bg)); }
+.bq-note { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.78em; color: var(--doc-ink-faint); }
+.bq-submit { margin-top: 10px; }
+.bq-result { margin-top: 10px; display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.bq-flag { font-size: 0.85em; font-weight: 700; }
+.bq-flag.ok { color: #3fa66b; }
+.bq-flag.no { color: #d4687a; }
+.bq-sol { flex: 1 1 260px; }
+.bq-sol summary { cursor: pointer; font-size: 0.82em; color: var(--doc-ink-faint); }
+.bq-expl { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--bg); font-size: 0.88em; line-height: 1.85; color: var(--doc-ink-soft); }
+.bq-expl :deep(p) { margin: 0 0 0.5em; }
+.bq-self { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.bq-self .on { border-color: var(--mint); color: var(--mint); }
+.bq-confirm { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--doc-rule); border-radius: 9px; font-size: 0.85em; display: flex; gap: 10px; align-items: center; }
+.bq-toast { margin-top: 8px; font-size: 0.8em; color: var(--amber); }
+@media (max-width: 720px) {
+  .bq-opts { grid-template-columns: 1fr; }
+  .bq-opt { min-height: 44px; }
+}
+@media print {
+  .bq-head, .bq-confirm, .bq-toast { display: none; }
+  .bq-sol { display: block; }
+}
+</style>

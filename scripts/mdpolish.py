@@ -764,14 +764,26 @@ def final_patches(lines):
     return out
 
 
-def _outline_card(items, label):
-    """【考纲内容】这类清单做成卡片：> **标签** + 两级列表。"""
+def _outline_card(items, label, note=None):
+    """【考纲内容】这类清单做成卡片：> **标签** + 两级列表；页底脚注挂到对应条目上。"""
     lines = ["", f"> **{label}**", ">"]
     for t in items:
         if re.match(r"^（[一二三四五六七八九十]+）", t):
             lines.append(f"> - {t}")
         else:
             lines.append(f">   - {t}")
+    if note:
+        mark = re.match(r"^(①+)(.*)$", note)
+        sym, body = (mark.group(1), note) if mark else ("①", note)
+        target = None
+        for idx, line in enumerate(lines):
+            if line.startswith(">   - ") and "地址空间" in line:
+                target = idx
+        if target is None and len(lines) > 4:
+            target = len(lines) - 1
+        if target is not None:
+            lines[target] += f'<sup class="fn" data-note="{body}" tabindex="0">{sym}</sup>'
+        lines += [">", f'> <small class="fn-body">{body}</small>']
     return lines
 
 
@@ -814,7 +826,11 @@ def _merge_track(lines, i, n):
 
 
 def style_section(lines, sec=None):
-    """按节做版式增强：考纲内容/复习提示做成卡片，命题追踪连解析一起入引用块。"""
+    """按节做版式增强：考纲内容/复习提示做成卡片，命题追踪连解析一起入引用块，页底脚注挂回锚点。"""
+    fn_re = re.compile(r"^①.*(考点|将在第)")
+    notes = [l.strip() for l in lines if fn_re.match(l.strip())]
+    if notes:
+        lines = [l for l in lines if not fn_re.match(l.strip())]
     out = []
     i = 0
     while i < len(lines):
@@ -831,7 +847,7 @@ def style_section(lines, sec=None):
                 out.append(l)
                 i += 1
                 continue
-            out += _outline_card(items, "考纲内容")
+            out += _outline_card(items, "考纲内容", notes[0] if notes else None)
             i = j
             continue
         if l.strip() == "【复习提示】":

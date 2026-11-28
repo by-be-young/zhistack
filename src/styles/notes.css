@@ -166,6 +166,26 @@
 .note-body blockquote li > ul,
 .note-body blockquote li > ol { margin: 0.08em 0 0.2em; padding-left: 1.05em; }
 .note-body blockquote li > ul li { color: var(--doc-ink-faint); font-size: 0.94em; }
+/* 页底脚注：正文里的锚点与节末小字注文 */
+.note-body sup.fn {
+  display: inline-block;
+  margin-left: 1px;
+  padding: 0 2px;
+  font-size: 0.72em;
+  line-height: 1;
+  color: var(--amber);
+  font-weight: 700;
+  cursor: help;
+  border-radius: 3px;
+  vertical-align: super;
+}
+.note-body sup.fn:hover,
+.note-body sup.fn:focus-visible {
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  outline: none;
+}
+.note-body small.fn-body { display: block; margin-top: 6px; }
+.note-body small.fn-body::before { content: '注　'; color: var(--doc-ink-faint); }
 /* 页底脚注这类小字 */
 .note-body small { font-size: 0.82em; color: var(--doc-ink-faint); letter-spacing: 0.02em; }
 

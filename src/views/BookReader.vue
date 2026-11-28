@@ -5,6 +5,7 @@ import MarkdownIt from 'markdown-it'
 import { bookMap, subjectMap } from '../data/index.js'
 import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
+import BookQuiz from '../components/BookQuiz.vue'
 import { prepareDocHtml, watchTheme } from '../core/reading.js'
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
@@ -42,6 +43,11 @@ const bodyHtml = ref('')
 const loading = ref(false)
 const failed = ref(false)
 const bodyRef = ref(null)
+const tailRef = ref(null)
+const quiz = ref(null)
+const quizTailHtml = ref('')
+const quizIndex = ref([])
+const fnTip = ref(null)
 const cache = new Map()
 const zoom = ref(17)
 
@@ -67,22 +73,39 @@ async function readGzip(res) {
 function showSection(data) {
   current.value = data
   const text = data?.md != null ? md.render(data.md) : (data?.html || '')
-  bodyHtml.value = prepareDocHtml(text).html
+  const html = prepareDocHtml(text).html
+  let body = html
+  let tail = ''
+  quiz.value = data?.quiz || null
+  if (data?.quiz) {
+    // 把「本节习题精选」整块换成作答视图，答案节仍留在页面下方可查
+    const m = /<h2[^>]*>[\s\S]{0,80}?习题精选[\s\S]{0,20}?<\/h2>/i.exec(html)
+    if (m) {
+      const rest = html.slice(m.index + m[0].length)
+      const t = rest.search(/<h2/i)
+      body = html.slice(0, m.index)
+      tail = t >= 0 ? rest.slice(t) : ''
+    }
+  }
+  bodyHtml.value = body
+  quizTailHtml.value = tail
   if (data?.md != null) nextTick(decorateHeadings)
 }
 
 /** Markdown 的标题没有 id，按顺序挂上目录里的锚点，供「本节目录」跳转。 */
 function decorateHeadings() {
-  const root = bodyRef.value
-  if (!root || !current.value?.subs?.length) return
+  if (!current.value?.subs?.length) return
   const subs = current.value.subs
   let k = 0
-  root.querySelectorAll('h2').forEach(h => {
-    if (k < subs.length && normHeading(h.textContent) === normHeading(subs[k].title)) {
-      h.id = subs[k].id
-      k += 1
-    }
-  })
+  for (const root of [bodyRef.value, tailRef.value]) {
+    if (!root) continue
+    root.querySelectorAll('h2').forEach(h => {
+      if (k < subs.length && normHeading(h.textContent) === normHeading(subs[k].title)) {
+        h.id = subs[k].id
+        k += 1
+      }
+    })
+  }
 }
 
 function normHeading(text) {
@@ -105,6 +128,12 @@ async function load(id) {
       const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/md/${id}.md`)
       if (!res.ok) throw new Error('HTTP ' + res.status)
       data = { ...(sections.value.find(s => s.id === id) || { id }), md: await res.text() }
+      if (quizIndex.value.includes(id)) {
+        try {
+          const qr = await fetch(`${import.meta.env.BASE_URL}${base.value}/quiz/${id}.json`)
+          if (qr.ok) data.quiz = await qr.json()
+        } catch (e) { /* 无题库数据则退回静态渲染 */ }
+      }
     } else {
       const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/${id}.json.gz`)
       if (!res.ok) throw new Error('HTTP ' + res.status)
@@ -128,7 +157,39 @@ function open(sec) {
 
 function anchor(id) {
   const el = bodyRef.value?.querySelector('#' + CSS.escape(id))
+    || tailRef.value?.querySelector('#' + CSS.escape(id))
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+/* 脚注气泡：桌面悬停、移动端点按、键盘回车都能看注文 */
+let fnTimer = null
+function showFnTip(el) {
+  const r = el.getBoundingClientRect()
+  fnTip.value = {
+    text: el.dataset.note || el.getAttribute('title') || '',
+    x: Math.max(160, Math.min(window.innerWidth - 160, r.left + r.width / 2)),
+    y: r.bottom + 8,
+  }
+}
+function onBodyOver(e) {
+  const el = e.target.closest?.('sup.fn')
+  if (!el) return
+  clearTimeout(fnTimer)
+  fnTimer = setTimeout(() => showFnTip(el), 120)
+}
+function onBodyOut(e) {
+  if (!e.target.closest?.('sup.fn')) return
+  clearTimeout(fnTimer)
+  fnTip.value = null
+}
+function onBodyClick(e) {
+  const el = e.target.closest?.('sup.fn')
+  if (el) {
+    showFnTip(el)
+    e.preventDefault()
+    return
+  }
+  fnTip.value = null
 }
 
 let unwatchTheme = null
@@ -142,6 +203,10 @@ onMounted(async () => {
     const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/toc.json`)
     if (!res.ok) throw new Error('HTTP ' + res.status)
     toc.value = await res.json()
+    try {
+      const qi = await fetch(`${import.meta.env.BASE_URL}${base.value}/quiz/index.json`)
+      if (qi.ok) quizIndex.value = await qi.json()
+    } catch (e) { quizIndex.value = [] }
     const wanted = route.params.sectionId || sections.value[0]?.id
     await load(wanted)
   } catch (e) {
@@ -214,6 +279,25 @@ onBeforeUnmount(() => {
             class="note-body reader-body"
             :style="{ fontSize: zoom + 'px' }"
             v-html="bodyHtml"
+            @mouseover="onBodyOver"
+            @mouseout="onBodyOut"
+            @click="onBodyClick"
+          />
+          <BookQuiz
+            v-if="quiz"
+            :quiz="quiz"
+            :section-id="current.id"
+            :book-key="route.params.bookId"
+          />
+          <div
+            v-if="quizTailHtml"
+            ref="tailRef"
+            class="note-body reader-body"
+            :style="{ fontSize: zoom + 'px' }"
+            v-html="quizTailHtml"
+            @mouseover="onBodyOver"
+            @mouseout="onBodyOut"
+            @click="onBodyClick"
           />
           <div class="reader-pager">
             <button class="btn btn-ghost btn-sm" :disabled="!prev" @click="open(prev)">
@@ -232,6 +316,9 @@ onBeforeUnmount(() => {
         </template>
       </section>
     </div>
+    <div v-if="fnTip" class="fn-tip" role="tooltip" :style="{ left: fnTip.x + 'px', top: fnTip.y + 'px' }">
+      {{ fnTip.text }}
+    </div>
   </div>
   <div v-else class="page">
     <EmptyState title="该书没有全文数据" text="返回书库，或改用 PDF 挂载方式。" />
@@ -239,6 +326,13 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.fn-tip {
+  position: fixed; z-index: 60; transform: translateX(-50%);
+  max-width: min(420px, 86vw); padding: 9px 13px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--bg); color: var(--text-2); box-shadow: 0 10px 30px rgba(0,0,0,.14);
+  font-size: 12.5px; line-height: 1.7; pointer-events: none;
+}
 .reader-head { margin-bottom: 14px; flex-wrap: wrap; row-gap: 10px; }
 .reader-grid { grid-template-columns: 262px minmax(0, 1fr); gap: 16px; align-items: start; }
 /* 网格子项默认 min-width:auto，宽表会把右栏撑出视口，这里显式收住 */
