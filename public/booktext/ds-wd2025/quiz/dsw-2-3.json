@@ -23,7 +23,7 @@
      "text": "III、IV"
     }
    ],
-   "explanation": "两种存储结构适用于不同的场合，不能简单地说谁好谁坏，I错误。链式存储用指针表示逻辑结构，而指针的设置是任意的，因此比顺序存储结构能更方便地表示各种逻辑结构，I正确。在顺序存储中，插入和删除结点需要移动大量元素，效率较低，III的描述刚好相反。顺序存储结构既能随机存取又能顺序存取，而链式结构只能顺序存取，IV正确。",
+   "explanation": "两种存储结构适用于不同的场合，不能简单地说谁好谁坏，I 错误。链式存储用指针表示逻辑结构，而指针的设置是任意的，因此比顺序存储结构能更方便地表示各种逻辑结构，II 正确。在顺序存储中，插入和删除结点需要移动大量元素，效率较低，III 的描述刚好相反。顺序存储结构既能随机存取又能顺序存取，而链式结构只能顺序存取，IV 正确。",
    "answer": [
     "B"
    ],
@@ -32,11 +32,15 @@
   {
    "no": "02",
    "type": "single",
-   "stem": "对于一个线性表，既要求能进行较快速地插入和删除，又要求存储结构能反映数据之间 的逻辑关系，则应该用（）",
+   "stem": "对于一个线性表，既要求能进行较快速地插入和删除，又要求存储结构能反映数据之间 的逻辑关系，则应该用（）。",
    "options": [
     {
      "key": "A",
-     "text": "顺序存储方式B.．链式存储方式"
+     "text": "顺序存储方式"
+    },
+    {
+     "key": "B",
+     "text": "链式存储方式"
     },
     {
      "key": "C",
@@ -45,13 +49,9 @@
     {
      "key": "D",
      "text": "以上均可以"
-    },
-    {
-     "key": "B",
-     "text": "。"
     }
    ],
-   "explanation": "首先直接排除A和D。散列存储通过散列函数映射到物理空间，不能反映数据之间的逻辑关系，排除C。链式存储能方便地表示各种逻辑关系，且插入和删除操作的时间复杂度为O1。03.A链式存储设计时，各个不同结点的存储空间可以不连续，但结点内的存储单元地址必须连续。04.D顺序存储方式同样适用于存储图和树，I错误。删除表尾结点时，必须从头开始找到表尾结点的前驱，其时间与表长有关，II错误。循环单链表中最后一个结点的指针不是NULL，而是指向头结点，整个链表形成一个环，因此不存在空指针，IⅡII正确。有序单链表只能依次查找插入位置，时间复杂度为O(n），IV正确。队列需要在表头删除元素，表尾插入元素，采用带尾指针的循环链表较为方便，插入和删除的时间复杂度都为O(1)，V正确。",
+   "explanation": "首先直接排除 A 和 D。散列存储通过散列函数映射到物理空间，不能反映数据之间的逻辑关系，排除 C。链式存储能方便地表示各种逻辑关系，且插入和删除操作的时间复杂度为 O(1)。",
    "answer": [
     "B"
    ],
@@ -79,15 +79,16 @@
      "text": "部分连续，部分不连续"
     }
    ],
-   "explanation": "",
-   "answer": [],
-   "answerable": false,
+   "explanation": "链式存储设计时，各个不同结点的存储空间可以不连续，但结点内的存储单元地址必须连续。",
+   "answer": [
+    "A"
+   ],
    "id": "s03"
   },
   {
    "no": "04",
    "type": "single",
-   "stem": "下列关于线性表说法中，正确的是（）。 I. 顺序存储方式只能用于存储线性结构 III. 在一个设有头指针和尾指针的单链表中，删除表尾元素的时间复杂度与表长无关 III. 带头结点的单循环链表中不存在空指针 IV. 在一个长度为n的有序单链表中插入一个新结点并仍保持有序的时间复杂度为O(n) V. 若用单链表来表示队列，则应该选用带尾指针的循环链表",
+   "stem": "下列关于线性表说法中，正确的是（）。 I. 顺序存储方式只能用于存储线性结构 II. 在一个设有头指针和尾指针的单链表中，删除表尾元素的时间复杂度与表长无关 III. 带头结点的单循环链表中不存在空指针 IV. 在一个长度为n的有序单链表中插入一个新结点并仍保持有序的时间复杂度为O(n) V. 若用单链表来表示队列，则应该选用带尾指针的循环链表",
    "options": [
     {
      "key": "A",
@@ -106,15 +107,44 @@
      "text": "III、IV、V"
     }
    ],
-   "explanation": "",
-   "answer": [],
-   "answerable": false,
+   "explanation": "顺序存储方式同样适用于存储图和树，I 错误。删除表尾结点时，必须从头开始找到表尾结点的前驱，其时间与表长有关，II 错误。循环单链表中最后一个结点的指针不是 NULL，而是指向头结点，整个链表形成一个环，因此不存在空指针，III 正确。有序单链表只能依次查找插入位置，时间复杂度为 O(n)，IV 正确。队列需要在表头删除元素，表尾插入元素，采用带尾指针的循环链表较为方便，插入和删除的时间复杂度都为 O(1)，V 正确。",
+   "answer": [
+    "D"
+   ],
    "id": "s04"
+  },
+  {
+   "no": "05",
+   "type": "single",
+   "stem": "设线性表中有 2n 个元素，（）在单链表上实现要比在顺序表上实现效率更高。",
+   "options": [
+    {
+     "key": "A",
+     "text": "删除所有值为 x 的元素"
+    },
+    {
+     "key": "B",
+     "text": "在最后一个元素的后面插入一个新元素"
+    },
+    {
+     "key": "C",
+     "text": "顺序输出前k个元素"
+    },
+    {
+     "key": "D",
+     "text": "交换第 i 个元素和第 2n-i-1 个元素的值（i=0, …, n-1）"
+    }
+   ],
+   "explanation": "对于 A，在单链表和顺序表上实现的时间复杂度都为 O(n)，但后者要移动很多元素，因此在单链表上实现效率更高。对于 B 和 D，顺序表的效率更高。C 无区别。",
+   "answer": [
+    "A"
+   ],
+   "id": "s05"
   },
   {
    "no": "06",
    "type": "single",
-   "stem": "在一个单链表中，已知q所指结点是p所指结点的前驱结点，若在q和p之间插入结点 s，则执行（）。 式表示应该是（）。",
+   "stem": "在一个单链表中，已知q所指结点是p所指结点的前驱结点，若在q和p之间插入结点 s，则执行（）。",
    "options": [
     {
      "key": "A",
@@ -130,13 +160,98 @@
     },
     {
      "key": "D",
-     "text": "p->next=sis->next=q;07.给定有n个元素的一维数组，建立一个有序单链表的最低时间复杂度是（）。"
+     "text": "p->next=s; s->next=q;"
     }
    ],
-   "explanation": "",
-   "answer": [],
-   "answerable": false,
+   "explanation": "s 插入后，成为 q 的前驱，而 p 成为 s 的后继，选 C。\n\n> **注意**　可能有读者认为选项C中的两条语句交换后才正确。实际上，因为本题插入位置的前后结点都有指针指示（这与前面介绍的插入操作是不同的），所以选项C中的语句顺序并不会造成断链。在此提醒读者在学习过程中一定要多动脑思考，而不要生搬硬套。",
+   "answer": [
+    "C"
+   ],
    "id": "s06"
+  },
+  {
+   "no": "07",
+   "type": "single",
+   "stem": "给定有 n 个元素的一维数组，建立一个有序单链表的最低时间复杂度是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "O(1)"
+    },
+    {
+     "key": "B",
+     "text": "O(n)"
+    },
+    {
+     "key": "C",
+     "text": "O(n²)"
+    },
+    {
+     "key": "D",
+     "text": "O(nlog₂n)"
+    }
+   ],
+   "explanation": "若先建立链表，然后依次插入建立有序表，则每插入一个元素就需遍历链表寻找插入位置，即直接插入排序，时间复杂度为 O(n)。若先将数组排好序，然后建立链表，建立链表的时间复杂度为 O(n)，数组排序的最好时间复杂度为 O(nlog₂n)，总时间复杂度为 O(nlog₂n)。故选 D。",
+   "answer": [
+    "D"
+   ],
+   "id": "s07"
+  },
+  {
+   "no": "08",
+   "type": "single",
+   "stem": "将长度为 n 的单链表链接在长度为 m 的单链表后面，其算法的时间复杂度采用大 O 形式表示应该是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "O(1)"
+    },
+    {
+     "key": "B",
+     "text": "O(n)"
+    },
+    {
+     "key": "C",
+     "text": "O(m)"
+    },
+    {
+     "key": "D",
+     "text": "O(n+m)"
+    }
+   ],
+   "explanation": "先遍历长度为 m 的单链表，找到该单链表的尾结点，然后将其 next 域指向另一个单链表的首结点，其时间复杂度为 O(m)。",
+   "answer": [
+    "C"
+   ],
+   "id": "s08"
+  },
+  {
+   "no": "09",
+   "type": "single",
+   "stem": "单链表中，增加一个头结点的目的是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "使单链表至少有一个结点"
+    },
+    {
+     "key": "B",
+     "text": "标识表结点中首结点的位置"
+    },
+    {
+     "key": "C",
+     "text": "方便运算的实现"
+    },
+    {
+     "key": "D",
+     "text": "说明单链表是线性表的链式存储"
+    }
+   ],
+   "explanation": "单链表设置头结点的目的是方便运算的实现，主要好处体现在：第一，有头结点后，插入和删除数据元素的算法就统一了，不再需要判断是否在第一个元素之前插入或删除第一个元素；第二，不论链表是否为空，其头指针是指向头结点的非空指针，链表的头指针不变，因此空表和非空表的处理也就统一了。",
+   "answer": [
+    "C"
+   ],
+   "id": "s09"
   },
   {
    "no": "10",
@@ -160,7 +275,7 @@
      "text": "在单链表最后一个元素后插入一个新元素"
     }
    ],
-   "explanation": "删除单链表的最后一个结点需置其前驱结点的指针域为NULL，需要从头开始依次遍历找到该前驱结点，需要O(n）的时间，与表长有关。其他操作均与表长无关，读者可自行模拟。\n\n#### 11. B, A\n\n在带头结点的单链表中，头指针head指向头结点，头结点的next域指向第一个元素结点，head->next==NULL表示该单链表为空。在不带头结点的单链表中，head直接指向第一个元素结点，head==NULL表示该单链表为空。",
+   "explanation": "删除单链表的最后一个结点需置其前驱结点的指针域为 NULL，需要从头开始依次遍历找到该前驱结点，需要 O(n) 的时间，与表长有关。其他操作均与表长无关，读者可自行模拟。\n\n**11. B、A**\n\n在带头结点的单链表中，头指针head指向头结点，头结点的next域指向第一个元素结点，head->next==NULL表示该单链表为空。在不带头结点的单链表中，head直接指向第一个元素结点，head==NULL表示该单链表为空。",
    "answer": [
     "B"
    ],
@@ -215,7 +330,7 @@
      "text": "0或50"
     }
    ],
-   "explanation": "线性表有顺序存储和链式存储两种存储结构。若采用链式存储结构，则删除元素a50不需要移动元素；若采用顺序存储结构，则需要依次移动50个元素。",
+   "explanation": "线性表有顺序存储和链式存储两种存储结构。若采用链式存储结构，则删除元素 a50 不需要移动元素；若采用顺序存储结构，则需要依次移动 50 个元素。",
    "answer": [
     "D"
    ],
@@ -243,7 +358,7 @@
      "text": "以上都错误"
     }
    ],
-   "explanation": "当采用头插法建立单链表时，数组后面的元素插入到单链表L的最前端，所以L中的元素次序与数组α的元素次序相反。\n\n14. C A显然错误。B表中第一个元素和最后一个元素不满足题设要求。双链表能很方便地访问前驱和后继，故删除和插入数据较为方便，C正确。D未考虑顺序存储的情况。",
+   "explanation": "当采用头插法建立单链表时，数组后面的元素插入到单链表 L 的最前端，所以 L 中的元素次序与数组 a 的元素次序相反。",
    "answer": [
     "B"
    ],
@@ -271,38 +386,95 @@
      "text": "取线性表第i个元素的时间与i的大小有关"
     }
    ],
-   "explanation": "",
-   "answer": [],
-   "answerable": false,
+   "explanation": "A 显然错误。B 表中第一个元素和最后一个元素不满足题设要求。双链表能很方便地访问前驱和后继，故删除和插入数据较为方便，C 正确。D 未考虑顺序存储的情况。",
+   "answer": [
+    "C"
+   ],
    "id": "s14"
   },
   {
    "no": "15",
    "type": "single",
-   "stem": "在双链表中向p所指的结点之前插入一个结点q的操作为（）。 g->next=p->next; ④p->next->prior=q;A.0243",
+   "stem": "在双链表中向 p 所指的结点之前插入一个结点 q 的操作为（）。",
    "options": [
     {
      "key": "A",
-     "text": "p->prior=g;q->next=p;p->prior->next=qiq->prior=p->prior;"
-    },
-    {
-     "key": "C",
-     "text": "p->next->prior=p;p->next=p->next->next;D.p->next=p->prior->prior;p->prior=p->next->next;17.在如下图所示的双链表中，已知指针p指向结点"
+     "text": "p->prior=q; q->next=p; p->prior->next=q; q->prior=p->prior;"
     },
     {
      "key": "B",
-     "text": "则依次执行的语句序列可以是（）。"
+     "text": "q->prior=p->prior; p->prior->next=q; q->next=p; p->prior=q->next;"
+    },
+    {
+     "key": "C",
+     "text": "q->next=p; p->next=q; q->prior=p->next; q->next=p->next;"
     },
     {
      "key": "D",
-     "text": "p->prior->next=qiq->next=p;q->prior=p->prior;p->prior=q;16.在双向链表存储结构中，删除P所指的结点时必须修改指针（）。"
+     "text": "p->prior=q; q->next=p; q->prior=p->prior; p->prior=q;"
     }
    ],
-   "explanation": "为了在p之前插入结点g，可以将p的前一个结点的next域指向q，将q的next域指向p，将q的prior域指向p的前一个结点，将p的prior域指向q。仅D满足条件。",
+   "explanation": "为了在 p 之前插入结点 q，可以将 p 的前一个结点的 next 域指向 q，将 q 的 next 域指向 p，将 q 的 prior 域指向 p 的前一个结点，将 p 的 prior 域指向 q。仅 D 满足条件。",
    "answer": [
     "D"
    ],
    "id": "s15"
+  },
+  {
+   "no": "16",
+   "type": "single",
+   "stem": "在双向链表存储结构中，删除 p 所指的结点时必须修改指针（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "p->prior->next=p->next; p->next->prior=p->prior;"
+    },
+    {
+     "key": "B",
+     "text": "p->prior=p->prior->prior; p->prior->next=p;"
+    },
+    {
+     "key": "C",
+     "text": "p->next->prior=p; p->next=p->next->next;"
+    },
+    {
+     "key": "D",
+     "text": "p->next=p->prior->prior; p->prior=p->next->next;"
+    }
+   ],
+   "explanation": "与上一题的分析基本类似，只不过这里是删除一个结点，注意将 p 的前、后两结点链接起来。关键是要保证在结点指针的修改过程中不断链！\n\n注意，请读者仔细对比上述两题，弄清双链表的插入和删除方法。",
+   "answer": [
+    "A"
+   ],
+   "id": "s16"
+  },
+  {
+   "no": "17",
+   "type": "single",
+   "stem": "在如下图所示的双链表中，已知指针 p 指向结点 A，若要在结点 A 和 C 之间插入指针 q 所指的结点 B，则依次执行的语句序列可以是（）。 *图2.x 双链表结点插入示意图（原书图，见 PDF p.41）* ① q->next=p->next; ② q->prior=p; ③ p->next=q; ④ p->next->prior=q;",
+   "options": [
+    {
+     "key": "A",
+     "text": "①②④③"
+    },
+    {
+     "key": "B",
+     "text": "④③②①"
+    },
+    {
+     "key": "C",
+     "text": "③④①②"
+    },
+    {
+     "key": "D",
+     "text": "①③④②"
+    }
+   ],
+   "explanation": "结点 A 和 B 分别由指针 p 和 q 指示，但结点 C 仅能由 p->next 间接指示，因此在改变 p->next 和 p->next->prior 之前，必须先将 q->next 指向结点 C，即①要在③和④前面，且④要在③前面（因为若先执行③，则④相当于 q->prior 指向其自身，显然矛盾）。故只能选 A。",
+   "answer": [
+    "A"
+   ],
+   "id": "s17"
   },
   {
    "no": "18",
@@ -326,7 +498,7 @@
      "text": "2"
     }
    ],
-   "explanation": "当在双链表的两个结点（分别用第一个、第二个结点表示）之间插入一个新结点时，需要修改四个指针域，分别是：新结点的前驱指针域，指向第一个结点：新结点的后继指针域，指向第二个结点：第一个结点的后继指针域，指向新结点；第二个结点的前驱指针域，指向新结点。",
+   "explanation": "当在双链表的两个结点（分别用第一个、第二个结点表示）之间插入一个新结点时，需要修改四个指针域，分别是：新结点的前驱指针域，指向第一个结点；新结点的后继指针域，指向第二个结点；第一个结点的后继指针域，指向新结点；第二个结点的前驱指针域，指向新结点。",
    "answer": [
     "C"
    ],
@@ -335,11 +507,11 @@
   {
    "no": "19",
    "type": "single",
-   "stem": "在长度为n的有序单链表中插入一个新结点，并仍然保持有序的时间复杂度是（）。",
+   "stem": "在长度为 n 的有序单链表中插入一个新结点，并仍然保持有序的时间复杂度是（）。",
    "options": [
     {
      "key": "A",
-     "text": "0(1)"
+     "text": "O(1)"
     },
     {
      "key": "B",
@@ -347,18 +519,46 @@
     },
     {
      "key": "C",
-     "text": "O(n)"
+     "text": "O(n²)"
     },
     {
      "key": "D",
-     "text": "O(nlog2n)20.与单链表相比，双链表的优点之一是（）。"
+     "text": "O(nlog₂n)"
     }
    ],
-   "explanation": "设单链表递增有序，首先要在单链表中找到第一个大于x的结点的直接前驱P，在P之后插入该结点。查找的时间复杂度为O(n)，插入的时间复杂度为O(1)，总时间复杂度为O(n)。",
+   "explanation": "设单链表递增有序，首先要在单链表中找到第一个大于 x 的结点的直接前驱 p，在 p 之后插入该结点。查找的时间复杂度为 O(n)，插入的时间复杂度为 O(1)，总时间复杂度为 O(n)。",
    "answer": [
     "B"
    ],
    "id": "s19"
+  },
+  {
+   "no": "20",
+   "type": "single",
+   "stem": "与单链表相比，双链表的优点之一是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "插入、删除操作更方便"
+    },
+    {
+     "key": "B",
+     "text": "可以进行随机访问"
+    },
+    {
+     "key": "C",
+     "text": "可以省略表头指针或表尾指针"
+    },
+    {
+     "key": "D",
+     "text": "访问前后相邻结点更灵活"
+    }
+   ],
+   "explanation": "在插入和删除操作上，单链表和双链表都不用移动元素，都很方便，但双链表修改指针的操作更为复杂，A 错误。双链表中可以快速访问任何一个结点的前驱和后继结点，D 正确。",
+   "answer": [
+    "D"
+   ],
+   "id": "s20"
   },
   {
    "no": "21",
@@ -382,7 +582,7 @@
      "text": "头结点的指针域与L的地址相等"
     }
    ],
-   "explanation": "带头结点的循环单链表L为空表时，满足L->next=L，即头结点的指针域与L的值相等，而不是头结点的指针域与工的地址相等。注意，带头结点的单循环链表中不存在空指针。",
+   "explanation": "带头结点的循环单链表 L 为空表时，满足 L->next=L，即头结点的指针域与 L 的值相等，而不是头结点的指针域与 L 的地址相等。注意，带头结点的单循环链表中不存在空指针。",
    "answer": [
     "C"
    ],
@@ -391,18 +591,40 @@
   {
    "no": "22",
    "type": "single",
-   "stem": "对于一个带头结点的双循环链表L，判断该表为空表的条件是（）。",
-   "options": [],
-   "explanation": "循环双链表L判空的条件是头结点（头指针）的prior和next域都指向它自身。",
-   "answer": [],
-   "answerable": false,
+   "stem": "对于一个带头结点的双循环链表 L，判断该表为空表的条件是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "L->prior==L&&L->next==NULL"
+    },
+    {
+     "key": "B",
+     "text": "L->prior==NULL&&L->next==NULL"
+    },
+    {
+     "key": "C",
+     "text": "L->prior==NULL&&L->next==L"
+    },
+    {
+     "key": "D",
+     "text": "L->prior==L&&L->next==L"
+    }
+   ],
+   "explanation": "循环双链表 L 判空的条件是头结点（头指针）的 prior 和 next 域都指向它自身。",
+   "answer": [
+    "D"
+   ],
    "id": "s22"
   },
   {
    "no": "23",
    "type": "single",
-   "stem": "一个链表最常用的操作是在未尾插入结点和删除结点，则选用（）最节省时间",
+   "stem": "一个链表最常用的操作是在末尾插入结点和删除结点，则选用（）最节省时间。",
    "options": [
+    {
+     "key": "A",
+     "text": "带头结点的双循环链表"
+    },
     {
      "key": "B",
      "text": "单循环链表"
@@ -414,13 +636,9 @@
     {
      "key": "D",
      "text": "单链表"
-    },
-    {
-     "key": "A",
-     "text": "带头结点的双循环链表"
     }
    ],
-   "explanation": "在链表的未尾插入和删除一个结点时，需要修改其相邻结点的指针域。而寻找尾结点及尾结点的前驱结点时，只有带头结点的双循环链表所需要的时间最少。",
+   "explanation": "在链表的末尾插入和删除一个结点时，需要修改其相邻结点的指针域。而寻找尾结点及尾结点的前驱结点时，只有带头结点的双循环链表所需要的时间最少。",
    "answer": [
     "A"
    ],
@@ -429,8 +647,12 @@
   {
    "no": "24",
    "type": "single",
-   "stem": "设对n（n>1）个元素的线性表的运算只有4种：删除第一个元素；删除最后一个元素；在第一个元素之前插入新元素：在最后一个元素之后插入新元素，则最好使用（）",
+   "stem": "设对 n（n>1）个元素的线性表的运算只有 4 种：删除第一个元素；删除最后一个元素；在第一个元素之前插入新元素；在最后一个元素之后插入新元素，则最好使用（）。",
    "options": [
+    {
+     "key": "A",
+     "text": "只有尾结点指针没有头结点指针的循环单链表"
+    },
     {
      "key": "B",
      "text": "只有尾结点指针没有头结点指针的非循环双链表"
@@ -442,13 +664,9 @@
     {
      "key": "D",
      "text": "既有头结点指针又有尾结点指针的循环单链表"
-    },
-    {
-     "key": "A",
-     "text": "只有尾结点指针没有头结点指针的循环单链表"
     }
    ],
-   "explanation": "对于A，删除尾结点*p时，需要找到*p的前一个结点，时间复杂度为O(n)。对于B，删除首结点*p时，需要找到*p结点，这里没有直接给出头结点指针，而通过尾结点的prior指针找到*p结点的时间复杂度为O(n)。对于D，删除尾结点*p时，需要找到*p的前一个结点，时间复杂度为O(n)。对于C，执行这四种算法的时间复杂度均为O(1)。",
+   "explanation": "对于 A，删除尾结点 *p 时，需要找到 *p 的前一个结点，时间复杂度为 O(n)。对于 B，删除首结点 *p 时，需要找到 *p 结点，这里没有直接给出头结点指针，而通过尾结点的 prior 指针找到 *p 结点的时间复杂度为 O(n)。对于 D，删除尾结点 *p 时，需要找到 *p 的前一个结点，时间复杂度为 O(n)。对于 C，执行这四种算法的时间复杂度均为 O(1)。",
    "answer": [
     "C"
    ],
@@ -476,7 +694,7 @@
      "text": "一个表的头结点，另一个表的尾结点"
     }
    ],
-   "explanation": "要求用O(1）的时间将两个循环单链表头尾相接，并未指明哪个链表接在另一个链表之后，所以对两个链表都要在O(1）的时间找到头结点和尾结点。因此，两个指针应都指向尾结点。",
+   "explanation": "要求用 O(1) 的时间将两个循环单链表头尾相接，并未指明哪个链表接在另一个链表之后，所以对两个链表都要在 O(1) 的时间找到头结点和尾结点。因此，两个指针应都指向尾结点。",
    "answer": [
     "B"
    ],
@@ -485,7 +703,7 @@
   {
    "no": "26",
    "type": "single",
-   "stem": "设有一个长度为n的循环单链表，若从表中删除首元结点的时间复杂度达到O（n），则此时采用的循环单链表的结构可能是（）。",
+   "stem": "设有一个长度为 n 的循环单链表，若从表中删除首元结点的时间复杂度达到 O(n)，则此时采用的循环单链表的结构可能是（）。",
    "options": [
     {
      "key": "A",
@@ -504,7 +722,7 @@
      "text": "只有表头指针，带头结点"
     }
    ],
-   "explanation": "在循环单链表中，删除首元结点后，要保持链表的循环性，因此需要找到首元结点的前驱。当链表带头结点时，其前驱就是头结点，因此不论是表头指针还是表尾指针，删除首元结点的时间都为O(1)。当链表不带头结点时，其前驱是尾结点，因此，若有表尾指针，就可在O(1）的时间找到尾结点：若只有表头指针，则需要遍历整个链表找到尾结点，时间为0（m）。",
+   "explanation": "在循环单链表中，删除首元结点后，要保持链表的循环性，因此需要找到首元结点的前驱。当链表带头结点时，其前驱就是头结点，因此不论是表头指针还是表尾指针，删除首元结点的时间都为 O(1)。当链表不带头结点时，其前驱是尾结点，因此，若有表尾指针，就可在 O(1) 的时间找到尾结点；若只有表头指针，则需要遍历整个链表找到尾结点，时间为 O(n)。",
    "answer": [
     "A"
    ],
@@ -532,7 +750,7 @@
      "text": "可能为0或1"
     }
    ],
-   "explanation": "对一个空循环单链表，有head->next==head，推理head->next->next==head->next==head。对含有一个元素的循环单链表，头结点（头指针head指示）的next域指向这个唯一的元素结点，该元素结点的next域指向头结点，因此也有head->next->next=head。",
+   "explanation": "对一个空循环单链表，有 head->next==head，推理 head->next->next==head->next==head。对含有一个元素的循环单链表，头结点（头指针 head 指示）的 next 域指向这个唯一的元素结点，该元素结点的 next 域指向头结点，因此也有 head->next->next=head。",
    "answer": [
     "D"
    ],
@@ -545,11 +763,39 @@
    "options": [
     {
      "key": "A",
-     "text": "对于双链表hi，删除首结点的时间复杂度是O(n)B.对于双链表h2，删除首结点的时间复杂度是O(n)C.对于双链表hi，删除尾结点的时间复杂度是O(1)D.对于双链表h2，删除尾结点的时间复杂度是O(1)29.一个链表最常用的操作是在最后一个元素后插入一个元素和删除第一个元素，则选用（）最节省时间。"
+     "text": "对于双链表 h₁，删除首结点的时间复杂度是 O(n)"
     },
     {
      "key": "B",
-     "text": "双链表A不带头结点的单循环链表"
+     "text": "对于双链表 h₂，删除首结点的时间复杂度是 O(n)"
+    },
+    {
+     "key": "C",
+     "text": "对于双链表 h₁，删除尾结点的时间复杂度是 O(1)"
+    },
+    {
+     "key": "D",
+     "text": "对于双链表 h₂，删除尾结点的时间复杂度是 O(1)"
+    }
+   ],
+   "explanation": "对于两种双链表，删除首结点的时间复杂度都是 O(1)。对于非循环双链表，删除尾结点的时间复杂度是 O(n)；对于循环双链表，删除尾结点的时间复杂度是 O(1)。",
+   "answer": [
+    "D"
+   ],
+   "id": "s28"
+  },
+  {
+   "no": "29",
+   "type": "single",
+   "stem": "一个链表最常用的操作是在最后一个元素后插入一个元素和删除第一个元素，则选用（）最节省时间。",
+   "options": [
+    {
+     "key": "A",
+     "text": "不带头结点的单循环链表"
+    },
+    {
+     "key": "B",
+     "text": "双链表"
     },
     {
      "key": "C",
@@ -557,35 +803,63 @@
     },
     {
      "key": "D",
-     "text": "不带头结点且有尾指针的单循环链表30：需要分配较大空间，插入和删除不需要移动元素的线性表，其存储结构为（）。A.单链表"
+     "text": "不带头结点且有尾指针的单循环链表"
     }
    ],
-   "explanation": "对于两种双链表，删除首结点的时间复杂度都是O(1)。对于非循环双链表，删除尾结点的时间复杂度是O(n)；对于循环双链表，删除尾结点的时间复杂度是O(1)。",
+   "explanation": "对于 A，在最后一个元素之后插入元素的情况与普通单链表相同，时间复杂度为 O(n)；而删除第一个元素时，为保持单循环链表的性质（尾结点指向第一个结点），要先遍历整个链表找到尾结点，再做删除操作，时间复杂度为 O(n)。对于 B，双链表的情况与单链表的相同，一个是 O(n)，一个是 O(1)。对于 C，在最后一个元素之后插入一个元素，要遍历整个链表才能找到插入位置，时间复杂度为 O(n)；删除第一个元素的时间复杂度为 O(1)。对于 D，与 A 的分析对比，有尾结点的指针，省去了遍历链表的过程，因此时间复杂度均为 O(1)。",
    "answer": [
     "D"
    ],
-   "id": "s28"
+   "id": "s29"
+  },
+  {
+   "no": "30",
+   "type": "single",
+   "stem": "需要分配较大空间，插入和删除不需要移动元素的线性表，其存储结构为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "单链表"
+    },
+    {
+     "key": "B",
+     "text": "静态链表"
+    },
+    {
+     "key": "C",
+     "text": "顺序表"
+    },
+    {
+     "key": "D",
+     "text": "双链表"
+    }
+   ],
+   "explanation": "静态链表采用数组表示，因此需要预先分配较大的连续空间，静态链表同时还具有一般链表的特点，即插入和删除不需要移动元素。",
+   "answer": [
+    "B"
+   ],
+   "id": "s30"
   },
   {
    "no": "31",
    "type": "single",
-   "stem": "下列关于静态链表的说法中，正确的是（）。 I. 静态链表兼具顺序表和单链表的优点，因此存取表中第i个元素的时间与i无关静态链表能容纳的最大元素个数在表定义时就确定了，以后不能增加 II. 静态链表与动态链表在元素的插入、删除上类似，不需要移动元素VI.相比动态链表，静态链表可能浪费较多的存储空间",
+   "stem": "下列关于静态链表的说法中，正确的是（）。 I. 静态链表兼具顺序表和单链表的优点，因此存取表中第 i 个元素的时间与 i 无关 II. 静态链表能容纳的最大元素个数在表定义时就确定了，以后不能增加 III. 静态链表与动态链表在元素的插入、删除上类似，不需要移动元素 IV. 相比动态链表，静态链表可能浪费较多的存储空间",
    "options": [
     {
      "key": "A",
-     "text": "I、II、II"
+     "text": "I、II、III"
     },
     {
      "key": "B",
-     "text": "II、III、VI"
+     "text": "II、III、IV"
     },
     {
      "key": "C",
-     "text": "I、 I、VI"
+     "text": "I、III、IV"
     },
     {
      "key": "D",
-     "text": "I、II、 VI"
+     "text": "I、II、IV"
     }
    ],
    "explanation": "静态链表的存储空间虽然是顺序分配的，但元素的存储不是顺序的，查找时仍然需要按链依次进行，而插入、删除都不需要移动元素。静态链表的存储空间是一次性申请的，能容纳的最大元素个数在定义时就已确定。由于并非每个空间都存储了元素，因此会造成存储空间的浪费。",
@@ -597,17 +871,35 @@
   {
    "no": "32",
    "type": "single",
-   "stem": "【2016统考真题】已知一个带有表头结点的双向循环链表L，结点结构为 prev data next其中prev和next分别是指向其直接前驱和直接后继结点的指针。现要删除指针p所指的结点，正确的语句序列是（）。",
-   "options": [],
-   "explanation": "A. 的第二句代码，相当于将p前驱结点的后继指针指向其自身，错误；B和C的第一句代码，相当于将p后继结点的前驱指针指向其自身，错误。只有D正确。",
-   "answer": [],
-   "answerable": false,
+   "stem": "【2016统考真题】已知一个带有表头结点的双向循环链表L，结点结构为 prev data next 其中 prev 和 next 分别是指向其直接前驱和直接后继结点的指针。现要删除指针 p 所指的结点，正确的语句序列是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "p->next->prev=p->prev; p->prev->next=p->prev; free(p);"
+    },
+    {
+     "key": "B",
+     "text": "p->next->prev=p->next; p->prev->next=p->next; free(p);"
+    },
+    {
+     "key": "C",
+     "text": "p->next->prev=p->next; p->prev->next=p->prev; free(p);"
+    },
+    {
+     "key": "D",
+     "text": "p->next->prev=p->prev; p->prev->next=p->next; free(p);"
+    }
+   ],
+   "explanation": "A 的第二句代码，相当于将 p 前驱结点的后继指针指向其自身，错误；B 和 C 的第一句代码，相当于将 p 后继结点的前驱指针指向其自身，错误。只有 D 正确。",
+   "answer": [
+    "D"
+   ],
    "id": "s32"
   },
   {
    "no": "33",
    "type": "single",
-   "stem": "【2016统考真题】已知表头元素为C的单链表在内存中的存储状态如下表所示 > 地址　·　元素　·　链接地址　·　1000H　·　1010H　·　1004H　·　100CH　·　1008H > 1000H　·　100CH　·　NULL　·　1010H　·　1004H 1014H现将f存放于1014H处并插入单链表，若f在逻辑上位于a和e之间，则a、e、f的“链接地址”依次是（）。",
+   "stem": "【2016 统考真题】已知表头元素为 C 的单链表在内存中的存储状态如下表所示。 *表2.x 单链表存储状态表（原书表，见 PDF p.42）* 现将 f 存放于 1014H 处并插入单链表，若 f 在逻辑上位于 a 和 e 之间，则 a、e、f 的\"链接地址\"依次是（）。",
    "options": [
     {
      "key": "A",
@@ -635,23 +927,23 @@
   {
    "no": "34",
    "type": "single",
-   "stem": "【2021统考真题】已知头指针h指向一个带头结点的非空单循环链连表，结点结构为 next，其中next是指向直接后继结点的指针，P是尾指针，q是临时指针。现要data删除该链表的第一个元素，正确的语句序列是（）",
+   "stem": "【2021 统考真题】已知头指针 h 指向一个带头结点的非空单循环链表，结点结构为 data next，其中 next 是指向直接后继结点的指针，p 是尾指针，q 是临时指针。现要删除该链表的第一个元素，正确的语句序列是（）。",
    "options": [
     {
      "key": "A",
-     "text": "h->next=h->next->next;q=h->next;free(q)"
+     "text": "h->next=h->next->next; q=h->next; free(q);"
     },
     {
      "key": "B",
-     "text": "q=h->next;h->next=h->next->next;free(q) ;"
+     "text": "q=h->next; h->next=h->next->next; free(q);"
     },
     {
      "key": "C",
-     "text": "q=h->next;h->next=q->next;if(p!=q) p=h;free(q) ;:(b)aa=d (b==d)!xau<-b=xau<-:xau<--b '35.【2023统考真题】现有非空双向链表L，其结点结构为prevdatanext]，PreV是指向直接前驱结点的指针，next是指向直接后继结点的指针。若要在L中指针P所指向的结点（非尾结点）之后插入指针s指向的新结点，则在执行语句序列“s->next=p->next;p->next=s;”后，下列语句序列中还需要执行的是（）。"
+     "text": "q=h->next; h->next=q->next; if(p!=q) p=h; free(q);"
     },
     {
      "key": "D",
-     "text": "。 d=ad-s :d=ad-xau-s"
+     "text": "q=h->next; h->next=q->next; if(p==q) p=h; free(q);"
     }
    ],
    "explanation": "如图1所示，要删除带头结点的非空单循环链表中的第一个元素，就要先用临时指针9指向待删结点，q=h->next；然后将q从链表中断开，h->next=q->next（这一步也可写成h->next=h->next->next）；此时要考虑一种特殊情况，若待删结点是链表的尾结点，即循环单链表中只有一个元素（p和q指向同一个结点）,如图2所示，则在删除后要将尾指针指向头结点，即if(p==q)p=h；最后释放q结点即可，答案选D。\n\n> bd　·　头结点　·　待删结点　·　头结点　·　待删结点\n\n> 图1\n\n> 图2",
@@ -661,20 +953,48 @@
    "id": "s34"
   },
   {
+   "no": "35",
+   "type": "single",
+   "stem": "【2023 统考真题】现有非空双向链表 L，其结点结构为 prev data next，prev 是指向直接前驱结点的指针，next 是指向直接后继结点的指针。若要在 L 中指针 p 所指向的结点（非尾结点）之后插入指针 s 指向的新结点，则在执行语句序列\"s->next=p->next; p->next=s;\"后，下列语句序列中还需要执行的是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "s->next->prev=s; s->prev=p;"
+    },
+    {
+     "key": "B",
+     "text": "p->next->prev=s; s->prev=p;"
+    },
+    {
+     "key": "C",
+     "text": "s->prev=s->next; s->next->prev=s;"
+    },
+    {
+     "key": "D",
+     "text": "p->next->prev=s->prev; s->next->prev=p;"
+    }
+   ],
+   "explanation": "链表的插入操作要保证不会造成断链，画图再依次判断选项。执行完语句“①s->next=p->next；②p->next=s；”后的结构如下图所示（虚线表示prev，实线表示next）。\n\n对于A，s->next->prev=p，错误。对于B，p->next->prev=s，让s的prev指向s，错误。对于D，两句代码均错误。对于C，执行完语句“③s->prev=s->next->prev;④s->next->prev=s”后的结构如下图所示，满足插入的要求。",
+   "answer": [
+    "C"
+   ],
+   "id": "s35"
+  },
+  {
    "no": "01",
    "type": "subjective",
-   "stem": "在带头结点的单链表工中，删除所有值为X的结点，并释放其空间，假设值为X的结点不唯一，试编写算法以实现上述操作。",
+   "stem": "在带头结点的单链表 L 中，删除所有值为x的结点，并释放其空间，假设值为x的结点不唯一，试编写算法以实现上述操作。",
    "options": [],
-   "explanation": "解法l：用p从头至尾扫描单链表，pre指向*p结点的前驱。若p所指结点的值为x，则删除，并让p移向下一个结点，否则让pre、p指针同步后移一个结点。\n\n本题代码如下：\n\nvoid Del_X_l(Linklist &L,ElemTypex)(\n\nLNode*p=L->next，*pre=L，*q:/置p和pre的初始值\n\nwhile(p!=NULL)\n\nif(p->data==x)(\n\n//g指向被删结点\n\nq=p;\n\np=p->next;\n\n/将*g结点从链表中断开\n\npre->next-p;算机考\n\n/释放*g结点的空间\n\nfree(q);\n\nelset\n\n/否则，pre和p同步后移\n\npre-p;\n\np=p->next;\n\nfllelse\n\n//while\n\n本算法是在无序单链表中删除满足某种条件的所有结点，这里的条件是结点的值为x。实际上，这个条件是可以任意指定的，只要修改if条件即可。比如，我们要求删除值介于mink和maxk之间的所有结点，则只需将if语句修改为if（p->data>mink&&p->data<maxk）。解法2：采用尾插法建立单链表。用p指针扫描的所有结点，当其值不为x时，将其链接到工之后，否则将其释放。\n\n本题代码如下：\n\nvoid Del X2(Linklist&L,ElemType x)\n\n/r指向尾结点，其初值为头结点\n\nWhile(p!=NULL)(\n\nif(p->data!=x)(\n\n/*p结点值不为x时将其链接到工尾部\n\nr->next=p;\n\nr=p;\n\np=p->next;\n\n/继续扫描\n\n1/*p结点值为x时将其释放\n\nelsef\n\n!d-b\n\np=p->next;\n\n继续扫描\n\nfree(q);\n\n/释放空间\n\nJ//while\n\nr->next=NULL;\n\n/插入结束后置尾结点指针为NULI\n\n上述两个算法扫描一遍链表，时间复杂度为O(n)，空间复杂度为O(1)。",
+   "explanation": "解法l：用p从头至尾扫描单链表，pre指向*p结点的前驱。若p所指结点的值为x，则删除，并让p移向下一个结点，否则让pre、p指针同步后移一个结点。\n\n本题代码如下：\n\n```\n\nvoid Del_X_1(LinkList &L,ElemType x){\n\nLNode *p=L->next,*pre=L,*q; //置p和pre的初始值\n\nwhile(p!=NULL){\n\nif(p->data==x){\n\nq=p;                         //q指向被删结点\n\np=p->next;\n\npre->next=p;                 //将*q结点从链表中断开\n\nfree(q);                     //释放*q结点的空间\n\n}else{\n\npre=p;                       //否则，pre和p同步后移\n\np=p->next;\n\n}\n\n}//while\n\n```\n\n本算法是在无序单链表中删除满足某种条件的所有结点，这里的条件是结点的值为x。实际上，这个条件是可以任意指定的，只要修改if条件即可。比如，我们要求删除值介于mink和maxk之间的所有结点，则只需将if语句修改为 if(p->data>mink&&p->data<maxk)。解法2：采用尾插法建立单链表。用p指针扫描的所有结点，当其值不为x时，将其链接到 L 之后，否则将其释放。\n\n本题代码如下：\n\n```\n\nvoid Del_X_2(LinkList &L,ElemType x){\n\nLNode *p=L->next,*r=L,*q; //r指向尾结点，其初值为头结点\n\nwhile(p!=NULL){\n\nif(p->data!=x){           //*p结点值不为x时将其链接到L尾部\n\nr->next=p;\n\nr=p;\n\np=p->next;            //继续扫描\n\n}else{                    //*p结点值为x时将其释放\n\nq=p;\n\np=p->next;            //继续扫描\n\nfree(q);              //释放空间\n\n}\n\n}//while\n\nr->next=NULL;                 //插入结束后置尾结点指针为NULL\n\n```\n\n上述两个算法扫描一遍链表，时间复杂度为O(n)，空间复杂度为O(1)。",
    "answer": [],
    "id": "z01"
   },
   {
    "no": "02",
    "type": "subjective",
-   "stem": "试编写在带头结点的单链表工中删除一个最小值结点的高效算法（假设该结点唯一）。",
+   "stem": "试编写在带头结点的单链表 L 中删除一个最小值结点的高效算法（假设该结点唯一）。",
    "options": [],
-   "explanation": "算法思想：用p从头至尾扫描单链表，pre指向*p结点的前驱，用minp保存值最小的结点指针（初值为p），minpre指向*minp结点的前驱（初值为pre）。一边扫描，一边比较，若p->data小于minp->data，则将p、pre分别赋值给minp、minpre，如下图所示。当p扫描完毕时，minp指向最小值结点，minpre指向最小值结点的前驱结点，再将minp所指结点删除即可。\n\n> minpre　·　minp　·　pre　·　an\n\n本题代码如下：\n\nLinkList Delete Min(LinkList &L)\n\nLNode *pre=L，*p=pre->next；p为工作指针，pre指向其前驱\n\nLNode*minpre=pre，*minp=p;/保存最小值结点及其前驱\n\nwhile(p!=NUIL)\n\nif(p->data<minp->data)(\n\n1/找到比之前找到的最小值结点更小的结点算机\n\nminpre=pre;\n\n/继续扫描下一个结点\n\np=p->next;道计\n\nminpre->next=minp->next;\n\n/删除最小值结点\n\nfree(minp)\n\nreturn L;\n\n算法需要从头至尾扫描链表，时间复杂度为O(n)，空间复杂度为O(1)。\n\n若本题改为不带头结点的单链表，则实现上会有所不同，请读者自行思考。",
+   "explanation": "算法思想：用p从头至尾扫描单链表，pre指向*p结点的前驱，用minp保存值最小的结点指针（初值为p），minpre指向*minp结点的前驱（初值为pre）。一边扫描，一边比较，若p->data小于minp->data，则将p、pre分别赋值给minp、minpre，如下图所示。当p扫描完毕时，minp指向最小值结点，minpre指向最小值结点的前驱结点，再将minp所指结点删除即可。\n\n> minpre　·　minp　·　pre　·　an\n\n本题代码如下：\n\n```\n\nLinkList Delete_Min(LinkList &L){\n\nLNode *pre=L,*p=pre->next;  //p为工作指针，pre指向其前驱\n\nLNode *minpre=pre,*minp=p;  //保存最小值结点及其前驱\n\nwhile(p!=NULL){\n\nif(p->data<minp->data){\n\nminp=p;              //找到比之前找到的最小值结点更小的结点\n\nminpre=pre;\n\n}\n\npre=p;                   //继续扫描下一个结点\n\np=p->next;\n\n}\n\nminpre->next=minp->next;     //删除最小值结点\n\nfree(minp);\n\nreturn L;\n\n}\n\n```\n\n算法需要从头至尾扫描链表，时间复杂度为O(n)，空间复杂度为O(1)。\n\n若本题改为不带头结点的单链表，则实现上会有所不同，请读者自行思考。",
    "answer": [],
    "id": "z02"
   },
@@ -683,7 +1003,7 @@
    "type": "subjective",
    "stem": "试编写算法将带头结点的单链表就地逆置，所谓“就地”是指辅助空间复杂度为O(1)。",
    "options": [],
-   "explanation": "解法1：将头结点摘下，然后从第一结点开始，依次插入到头结点的后面（头插法建立单链表），直到最后一个结点为止，这样就实现了链表的逆置，如下图所示。\n\n头插法\n\n本题代码如下：\n\nLinkList Reverse l(LinkList L)(\n\nLNode *p,*r;\n\n/p为工作指针，为p的后继，以防断链\n\np=L->next;\n\n从第一个元素结点开始\n\n/先将头结点L白的next域置为NULL\n\nL->next=NULL;\n\nwhile(p!=NUIL)(\n\n/依次将元素结点摘下\n\nr=p->next;\n\n/暂存p的后继\n\np->next=L->next;\n\n/将p结点插入到头结点之后\n\nL->next=p;\n\np=r;\n\nreturn\n\nL;\n\n解法2：大部分辅导书都只介绍解法1，这对读者的理解和思维是不利的。为了将调整指针这个复杂的过程分析清楚，我们借助图形来进行直观的分析。\n\n假设pre、p和r指向三个相邻的结点，如下图所示。假设经过若干操作后，*pre之前的结点的指针都已调整完毕，它们的next都指向其原前驱结点。现在令*p结点的next域指向*pre结点，注意到一且调整指针的指向，*p的后继结点的链就会断开，为此需要用r来指向原*p的后继结点。处理时需要注意两点：一是在处理第一个结点时，应将其next域置为NULL，而不是指向头结点（因为它将作为新表的尾结点）；二是在处理完最后一个结点后，需要将头结点的指针指向它。\n\npre\n\naj-2\n\nan\n\n本题代码如下：\n\nLinkList Reverse 2(LinkList L)(\n\n1处理第一个结点\n\np->next=NULL;\n\nWwhile(r!=NULL)f\n\n/r为空，则说明p为最后一个结吉点\n\npre=p;\n\n17依次继续遍历\n\np=r;\n\nr=r->next;\n\np->next=pre;\n\n/指针反转\n\nL->next=p;\n\n1处理最后一个结点\n\nreturnLi\n\n上述两个算法的时间复杂度为O(n)，空间复杂度为O(1)。",
+   "explanation": "解法1：将头结点摘下，然后从第一结点开始，依次插入到头结点的后面（头插法建立单链表），直到最后一个结点为止，这样就实现了链表的逆置，如下图所示。\n\n头插法\n\n本题代码如下：\n\n```\n\nLinkList Reverse_1(LinkList L){\n\nLNode *p,*r;                //p为工作指针，r为p的后继，以防断链\n\np=L->next;                  //从第一个元素结点开始\n\nL->next=NULL;               //先将头结点L的next域置为NULL\n\nwhile(p!=NULL){             //依次将元素结点摘下\n\nr=p->next;              //暂存p的后继\n\np->next=L->next;        //将p结点插入到头结点之后\n\nL->next=p;\n\np=r;\n\n}\n\nreturn L;\n\n```\n\n解法2：大部分辅导书都只介绍解法1，这对读者的理解和思维是不利的。为了将调整指针这个复杂的过程分析清楚，我们借助图形来进行直观的分析。\n\n假设pre、p和r指向三个相邻的结点，如下图所示。假设经过若干操作后，*pre之前的结点的指针都已调整完毕，它们的next都指向其原前驱结点。现在令*p结点的next域指向*pre结点，注意到一且调整指针的指向，*p的后继结点的链就会断开，为此需要用r来指向原*p的后继结点。处理时需要注意两点：一是在处理第一个结点时，应将其next域置为NULL，而不是指向头结点（因为它将作为新表的尾结点）；二是在处理完最后一个结点后，需要将头结点的指针指向它。\n\npre\n\naj-2\n\nan\n\n本题代码如下：\n\n```\n\nLinkList Reverse_2(LinkList L){\n\nLNode *pre,*p=L->next,*r=p->next;\n\np->next=NULL;              //处理第一个结点\n\nwhile(r!=NULL){            //r为空，则说明p为最后一个结点\n\npre=p;                 //依次继续遍历\n\np=r;\n\nr=r->next;\n\np->next=pre;           //指针反转\n\n}\n\nL->next=p;                 //处理最后一个结点\n\nreturn L;\n\n}\n\n```\n\n上述两个算法的时间复杂度为O(n)，空间复杂度为O(1)。",
    "answer": [],
    "id": "z03"
   },
@@ -692,7 +1012,7 @@
    "type": "subjective",
    "stem": "设在一个带表头结点的单链表中，所有结点的元素值无序，试编写一个函数，删除表中所有介于给定的两个值（作为函数参数给出）之间的元素（若存在）。",
    "options": [],
-   "explanation": "因为链表是无序的，所以只能逐个结点进行检查，执行删除。\n\n本题代码如下：\n\nvoid RangeDelete(LinkList &L,int min,int max)(\n\nLNode *pr=L,*p=L->link;\n\n//p是检测指针，pr是其前驱\n\nwhile(p!=NULL)\n\nif（p->data>min&&p->data<max）（l/寻找到被删结点，删除\n\npr->link=p->link;\n\nfree(p);\n\np=pr->link;\n\nelse(\n\n/否则继续寻找被删结点\n\npr=pi\n\np=p->link;",
+   "explanation": "因为链表是无序的，所以只能逐个结点进行检查，执行删除。\n\n本题代码如下：\n\n```\n\nvoid RangeDelete(LinkList &L,int min,int max){\n\nLNode *pr=L,*p=L->link;      //p是检测指针，pr是其前驱\n\nwhile(p!=NULL){\n\nif(p->data>min&&p->data<max){ //寻找到被删结点，删除\n\npr->link=p->link;\n\nfree(p);\n\np=pr->link;\n\n}else{                     //否则继续寻找被删结点\n\npr=p;\n\np=p->link;\n\n}\n\n}\n\n```",
    "answer": [],
    "id": "z04"
   },
@@ -710,7 +1030,7 @@
    "type": "subjective",
    "stem": "设C={aj,bi,a2,b2,,am,bn为线性表，采用带头结点的单链表存放，设计一个就地算法，将其拆分为两个线性表，使得A={ai,a2,“,an}，B={bn,”\",b2,bi}。",
    "options": [],
-   "explanation": "算法思想：循环遍历链表C，采用尾插法将一个结点插入表A，这个结点为奇数号结点，这样建立的表A与原来的结点顺序相同；采用头插法将下一结点插入表B，这个结点为偶数号结点，这样建立的表B与原来的结点顺序正好相反。\n\n本题代码如下：\n\nLinkList DisCreat 2(LinkList &A)(\n\nLinkList B=(LinkList)malloc(sizeof(LNode));//创建B表表头\n\n/B表的初始化\n\nB->next=NULL;\n\n/p为工作指针\n\n/ra始终指向A的尾结点\n\nLNode *ra=A;\n\nwhile(p!=NULL)(\n\nra->next-p;ra=p;\n\n//将*p链到A的表尾\n\np=p->next;\n\nif(p!=NULL)(\n\nq=p->next;\n\n头插后，*p将断链，因此用g记忆*p的后继\n\np->next=B->next;\n\n//将*p插入到B的前端\n\nB->next=p;\n\np=q;\n\n/A尾结点的next域置空\n\nra-next=NULL;\n\nreturn\n\n该算法特别需要注意的是，采用头插法插入结点后，*p的指针域已改变，若不设变量保存其后继结点，则会引起断链，从而导致算法出错。",
+   "explanation": "算法思想：循环遍历链表C，采用尾插法将一个结点插入表A，这个结点为奇数号结点，这样建立的表A与原来的结点顺序相同；采用头插法将下一结点插入表B，这个结点为偶数号结点，这样建立的表B与原来的结点顺序正好相反。\n\n本题代码如下：\n\n```\n\nLinkList DisCreat_2(LinkList &A){\n\nLinkList B=(LinkList)malloc(sizeof(LNode)); //创建B表表头\n\nB->next=NULL;                        //B表的初始化\n\nLNode *p=A->next,*q;                 //p为工作指针\n\nLNode *ra=A;                         //ra始终指向A的尾结点\n\nwhile(p!=NULL){\n\nra->next=p; ra=p;                //将*p链到A的表尾\n\np=p->next;\n\nif(p!=NULL){\n\nq=p->next;                   //头插后，*p将断链，因此用q记忆*p的后继\n\np->next=B->next;             //将*p插入到B的前端\n\nB->next=p;\n\np=q;\n\n}\n\n}\n\nra->next=NULL;                       //A尾结点的next域置空\n\nreturn B;\n\n```\n\n该算法特别需要注意的是，采用头插法插入结点后，*p的指针域已改变，若不设变量保存其后继结点，则会引起断链，从而导致算法出错。",
    "answer": [],
    "id": "z06"
   },
@@ -719,7 +1039,7 @@
    "type": "subjective",
    "stem": "在一个递增有序的单链表中，存在重复的元素。设计算法删除重复的元素，例如（7,10,10, 21, 30, 42, 42, 42, 51, 70） 将变为 （7, 10, 21, 30, 42, 51, 70）。",
    "options": [],
-   "explanation": "算法思想：由于是有序表，因此所有相同值域的结点都是相邻的。用P扫描递增单链表L，若*p结点的值域等于其后继结点的值域，则删除后者，否则p移向下一个结点。\n\n本题代码如下：\n\nvoid Del Same(LinkList &L)(\n\nLNode *p=L->next,*g;\n\n/p为扫描工作指针\n\nif (p==NULL)\n\nreturn;\n\nwhile(p->next=NULL)(\n\nq-p->next;\n\n//g指向*p的后继结点\n\nif(p->data==q->data)(\n\n/找到重复值的结点\n\np->next=q->next;\n\n//释放*q结点\n\nfree(q);\n\n/释放相同元素值的结点\n\nelse\n\np=p->next;\n\n本算法的时间复杂度为O(n)，空间复杂度为O(1)。\n\n本题也可采用尾插法，将头结点摘下，然后从第一结点开始，依次与已经插入结点的链表的最后一个结点比较，若不等则直接插入，否则将当前遍历的结点删除并处理下一个结点，直到最后一个结点为止。",
+   "explanation": "算法思想：由于是有序表，因此所有相同值域的结点都是相邻的。用P扫描递增单链表L，若*p结点的值域等于其后继结点的值域，则删除后者，否则p移向下一个结点。\n\n本题代码如下：\n\n```\n\nvoid Del_Same(LinkList &L){\n\nLNode *p=L->next,*q;                 //p为扫描工作指针\n\nif(p==NULL)\n\nreturn;\n\nwhile(p->next!=NULL){\n\nq=p->next;                       //q指向*p的后继结点\n\nif(p->data==q->data){            //找到重复值的结点\n\np->next=q->next;             //释放*q结点\n\nfree(q);                     //释放相同元素值的结点\n\n}else\n\np=p->next;\n\n}\n\n}\n\n```\n\n本算法的时间复杂度为O(n)，空间复杂度为O(1)。\n\n本题也可采用尾插法，将头结点摘下，然后从第一结点开始，依次与已经插入结点的链表的最后一个结点比较，若不等则直接插入，否则将当前遍历的结点删除并处理下一个结点，直到最后一个结点为止。",
    "answer": [],
    "id": "z07"
   },
@@ -728,7 +1048,7 @@
    "type": "subjective",
    "stem": "设A和B是两个单链表（带头结点），其中元素递增有序。设计一个算法从A和B中的公共元素产生单链表 C. 要求不破坏 A. B的结点。",
    "options": [],
-   "explanation": "算法思想：表A、B都有序，可从第一个元素起依次比较A、B两表的元素，若元素值不等，则值小的指针往后移，若元素值相等，则创建一个值等于两结点的元素值的新结点，使用尾插法插入到新的链表中，并将两个原表指针后移一位，直到其中一个链表遍历到表尾。\n\n本题代码如下：\n\nvoid Get_Common(LinkList A,LinkListB)(\n\nLinkListC=（LinkList）malloc（sizeof（LNode））；//建立表c\n\nr=C\n\n1/r始终指向c的尾结点\n\nWhile（p!=NULL&&q!=NULL）(\n\n1循环跳出条件\n\nif(p->data<q->data)\n\np=p->next;\n\n川若A的当前元素较小，后移指针\n\nelse if(p->data>q->data)\n\n若B的当前元素较小，后移指针\n\nq=q->next;\n\nelse(\n\n1/找到公共元素结点\n\ns=(LNode*)malloc(sizeof(LNode));\n\ns->data=p->data;\n\n/复制产生结点*s\n\nr->next=s;\n\n/将*s链接到C上（尾插法）\n\nr=s;\n\np=p->next;\n\n表A和B继续向后扫描\n\nq=q->next;\n\nr->next=NULL;\n\n/置C尾结点指针为空",
+   "explanation": "算法思想：表A、B都有序，可从第一个元素起依次比较A、B两表的元素，若元素值不等，则值小的指针往后移，若元素值相等，则创建一个值等于两结点的元素值的新结点，使用尾插法插入到新的链表中，并将两个原表指针后移一位，直到其中一个链表遍历到表尾。\n\n本题代码如下：\n\n```\n\nvoid Get_Common(LinkList A,LinkList B){\n\nLNode *p=A->next,*q=B->next,*r,*s;\n\nLinkList C=(LinkList)malloc(sizeof(LNode)); //建立表C\n\nr=C;                              //r始终指向C的尾结点\n\nwhile(p!=NULL&&q!=NULL){          //循环跳出条件\n\nif(p->data<q->data)\n\np=p->next;                //若A的当前元素较小，后移指针\n\nelse if(p->data>q->data)\n\nq=q->next;                //若B的当前元素较小，后移指针\n\nelse{                         //找到公共元素结点\n\ns=(LNode*)malloc(sizeof(LNode));\n\ns->data=p->data;          //复制产生结点*s\n\nr->next=s;                //将*s链接到C上（尾插法）\n\nr=s;\n\np=p->next;                //表A和B继续向后扫描\n\nq=q->next;\n\n}\n\n}\n\nr->next=NULL;                     //置C尾结点指针为空\n\n```",
    "answer": [],
    "id": "z08"
   },
@@ -737,7 +1057,7 @@
    "type": "subjective",
    "stem": "已知两个链表A和B分别表示两个集合，其元素递增排列。编制函数，求A与B的交集，并存放于A链表中。",
    "options": [],
-   "explanation": "算法思想：采用归并的思想，设置两个工作指针pa和pb，对两个链表进行归并扫描，只有同时出现在两集合中的元素才链接到结果表中且仅保留一个，其他的结点全部释放。当一个链表遍历完毕后，释放另一个表中剩下的全部结点。\n\n本题代码如下：LinkList/Union(LinkList&la,LinkList&lb)(\n\n/设工作指针分别为pa和pb\n\nLNode *pa=la->nexti\n\nLNode *pb=lb->nexti\n\nLNode*u,*pc=la;\n\n结果表中当前合并结点的前驱指针pC\n\nwhile(pa&&pb)(\n\nif(pa->data==pb->data)(\n\n交集并入结果表中\n\npc->next=pa;\n\nIA中结点链接到结果表\n\npc=pa;\n\npa=pa->next;\n\nu=pb;\n\nI/B中结点释放\n\npb=pb->next;\n\nfree(u);\n\nelseif（pa->data<pb->data）（//若A中当前结点值小于B中当前结点值\n\nu=pa;\n\n1后移指针\n\npa=pa->next;\n\nfree(u);\n\n> 释放A中当前结点　·　elset　·　I若B中当前结点值小于A中当前结点值\n\nu=pb;\n\npb=pb->next;\n\nⅡ后移指针\n\nfree(u);\n\n/释放B中当前结点\n\n//while结束\n\nwhile(pa)t\n\nI/B已遍历完，A未完\n\nu-pa;\n\npa=pa->next;\n\nfree(u);\n\n> 释放A中剩余结点　·　IIA已遍历完，B未完　·　while(pb)(\n\nqd=n\n\npb-pb->next;\n\nfree(u);\n\n/释放B中剩余结点\n\npc->next-NULL;\n\n/置结果链表尾指针为NULL\n\n释放B表的头结点\n\nfree(lb);\n\nreturn la;\n\n链表归并类型的试题在各学校历年真题中出现的频率很高，故应扎实掌握解决此类问题的思想。该算法的时间复杂度为O(lenl+len2)，空间复杂度为O(1)。",
+   "explanation": "算法思想：采用归并的思想，设置两个工作指针pa和pb，对两个链表进行归并扫描，只有同时出现在两集合中的元素才链接到结果表中且仅保留一个，其他的结点全部释放。当一个链表遍历完毕后，释放另一个表中剩下的全部结点。\n\n本题代码如下：\n\n```\n\nLinkList Union(LinkList &la,LinkList &lb){\n\n//设工作指针分别为pa和pb\n\nLNode *pa=la->next;\n\nLNode *pb=lb->next;\n\nLNode *u,*pc=la;\n\n//结果表中当前合并结点的前驱指针pc\n\nwhile(pa&&pb){\n\nif(pa->data==pb->data){\n\n//交集并入结果表中\n\npc->next=pa;\n\n//A中结点链接到结果表\n\npc=pa;\n\npa=pa->next;\n\nu=pb;\n\n//B中结点释放\n\npb=pb->next;\n\nfree(u);\n\n}else if(pa->data<pb->data){ //若A中当前结点值小于B中当前结点值\n\nu=pa;\n\n//后移指针\n\npa=pa->next;\n\nfree(u);               //释放A中当前结点\n\n}else{                     //若B中当前结点值小于A中当前结点值\n\nu=pb;\n\npb=pb->next;\n\n//后移指针\n\nfree(u);\n\n//释放B中当前结点\n\n}//while结束\n\nwhile(pa){                     //B已遍历完，A未完\n\nu=pa;\n\npa=pa->next;\n\nfree(u);\n\n//释放A中剩余结点\n\n}\n\nwhile(pb){                     //A已遍历完，B未完\n\nu=pb;\n\npb=pb->next;\n\nfree(u);\n\n//释放B中剩余结点\n\n}\n\npc->next=NULL;                 //置结果链表尾指针为NULL\n\nfree(lb);                      //释放B表的头结点\n\nreturn la;\n\n}\n\n```\n\n链表归并类型的试题在各学校历年真题中出现的频率很高，故应扎实掌握解决此类问题的思想。该算法的时间复杂度为 O(len1+len2)，空间复杂度为 O(1)。",
    "answer": [],
    "id": "z09"
   },
@@ -746,7 +1066,7 @@
    "type": "subjective",
    "stem": "两个整数序列A=al, a2, a3,\",am和B=bl, b2, bs,,bn已经存入两个单链表中，设计一个算法，判断序列B是否是序列A的连续子序列。",
    "options": [],
-   "explanation": "算法思想：因为两个整数序列已存入两个链表中，操作从两个链表的第一个结点开始，若对应数据相等，则后移指针：若对应数据不等，则A链表从上次开始比较结点的后继开始，B链表仍从第一个结点开始比较，直到B链表到尾表示匹配成功。A链表到尾而B链表未到尾表示失败。操作中应记住A链表每次的开始结点，以便下次匹配时好从其后继开始。\n\n本题代码如下：\n\nintPattern(LinkListA,LinkList B)(\n\n/p为A链表的工作指针，本题假定A和B均无头结点\n\nLNode *p=A;\n\nLNode *pre=p;\n\n//pre记住每趟比较中A链表的开始结点\n\nLNode *q-B;\n\n/lg是B链表的工作指针\n\nwhile (p&&q)\n\nif（p->data==q->data）（//结点值相同\n\np=p->next;\n\nq=q->next;\n\nelsef\n\npre=pre->next;\n\np=pre;\n\nJA链表新的开始比较结点\n\nq=B;\n\n/lg从B链表第一个结点开始\n\n//B已经比较结束\n\nif（q==NULL）\n\nreturn\n\n/说明B是A的了序列\n\nelse\n\nreturn\n\n0;\n\n//B不是A的子序列\n\n> **注意**　该题其实是字符串模式匹配的链式表示形式，读者应该结合字符串模式匹配的内容重新考虑能否优化该算法。",
+   "explanation": "算法思想：因为两个整数序列已存入两个链表中，操作从两个链表的第一个结点开始，若对应数据相等，则后移指针：若对应数据不等，则A链表从上次开始比较结点的后继开始，B链表仍从第一个结点开始比较，直到B链表到尾表示匹配成功。A链表到尾而B链表未到尾表示失败。操作中应记住A链表每次的开始结点，以便下次匹配时好从其后继开始。\n\n本题代码如下：\n\n```\n\nint Pattern(LinkList A,LinkList B){\n\n//p为A链表的工作指针，本题假定A和B均无头结点\n\nLNode *p=A;\n\nLNode *pre=p;\n\n//pre记住每趟比较中A链表的开始结点\n\nLNode *q=B;\n\n//q是B链表的工作指针\n\nwhile(p&&q)\n\nif(p->data==q->data){ //结点值相同\n\np=p->next;\n\nq=q->next;\n\n}else{\n\npre=pre->next;\n\np=pre;        //A链表新的开始比较结点\n\nq=B;          //q从B链表第一个结点开始\n\n}\n\nif(q==NULL)\n\nreturn 1;         //说明B是A的子序列\n\nelse\n\nreturn 0;         //B不是A的子序列\n\n}\n\n```\n\n> **注意**　该题其实是字符串模式匹配的链式表示形式，读者应该结合字符串模式匹配的内容重新考虑能否优化该算法。",
    "answer": [],
    "id": "z10"
   },
@@ -755,7 +1075,7 @@
    "type": "subjective",
    "stem": "设计一个算法用于判断带头结点的循环双链表是否对称。",
    "options": [],
-   "explanation": "算法思想：让p从左向右扫描，q从右向左扫描，直到它们指向同一结点（p==，当循环双链表中结点个数为奇数时）或相邻（p->next=q或q->prior=p，当循环双链表中结点个数为偶数时）为止，若它们所指结点值相同，则继续进行下去，否则返回0。若比较全部相等，则返回1。\n\n本题代码如下：\n\nint Symmetry(DLinkList L)f\n\n/两头工作指针\n\nwhile(p!=q&&q->next!=p）\n\n1循环跳出条件\n\n1所指结点值相同则继续比较\n\nif(p->data==q->data)(\n\np=p->next;\n\nq=q->prior;\n\n> 否则，返回0　·　else　·　return　·　return\n\n1;\n\n/比较结束后返回1\n\n> **注意**",
+   "explanation": "算法思想：让p从左向右扫描，q从右向左扫描，直到它们指向同一结点（p==q，当循环双链表中结点个数为奇数时）或相邻（p->next=q或q->prior=p，当循环双链表中结点个数为偶数时）为止，若它们所指结点值相同，则继续进行下去，否则返回0。若比较全部相等，则返回1。\n\n本题代码如下：\n\n```\n\nint Symmetry(DLinkList L){\n\nDNode *p=L->next,*q=L->prior;    //两头工作指针\n\nwhile(p!=q&&q->next!=p){         //循环跳出条件\n\nif(p->data==q->data){        //所指结点值相同则继续比较\n\np=p->next;\n\nq=q->prior;\n\n}else                        //否则，返回0\n\nreturn 0;\n\n}\n\nreturn 1;                        //比较结束后返回1\n\n```\n\n> **注意**",
    "answer": [],
    "id": "z11"
   },
@@ -764,7 +1084,7 @@
    "type": "subjective",
    "stem": "有两个循环单链表，链表头指针分别为h1和h2，编写一个函数将链表h2链接到链表h1之后，要求链接后的链表仍保持循环链表形式。",
    "options": [],
-   "explanation": "算法思想：先找到两个链表的尾指针，将第一个链表的尾指针与第二个链表的头结点链接起来，再使之成为循环的。\n\n本题代码如下：\n\nLinkList Link(LinkList &hl,LinkList &h2)(\n\n/将循环链表h2链接到循环链表h1之后，使之仍保持循环链表的形式\n\nLNode*p,*q;\n\n1分别指向两个链表的尾结点\n\np=hl;\n\n/寻找hi的尾结点\n\nwhile(p->next!=hl)\n\np=p->next;\n\nq=h2;\n\nwhile(q->next!=h2)\n\n//寻找h2的尾结点\n\nq=q->next;\n\np->next=h2;\n\nJ/将h2链接到h1之后\n\nq->next=hl;\n\n/令h2的尾结点指向hl\n\nreturn\n\nhi;",
+   "explanation": "算法思想：先找到两个链表的尾指针，将第一个链表的尾指针与第二个链表的头结点链接起来，再使之成为循环的。\n\n本题代码如下：\n\n```\n\nLinkList Link(LinkList &h1,LinkList &h2){\n\n//将循环链表h2链接到循环链表h1之后，使之仍保持循环链表的形式\n\nLNode *p,*q;                    //分别指向两个链表的尾结点\n\np=h1;                           //寻找h1的尾结点\n\nwhile(p->next!=h1)\n\np=p->next;\n\nq=h2;                           //寻找h2的尾结点\n\nwhile(q->next!=h2)\n\nq=q->next;\n\np->next=h2;                     //将h2链接到h1之后\n\nq->next=h1;                     //令h2的尾结点指向h1\n\nreturn h1;\n\n}\n\n```",
    "answer": [],
    "id": "z12"
   },
@@ -773,7 +1093,7 @@
    "type": "subjective",
    "stem": "设有一个带头结点的非循环双链表L，其每个结点中除有pre、data和next域外，还有一个访问频度域freq，其值均初始化为零。每当在链表中进行一次Locate(L，x）运算时，令值为x的结点中freq域的值增1，并使此链表中的结点保持按访问频度递减的顺序排列，且最近访问的结点排在频度相同的结点之前，以便使频繁访问的结点总是靠近表头。试编写符合上述要求的Locate（L，x）函数，返回找到结点的地址，类型为指针型。",
    "options": [],
-   "explanation": "算法思想：首先在双向链表中查戈数据值为x的结点，查到后，将结点从链表上摘下，然后顺着结点的前驱链查找该结点的插入位置（频度递减，且排在同频度的第一个，即向前找到第一个比它的频度大的结点，插入位置为该结点之后），并插入到该位置。\n\n本题代码如下：\n\nDLinkList Locate(DLinkList&L,ElemType x)(\n\n/p为工作指针，g为p的前驱，用丁查找插入位置\n\nwhile(p&&p->data!=x)\n\np=p->next;\n\n> 1查找值为x的结点　·　if(p)　·　I不存在值为x的结点\n\nexit(0);\n\nelset\n\np->freq++;\n\n令元素值为x的结点的freg域加1\n\nif(p->pre==L/lp->pre->freq>p->freq)\n\nl/p是链表首结点，或freq值小于前驱\n\nreturn p;\n\np->pre->next=p->next;\n\n将p结点从链表上摘下\n\n/以下查找p结点的插入位置\n\nq-p->pre;\n\nwhile(q!=L&&q->freg<=p->freq)\n\nq=q->pre\n\np->next=q->next;\n\nif（q->next！=NULL）q->next->pre=p;//将p结点排在同频率的第一个\n\np->pre=q;\n\nq->next=p;\n\nreturn\n\n/返回值为X的结点的指针",
+   "explanation": "算法思想：首先在双向链表中查找数据值为x的结点，查到后，将结点从链表上摘下，然后顺着结点的前驱链查找该结点的插入位置（频度递减，且排在同频度的第一个，即向前找到第一个比它的频度大的结点，插入位置为该结点之后），并插入到该位置。\n\n本题代码如下：\n\n```\n\nDLinkList Locate(DLinkList &L,ElemType x){\n\nDNode *p=L->next,*q;     //p为工作指针，q为p的前驱，用于查找插入位置\n\nwhile(p&&p->data!=x)\n\np=p->next;           //查找值为x的结点\n\nif(!p)\n\nexit(0);             //不存在值为x的结点\n\nelse{\n\np->freq++;           //令元素值为x的结点的freq域加1\n\nif(p->pre==L||p->pre->freq>p->freq)\n\nreturn p;        //p是链表首结点，或freq值小于前驱\n\nif(p->next!=NULL) p->next->pre=p->pre;\n\np->pre->next=p->next;  //将p结点从链表上摘下\n\nq=p->pre;            //以下查找p结点的插入位置\n\nwhile(q!=L&&q->freq<=p->freq)\n\nq=q->pre;\n\np->next=q->next;\n\nif(q->next!=NULL) q->next->pre=p; //将p结点排在同频率的第一个\n\np->pre=q;\n\nq->next=p;\n\n}\n\nreturn p;                //返回值为x的结点的指针\n\n```",
    "answer": [],
    "id": "z13"
   },
@@ -782,7 +1102,7 @@
    "type": "subjective",
    "stem": "设将n（n>1）个整数存放到不带头结点的单链表L中，设计算法将L中保存的序列循环右移k(0<k<n）个位置。例如，若k=1,则将链表{0,1,2,3变为（3,0, 1,2）。要求：1给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言描述算法，关键之处给出注释。 3）说明你所设计算法的时间复杂度和空间复杂度。 15单链表有环，是指单链表的最后一个结点的指针指向了链表中的某个结点（通常单链表的最后一个结点的指针域是空的）。试编写算法判断单链表是否存在环。 1）给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言描述算法，关键之处给出注释。 3）说明你所设计算法的时间复杂度和空间复杂度。",
    "options": [],
-   "explanation": "1）算法的基本设计思想：首先，遍历链表计算表长n，并找到链表的尾结点，将其与首结点相连，得到一个循环单链表。然后，找到新链表的尾结点，它为原链表的第n-k个结点，令指向新链表尾结点的下一个结点，并将环断开，得到新链表。\n\n2）本题代码如下：\n\nLNode*converse(LNode*L,int k)4\n\nint n=l;\n\n//n用来保存链表的长度\n\n//p为工作指针\n\nLNode *p=L;\n\nwhile(p->next!=NULL)(\n\n/计算链表的长度\n\np=p->next;\n\nn+t;\n\n/循环丸行完后，P指向链表尾结点\n\np->next=L;\n\n1将链表连成一个环\n\nfor(int i=l;i<=n-kii++)\n\nl/寻找链表的第n-k个结点\n\np=p->next;\n\nL=p->next;\n\nⅡ令L指向新链表尾结点的下一个结点\n\np->next=NULL;\n\n1/将环断开\n\nreturn L;\n\n3）本算法的时间复杂度为O(n)，空间复杂度为O(1)。",
+   "explanation": "1）算法的基本设计思想：首先，遍历链表计算表长n，并找到链表的尾结点，将其与首结点相连，得到一个循环单链表。然后，找到新链表的尾结点，它为原链表的第n-k个结点，令指向新链表尾结点的下一个结点，并将环断开，得到新链表。\n\n2）本题代码如下：\n\n```\n\nLNode *Converse(LNode *L,int k){\n\nint n=1;                        //n用来保存链表的长度\n\nLNode *p=L;                     //p为工作指针\n\nwhile(p->next!=NULL){           //计算链表的长度\n\np=p->next;\n\nn++;\n\n}                               //循环执行完后，p指向链表尾结点\n\np->next=L;                      //将链表连成一个环\n\nfor(int i=1;i<=n-k;i++)         //寻找链表的第n-k个结点\n\np=p->next;\n\nL=p->next;                      //令L指向新链表尾结点的下一个结点\n\np->next=NULL;                   //将环断开\n\nreturn L;\n\n}\n\n```\n\n3）本算法的时间复杂度为O(n)，空间复杂度为O(1)。",
    "answer": [],
    "id": "z14"
   },
@@ -791,7 +1111,7 @@
    "type": "subjective",
    "stem": "设有一个长度n（n为偶数）的不带头结点的单链表，且结点值都大于0，设计算法求这个单链表的最大李生和。李生和定义为一个结点值与其李生结点值之和，对于第i个结点（从0开始），其李生结点为第n-i-1个结点。要求：1给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言描迷算法，关键之处给出注释。 3）说明你的算法的时间复杂度和空间复杂度。",
    "options": [],
-   "explanation": "1）算法的基本设计思想：\n\n设置快、慢两个指针分别为fast和slow，初始时slow指向L（第一个结点），fast指向L->next（第二个结点），之后slow每次走一步，fast每次走两步。当fast指向表尾（第n个结点）时，s1ow正好指向链表的中间点（第n/2个结点），即s1ow正好指向链表前半部分的最后一个结点。将链表的后半部分逆置，然后设置两个指针分别指向链表前半部分和后半部分的首结点，在遍历过程中计算两个指针所指结点的元素之和，并维护最大值。\n\n2）本题代码如下：\n\nint Pairsum(LinkListL)\n\nLNode*fast=L->next，*slow=L：//利用快慢双指针找到链表的中间点\n\nwhile(fast!=NULL&&fast->next!=NULL)(\n\n1快指针每次走两步\n\nfast=fast->next->next;\n\n1/慢指针每次走一步\n\nslow=slow->next;\n\nLNode*newHead=NULL,*p=slow->next,*tmp;\n\nwhile(p！=NULL)t\n\n/反转链表后一半部分的元素，采用头插法\n\ntmp=p->next;\n\np指向当前待插入结点，令tmp指向其下一结点\n\np->next=newHead;\n\n//将P所指结点插入到新链表的首结点之前\n\nnewHead-p;\n\n//newHead指向刚才新插入的结点，作为新的首结点\n\np=tmp;\n\n/当前待处理结点变为下一结点\n\nint mx=0; p=L;\n\nLNode *q=newHead;\n\nwhile(P!=NULL)(\n\n/用p和g分别遍历两个链表\n\nif（（p->data+q->data）>mx）/用mx记录最大值\n\nmx=p->data+q->data;\n\np=p->next;\n\ng=q->next\n\nreturn mx;\n\n3）本算法的时间复杂度为O(n)，空间复杂度为O(1)。",
+   "explanation": "1）算法的基本设计思想：\n\n设置快、慢两个指针分别为fast和slow，初始时slow指向L（第一个结点），fast指向L->next（第二个结点），之后slow每次走一步，fast每次走两步。当fast指向表尾（第n个结点）时，slow正好指向链表的中间点（第n/2个结点），即slow正好指向链表前半部分的最后一个结点。将链表的后半部分逆置，然后设置两个指针分别指向链表前半部分和后半部分的首结点，在遍历过程中计算两个指针所指结点的元素之和，并维护最大值。\n\n2）本题代码如下：\n\n```\n\nint PairSum(LinkList L){\n\nLNode *fast=L->next,*slow=L; //利用快慢双指针找到链表的中间点\n\nwhile(fast!=NULL&&fast->next!=NULL){\n\nfast=fast->next->next;   //快指针每次走两步\n\nslow=slow->next;         //慢指针每次走一步\n\n}\n\nLNode *newHead=NULL,*p=slow->next,*tmp;\n\nwhile(p!=NULL){              //反转链表后一半部分的元素，采用头插法\n\ntmp=p->next;             //p指向当前待插入结点，令tmp指向其下一结点\n\np->next=newHead;        //将p所指结点插入到新链表的首结点之前\n\nnewHead=p;               //newHead指向刚才新插入的结点，作为新的首结点\n\np=tmp;                   //当前待处理结点变为下一结点\n\n}\n\nint mx=0; p=L;\n\nLNode *q=newHead;\n\nwhile(p!=NULL){              //用p和q分别遍历两个链表\n\nif((p->data+q->data)>mx) //用mx记录最大值\n\nmx=p->data+q->data;\n\np=p->next;\n\nq=q->next;\n\n}\n\nreturn mx;\n\n}\n\n```\n\n3）本算法的时间复杂度为O(n)，空间复杂度为O(1)。",
    "answer": [],
    "id": "z16"
   },
@@ -800,16 +1120,16 @@
    "type": "subjective",
    "stem": "【2009统考真题】已知一个带有表头结点的单链表，结点结构为 data link假设该链表只给出了头指针1ist。在不改变链表的前提下，请设计一个尽可能高效的算法，查找链表中倒数第k个位置上的结点（k为正整数）。若查找成功，算法输出该结点的data域的值，并返回1；否则，只返回0。要求：1描述算法的基本设计思想。 2）描述算法的详细实现步骤。 3）根据设计思想和实现步骤，采用程序设计语言描述算法（使用 C. C++或Java语言实现），关键之处请给出简要注释。",
    "options": [],
-   "explanation": "1）算法的基本设计思想如下：问题的关键是设计一个尽可能高效的算法，通过链表的一次遍历，找到倒数第k个结点的位置。算法的基本设计思想是：定义两个指针变量P和，初始时均指向头结点的下一个结点（链表的第一个结点），p指针沿链表移动：当p指针移动到第k个结点时，q指针开始与p指针同步移动：当p指针移动到最后一个结点时，q指针所指示结点为倒数第k个结点。以上过程对链表仅进行一遍扫描。\n\n2）算法的详细实现步骤如下：count=o，p和q指向链表表头结点的下一个结点。\n\n若p为空，转③。\n\n若count等于k，则g指向下一个结点：否则，count=count+l。\n\np指向下一个结点，转②。\n\n超过了线性表的长度，查找失败，返回0。\n\n算法结束。\n\n3）算法实现如下：\n\ntypedefint ElemType;\n\n/链表数据的类型定义\n\ntypedef struct LNodef\n\n1/链表结点的结构定义\n\nElemTypedata;\n\n//结点数据\n\n//结点链接指针\n\nstruct LNode *link;\n\njLNode,*LinkList;\n\nint Searchk(LinkList list,intk)\n\nLNode*p=list->link，*q=list->link;/指针p、指示第一个结点\n\nint count=0;\n\nwhile(p!=NULL)f\n\n/遍历链表直到最后一个结点\n\n//计数，若count<k只移力p\n\nif(count<k)count++;\n\nelse q=q->link;\n\np=p->link;\n\ni之后让p、g同步移动\n\n//while\n\nif(count<k)\n\nreturn\n\n1/查找失败返回0\n\nelse\n\n//否则打印并返回1\n\nprintf(“%d”,q->data);\n\n1;\n\nreturn\n\n评分说明：若所给出的算法采用一遍扫描方式就能得到正确结果，可给满分15分；若采用两遍或多遍扫描才能得到正确结果，最高分为10分。若采用递归算法得到正确结果，最高给10分；若实现算法的空间复杂度过高（使用了大小与k有关的辅助数组），但结果正确，最高给10分。",
+   "explanation": "1）算法的基本设计思想如下：问题的关键是设计一个尽可能高效的算法，通过链表的一次遍历，找到倒数第k个结点的位置。算法的基本设计思想是：定义两个指针变量 p 和 q，初始时均指向头结点的下一个结点（链表的第一个结点），p指针沿链表移动：当p指针移动到第k个结点时，q指针开始与p指针同步移动：当p指针移动到最后一个结点时，q指针所指示结点为倒数第k个结点。以上过程对链表仅进行一遍扫描。\n\n2）算法的详细实现步骤如下：count=0，p和q指向链表表头结点的下一个结点。\n\n若p为空，转③。\n\n若count等于k，则 q 指向下一个结点：否则，count=count+1。\n\np指向下一个结点，转②。\n\n超过了线性表的长度，查找失败，返回0。\n\n算法结束。\n\n3）算法实现如下：\n\n```\n\ntypedef int ElemType;              //链表数据的类型定义\n\ntypedef struct LNode{              //链表结点的结构定义\n\nElemType data;                 //结点数据\n\nstruct LNode *link;            //结点链接指针\n\n}LNode,*LinkList;\n\nint Searchk(LinkList list,int k){\n\nLNode *p=list->link,*q=list->link; //指针p、q指示第一个结点\n\nint count=0;\n\nwhile(p!=NULL){                //遍历链表直到最后一个结点\n\nif(count<k) count++;      //计数，若count<k只移动p\n\nelse q=q->link;\n\np=p->link;                 //之后让p、q同步移动\n\n}//while\n\nif(count<k)\n\nreturn 0;                  //查找失败返回0\n\nelse{                          //否则打印并返回1\n\nprintf(\"%d\",q->data);\n\nreturn 1;\n\n}\n\n}\n\n```\n\n评分说明：若所给出的算法采用一遍扫描方式就能得到正确结果，可给满分15分；若采用两遍或多遍扫描才能得到正确结果，最高分为10分。若采用递归算法得到正确结果，最高给10分；若实现算法的空间复杂度过高（使用了大小与k有关的辅助数组），但结果正确，最高给10分。",
    "answer": [],
    "id": "z17"
   },
   {
    "no": "18",
    "type": "subjective",
-   "stem": "【2012统考真题】假定采用带头结点的单链表保存单词，当两个单词有相同的后缀时，可共享相同的后绶存储空间，例如，loading和being的存储映像如下图所示。 strl三道计算机 str2 设str1和str2分别指向两个单词所在单链表的头结点，链表结点结构为 data next请设计一个时间上尽可能高效的算法，找出由str1和str2所指向两个链表共同后级的起始位置（如图中字符i所在结点的位置P。要求：1）给出算法的基本设计思想。 2）根据设计思想，采用C或C++或Java语言描述算法，关键之处给出注释。 3）说明你所设计算法的时间复杂度。",
+   "stem": "【2012 统考真题】假定采用带头结点的单链表保存单词，当两个单词有相同的后缀时，可共享相同的后缀存储空间，例如，loading 和 being 的存储映像如下图所示。 *图2.x str1/str2 共同后缀存储映像图（原书图，见 PDF p.40）* 设str1和str2分别指向两个单词所在单链表的头结点，链表结点结构为 data next请设计一个时间上尽可能高效的算法，找出由str1和str2所指向两个链表共同后级的起始位置（如图中字符i所在结点的位置P。要求：1）给出算法的基本设计思想。 2）根据设计思想，采用C或C++或Java语言描述算法，关键之处给出注释。 3）说明你所设计算法的时间复杂度。",
    "options": [],
-   "explanation": "顺序遍历两个链表到尾结点时，并不能保证两个链表同时到达尾结点。这是因为两个链表的长度不同。假设一个链表比另一个链表长k个结点，我们先在长链表上遍历k个结点，之后同步遍历两个链表，这样就能够保证它们同时到达最后一个结点。因为两个链表从第一个公共结点到链表的尾结点都是重合的，所以它们肯定同时到达第一个公共结点。\n\n> strl　·　尾部对齐　·　str2\n\n1）算法的基本设计思想如下：①分别求出str1和str2所指的两个链表的长度m和n。\n\n②将两个链表以表尾对齐：令指针p、g分别指向str1和str2的头结点，若m≥n，则指针p先走，使p指向链表中的第m-n+1个结点；若m<n，则使g指向链表中的第n-m+1个结点，即使指针p和g所指的结点到表尾的长度相等。\n\n③反复将指针p和g同步向后移动，并判断它们是否指向同一结点。当p、q指向同一结点，则该点即为所求的共同后缀的起始位置。\n\n2）本题代码如下：\n\ntypedef struct Nodef\n\nchar data;\n\nstruct Node *next;\n\nsNode;\n\n/*求链表长度的函数*/\n\nint listlen(sNode*head)\n\nint len=0;\n\nWhile(head->next!=NULL)\n\nlen++;\n\nhead=head->next;\n\nreturn lien;\n\n*找出共同后缀的起始地址*\n\nsNode* find list(SNode *strl,SNode *str2)(\n\nint m,n;\n\nSNode *p,*q;\n\n求str1的长度，O(m)\n\nm=listlen(strl);\n\n求str2的长度，O（n）\n\nn=listlen（str2）;\n\n/若m>n，使p指向链表中的第m-n+1个结点\n\nfor(p=strl;m>nim--)\n\np=p->next;\n\nfor(q=str2;m<n;n--)\n\n/若m<n，使指向链表中的第n-m+1个结点\n\nq=q->next;\n\nwhile（p->next！=NULL&&p->next！=g->next）（//查找共同后缀起始点\n\np=p->next;\n\n1/两个指针同步向后移动\n\nq=q->next;\n\nreturn p->next;\n\n1/返回共同后缀的起始地址\n\n3）时间复杂度为O(lenl+len2）或O(max(lenl,len2)，其中lenl、len2分别为两个链表的长度。",
+   "explanation": "顺序遍历两个链表到尾结点时，并不能保证两个链表同时到达尾结点。这是因为两个链表的长度不同。假设一个链表比另一个链表长k个结点，我们先在长链表上遍历k个结点，之后同步遍历两个链表，这样就能够保证它们同时到达最后一个结点。因为两个链表从第一个公共结点到链表的尾结点都是重合的，所以它们肯定同时到达第一个公共结点。\n\n> strl　·　尾部对齐　·　str2\n\n1）算法的基本设计思想如下：①分别求出str1和str2所指的两个链表的长度m和n。\n\n②将两个链表以表尾对齐：令指针p、g分别指向str1和str2的头结点，若m≥n，则指针p先走，使p指向链表中的第m-n+1个结点；若m<n，则使g指向链表中的第n-m+1个结点，即使指针p和g所指的结点到表尾的长度相等。\n\n③反复将指针p和g同步向后移动，并判断它们是否指向同一结点。当p、q指向同一结点，则该点即为所求的共同后缀的起始位置。\n\n2）本题代码如下：\n\n```\n\ntypedef struct Node{\n\nchar data;\n\nstruct Node *next;\n\n}SNode;\n\n/*求链表长度的函数*/\n\nint listLen(SNode *head){\n\nint len=0;\n\nwhile(head->next!=NULL){\n\nlen++;\n\nhead=head->next;\n\n}\n\nreturn len;\n\n}\n\n/*找出共同后缀的起始地址*/\n\nSNode* find_list(SNode *str1,SNode *str2){\n\nint m,n;\n\nSNode *p,*q;\n\nm=listLen(str1);              //求str1的长度，O(m)\n\nn=listLen(str2);              //求str2的长度，O(n)\n\nfor(p=str1;m>n;m--)          //若m>n，使p指向链表中的第m-n+1个结点\n\np=p->next;\n\nfor(q=str2;m<n;n--)           //若m<n，使q指向链表中的第n-m+1个结点\n\nq=q->next;\n\nwhile(p->next!=NULL&&p->next!=q->next){ //查找共同后缀起始点\n\np=p->next;                //两个指针同步向后移动\n\nq=q->next;\n\n}\n\nreturn p->next;               //返回共同后缀的起始地址\n\n}\n\n```\n\n3）时间复杂度为 O(len1+len2) 或 O(max(len1,len2))，其中len1、len2分别为两个链表的长度。",
    "answer": [],
    "id": "z18"
   },
@@ -818,16 +1138,16 @@
    "type": "subjective",
    "stem": "【2015统考真题】用单链表保存m个整数，结点的结构为[data】[1ink]，且ldatal≤n（n为正整数）。现要求设计一个时间复杂度尽可能高效的算法，对于链表中data的 绝对值相等的结点，仅保留第一次出现的结点而删除其余绝对值相等的结点。例如，若 给定的单链表head如下： head 2115-15715]则删除结点后的head为 head 2→21→-15→-7要求：1给出算法的基本设计思想。 2）使用C或C++语言，给出单链表结点的数据类型定义。 3）根据设计思想，采用C或C+十语言描述算法，关键之处给出注释。 4）说明你所设计算法的时间复杂度和空间复杂度。",
    "options": [],
-   "explanation": "1）算法的基本设计思想：算法的核心思想是用空间换时间。使用辅助数组记录链表中已出现的数值，从而只需对链表进行一扫描。\n\n因为ldata≤n，故辅助数组g的大小为n+1，各元素的初值均为0。依次扫描链表中的各结点，同时检查q[ldata]的值，若为o则保留该结点，并令g[ldata]=l：否则将该结点从链表中删除。\n\n2）使用C语言描述的单链表结点的数据类型定义：typedef struct node\n\nint\n\ndata;\n\nstruct node\n\n*link;INODE;Typedef NODE *PNODE;3算法实现如下：voidfunc(PNODEh,int n)f\n\nPNODE p=h,r;\n\nint *q,m;\n\nfor(inti=o;i<n+l;i++)\n\n1/数组元素初值置0\n\n*（q+i）=0;\n\nwhile(p->link!=NULL)\n\nif（*（q+m）==0）(\n\n判断该结点的data是否已出现过\n\n1/首次出现\n\n*（g+m）=1;\n\np=p->link;\n\n1/保留\n\n1/重复出现\n\nelset\n\nr=p->link;\n\n1/删除\n\np->link=r->link;\n\nfree(r);\n\nfree(q) ;4参考答案所给算法的时间复杂度为O(m），空间复杂度为O(n)。",
+   "explanation": "1）算法的基本设计思想：算法的核心思想是用空间换时间。使用辅助数组记录链表中已出现的数值，从而只需对链表进行一扫描。\n\n因为 |data|≤n，故辅助数组 q 的大小为 n+1，各元素的初值均为 0。依次扫描链表中的各结点，同时检查 q[|data|] 的值，若为 0 则保留该结点，并令 q[|data|]=1；否则将该结点从链表中删除。\n\n2）使用C语言描述的单链表结点的数据类型定义：\n\n```\n\ntypedef struct node {\n\nint data;\n\nstruct node *link;\n\n}NODE;\n\ntypedef NODE *PNODE;\n\n/*算法实现如下*/\n\nvoid func(PNODE h,int n){\n\nPNODE p=h,r;\n\nint *q,m;\n\nq=(int *)malloc(sizeof(int)*(n+1)); //申请n+1个位置的辅助空间\n\nfor(int i=0;i<n+1;i++)\n\n*(q+i)=0;                      //数组元素初值置0\n\nwhile(p->link!=NULL){\n\nm=p->link->data>0? p->link->data: -p->link->data;\n\nif(*(q+m)==0){                 //判断该结点的data是否已出现过\n\n*(q+m)=1;                  //首次出现\n\np=p->link;                 //保留\n\n}else{                          //重复出现\n\nr=p->link;                 //删除\n\np->link=r->link;\n\nfree(r);\n\n}\n\n}\n\nfree(q);\n\n}\n\n```\n\n参考答案所给算法的时间复杂度为 O(m)，空间复杂度为 O(n)。",
    "answer": [],
    "id": "z19"
   },
   {
    "no": "20",
    "type": "subjective",
-   "stem": "【2019统考真题】设线性表L=(aj,az,as,,a,-2,an-1,a,）采用带头结点的单链表保存，链表中的结点定义如下： typedef struct node (int data; structnode*next; INODE;请设计一个空间复杂度为O1且时间上尽可能高效的算法，重新排列L中的各结点，得到线性表L'=(a,an,a2,an-1,as,an-2,)。要求：1给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言描述算法，关键之处给出注释。 3）说明你所设计的算法的时间复杂度。",
+   "stem": "【2019统考真题】设线性表L=(aj,az,as,,a,-2,an-1,a,）采用带头结点的单链表保存，链表中的结点定义如下： typedef struct node{ int data; struct node *next; }NODE; 请设计一个空间复杂度为 O(1) 且时间上尽可能高效的算法，重新排列L中的各结点，得到线性表L'=(a,an,a2,an-1,as,an-2,)。要求：1给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言描述算法，关键之处给出注释。 3）说明你所设计的算法的时间复杂度。",
    "options": [],
-   "explanation": "1）算法的基本设计思想一个元素，再摘取倒数第一个元素依次合并而成的。为了方便链表后半段取元素，需要先将L后半段原地逆置［题自要求空间复杂度为O(1)，不能借助栈，否则每取最后一个结点都需要遍历一次链表。①先找出链表L的中间结点，为此设置两个指针p和g，指针p每次走一步，指针q每次走两步，当指针q到达链尾时，指针p正好在链表的中间结点；②然后将L的后半段结点原地逆置。③从单链表前后两段中依次各取一个结点，按要求重排。\n\n2）算法实现\n\nvoid change list(NODE*h)t\n\np=q=h;\n\nwhile(q->next!=NULL)(\n\n/寻找中间结点\n\nlp走一步\n\np=p->next;\n\nq=q->next;\n\nif(q->next!=NULL)q=q->next;\n\n/g走两步\n\nq=p->next;\n\n/p所指结点为中间结点，g为后半段链表的首结点\n\np->next=NULL;\n\nWhile(q!=NULL)\n\n/将链表后平段逆置\n\nr=q->next;\n\nq->next=p->next;\n\np->next=g;\n\nq=r;\n\ns=h->next;\n\nIs指向前半段的第一个数据结点，即插入点\n\nq=p->next;\n\nllg指向后半段的第一个数据结点\n\np->next=NULL;\n\n/将链表后半段的结点插入到指定位置\n\nWhile（q!=NULL）(\n\nr=q->next;\n\n/r指向后半段的下一个结点\n\nq->next=s->next：ll将q所指结点插入到s所指结点之后\n\ns->next=qi\n\ns=q->next;\n\nI/s指同前半段的下一个插入点\n\nq=ri\n\n3）第一步找中间结点的时间复杂度为O(n），第二步逆置的时间复杂度为O（n），第三步合并\n\n链表的时间复杂度为O(n)，所以该算法的时间复杂度为O(n)。\n\n## 3. x8 归纳总结\n\n本章是算法设计题的重点考查章节，因为线性表的算法题的代码量一般都比较少，又具有一定的算法设计技巧，因此适合笔试考查。考研题中常以三段式的结构命题。\n\n在给出题目背景和要求的情况下：①给出算法的基本设计思想。\n\n②采用C或C++语言描述算法，并给出注释。\n\n③分析所设计算法的时间复杂度和空间复杂度。\n\n算法具体的设计思想千变万化，难以从一而定。因此读者一定要勤加练习，反复咀嚼本章的练习题，采用多种方法进行设计并比较它们的复杂度，遂渐熟悉各类题型的思考角度和最佳思路。这里，编者列出几种常用的算法设计技巧，仅供参考：对于链表，经常采用的方法有头插法、尾插法、逆置法、归并法、双指针法等，对具体问题需要灵活变通；对于顺序表，因为可以直接存取，所以经常结合排序和查找的几种算法设计思路进行设计，如归并排序、二分查找等。\n\n> **注意**　对于算法设计题，若能写出数据结构类型的定义、正确的算法思想，则至少会给一半的分数；若能用伪代码写出，则自然更好；比较复杂的地方可以直接用文字表达。\n\n## 3. x9 思维拓展\n\n一个长度为n的整型数组A[1..n]，给定整数x，设计一个时间复杂度不超过O(nlog2n）的算法，查找出这个数组中所有两两之和等于x的整数对（每个元素只输出一次）。\n\n提示：本题若想到排序，则问题便迎刃而解。先用一种时间复杂度为O(nlog2n）的排序算法将A[1..n]从小到大排序，然后分别从数组的小端（i=1）和大端（j=n开始查找：若A【i】+A[j]<x，i++;若A【i]+A[j]>x，j--；否则输出A【i】、A[j]，然后i++，j--，直到i>=j时停止。\n\n请读者思考本题是否有其他求解算法。",
+   "explanation": "1）算法的基本设计思想：先摘取第一个元素，再摘取倒数第一个元素依次合并而成的。为了方便链表后半段取元素，需要先将 L 后半段原地逆置［题目要求空间复杂度为 O(1)，不能借助栈，否则每取最后一个结点都需要遍历一次链表。①先找出链表L的中间结点，为此设置两个指针p和q，指针p每次走一步，指针q每次走两步，当指针q到达链尾时，指针p正好在链表的中间结点；②然后将L的后半段结点原地逆置。③从单链表前后两段中依次各取一个结点，按要求重排。\n\n2）算法实现\n\n```\n\nvoid change_list(NODE*h){\n\nNODE *p,*q,*r,*s;\n\np=q=h;\n\nwhile(q->next!=NULL){          //寻找中间结点\n\np=p->next;                //p走一步\n\nq=q->next;\n\nif(q->next!=NULL) q=q->next;  //q走两步\n\n}\n\nq=p->next;                    //p所指结点为中间结点，q为后半段链表的首结点\n\np->next=NULL;\n\nwhile(q!=NULL){               //将链表后半段逆置\n\nr=q->next;\n\nq->next=p->next;\n\np->next=q;\n\nq=r;\n\n}\n\ns=h->next;                    //s指向前半段的第一个数据结点，即插入点\n\nq=p->next;                    //q指向后半段的第一个数据结点\n\np->next=NULL;\n\nwhile(q!=NULL){               //将链表后半段的结点插入到指定位置\n\nr=q->next;                //r指向后半段的下一个结点\n\nq->next=s->next;          //将q所指结点插入到s所指结点之后\n\ns->next=q;\n\ns=q->next;                //s指向前半段的下一个插入点\n\nq=r;\n\n}\n\n```\n\n3）第一步找中间结点的时间复杂度为 O(n)，第二步逆置的时间复杂度为 O(n)，第三步合并\n\n链表的时间复杂度为O(n)，所以该算法的时间复杂度为O(n)。\n\n## 3. x8 归纳总结\n\n本章是算法设计题的重点考查章节，因为线性表的算法题的代码量一般都比较少，又具有一定的算法设计技巧，因此适合笔试考查。考研题中常以三段式的结构命题。\n\n在给出题目背景和要求的情况下：①给出算法的基本设计思想。\n\n②采用C或C++语言描述算法，并给出注释。\n\n③分析所设计算法的时间复杂度和空间复杂度。\n\n算法具体的设计思想千变万化，难以从一而定。因此读者一定要勤加练习，反复咀嚼本章的练习题，采用多种方法进行设计并比较它们的复杂度，逐渐熟悉各类题型的思考角度和最佳思路。这里，编者列出几种常用的算法设计技巧，仅供参考：对于链表，经常采用的方法有头插法、尾插法、逆置法、归并法、双指针法等，对具体问题需要灵活变通；对于顺序表，因为可以直接存取，所以经常结合排序和查找的几种算法设计思路进行设计，如归并排序、二分查找等。\n\n> **注意**　对于算法设计题，若能写出数据结构类型的定义、正确的算法思想，则至少会给一半的分数；若能用伪代码写出，则自然更好；比较复杂的地方可以直接用文字表达。\n\n## 3. x9 思维拓展\n\n一个长度为 n 的整型数组 A[1..n]，给定整数 x，设计一个时间复杂度不超过 O(nlog₂n) 的算法，查找出这个数组中所有两两之和等于 x 的整数对（每个元素只输出一次）。\n\n提示：本题若想到排序，则问题便迎刃而解。先用一种时间复杂度为 O(nlog₂n) 的排序算法将 A[1..n] 从小到大排序，然后分别从数组的小端（i=1）和大端（j=n）开始查找：若 A[i]+A[j]<x，i++；若 A[i]+A[j]>x，j--；否则输出 A[i]、A[j]，然后 i++，j--，直到 i>=j 时停止。\n\n请读者思考本题是否有其他求解算法。",
    "answer": [],
    "id": "z20"
   }

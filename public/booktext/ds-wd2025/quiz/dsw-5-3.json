@@ -23,7 +23,7 @@
      "text": "若有一个叶结点是二叉树中某个子树的前序遍历结果序列的最后一个结点，则它一"
     }
    ],
-   "explanation": "二叉树中序遍历的最后一个结点一定是从根开始沿右子女指针链走到底的结点，设用p指示。若结点p不是叶结点（其左子树非空），则前序遍历的最后一个结点在它的左子树中，A、B错误；若结点p是叶结点，则前序与中序遍历的最后一个结点就是它，C正确。若中序遍历的最后一个结点p不是叶结点，它还有一个左子女q，结点q是叶结点，那么结点q是前序遍历的最后一个结点，但不是中序遍历的最后一个结点，D错误。",
+   "explanation": "二叉树中序遍历的最后一个结点一定是从根开始沿右子女指针链走到底的结点，设用 p 指示。若结点 p 不是叶结点（其左子树非空），则前序遍历的最后一个结点在它的左子树中，A、B 错误；若结点 p 是叶结点，则前序与中序遍历的最后一个结点就是它，C 正确。若中序遍历的最后一个结点 p 不是叶结点，它还有一个左子女 q，结点 q 是叶结点，那么结点 q 是前序遍历的最后一个结点，但不是中序遍历的最后一个结点，D 错误。",
    "answer": [
     "C"
    ],
@@ -51,7 +51,7 @@
      "text": "结点a一定在结点b的前面"
     }
    ],
-   "explanation": "三种遍历方式中，都先遍历左子树，再遍历右子树，因此b一定在c的前面访问。",
+   "explanation": "三种遍历方式中，都先遍历左子树，再遍历右子树，因此 b 一定在 c 的前面访问。",
    "answer": [
     "C"
    ],
@@ -107,7 +107,7 @@
      "text": "n是m子孙"
     }
    ],
-   "explanation": "后序遍历的顺序是LRN，若n在N的左子树，m在N的右子树，则在后序遍历的过程中n在m之前访问：若n是m的了孙，设m在N的位置，则n无论是在m的左子树还是在右子树，在后序遍历的过程中n都在m之前访问。其他都不可以。选项C要成立，就需加上两个结点位于同一层这个条件。",
+   "explanation": "后序遍历的顺序是LRN，若n在N的左子树，m在N的右子树，则在后序遍历的过程中n在m之前访问：若n是m的子孙，设m在N的位置，则n无论是在m的左子树还是在右子树，在后序遍历的过程中n都在m之前访问。其他都不可以。选项C要成立，就需加上两个结点位于同一层这个条件。",
    "answer": [
     "D"
    ],
@@ -116,8 +116,12 @@
   {
    "no": "05",
    "type": "single",
-   "stem": "在二叉树中有两个结点m和n，若m是n的祖先，则使用（）可以找到从m到n的路径",
+   "stem": "在二叉树中有两个结点 m 和 n，若 m 是 n 的祖先，则使用（）可以找到从 m 到 n 的路径。",
    "options": [
+    {
+     "key": "A",
+     "text": "先序遍历"
+    },
     {
      "key": "B",
      "text": "中序遍历"
@@ -129,10 +133,6 @@
     {
      "key": "D",
      "text": "层次遍历"
-    },
-    {
-     "key": "A",
-     "text": "先序遍历"
     }
    ],
    "explanation": "在后序遍历退回时访问根结点，就可以从下向上把从n到m的路径上的结点输出，若采用非递归的算法，则当后序遍历访问到n时，栈中把从根到n的父指针的各径上的结点都记忆下来，也可以找到从m到n的路径。",
@@ -228,7 +228,7 @@
   {
    "no": "09",
    "type": "single",
-   "stem": "按某种顺序对二叉树的结点进行编号，编号为1,2,,n，规定：树中任一结点v，其编号等于√的左子树上的最小编号减1，而√的右子树中的最小编号等于√的左子树上的最大编号加1，则说明该二叉树是按（）次序编号的。",
+   "stem": "按某种顺序对二叉树的结点进行编号，编号为 1,2,…,n，规定：树中任一结点 v，其编号等于 v 的左子树上的最小编号减 1，而 v 的右子树中的最小编号等于 v 的左子树上的最大编号加 1，则说明该二叉树是按（）次序编号的。",
    "options": [
     {
      "key": "A",
@@ -247,7 +247,7 @@
      "text": "层次遍历"
     }
    ],
-   "explanation": "结点√的编号比其左子树上的最小编号还小，而的右子树中的最小编号大于的左子树中的最大编号，因此的编号比其左、右子树上的所有编号都小，显然是按先序遍历次序。10. D前序为A、B、C的不同二又树共有5种，其中后序为C、B、A的有4种（前4种），都是单支树，如下图所示。\n\n11. C 7个结点的完全二叉树是一棵3层的满二叉树，画出相应二叉树的树形，根据后序遍历序列填入相应的结点，得到相应的完全二叉树，求得其先序遍历序列为ABCDEFG。",
+   "explanation": "结点 v的编号比其左子树上的最小编号还小，而的右子树中的最小编号大于的左子树中的最大编号，因此的编号比其左、右子树上的所有编号都小，显然是按先序遍历次序。**10. D**前序为A、B、C的不同二叉树共有5种，其中后序为C、B、A的有4种（前4种），都是单支树，如下图所示。\n\n**11. C**　7个结点的完全二叉树是一棵3层的满二叉树，画出相应二叉树的树形，根据后序遍历序列填入相应的结点，得到相应的完全二叉树，求得其先序遍历序列为ABCDEFG。",
    "answer": [
     "B"
    ],
@@ -385,7 +385,7 @@
      "text": "1463572"
     }
    ],
-   "explanation": "解法1：由题可知，1为根结点，2为1的孩子。对于A，3应为1的左孩了，前序序列应为13，不符题意。类似的，C也错误。对于B，2为1的右孩子，3为2的右孩子……满足题意。对于D，463572应为1的右子树，2为1的右孩子，46357为2的左子树，3为2的左孩子，46为3的左子树，57为3的右子树，前序序列4、6应相连，5、7应相连，不符题意。\n\n解法2：前序遍历时需要借助栈。二叉树的前序序列和中序序列的关系相当于以前序序列作为入栈次序，以中序序列作为出栈次序。题中以1234567入栈：对于A，第一个出栈的是3，所以1不可能在2之前出栈，错误。对于C，1不可能在3之前出栈，错误。对于D，6第三个出栈，此时栈顶元素是5，不是3，错误。B正确。\n\n解法3：因前序序列和中序序列可以确定一棵二叉树，所以可试着用题目中的序列构造出相应的二叉树，即可得知，只有选项B的序列可以构造出二叉树。",
+   "explanation": "解法1：由题可知，1为根结点，2为1的孩子。对于A，3应为1的左孩子，前序序列应为13，不符题意。类似的，C也错误。对于B，2为1的右孩子，3为2的右孩子……满足题意。对于D，463572应为1的右子树，2为1的右孩子，46357为2的左子树，3为2的左孩子，46为3的左子树，57为3的右子树，前序序列4、6应相连，5、7应相连，不符题意。\n\n解法2：前序遍历时需要借助栈。二叉树的前序序列和中序序列的关系相当于以前序序列作为入栈次序，以中序序列作为出栈次序。题中以1234567入栈：对于A，第一个出栈的是3，所以1不可能在2之前出栈，错误。对于C，1不可能在3之前出栈，错误。对于D，6第三个出栈，此时栈顶元素是5，不是3，错误。B正确。\n\n解法3：因前序序列和中序序列可以确定一棵二叉树，所以可试着用题目中的序列构造出相应的二叉树，即可得知，只有选项B的序列可以构造出二叉树。",
    "answer": [
     "B"
    ],
@@ -469,7 +469,7 @@
      "text": "CEDBA"
     }
    ],
-   "explanation": "根据后序序列与中序序列可构造出二叉树，如下图所示。由图可知先序序列为CEDBA。\n\nB. A\n\nD. E、B、A\n\n> (a）确定根结点　·　(b）确定左子树根结点　·　(c）确定剩下的子树\n\n18. A对于这种遍历序列问题，先根据遍历的性质排除若干项，若还无法确定答案，则再根据遍历结果得到二叉树，找到对应遍历序列。例如，在本题中，已知先序和中序遍历结果，可知本树的根结点为A，左子树有C和B，其余为右子树，则后序遍历结果中，A一定在最后，并且C和B一定在前面，排除答案B和D。又因先序中有DEF，中序中有EDF，则D为这个子树的根，所以D在后序中排在EF之后。\n\n根据二叉树的递归定义，要确定二又树，就要分别找到根结点和左、右子树。因此，根据遍历结果，必定要确定根结点位置和如何划分左、右子树，才可以确定最终的二叉树。因此，仅有先序和后序遍历不能唯一确定一棵二叉树，而二者之一加上中序遍历都可以唯一确定一棵二叉树。如在本题中，根据先序和中序遍历的结果确定二叉树的过程如下图所示。\n\nC. B\n\nD. E、F\n\nD. E、F\n\n> a确定根结点　·　(b）确定左子树　·　(c）确定右子树\n\n19. B可构造出二叉树如下图所示。因此，先序序列为ABCDEF。\n\nD. C、F、E\n\n> E、F　·　(a）确定根结点　·　(b）确定右子树的根结点　·　(c）确定剩下的子树\n\n20.B若a是b的祖先，则后序遍历时一定先遍历b后遍历a，所以B错误。",
+   "explanation": "根据后序序列与中序序列可构造出二叉树，如下图所示。由图可知先序序列为CEDBA。\n\nB. A\n\nD. E、B、A\n\n> (a）确定根结点　·　(b）确定左子树根结点　·　(c）确定剩下的子树\n\n**18. A**　对于这种遍历序列问题，先根据遍历的性质排除若干项，若还无法确定答案，则再根据遍历结果得到二叉树，找到对应遍历序列。例如，在本题中，已知先序和中序遍历结果，可知本树的根结点为A，左子树有C和B，其余为右子树，则后序遍历结果中，A一定在最后，并且C和B一定在前面，排除答案B和D。又因先序中有DEF，中序中有EDF，则D为这个子树的根，所以D在后序中排在EF之后。\n\n根据二叉树的递归定义，要确定二叉树，就要分别找到根结点和左、右子树。因此，根据遍历结果，必定要确定根结点位置和如何划分左、右子树，才可以确定最终的二叉树。因此，仅有先序和后序遍历不能唯一确定一棵二叉树，而二者之一加上中序遍历都可以唯一确定一棵二叉树。如在本题中，根据先序和中序遍历的结果确定二叉树的过程如下图所示。\n\nC. B\n\nD. E、F\n\nD. E、F\n\n> a确定根结点　·　(b）确定左子树　·　(c）确定右子树\n\n**19. B**　可构造出二叉树如下图所示。因此，先序序列为ABCDEF。\n\nD. C、F、E\n\n> E、F　·　(a）确定根结点　·　(b）确定右子树的根结点　·　(c）确定剩下的子树\n\n**20. B**　若a是b的祖先，则后序遍历时一定先遍历b后遍历a，所以B错误。",
    "answer": [
     "D"
    ],
@@ -532,29 +532,57 @@
   {
    "no": "20",
    "type": "single",
-   "stem": "某二叉树中的结点x，它在先序、中序、后序遍历序列中的编号分别为pre（x）、in（x）、post（x）（假设都是从1开始依次编号），a和b是树中任意两个结点，下列选项中错 误的是（）。 - 的存储空间，则采用（）遍历方法最合适。",
+   "stem": "某二叉树中的结点x，它在先序、中序、后序遍历序列中的编号分别为pre（x）、in（x）、post（x）（假设都是从1开始依次编号），a和b是树中任意两个结点，下列选项中错 误的是（）。",
    "options": [
     {
      "key": "A",
-     "text": "a是b的后代且pre(a)<pre(b)"
+     "text": "a 是 b 的后代且 pre(a)<pre(b)"
     },
     {
      "key": "B",
-     "text": "a是b的祖先且post(a)>post(b)"
+     "text": "a 是 b 的祖先且 post(a)>post(b)"
     },
     {
      "key": "C",
-     "text": "a是b的后代且in(a)<in(b)"
+     "text": "a 是 b 的后代且 in(a)<in(b)"
     },
     {
      "key": "D",
-     "text": "a在b的左边且in(a)<in(b)21.某二叉树采用二叉链表存储结构，若要删除该二叉链表中的所有结点，并释放它们占用"
+     "text": "a 在 b 的左边且 in(a)<in(b)"
     }
    ],
    "explanation": "",
    "answer": [],
    "answerable": false,
    "id": "s20"
+  },
+  {
+   "no": "21",
+   "type": "single",
+   "stem": "某二叉树采用二叉链表存储结构，若要删除该二叉链表中的所有结点，并释放它们占用 的存储空间，则采用（）遍历方法最合适。",
+   "options": [
+    {
+     "key": "A",
+     "text": "中序"
+    },
+    {
+     "key": "B",
+     "text": "层次"
+    },
+    {
+     "key": "C",
+     "text": "后序"
+    },
+    {
+     "key": "D",
+     "text": "先序"
+    }
+   ],
+   "explanation": "删除一个结点时，需要先递归地册删除它的左、右孩子，并释放它们所占的存储空间，然后删除该结点，并册删除它所占的存储空间，这正好和后序遍历的访问顺序相吻合。",
+   "answer": [
+    "C"
+   ],
+   "id": "s21"
   },
   {
    "no": "22",
@@ -606,7 +634,7 @@
      "text": "线性"
     }
    ],
-   "explanation": "二叉树是一种逻辑结构，但线索二叉树是加上线索后的链表结构，即它是二叉树在计算机内部的一种存储结构，所以是一种物理结构。\n\n24. C n个结点共有链域指针2n个，其中，除根结点外，每个结点都被一个指针指向。剩余的链域建立线索，共2n-（n-1）=n+1个线索。",
+   "explanation": "二叉树是一种逻辑结构，但线索二叉树是加上线索后的链表结构，即它是二叉树在计算机内部的一种存储结构，所以是一种物理结构。\n\n**24. C**　n个结点共有链域指针2n个，其中，除根结点外，每个结点都被一个指针指向。剩余的链域建立线索，共2n-（n-1）=n+1个线索。",
    "answer": [
     "C"
    ],
@@ -623,11 +651,11 @@
     },
     {
      "key": "B",
-     "text": "n-l"
+     "text": "n-1"
     },
     {
      "key": "C",
-     "text": "n+I"
+     "text": "n+1"
     },
     {
      "key": "D",
@@ -661,7 +689,7 @@
      "text": "p->rtag==1"
     }
    ],
-   "explanation": "线索二叉树中用1tag/rtag标识结点的左/右指针域是否为线索，其值为1时，对应指针域为线索，其值为0时，对应指针域为左/右孩子。",
+   "explanation": "线索二叉树中用ltag/rtag标识结点的左/右指针域是否为线索，其值为1时，对应指针域为线索，其值为0时，对应指针域为左/右孩子。",
    "answer": [
     "C"
    ],
@@ -717,7 +745,7 @@
      "text": "每个结点通过线索都可以直接找到它的前驱和后继"
     }
    ],
-   "explanation": "不是每个结点通过线索都可以直接找到它的前驱和后继。在先序线索二叉树中查找一个结点的先序后继很简单，而查找先序前驱必须知道该结点的双亲结点。同样，在后序线索二叉树中查找一个结点的后序前驰区也很简单，而查找后序后继也必须知道该结点的双亲结点，二叉链表中没有存放双亲的指针。",
+   "explanation": "不是每个结点通过线索都可以直接找到它的前驱和后继。在先序线索二叉树中查找一个结点的先序后继很简单，而查找先序前驱必须知道该结点的双亲结点。同样，在后序线索二叉树中查找一个结点的后序前驱也很简单，而查找后序后继也必须知道该结点的双亲结点，二叉链表中没有存放双亲的指针。",
    "answer": [
     "D"
    ],
@@ -745,7 +773,7 @@
      "text": "后序线索二叉树中求后序后继"
     }
    ],
-   "explanation": "启序线索二叉树不能有效解决求后序启继的问题。如下图所示，结点E的指针指尚名孩子，而在后序序列中E的后继结点为B，在查找E的后继时仍然只能按常规方法来查找。\n\n道计",
+   "explanation": "后序线索二叉树不能有效解决求后序后继的问题。如下图所示，结点 E 的右指针指向右孩子，而在后序序列中 E 的后继结点为 B，在查找 E 的后继时仍然只能按常规方法来查找。",
    "answer": [
     "D"
    ],
@@ -773,7 +801,7 @@
      "text": "X的左子树中最右的叶结点"
     }
    ],
-   "explanation": "在二叉中序线索树中，某结点若有左孩子，则按照中序“左根右”的顺序，该结点的前驱结点为左子树中最右的一个结点（注意，并不一定是最右叶结点）。",
+   "explanation": "",
    "answer": [
     "C"
    ],
@@ -810,11 +838,15 @@
   {
    "no": "31",
    "type": "single",
-   "stem": "（）的遍历仍需要栈的支持。 IB.中序线索树",
+   "stem": "（）的遍历仍需要栈的支持。",
    "options": [
     {
      "key": "A",
      "text": "前序线索树"
+    },
+    {
+     "key": "B",
+     "text": "中序线索树"
     },
     {
      "key": "C",
@@ -862,7 +894,7 @@
   {
    "no": "33",
    "type": "single",
-   "stem": "【2009统考真题】给定二叉树如下图所示。设N代表二叉树的根，L代表根结点的左子 树，R代表根结点的右子树。若遍历后的结点序列是3175624，则其遍历方式是（）。 十算",
+   "stem": "【2009统考真题】给定二叉树如下图所示。设N代表二叉树的根，L代表根结点的左子 树，R 代表根结点的右子树。若遍历后的结点序列是 3175624，则其遍历方式是（）。",
    "options": [
     {
      "key": "A",
@@ -890,23 +922,23 @@
   {
    "no": "34",
    "type": "single",
-   "stem": "【2010统考真题】下列线索二叉树中（用虚线表示线索），符合后序线索树定义的是（）。 > Null　·　Null　·　Null　·　Null　·　Null",
+   "stem": "【2010统考真题】下列线索二叉树中（用虚线表示线索），符合后序线索树定义的是（）。 *第34题选项图（待补图，PDF p.170）*",
    "options": [
     {
      "key": "A",
-     "text": ""
+     "text": "（图）"
     },
     {
      "key": "B",
-     "text": ""
+     "text": "（图）"
     },
     {
      "key": "C",
-     "text": ""
+     "text": "（图）"
     },
     {
      "key": "D",
-     "text": "35.【2011统考真题】一棵二叉树的前序遍历序列和后序遍历序列分别为1,2,3,4和4,3,2,1,该二叉树的中序遍历序列不会是（）。"
+     "text": "（图）"
     }
    ],
    "explanation": "题中所给二叉树的后序序列为dbca。结点d无前驱和左子树，左链域空，无右子树，右链域指向其后继结点b：结点b无左子树，左链域指向其前驱结点d：结点c无左子树，左链域指向其前驱结点b，无右子树，右链域指向其后继结点a。",
@@ -914,6 +946,34 @@
     "D"
    ],
    "id": "s34"
+  },
+  {
+   "no": "35",
+   "type": "single",
+   "stem": "【2011统考真题】一棵二叉树的前序遍历序列和后序遍历序列分别为 1,2,3,4 和 4,3,2,1，该二叉树的中序遍历序列不会是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1,2,3,4"
+    },
+    {
+     "key": "B",
+     "text": "2,3,4,1"
+    },
+    {
+     "key": "C",
+     "text": "3,2,4,1"
+    },
+    {
+     "key": "D",
+     "text": "4,3,2,1"
+    }
+   ],
+   "explanation": "前序序列为NLR，后序序列为LRN，由于前序序列和后序序列刚好相反，所以不可能存在一个结点同时有左右孩子，即二叉树的高度为4。1为根结点，由于根结点只能有左孩子（或右孩子），因此在中序序列中，1或在序列首或在序列尾，选项A、B、C、D皆满足要求。仅考虑以1的孩子结点2为根结点的子树，它也只能有左孩子（或右孩子），因此在中序序列中，2或在序列首或在序列尾，选项A、B、D皆满足要求。\n\n【另解】画出各选项与题干信息所对应的二叉树如下，所以A、B、D均满足。",
+   "answer": [
+    "C"
+   ],
+   "id": "s35"
   },
   {
    "no": "36",
@@ -937,7 +997,7 @@
      "text": "无法确定"
     }
    ],
-   "explanation": "前序序列和后序序列不能唯一确定一棵二叉树，但可以确定二叉树中结点的祖先关系：当两个结点的前序序列为XY与后序序列为YX时，则X为Y的祖先。考虑前序序列a,e,b,d,c、后序序列b,c,d,e,a，可知a为根结点，e为a的孩子结点；此外，由a的孩子结点的前序序列e,b,d,c、后序序列b,c,d,e，可知e是bcd的祖先，所以根结点的孩子结点只有e。\n\nebd\n\nb, d, c\n\n> (a)　·　(b)　·　(c)　·　(d)\n\n排除法：显然a为根结点，且确定e为α的孩子结点，排除D。各种遍历算法中左右子树的遍历次序是固定的，若b也为a的孩了结点，则在前序序列和后序序列中e、b的相对次序应是不变的，所以排除B，同理排除C。\n\n特殊法：前序序列和后序序列对应多棵不同的二叉树树形，我们只需画出满足该条件的任意一棵二叉树即可，任意一棵二叉树必定满足正确选项的要求。\n\n显然选择A，最终得到的二叉树满足题设中前序序列和后序序列的要求。\n\n37. A。\n\n根据后序线索二又树的定义，X结点为叶结点且有左兄弟，因此这个结点为右孩子结点，利用后序遍历的方式可知X结点的后序后继是其父结点，即其右线索指向的是父结点。为了更加形象，在解题的过程中可以画出如下所示的草图。",
+   "explanation": "前序序列和后序序列不能唯一确定一棵二叉树，但可以确定二叉树中结点的祖先关系：当两个结点的前序序列为XY与后序序列为YX时，则X为Y的祖先。考虑前序序列a,e,b,d,c、后序序列b,c,d,e,a，可知a为根结点，e为a的孩子结点；此外，由a的孩子结点的前序序列e,b,d,c、后序序列b,c,d,e，可知e是bcd的祖先，所以根结点的孩子结点只有e。\n\nebd\n\nb, d, c\n\n> (a)　·　(b)　·　(c)　·　(d)\n\n排除法：显然a为根结点，且确定e为a的孩子结点，排除D。各种遍历算法中左右子树的遍历次序是固定的，若b也为a的孩子结点，则在前序序列和后序序列中e、b的相对次序应是不变的，所以排除B，同理排除C。\n\n特殊法：前序序列和后序序列对应多棵不同的二叉树树形，我们只需画出满足该条件的任意一棵二叉树即可，任意一棵二叉树必定满足正确选项的要求。\n\n显然选择A，最终得到的二叉树满足题设中前序序列和后序序列的要求。",
    "answer": [
     "A"
    ],
@@ -946,8 +1006,12 @@
   {
    "no": "37",
    "type": "single",
-   "stem": "【2013统考真题】若X是后序线索二叉树中的叶结点，且X存在左兄弟结点Y，则X的 右线索指向的是（）。 AX的父结点",
+   "stem": "【2013统考真题】若X是后序线索二叉树中的叶结点，且X存在左兄弟结点Y，则X的 右线索指向的是（）。",
    "options": [
+    {
+     "key": "A",
+     "text": "X 的父结点"
+    },
     {
      "key": "B",
      "text": "以Y为根的子树的最左下结点"
@@ -961,9 +1025,10 @@
      "text": "以Y为根的子树的最右下结点"
     }
    ],
-   "explanation": "",
-   "answer": [],
-   "answerable": false,
+   "explanation": "根据后序线索二叉树的定义，X结点为叶结点且有左兄弟，因此这个结点为右孩子结点，利用后序遍历的方式可知X结点的后序后继是其父结点，即其右线索指向的是父结点。为了更加形象，在解题的过程中可以画出如下所示的草图。",
+   "answer": [
+    "A"
+   ],
    "id": "s37"
   },
   {
@@ -1005,7 +1070,7 @@
     },
     {
      "key": "B",
-     "text": "I14"
+     "text": "14"
     },
     {
      "key": "C",
@@ -1044,7 +1109,7 @@
      "text": "g"
     }
    ],
-   "explanation": "后序序列先访问左子树，接着访问右子树，最后访问父结点，递归进行。根结点左子树的叶结点首先被访问，它是e。接下来是它的父结点a，然后是a的父结点c。接着访问根结点的右子树。它的叶结点b首先被访问，然后是b的父结点d，再后是d的父结点g，最后是根结点于，如下图所示。因此d与a同层，B正确。",
+   "explanation": "后序序列先访问左子树，接着访问右子树，最后访问父结点，递归进行。根结点左子树的叶结点首先被访问，它是e。接下来是它的父结点a，然后是a的父结点c。接着访问根结点的右子树。它的叶结点b首先被访问，然后是b的父结点d，再后是d的父结点g，最后是根结点 f，如下图所示。因此d与a同层，B正确。",
    "answer": [],
    "answerable": false,
    "id": "s40"
@@ -1080,23 +1145,23 @@
   {
    "no": "42",
    "type": "single",
-   "stem": "【2022统考真题】若结点与q在二叉树T的中序遍历序列中相邻，且p在9之前，则 下列p与q的关系中，不可能的是（）。 I. q是p的双亲 II. q是p的右孩子 II. q是p的右兄弟 IV. q是p的双亲的双亲",
+   "stem": "【2022统考真题】若结点 p 与 q 在二叉树 T 的中序遍历序列中相邻，且 p 在 q 之前，则 下列 p 与 q 的关系中，不可能的是（）。 I. q 是 p 的双亲 II. q 是 p 的右孩子 III. q 是 p 的右兄弟 IV. q 是 p 的双亲的双亲",
    "options": [
     {
      "key": "A",
-     "text": "仅I"
+     "text": "仅 I"
     },
     {
      "key": "B",
-     "text": "仅III"
+     "text": "仅 III"
     },
     {
      "key": "C",
-     "text": "仅II、II"
+     "text": "仅 II、III"
     },
     {
      "key": "D",
-     "text": "仅II、IV"
+     "text": "仅 II、IV"
     }
    ],
    "explanation": "对于此类题，每种情况只需举出一个反例即可。如图1所示，9是p的双亲，中序遍历序列为（p，q，选项\n\nI. 可能。如图2所示，q是p的右孩子，中序遍历序列为p,q，选项\n\nII. 可能。如\n\n> 图4 所示，是p的双亲的双亲，中序遍历序列为（x，p，q），选项\n\nI. V可能。如图3所示，q是p\n\n的右兄弟，F是q和p的父结点，中序遍历要求先遍历左子树，再访问根结点，最后遍历右子树，因此一定先访问p，再访问F，最后访问qp和q不可能相邻出现，选项IⅢI不可能。\n\n> 图1\n\n> 图2\n\n> 图3\n\n> 图4",
@@ -1138,7 +1203,7 @@
    "type": "subjective",
    "stem": "若某非空二叉树的先序序列和后序序列正好相反，则该二叉树的形态是什么？",
    "options": [],
-   "explanation": "二叉树的先序序列是NLR，后序序列是LRN。要使NLR=NRL（后序序列反序）成立，L或R应为空，这样的二叉树每层只有一个结点，即二又树的形态是其高度等于结点个数。以3个结点a.b.c为例，其形态如下图所示。",
+   "explanation": "二叉树的先序序列是NLR，后序序列是LRN。要使NLR=NRL（后序序列反序）成立，L或R应为空，这样的二叉树每层只有一个结点，即二叉树的形态是其高度等于结点个数。以3个结点a.b.c为例，其形态如下图所示。",
    "answer": [],
    "id": "z01"
   },
@@ -1147,7 +1212,7 @@
    "type": "subjective",
    "stem": "若某非空二叉树的先序序列和后序序列正好相同，则该二叉树的形态是什么？",
    "options": [],
-   "explanation": "二叉树的先序序列是NLR，后序序列是LRN。要使NLR=LRN成立，L和R应均为空，所以满足条件的二又树只有一个根结点。",
+   "explanation": "二叉树的先序序列是NLR，后序序列是LRN。要使NLR=LRN成立，L和R应均为空，所以满足条件的二叉树只有一个根结点。",
    "answer": [],
    "id": "z02"
   },
@@ -1156,7 +1221,7 @@
    "type": "subjective",
    "stem": "编写后序遍历二叉树的非递归算法。",
    "options": [],
-   "explanation": "算法思想如下：后序非递归遍历二叉树先访问左子树，再访问右子树，最后访问根结点。结合图5.10来分析：①沿着根的左孩子，依次入栈，直到左孩子为空。此时栈内元素依次为ABD。②读栈顶元素：若其右孩子不空且未被访问过，将右子树转执行①：否则，栈顶元素出栈并访问。栈顶D的石孩子为空，出栈并访问，它是后序序列的第一个结点：栈顶B的右孩了不空且未被访问过，E入栈，栈顶E的左右孩子均为空，出栈并访问：栈顶B的右孩子不空但已被访问，B出栈并访问；栈顶A的右孩子不空且未被访问过，C入栈，栈顶C的左右孩子均为空，出栈并访问：栈顶A的右孩子不空但已被访问，A出栈并访问。由此得到后序序列DEBCA。\n\n在上述思想的第②步中，必须分清返回时是从左子树返回的还是从右子树返回的，因此设定一个辅助指针，用于指向最近访问过的结点。也可在结点中增加一个标志域，记录是否已被访问。\n\nvoidPostOrder(BiTreeT)(\n\nInitstack(s);\n\nBiTNode *p=T;\n\nBiTNode *r=NULL;\n\nwhile(pll!IsEmpty(S))(\n\nif(p)t\n\n1走到最左边\n\npush(s,p);\n\np=p->lchild;\n\nelset\n\n//向右\n\nGetTop(S,p);\n\n//读栈顶结点（非出栈）\n\nif（p->rchild&&p->rchild!=r）//若右子树存在，且未被访问过\n\np=p->rchild;\n\n1/转向右\n\nelsef\n\n/否则，弹出结点并访问\n\n1/将结点弹出\n\npop(s,p) ;\n\nvisit(p->data);\n\n1访问该结点\n\n/记录最近访问过的结点\n\np=NULL;\n\nI. 结点访问完后，重置p指针\n\n/lelse\n\nj//while\n\n> **注意**　每次出栈访问完一个结点就相当于遍历完以该结点为根的子树，需将P置NULL。",
+   "explanation": "算法思想如下：后序非递归遍历二叉树先访问左子树，再访问右子树，最后访问根结点。结合图5.10来分析：①沿着根的左孩子，依次入栈，直到左孩子为空。此时栈内元素依次为ABD。②读栈顶元素：若其右孩子不空且未被访问过，将右子树转执行①：否则，栈顶元素出栈并访问。栈顶D的右孩子为空，出栈并访问，它是后序序列的第一个结点：栈顶B的右孩子不空且未被访问过，E入栈，栈顶E的左右孩子均为空，出栈并访问：栈顶B的右孩子不空但已被访问，B出栈并访问；栈顶A的右孩子不空且未被访问过，C入栈，栈顶C的左右孩子均为空，出栈并访问：栈顶A的右孩子不空但已被访问，A出栈并访问。由此得到后序序列DEBCA。\n\n在上述思想的第②步中，必须分清返回时是从左子树返回的还是从右子树返回的，因此设定一个辅助指针，用于指向最近访问过的结点。也可在结点中增加一个标志域，记录是否已被访问。\n\n```\n\nvoid PostOrder(BiTree T) {\n\nInitStack(S);\n\nBiTNode *p=T;\n\nBiTNode *r=NULL;\n\nwhile(p||!IsEmpty(S)) {\n\nif(p) {                       //走到最左边\n\npush(S,p);\n\np=p->lchild;\n\n}\n\nelse{                          //向右\n\nGetTop(S,p);               //读栈顶结点（非出栈）\n\nif(p->rchild&&p->rchild!=r) //若右子树存在，且未被访问过\n\np=p->rchild;           //转向右\n\nelse{                        //否则，弹出结点并访问\n\npop(S,p);                //将结点弹出\n\nvisit(p->data);          //访问该结点\n\nr=p;                     //记录最近访问过的结点\n\np=NULL;                  //结点访问完后，重置 p 指针\n\n}\n\n}//else\n\n}//while\n\n}\n\n```\n\n> **注意**　每次出栈访问完一个结点就相当于遍历完以该结点为根的子树，需将P置NULL。",
    "answer": [],
    "id": "z03"
   },
@@ -1165,7 +1230,7 @@
    "type": "subjective",
    "stem": "试给出二叉树的自下而上、从右到左的层次遍历算法。",
    "options": [],
-   "explanation": "一般的二叉树层次遍历是自上而下、从左到右，这里的遍历顺序恰好相反。算法思想：利用原有的层次遍历算法，出队的同时将各结点指针入栈，在所有结点入栈后再从栈顶开始依次访问即为所求的算法。具体实现如下：1把根结点入队列。\n\n2）把一个元素出队列，遍历这个元素。\n\n3）依次把这个元素的左孩子、右孩子入队列。\n\n4）若队列不空，则跳到2，否则结束。\n\n算法实现如下：\n\nvoid InvertLevel(BiTree bt)\n\nstack s; Queue Q;\n\nif(bt!=NULL)(\n\nInitstack(s);\n\n1栈初始化，栈中存放二叉树结点的指针\n\nInitQueue(Q);\n\n/队列初始化，队列中存放二叉树结点的指针\n\nEnQueue（Q,bt）;\n\nⅡ从上而下层次遍历\n\nwhile(IsEmpty(Q)==false)(\n\nDeQueue（Q,p）;\n\nPush(s,p);\n\n/出队，入栈\n\nif(p->lchild)\n\nEnQueue（Q，p->lchild）；/若左子女不空，则入队列\n\nif(p->rchild)\n\nEnQueue（Q，p->rchild）；/若右子女不空，则入队列\n\nwhile(IsEmpty(s)==false)(\n\nPop(S,p);\n\nvisit(p->data);\n\n/自下而上、从右到左的层次遍历\n\nif结束",
+   "explanation": "一般的二叉树层次遍历是自上而下、从左到右，这里的遍历顺序恰好相反。算法思想：利用原有的层次遍历算法，出队的同时将各结点指针入栈，在所有结点入栈后再从栈顶开始依次访问即为所求的算法。具体实现如下：1把根结点入队列。\n\n2）把一个元素出队列，遍历这个元素。\n\n3）依次把这个元素的左孩子、右孩子入队列。\n\n4）若队列不空，则跳到2，否则结束。\n\n算法实现如下：\n\n```\n\nvoid InvertLevel(BiTree bt) {\n\nStack s; Queue Q;\n\nif(bt!=NULL) {\n\nInitStack(s);                //栈初始化，栈中存放二叉树结点的指针\n\nInitQueue(Q);                //队列初始化，队列中存放二叉树结点的指针\n\nEnQueue(Q,bt);\n\nwhile(IsEmpty(Q)==false) {   //从上而下层次遍历\n\nDeQueue(Q,p);\n\nPush(s,p);               //出队，入栈\n\nif(p->lchild)\n\nEnQueue(Q,p->lchild); //若左子女不空，则入队列\n\nif(p->rchild)\n\nEnQueue(Q,p->rchild); //若右子女不空，则入队列\n\n}\n\nwhile(IsEmpty(s)==false) {\n\nPop(s,p);\n\nvisit(p->data);\n\n}                            //自下而上、从右到左的层次遍历\n\n}//if 结束\n\n}\n\n```",
    "answer": [],
    "id": "z04"
   },
@@ -1174,7 +1239,7 @@
    "type": "subjective",
    "stem": "假设二叉树采用二叉链表存储结构，设计一个非递归算法求二叉树的高度。",
    "options": [],
-   "explanation": "采用层次遍历的算法，设置变量1eve1记录当前结点所在的层数，设置变量1ast指向当前层的最右结点，每次层次遍历出队时与1ast指针比较，若两者相等，则层数加1，并让last指向下一层的最右结点，直到遍历完成。leve1的值即为二叉树的高度。\n\n算法实现如下：\n\n-169\n\nint Btdepth(BiTree T)\n\n1采用层次遍历的非递归方法求解二叉树的高度\n\nif(IT)\n\n1/树空，高度为0\n\nreturn 0;\n\nintfront=-1,rear=-1;\n\n/1ast指向当前层的最右结点\n\nint last=0,1evel=0;\n\nBiTree Q[Maxsizel;\n\n1/设置队列Q，元素是二叉树结点指针且容量足够\n\nQ[++rear]=T;\n\n1将根结点入队\n\nBiTree p;\n\n1/队不空，则循环\n\nwhile(front<rear)(\n\np=Q[++front];\n\n1/队列元素出队，即正在访问白内结点\n\nif(p->lchild)\n\nQ[++rear]=p->lchild;/左孩子入队\n\nif (p->rchild)\n\nQ【++rear]=p->rchild;l/右孩子入队\n\nif(front==-last)(\n\n处理该层的最右结点\n\nlevelt+;\n\n//层数增1\n\nlast=rear;\n\n//1ast指向下层\n\nreturn\n\nlevel;\n\n求某层的结点个数、每层的结点个数、树的最大宽度等，都可采用与此题类似的思想。当然，此题可编写为递归算法，其实现如下：\n\nint Btdepth2(BiTreeT)(\n\nif(T==NULL)\n\nreturn ;\n\n//空树，高度为0\n\nldep=Btdepth2(T->lchild);\n\n1左子树高度\n\nrdep=Btdepth2(T->rchild);\n\nⅡ右子树高度\n\nif (ldep>rdep)\n\nreturn ldep+l;\n\n/树的高度为子树最大高度加根结点\n\nelse\n\nreturn rdep+l;",
+   "explanation": "采用层次遍历的算法，设置变量level记录当前结点所在的层数，设置变量last指向当前层的最右结点，每次层次遍历出队时与last指针比较，若两者相等，则层数加1，并让last指向下一层的最右结点，直到遍历完成。level的值即为二叉树的高度。\n\n算法实现如下：\n\n```\n\nint Btdepth(BiTree T) {\n\n//采用层次遍历的非递归方法求解二叉树的高度\n\nif(!T)\n\nreturn 0;                    //树空，高度为 0\n\nint front=-1,rear=-1;\n\nint last=0,level=0;              //last 指向当前层的最右结点\n\nBiTree Q[MaxSize];               //设置队列 Q，元素是二叉树结点指针且容量足够\n\nQ[++rear]=T;                    //将根结点入队\n\nBiTree p;\n\nwhile(front<rear) {              //队不空，则循环\n\np=Q[++front];                //队列元素出队，即正在访问的结点\n\nif(p->lchild)\n\nQ[++rear]=p->lchild;     //左孩子入队\n\nif(p->rchild)\n\nQ[++rear]=p->rchild;     //右孩子入队\n\nif(front==last) {            //处理该层的最右结点\n\nlevel++;                  //层数增 1\n\nlast=rear;                //last 指向下层\n\n}\n\n}\n\nreturn level;\n\n}\n\n```\n\n求某层的结点个数、每层的结点个数、树的最大宽度等，都可采用与此题类似的思想。当然，此题可编写为递归算法，其实现如下：\n\n```\n\nint Btdepth2(BiTree T) {\n\nif(T==NULL)\n\nreturn 0;                    //空树，高度为 0\n\nldep=Btdepth2(T->lchild);       //左子树高度\n\nrdep=Btdepth2(T->rchild);        //右子树高度\n\nif(ldep>rdep)\n\nreturn ldep+1;              //树的高度为子树最大高度加根结点\n\nelse\n\nreturn rdep+1;\n\n}\n\n```",
    "answer": [],
    "id": "z05"
   },
@@ -1183,34 +1248,34 @@
    "type": "subjective",
    "stem": "二叉树按二叉链表形式存储，试编写一个判别给定二叉树是否是完全二叉树的算法。",
    "options": [],
-   "explanation": "根据居完全二叉树的定义，具有n个结点的完全二叉树与满二叉树中编号从1～n的结点一对应。算法思想：采用层次遍历算法，将所有结点加入队列（包括空结点）。遇到空结点时，查看其后是否有非空结点。若有，则二叉树不是完全二叉树。\n\n算法实现如下：\n\nbool IsComplete(BiTreeT)f\n\n本算法判断给定二叉树是否为完全二叉树\n\nInitQueue(Q);\n\nif(IT)\n\nreturn true;\n\n/空树为满二叉树\n\nEnQueue(Q,T);\n\nwhile（!IsEmpty（Q））(\n\nDeQueue(Q,p);\n\nif (p) (\n\n/结点非空，将其左、右子树入队列\n\nEnQueue(Q,p->lchild);\n\nEnQueue(Q,p->rchild);\n\nelse\n\n结点为空，检查其后是否有非空结点\n\nwhile（!IsEmpty（Q））(\n\nDeQueue(Q,p);\n\nif(p)\n\n/结点非空，则二叉树为非完全二叉树\n\nreturn false;\n\nreturn true;",
+   "explanation": "根据完全二叉树的定义，具有n个结点的完全二叉树与满二叉树中编号从1～n的结点一一对应。算法思想：采用层次遍历算法，将所有结点加入队列（包括空结点）。遇到空结点时，查看其后是否有非空结点。若有，则二叉树不是完全二叉树。\n\n算法实现如下：\n\n```\n\nbool IsComplete(BiTree T) {\n\n//本算法判断给定二叉树是否为完全二叉树\n\nInitQueue(Q);\n\nif(!T)\n\nreturn true;                 //空树为满二叉树\n\nEnQueue(Q,T);\n\nwhile(!IsEmpty(Q)) {\n\nDeQueue(Q,p);\n\nif(p) {                      //结点非空，将其左、右子树入队列\n\nEnQueue(Q,p->lchild);\n\nEnQueue(Q,p->rchild);\n\n}\n\nelse                         //结点为空，检查其后是否有非空结点\n\nwhile(!IsEmpty(Q)) {\n\nDeQueue(Q,p);\n\nif(p)                 //结点非空，则二叉树为非完全二叉树\n\nreturn false;\n\n}\n\n}\n\nreturn true;\n\n}\n\n```",
    "answer": [],
    "id": "z06"
   },
   {
    "no": "07",
    "type": "subjective",
-   "stem": "个 假设二又树采用二叉链表存储结构存储，试设计一个算法，计算一棵给定二叉树的所有 双分支结点个数。",
+   "stem": "假设二叉树采用二叉链表存储结构存储，试设计一个算法，计算一棵给定二叉树的所有 双分支结点个数。",
    "options": [],
-   "explanation": "计算一棵二叉树b中所有双分支结点个数的递归模型f（b）如下：f (b)=0\n\n若b=NULL\n\n若*b为双分支结点f(b)=f(b->lchild)+f(b->rchild)+1\n\n其他情况（*b为单分支结点或叶结点）f(b)=f(b->lchild)+f(b->rchild）具体算法实现如下：\n\nint DsonNodes(BiTree b)\n\nif(b==NULL)\n\nreturn o;\n\nelseif（b->lchild!=NULL&&b->rchild!=NULL）l/双分支结点\n\nreturnDsonNodes(b->lchild)+DsonNodes(b->rchild)+l;else\n\nreturnDSonNodes(b->lchild)+DsonNodes(b->rchild);当然，本题也可以设置一个全局变量Num，每遍历到一个结点时，判断每个结点是否为分支结点（左、右结点都不为空，注意是双分支），若是则Num++。",
+   "explanation": "计算一棵二叉树b中所有双分支结点个数的递归模型f（b）如下：f (b)=0\n\n若b=NULL\n\n若*b为双分支结点f(b)=f(b->lchild)+f(b->rchild)+1\n\n其他情况（*b为单分支结点或叶结点）f(b)=f(b->lchild)+f(b->rchild）具体算法实现如下：\n\n```\n\nint DsonNodes(BiTree b) {\n\nif(b==NULL)\n\nreturn 0;\n\nelse if(b->lchild!=NULL&&b->rchild!=NULL)  //双分支结点\n\nreturn DSonNodes(b->lchild)+DsonNodes(b->rchild)+1;\n\nelse\n\nreturn DSonNodes(b->lchild)+DsonNodes(b->rchild);\n\n}\n\n```\n\n当然，本题也可以设置一个全局变量 Num，每遍历到一个结点时，判断每个结点是否为分支结点（左、右结点都不为空，注意是双分支），若是则 Num++。",
    "answer": [],
    "id": "z07"
   },
   {
    "no": "08",
    "type": "subjective",
-   "stem": "设树B是一棵采用链式结构存储的二叉树，编写一个把树B中所有结点的左、右子树进 行交换的函数。",
+   "stem": "设树 B 是一棵采用链式结构存储的二叉树，编写一个把树 B 中所有结点的左、右子树进 行交换的函数。",
    "options": [],
-   "explanation": "采用递归算法实现交换二叉树的左、右子树，首先交换b结点的左孩子的左、右子树，然后交换b结点的右孩子的左、右子树，最后交换b结点的左、右孩子，当结点为空时递归结束（后序遍历的思想）。算法实现如下：\n\nvoid swap(BiTreeb)(\n\n儿本算法递归地交换二叉树的左、右子树\n\nif(b)(\n\nswap(b->lchild);\n\n1/递归地交换左子树\n\nswap(b->rchild);\n\n/递归地交换右子树\n\nI. 交换左、右孩子结点\n\ntemp=b->lchild;\n\nb->lchild=b->rchild;\n\nb->rchild=temp;",
+   "explanation": "采用递归算法实现交换二叉树的左、右子树，首先交换b结点的左孩子的左、右子树，然后交换b结点的右孩子的左、右子树，最后交换b结点的左、右孩子，当结点为空时递归结束（后序遍历的思想）。算法实现如下：\n\n```\n\nvoid swap(BiTree b) {\n\n//本算法递归地交换二叉树的左、右子树\n\nif(b) {\n\nswap(b->lchild);            //递归地交换左子树\n\nswap(b->rchild);            //递归地交换右子树\n\ntemp=b->lchild;             //交换左、右孩子结点\n\nb->lchild=b->rchild;\n\nb->rchild=temp;\n\n}\n\n}\n\n```",
    "answer": [],
    "id": "z08"
   },
   {
    "no": "09",
    "type": "subjective",
-   "stem": "假设二叉树采用二叉链存储结构存储，设计一个算法，求先序遍历序列中第k（1≤k≤ 二叉树中结点个数个结点的值。",
+   "stem": "假设二叉树采用二叉链存储结构存储，设计一个算法，求先序遍历序列中第 k（1≤k≤ 二叉树中结点个数）个结点的值。",
    "options": [],
-   "explanation": "设置一个全局变量i（初值为1）来表示进行先序遍历时，当前访问的是第几个结点。然后可以借用先序遍历的代码模型，先序遍历二叉树。当二叉树b为空时，返回特殊字符！#；当k==i时，该结点即为要找的结点，返回b->data：当ki时，递归地在左子树中查找，若找到则返回该值，否则继续递归地在右子树中查找，并返回其结果。对应的递归模型如下：f(b,k)= #\n\n当6=NULL时f(b,k)=b->data\n\n当i=k时f(b,k)=((ch=f(b->lchild,k))=='#?f(b->rchild,k):ch)\n\n其他情况算法的实现如下：\n\nint i-l;\n\n/遍历序号的全局变量\n\nElemType PreNode(BiTreeb,intk)\n\nI. 本算法查找二叉树先序遍历序列中第k个结点的值\n\nif(b==NULL)\n\n/空结点，则返回特殊字符\n\nreturn！#；\n\n1/相等，则当前结点即为第k个结点\n\nif(i==k)\n\nreturn b->data;\n\ni++;\n\n1/下一个结点\n\n左子树中递归寻找\n\nch=PreNode(b->lchild,k);\n\n在左子树中，则返回该值\n\nif(ch!='#\")\n\nreturn ch;\n\nch=PreNode(b->rchild,k);\n\n在右子树中递归寻我\n\nreturn ch;\n\n本题实质上就是一个遍历算法的实现，只不过用一个全局变量来记录访问的序号，求其他遍历序列的第飞个结点也采用相似的方法。二叉树的遍历算法可以引申出大量的算法题，因此考生务必要熟练掌握二叉树的遍历算法。",
+   "explanation": "设置一个全局变量i（初值为1）来表示进行先序遍历时，当前访问的是第几个结点。然后可以借用先序遍历的代码模型，先序遍历二叉树。当二叉树b为空时，返回特殊字符！#；当k==i时，该结点即为要找的结点，返回b->data：当ki时，递归地在左子树中查找，若找到则返回该值，否则继续递归地在右子树中查找，并返回其结果。对应的递归模型如下：f(b,k)= #\n\n当6=NULL时f(b,k)=b->data\n\n当i=k时f(b,k)=((ch=f(b->lchild,k))=='#?f(b->rchild,k):ch)\n\n其他情况算法的实现如下：\n\n```\n\nint i=1;                            //遍历序号的全局变量\n\nElemType PreNode(BiTree b,int k) {\n\n//本算法查找二叉树先序遍历序列中第 k 个结点的值\n\nif(b==NULL)                     //空结点，则返回特殊字符\n\nreturn '#';\n\nif(i==k)                        //相等，则当前结点即为第 k 个结点\n\nreturn b->data;\n\ni++;                            //下一个结点\n\nch=PreNode(b->lchild,k);       //左子树中递归寻找\n\nif(ch!='#')                     //在左子树中，则返回该值\n\nreturn ch;\n\nch=PreNode(b->rchild,k);        //在右子树中递归寻找\n\nreturn ch;\n\n}\n\n```\n\n本题实质上就是一个遍历算法的实现，只不过用一个全局变量来记录访问的序号，求其他遍历序列的第飞个结点也采用相似的方法。二叉树的遍历算法可以引申出大量的算法题，因此考生务必要熟练掌握二叉树的遍历算法。",
    "answer": [],
    "id": "z09"
   },
@@ -1219,7 +1284,7 @@
    "type": "subjective",
    "stem": "已知二叉树以二叉链表存储，编写算法完成：对于树中每个元素值为x的结点，删除以 它为根的子树，并释放相应的空间。",
    "options": [],
-   "explanation": "删除以元素值x为根的子树，只要能删除其左、右子树，就可以释放值为x的根结点，因此宜采用后序遍历。算法思想：删除值为x的结点，意味着应将其父结点的左（右）子女指针置空，用层次遍历易于找到某结点的父结点。本题要求删除树中每个元素值为x的结点的子树，因此要遍历完整棵二叉树。算法实现如下：\n\n/删除以bt为根的子树\n\nvoid DeletexTree(BiTree&bt)\n\nif(bt)(\n\nDeletexTree(bt->lchild);\n\nDeletexTree(bt->rchild);\n\n/删除bt的左子树、右子树\n\nfree(bt);\n\n/释放被删结点所占的存储空间\n\n/在二叉树上查找所有以×为元素值的结点，并删除以其为根的子树\n\nvoid Search(BiTreebt,ElemType x)t\n\nBiTree Qll;\n\n//Q是存放二叉树结点指针的队列，容量足够大\n\nif(bt)(\n\nif(bt->data=-x)(\n\n小若根结点值为X，则删除整棵树\n\nDeletexTree(bt);\n\nexit(0);\n\nInitQueue(Q);\n\nEnQueue（Q,bt）;\n\nwhile（!IsEmpty(Q)）\n\nDeQueue(Q,p);\n\nif (p->lchild)\n\n/若左子女非空\n\nif(p->lchild->data==x)(\n\n儿左子树符合则删除左子树\n\nDeletexTree(p->lchild);\n\np->lchild=NULL;\n\n父结点的左子女置空\n\nelse\n\nⅡ左子树入队列\n\nEnQueue（Q,p->lchild）;\n\nif (p->rchild)\n\n/若右子女非空\n\nif(p->rchild->data==x)(\n\n川右子女符合则删除右子树\n\nDeletexTree(p->rchild);\n\np->rchild=NULL;\n\n父结点的右子女置空\n\nelse\n\nEnQueue（Q,p->rchild）；//右子女入队列",
+   "explanation": "删除以元素值x为根的子树，只要能删除其左、右子树，就可以释放值为x的根结点，因此宜采用后序遍历。算法思想：删除值为x的结点，意味着应将其父结点的左（右）子女指针置空，用层次遍历易于找到某结点的父结点。本题要求删除树中每个元素值为x的结点的子树，因此要遍历完整棵二叉树。算法实现如下：\n\n```\n\nvoid DeleteXTree(BiTree &bt) {     //删除以 bt 为根的子树\n\nif(bt) {\n\nDeleteXTree(bt->lchild);\n\nDeleteXTree(bt->rchild);   //删除 bt 的左子树、右子树\n\nfree(bt);                  //释放被删结点所占的存储空间\n\n}\n\n}\n\n//在二叉树上查找所有以 x 为元素值的结点，并删除以其为根的子树\n\nvoid Search(BiTree bt,ElemType x) {\n\nBiTree Q[];                     //Q 是存放二叉树结点指针的队列，容量足够大\n\nif(bt) {\n\nif(bt->data==x) {           //若根结点值为 x，则删除整棵树\n\nDeleteXTree(bt);\n\nexit(0);\n\n}\n\nInitQueue(Q);\n\nEnQueue(Q,bt);\n\nwhile(!IsEmpty(Q)) {\n\nDeQueue(Q,p);\n\nif(p->lchild)           //若左子女非空\n\nif(p->lchild->data==x) {  //左子树符合则删除左子树\n\nDeleteXTree(p->lchild);\n\np->lchild=NULL;\n\n}                   //父结点的左子女置空\n\nelse\n\nEnQueue(Q,p->lchild);  //左子树入队列\n\nif(p->rchild)           //若右子女非空\n\nif(p->rchild->data==x) {  //右子女符合则删除右子树\n\nDeleteXTree(p->rchild);\n\np->rchild=NULL;\n\n}                   //父结点的右子女置空\n\nelse\n\nEnQueue(Q,p->rchild);  //右子女入队列\n\n}\n\n}\n\n}\n\n```",
    "answer": [],
    "id": "z10"
   },
@@ -1228,7 +1293,7 @@
    "type": "subjective",
    "stem": "在二叉树中查找值为x的结点，试编写算法（用C语言）打印值为x的结点的所有祖先，假设值为x的结点不多于一个。",
    "options": [],
-   "explanation": "算法思想：采用非递归后序遍历，最后访问根结点，访问到值为x的结点时，栈中所有元素均为该结点的祖先，依次出栈打印即可。算法实现如下：\n\ntypedef structt\n\nBiTree t;\n\nint\n\ntag;\n\nstack//tag=o表示左子女被访问，tag=1表示右子女被访问\n\nvoidSearch(BiTree bt,ElemType x)(\n\nl在二叉树bt中，查找值为x的结点，并打印其所有祖先\n\nstack sll;\n\n/栈容量足够大\n\ntop=0;\n\nwhile(bt!=NULLIItop>O)(\n\nwhile(bt!=NULL&&bt->data!=x)(\n\n结点入栈\n\ns[++top].t=bt;\n\ns[top].tag=o;\n\n1/沿左分支向下\n\nbt=bt->lchild;\n\nif(bt!=NULL&&bt->data==x)\n\nprint（\"所查结点的所有祖先结点的值为：In）：//找到x\n\nfor（i=l;i<=top;i++）\n\nprintf(“%d”,s[i].t->data);\n\n1/输出祖先值后结束\n\nexit(l);\n\nwhile(top!=0&&s[top].tag==1)\n\ntop--;\n\n/退栈（空遍历）\n\nif(top!=0)\n\ns[top].tag=1;\n\nbt=s[top].t->rchild;\n\n沿右分支向下遍历\n\n//while(bt!=NULLIItop>0)\n\n因为查找的过程就是后序遍历的过程，所以使用的栈的深度不超过树的深度。",
+   "explanation": "算法思想：采用非递归后序遍历，最后访问根结点，访问到值为x的结点时，栈中所有元素均为该结点的祖先，依次出栈打印即可。算法实现如下：\n\n```\n\ntypedef struct{\n\nBiTree t;\n\nint    tag;\n\n}stack;  //tag=0 表示左子女被访问，tag=1 表示右子女被访问\n\nvoid Search(BiTree bt,ElemType x) {\n\n//在二叉树 bt 中，查找值为 x 的结点，并打印其所有祖先\n\nstack s[];                          //栈容量足够大\n\ntop=0;\n\nwhile(bt!=NULL||top>0) {\n\nwhile(bt!=NULL&&bt->data!=x) {  //结点入栈\n\ns[++top].t=bt;\n\ns[top].tag=0;\n\nbt=bt->lchild;               //沿左分支向下\n\n}\n\nif(bt!=NULL&&bt->data==x) {\n\nprintf(\"所查结点的所有祖先结点的值为:\\n\");  //找到 x\n\nfor(i=1;i<=top;i++)\n\nprintf(\"%d\",s[i].t->data);       //输出祖先值后结束\n\nexit(1);\n\n}\n\nwhile(top!=0&&s[top].tag==1)\n\ntop--;                        //退栈（空遍历）\n\nif(top!=0) {\n\ns[top].tag=1;\n\nbt=s[top].t->rchild;          //沿右分支向下遍历\n\n}\n\n}  //while(bt!=NULL||top>0)\n\n}\n\n```",
    "answer": [],
    "id": "z11"
   },
@@ -1237,16 +1302,16 @@
    "type": "subjective",
    "stem": "设一棵二叉树的结点结构为（LLINK，INFO，RLINK），ROOT为指向该二叉树根结点的指针，P和q分别为指向该二叉树中任意两个结点的指针，试编写算法ANCESTOR（ROOT，p，q,r），找到p和q的最近公共祖先结点r。",
    "options": [],
-   "explanation": "后序遍历最后访问根结点，即在递归算法中，根是压在栈底的。本题要找p和g的最近公共祖先结点r，不失一般性，设P在g的左边。算法思想：采用后序非递归算法，栈中存放二叉树结点的指针，当访问到某结点时，栈中所有元素均为该结点的祖先。后序遍历必然先遍历到结点P，栈中元素均为P的祖先。先将栈复制到另一辅助栈中。继续遍历到结点g时，将栈中元素从\n\n算法实现如下：\n\ntypedef structf\n\nBiTree t;\n\ninttag;//tag=o表示左子女已被访问，tag-1表乐右子女已被访问\n\nIstack;\n\nstack s[],sl[];\n\n1栈，容量足够大\n\n本算法求二叉树中p和q指向结点的最近公共结点\n\ntop=0bt=ROoT;\n\nwhile(bt!=NULLlItop>0)(\n\nWhile(bt!=NULL)(\n\ns[++top].t=bt;\n\ns[top].tag=0;\n\nbt=bt->lchild;\n\n/沿左分支向下\n\nwhile（top!=0&&s[top].tag==1）(\n\nI. 假定p在q的左侧，遇到p时，栈中元素均为p的祖先\n\nif(s[top].t==p)f\n\nfor(i=l;i<=top;i++)\n\nsl[i]=s[il;\n\ntopl=top;\n\n将栈S的元素转入辅助s1保存\n\n1找到q结点\n\nif(s[top].t==q)\n\nfor（i=top：i>o：i--）//将栈中元素的树结点到s1中去匹配\n\nfor（j=topl;j>o;j--）\n\nif(s1jl.t==s[i].t)\n\nreturns【i].t；//p和g的最近公共祖先已找到\n\ntop--;\n\n1退栈\n\nlwhile\n\nif(top!=o)(\n\ns[top].tag=l;\n\nbt=s[top].t->rchild;\n\n1沿右分支向下遍历\n\nF/while\n\nreturn NULL;\n\nlp和g无公共祖先",
+   "explanation": "后序遍历最后访问根结点，即在递归算法中，根是压在栈底的。本题要找 p 和 q 的最近公共祖先结点 r，不失一般性，设 p 在 q 的左边。算法思想：采用后序非递归算法，栈中存放二叉树结点的指针，当访问到某结点时，栈中所有元素均为该结点的祖先。后序遍历必然先遍历到结点 p，栈中元素均为 p 的祖先。先将栈复制到另一辅助栈中。继续遍历到结点 q 时，将栈中元素从栈顶开始逐个到辅助栈中去匹配，第一个匹配（即相等）的元素就是结点 p 和 q 的最近公共祖先。算法实现如下：\n\n```\n\ntypedef struct{\n\nBiTree t;\n\nint tag; //tag=0 表示左子女已被访问，tag=1 表示右子女已被访问\n\n}stack;\n\nstack s[],sl[];                          //栈，容量足够大\n\nBiTree Ancestor(BiTree ROOT,BiTNode *p,BiTNode *q) {\n\n//本算法求二叉树中 p 和 q 指向结点的最近公共结点\n\ntop=0;bt=ROOT;\n\nwhile(bt!=NULL||top>0) {\n\nwhile(bt!=NULL) {\n\ns[++top].t=bt;\n\ns[top].tag=0;\n\nbt=bt->lchild;\n\n}                                 //沿左分支向下\n\nwhile(top!=0&&s[top].tag==1) {\n\n//假定 p 在 q 的左侧，遇到 p 时，栈中元素均为 p 的祖先\n\nif(s[top].t==p) {\n\nfor(i=1;i<=top;i++)\n\nsl[i]=s[i];\n\ntopl=top;\n\n}                                 //将栈 s 的元素转入辅助栈 s1 保存\n\nif(s[top].t==q)                   //找到 q 结点\n\nfor(i=top;i>0;i--) {//将栈中元素的树结点到 s1 中去匹配\n\nfor(j=topl;j>0;j--)\n\nif(sl[j].t==s[i].t)\n\nreturn s[i].t; //p 和 q 的最近公共祖先已找到\n\n}\n\ntop--;                             //退栈\n\n}  //while\n\nif(top!=0) {\n\ns[top].tag=1;\n\nbt=s[top].t->rchild;\n\n}                                     //沿右分支向下遍历\n\n}  //while\n\nreturn NULL;                              //p 和 q 无公共祖先\n\n}\n\n```",
    "answer": [],
    "id": "z12"
   },
   {
    "no": "13",
    "type": "subjective",
-   "stem": "假设二叉树采用二叉链表存储结构，设计一个算法，求非空二叉树b的宽度（即具有结点数最多的那一层的结，点个数）。",
+   "stem": "假设二叉树采用二叉链表存储结构，设计一个算法，求非空二叉树 b 的宽度（即具有结点数最多的那一层的结点个数）。",
    "options": [],
-   "explanation": "采用层次遍历的方法求出所有结点的层次，并将所有结点和对应的层次放在一个队列中。然后通过扫描队列求出各层的结点总数，最大的层结点总数即为二叉树的宽度。算法实现如下：\n\ntypedef structt\n\nBiTree data[Maxsizel;\n\n/保存队列中的结点指针\n\n保存data中相同下标结点的层次\n\nint level[Maxsizel;\n\nintfront,rear;\n\nlQu;\n\nint BTWidth(BiTree b)(\n\nBiTree p;\n\nintk,max,i,n;\n\nQu.front=Qu.rear=-l;\n\n/队列为空\n\nQu.rear++;\n\nQu.data[Qu.rearl-bi\n\n1根结点指针入队\n\nQu.level[Qu.rear]=l;\n\n/根结点层次为1\n\nwhile(Qu.front<Qu.rear)(\n\n/出队\n\nQu.front++;\n\np=Qu.data[Qu.front];\n\n1/出队结点\n\n/出队结点的层次\n\nk=Qu.level[Qu.frontl;\n\nif(p->lchild!=NULL)(\n\nⅡ左孩子进队列\n\nQu.rear++;\n\nQu.data[Qu.rear]=p->lchild;\n\nQu.leve1[Qu.rear]=k+l;\n\n/右孩子进队列\n\nif（p->rchild!=NULL）(\n\nQu.rear++;\n\nQu.data[Qu.rear]=p->rchild;\n\nQu.level[Qu.rear]=k+l;\n\nJ//whille\n\n/max保存同一层最多的结点个数\n\nmax=0;i=0;\n\nk=1;\n\n/k表示从第一层开始查找\n\nwhile(i<=Qu.rear)(\n\nli扫描队中所有元素\n\nn=0;\n\n/n统i计第k层的结点个数\n\nwhile(i<=Qu.rear&&Qu.level[i==k)(\n\nn+t;\n\ni++;\n\nk=Qu.level[i];\n\n/保存最大的n\n\nif(n>max)\n\nmax=n;\n\nreturn max;\n\n> **注意**　本题队列中的结点，在出队后仍需要保留在队列中，以便求二叉树的宽度，所以设置的队列采用非环形队列，否则在出队后可能被其他结点覆盖，无法再求二叉树的宽度。",
+   "explanation": "采用层次遍历的方法求出所有结点的层次，并将所有结点和对应的层次放在一个队列中。然后通过扫描队列求出各层的结点总数，最大的层结点总数即为二叉树的宽度。算法实现如下：\n\n```\n\ntypedef struct{\n\nBiTree data[MaxSize];       //保存队列中的结点指针\n\nint level[MaxSize];         //保存 data 中相同下标结点的层次\n\nint front,rear;\n\n}Qu;\n\nint BTWidth(BiTree b) {\n\nBiTree p;\n\nint k,max,i,n;\n\nQu.front=Qu.rear=-1;          //队列为空\n\nQu.rear++;\n\nQu.data[Qu.rear]=b;          //根结点指针入队\n\nQu.level[Qu.rear]=1;         //根结点层次为 1\n\nwhile(Qu.front<Qu.rear) {\n\nQu.front++;              //出队\n\np=Qu.data[Qu.front];     //出队结点\n\nk=Qu.level[Qu.front];    //出队结点的层次\n\nif(p->lchild!=NULL) {     //左孩子进队列\n\nQu.rear++;\n\nQu.data[Qu.rear]=p->lchild;\n\nQu.level[Qu.rear]=k+1;\n\n}\n\nif(p->rchild!=NULL) {     //右孩子进队列\n\nQu.rear++;\n\nQu.data[Qu.rear]=p->rchild;\n\nQu.level[Qu.rear]=k+1;\n\n}\n\n}//while\n\nmax=0;i=0;                   //max 保存同一层最多的结点个数\n\nk=1;                         //k 表示从第一层开始查找\n\nwhile(i<=Qu.rear) {          //i 扫描队中所有元素\n\nn=0;                     //n 统计第 k 层的结点个数\n\nwhile(i<=Qu.rear&&Qu.level[i]==k) {\n\nn++;\n\ni++;\n\n}\n\nk=Qu.level[i];\n\nif(n>max)   max=n;       //保存最大的 n\n\n}\n\nreturn max;\n\n}\n\n```\n\n> **注意**　本题队列中的结点，在出队后仍需要保留在队列中，以便求二叉树的宽度，所以设置的队列采用非环形队列，否则在出队后可能被其他结点覆盖，无法再求二叉树的宽度。",
    "answer": [],
    "id": "z13"
   },
@@ -1255,7 +1320,7 @@
    "type": "subjective",
    "stem": "设有一棵满二叉树（所有结点值均不同），已知其先序序列为pre，设计一个算法求其后序序列post。",
    "options": [],
-   "explanation": "对一般二又树，仅根据先序或后序序列，不能确定另一个遍历序列。但对满二又树，任意一个结点的左、右子树均含有相等的结点数，同时，先序序列的第一个结点作为后序序列的最后一个结点，由此得到将先序序列pre[11..h1]转换为后序序列post[12..h2]的递归模型如下：f（pre，11,h1，post,12,h2）=不做任何事情\n\nh1<11时\n\n其他情况f(pre,11,hl,post,12,h2)=post[h2]=pre[11]\n\n取中间位置half=（h1-11）/2：\n\n将pre[l1+1,11+half]左子树转换为post12,12+half-1]，即f(pre,11+1,11+half,post,12,12+half-1);将pre[11+half+1,h1]右子树转换为post[12+half,h2-1],即f(pre,l1+half+1,hl,post,12+half,h2-1)。\n\n其中，post[h2]=pre[11]表示后序序列的最后一个结点（根结点）等于先序序列的第一个结点（根结点）。相应的算法实现如下：\n\nvoidPreToPost(ElemTypeprell,intll,inthl,ElemTypepostll,intl2,inth2)(\n\nint half;\n\nif(h1>=11)(\n\npost[h2]-pre[11];\n\nhalf=(h1-11)/2;\n\nPreToPost(pre,ll+l,ll+half,post,12,l2+half-1);/转换左子树\n\nPreToPost(pre,ll+half+l,hl,post,l2+half,h2-1);1/转换石子树\n\n例如，有以下代码：\n\nElemType*pre-“ABCDEFG”;\n\nElemType post[Maxsize];\n\nPreTopost(pre,0,6,post,0,6);\n\nprintf（“后序序列：”）\n\nfor(inti=0;i<=6;i++)\n\nprintf(“%c”,post[ij);\n\nprintf(“\\n”);执行结果如下：\n\n后房序列：CDBFGEA",
+   "explanation": "对一般二叉树，仅根据先序或后序序列，不能确定另一个遍历序列。但对满二叉树，任意一个结点的左、右子树均含有相等的结点数，同时，先序序列的第一个结点作为后序序列的最后一个结点，由此得到将先序序列pre[11..h1]转换为后序序列post[12..h2]的递归模型如下：f（pre，11,h1，post,12,h2）=不做任何事情\n\nh1<11时\n\n其他情况f(pre,11,hl,post,12,h2)=post[h2]=pre[11]\n\n取中间位置half=（h1-11）/2：\n\n将pre[l1+1,11+half]左子树转换为post12,12+half-1]，即f(pre,11+1,11+half,post,12,12+half-1);将pre[11+half+1,h1]右子树转换为post[12+half,h2-1],即f(pre,l1+half+1,hl,post,12+half,h2-1)。\n\n其中，post[h2]=pre[11]表示后序序列的最后一个结点（根结点）等于先序序列的第一个结点（根结点）。相应的算法实现如下：\n\n```\n\nvoid PreToPost(ElemType pre[],int l1,int h1,ElemType post[],int l2,int h2) {\n\nint half;\n\nif(h1>=l1) {\n\npost[h2]=pre[l1];\n\nhalf=(h1-l1)/2;\n\nPreToPost(pre,l1+1,l1+half,post,l2,l2+half-1);   //转换左子树\n\nPreToPost(pre,l1+half+1,h1,post,l2+half,h2-1);   //转换右子树\n\n}\n\n}\n\n```\n\n例如，有以下代码：\n\n```\n\nElemType *pre=\"ABCDEFG\";\n\nElemType post[MaxSize];\n\nPreToPost(pre,0,6,post,0,6);\n\nprintf(\"后序序列: \");\n\nfor(int i=0;i<=6;i++)\n\nprintf(\"%c\",post[i]);\n\nprintf(\"\\n\");\n\n```\n\n执行结果如下：\n\n后序序列: C D B F G E A",
    "answer": [],
    "id": "z14"
   },
@@ -1264,43 +1329,43 @@
    "type": "subjective",
    "stem": "设计一个算法将二叉树的叶结点按从左到右的顺序连成一个单链表，表头指针为head。二叉树按二叉链表方式存储，链接时用叶结点的右指针域来存放单链表指针。",
    "options": [],
-   "explanation": "通常使用的先序、中序和后序遍历对于叶结点的访问顺序都是从左到右，这里选择中序递归遍历。算法思想：设置前驱结点指针pre，初始为空。第一个叶结点由指针head指向，遍历到叶结点时，就将它前驱的rchi1d指针指向它，最后一个叶结点的rchild为空。算法实现如下：\n\nLinkedList head,pre=NULL;\n\n//全局变量\n\nLinkedList InOrder(BiTree bt)(\n\nif(bt)t\n\nInOrder(bt->lchild);\n\n/中序遍历左子树\n\nif(bt->lchild=-NULL&&bt->rchild==NULD)\n\n1/叶结点\n\nif(pre==NULL)(\n\nhead=bt;\n\npre=bt;\n\n处理里第一个叶结点\n\nelse(\n\npre->rchild=bt;\n\npre=bt;\n\n/将叶结点链入链表\n\nInOrder(bt->rchild);\n\n1/中序遍历右子树\n\npre->rchild=NULL;\n\n//设置链表尾\n\nreturn head;\n\n上述算法的时间复杂度为O(n)，辅助变量使用head和pre，栈空间复杂度为O(n)。",
+   "explanation": "通常使用的先序、中序和后序遍历对于叶结点的访问顺序都是从左到右，这里选择中序递归遍历。算法思想：设置前驱结点指针pre，初始为空。第一个叶结点由指针head指向，遍历到叶结点时，就将它前驱的rchild指针指向它，最后一个叶结点的rchild为空。算法实现如下：\n\n```\n\nLinkedList head,pre=NULL;                 //全局变量\n\nLinkedList InOrder(BiTree bt) {\n\nif(bt) {\n\nInOrder(bt->lchild);             //中序遍历左子树\n\nif(bt->lchild==NULL&&bt->rchild==NULL)   //叶结点\n\nif(pre==NULL) {\n\nhead=bt;\n\npre=bt;\n\n}                             //处理第一个叶结点\n\nelse{\n\npre->rchild=bt;\n\npre=bt;\n\n}                             //将叶结点链入链表\n\nInOrder(bt->rchild);             //中序遍历右子树\n\npre->rchild=NULL;                 //设置链表尾\n\n}\n\nreturn head;\n\n}\n\n```\n\n上述算法的时间复杂度为O(n)，辅助变量使用head和pre，栈空间复杂度为O(n)。",
    "answer": [],
    "id": "z15"
   },
   {
    "no": "16",
    "type": "subjective",
-   "stem": "试设计判断两棵二叉树是否相似的算法。所谓二叉树T和T相似，指的是T和T都是空的二叉树或都只有一个根结点；或者T的左子树和T的左子树是相似的，且T的右子树和T的右子树是相似的。",
+   "stem": "试设计判断两棵二叉树是否相似的算法。所谓二叉树 T₁ 和 T₂ 相似，指的是 T₁ 和 T₂ 都是空的二叉树或都只有一个根结点；或者 T₁ 的左子树和 T₂ 的左子树是相似的，且 T₁ 的右子树和 T₂ 的右子树是相似的。",
    "options": [],
-   "explanation": "本题采用递归的思想求解，若T和T都是空树，则相似：若有一个为空另一个不空，则必然不相似；否则递归地比较它们的左、右子树是否相似。递归函数的定义如下：1f（T1,T2）=1；若T1==T2==NULL。\n\n2）f（T1，T2）=O：若T1和T2之一为NULL，另一个不为NULL。\n\n3)f(T1,T2)=f(T1->lchild,T2->lchild)&&f(Tl->rchild,T2->rchild);若T1和T2均不为NULL。\n\n因此，算法实现如下：int similar(BiTree Ti,BiTree T2)1采用递归的算法判断两棵二叉树是否相似\n\nint lefts,cights;\n\nif（T1==NULL&&T2==NULL）\n\n/两棵树皆空\n\nreturn l;\n\nelSeif（T1=-NULLIIT2=-NUIL）\n\nⅡ只有一棵树为空\n\nreturn 0;\n\nelset\n\n/递归判断\n\nlefts=similar(Tl->lchild,T2->lchild);\n\nrights=similar(Tl->rchild,T2->rchild);\n\nreturn lefts&&rights;",
+   "explanation": "本题采用递归的思想求解，若T和T都是空树，则相似：若有一个为空另一个不空，则必然不相似；否则递归地比较它们的左、右子树是否相似。递归函数的定义如下：1f（T1,T2）=1；若T1==T2==NULL。\n\n2）f（T1，T2）=O：若T1和T2之一为NULL，另一个不为NULL。\n\n3)f(T1,T2)=f(T1->lchild,T2->lchild)&&f(Tl->rchild,T2->rchild);若T1和T2均不为NULL。\n\n```\n\nint similar(BiTree T1,BiTree T2) {\n\n//采用递归的算法判断两棵二叉树是否相似\n\nint leftS,rightS;\n\nif(T1==NULL&&T2==NULL)          //两棵树皆空\n\nreturn 1;\n\nelse if(T1==NULL||T2==NULL)      //只有一棵树为空\n\nreturn 0;\n\nelse{                            //递归判断\n\nleftS=similar(T1->lchild,T2->lchild);\n\nrightS=similar(T1->rchild,T2->rchild);\n\nreturn leftS&&rightS;\n\n}\n\n}\n\n```",
    "answer": [],
    "id": "z16"
   },
   {
    "no": "17",
    "type": "subjective",
-   "stem": "【2014统考真题】二叉树的带权路径长度（WPL）是二叉树中所有叶结点的带权路径长度之和。给定一棵二叉树T，采用二叉链表存储，结点结构为 left weight right其中叶结点的weight域保存该结点的非负权值。设root为指向T的根结点的指针，请设计求T的WPL的算法，要求：1给出算法的基本设计思想。 2）使用C或C++语言，给出二叉树结点的数据类型定义。 3）根据设计思想，采用C或C++语言描述算法，关键之处给出注释。",
+   "stem": "【2014统考真题】二叉树的带权路径长度（WPL）是二叉树中所有叶结点的带权路径长度之和。给定一棵二叉树 T，采用二叉链表存储，结点结构为 *结点结构：left ｜ weight ｜ right（待补图，PDF p.159）* 其中叶结点的 weight 域保存该结点的非负权值。设 root 为指向 T 的根结点的指针，请设计求 T 的 WPL 的算法，要求： 1）给出算法的基本设计思想。 2）使用 C 或 C++ 语言，给出二叉树结点的数据类型定义。 3）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。",
    "options": [],
-   "explanation": "二叉树的带权路径长度有两种常见的计算方法：①根据二叉树的带权路径长度的定义，二叉树的WPL值=树中全部叶结点的带权路径长度之和。②根据带权二叉树的性质，二叉树的WPL值=树中所有非叶结点的权值之和（记住该结论即可，不要求证明）。根据两种常见的计算方法，本题不难写出下列两种解法。\n\n1）算法的基本设计思想。\n\n①本问题可采用递归算法实现。根据定义：二叉树的WPL值树中全部叶结点的带权路径长度之和\n\n二根结点左子树中全部叶结点白的带权路径长度之和十\n\n根结点右子树中全部叶结点的带权路径长度之和叶结点的带权路径长度=该结点的weight域的值x该结点的深度设根结点的深度为0，若某结点的深度为d时，则其孩子结点的深度为d+1。\n\n在递归遍历二叉树结点的过程中，若遍历到叶结点，则返回该结点的带权路径长度，否则返回其左右子树的带权路径长度之和。\n\n②若借用非叶结点的weight域保存其孩子结点中weight域值的和，则树的WPL等于树中所有非叶结点weight域值之和。\n\n采用后序遍历策略，在遍历二叉树T时递归计算每个非叶结点的weight域的值，则树T的WPL等于根结点左子树的WPL加上右子树的WPL，再加上根结点中weight域的值。在递归遍历二叉树结点的过程中，若遍历到叶结点，则returno并且退出递归，否则递归计算其左右子树的WPL和自身结点的权值。\n\n2）二叉树结点的数据类型定义如下。\n\ntypedef struct nodef\n\nint weight;\n\nstruct node *left,*right;JBTree;3算法的代码如下。\n\n①基于方法1的算法实现：\n\nintWPL(BTree*root)\n\n根据WPL的定义采用递归算法实现\n\nreturn wPLl(root,o)\n\n//d为结点深度\n\nintWPLi(BTree root,int d)\n\nif(root->left==NUIL&&root->right==NULL)\n\nreturn(root->weight*d);\n\nelse\n\nreturn(wpLl(root->left,d+l)+wPLl(root->right,d+1));\n\n②基于方法2的算法实现：\n\nint WPL(BTree *root)\n\n基于递归的后序遍历算法实现\n\nfintwl,wr;\n\nif(root->left==NULL&&root->right==NULL)\n\nreturn 0;\n\nelse\n\n//计算左子树的WPL\n\nw_l=wPL(root->left);\n\nw_r=WPL(root->right);\n\n//计算右子树的WPL\n\nroot->weight=root->left->weight+root->right->weight;/填写非叶结点的weight域\n\nreturn（wl+w r+root->weight）; //返回wPL值\n\n> **注意**　上述两种算法为官方标准答案，当遍历到度为1的结点时，会传入空指针，导致空指针异常。但是，作为408考试的算法题，不要求考虑特殊的边界条件，只要算法思想正确，代码逻辑正确，即可得满分。因此，在复习过程中，无须花过多的时间枢代码的各种边界条件。",
+   "explanation": "二叉树的带权路径长度有两种常见的计算方法：①根据二叉树的带权路径长度的定义，二叉树的WPL值=树中全部叶结点的带权路径长度之和。②根据带权二叉树的性质，二叉树的WPL值=树中所有非叶结点的权值之和（记住该结论即可，不要求证明）。根据两种常见的计算方法，本题不难写出下列两种解法。\n\n1）算法的基本设计思想。\n\n①本问题可采用递归算法实现。根据定义：二叉树的WPL值树中全部叶结点的带权路径长度之和\n\n二根结点左子树中全部叶结点白的带权路径长度之和十\n\n根结点右子树中全部叶结点的带权路径长度之和叶结点的带权路径长度=该结点的weight域的值x该结点的深度设根结点的深度为0，若某结点的深度为d时，则其孩子结点的深度为d+1。\n\n在递归遍历二叉树结点的过程中，若遍历到叶结点，则返回该结点的带权路径长度，否则返回其左右子树的带权路径长度之和。\n\n②若借用非叶结点的weight域保存其孩子结点中weight域值的和，则树的WPL等于树中所有非叶结点weight域值之和。\n\n采用后序遍历策略，在遍历二叉树T时递归计算每个非叶结点的weight域的值，则树T的WPL等于根结点左子树的WPL加上右子树的WPL，再加上根结点中weight域的值。在递归遍历二叉树结点的过程中，若遍历到叶结点，则return 0并且退出递归，否则递归计算其左右子树的WPL和自身结点的权值。\n\n2）二叉树结点的数据类型定义如下。\n\n```\n\ntypedef struct node{\n\nint weight;\n\nstruct node *left,*right;\n\n}BTree;\n\n```\n\n3）算法的代码如下。\n\n①基于方法1的算法实现：\n\n```\n\nint WPL(BTree *root)            //根据 WPL 的定义采用递归算法实现\n\n{   return WPL1(root,0);\n\n}\n\nint WPL1(BTree *root,int d)     //d 为结点深度\n\n{   if(root->left==NULL&&root->right==NULL)\n\nreturn(root->weight*d);\n\nelse\n\nreturn (WPL1(root->left,d+1)+WPL1(root->right,d+1));\n\n}\n\n```\n\n②基于方法2的算法实现：\n\n```\n\nint WPL(BTree *root)            //基于递归的后序遍历算法实现\n\n{   int w_l,w_r;\n\nif(root->left==NULL&&root->right==NULL)\n\nreturn 0;\n\nelse\n\n{   w_l=WPL(root->left);    //计算左子树的 WPL\n\nw_r=WPL(root->right);   //计算右子树的 WPL\n\nroot->weight=root->left->weight+root->right->weight;\n\n//填写非叶结点的 weight 域\n\nreturn (w_l+w_r+root->weight);  //返回 WPL 值\n\n}\n\n}\n\n```\n\n> **注意**　上述两种算法为官方标准答案，当遍历到度为1的结点时，会传入空指针，导致空指针异常。但是，作为408考试的算法题，不要求考虑特殊的边界条件，只要算法思想正确，代码逻辑正确，即可得满分。因此，在复习过程中，无须花过多的时间抠代码的各种边界条件。",
    "answer": [],
    "id": "z17"
   },
   {
    "no": "18",
    "type": "subjective",
-   "stem": "【2017统考真题】请设计一个算法，将给定的表达式树（二叉树）转换为等价的中级表达式（通过括号反映操作符的计算次序）并输出。例如，当下列两棵表达式树作为算法的输入时：输出的等价中缀表达式分别为（a+b）（c*（-d））和（a*b）+（-（c-d））。 二叉树结点定义如下：typedef struct node char data[lo]; 存储操作数或操作符 struct nodeleft,*right;BTree;要求：1给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言猫描述算法，关键之处给出注释。",
+   "stem": "【2017统考真题】请设计一个算法，将给定的表达式树（二叉树）转换为等价的中缀表达式（通过括号反映操作符的计算次序）并输出。例如，当下列两棵表达式树作为算法的输入时： *第18题两棵表达式树（待补图，PDF p.159）* 输出的等价中缀表达式分别为 (a+b)*(c*(-d)) 和 (a*b)+(-(c-d))。 二叉树结点定义如下： ``` typedef struct node{ char data[10];            //存储操作数或操作符 struct node *left, *right; } BTree; ```",
    "options": [],
-   "explanation": "1）算法的基本设计思想。\n\n表达式树的中序序列加上必要的括号即为等价的中缀表达式。可以基于二叉树的中序遍历策略得到所需的表达式。\n\n表达式树中分支结点所对应的子表达式的计算次序，由该分支结点所处的位置决定。为得到正确的中缀表达式，需要在生成遍历序列的同时，在适当位置增加必要的括号。显然，表达式的最外层（对应根结点）和操作数（对应叶结点）不需要添加括号。\n\n2）算法实现。\n\n将二叉树的中序遍历递归算法稍加改造即可得本题的答案。除根结点和叶结点外，遍历到其他结点时在遍历其左子树之前加上左括号，遍历完右子树后加上右括号。\n\nvoid BtreeToE(BTree *root)(\n\n/根的高度为1\n\nBtreeToExp(root,l);\n\nvoid BtreeToExp( BTree*root,int deep)f\n\nif(root==NULL) return;\n\n1空结点返回\n\n/若为叶结点\n\nelseif(root->left=-NULL&&root->right==NULL)\n\nprintf(“%s”,root->data);\n\n1输出操作数，不加括号\n\nelset\n\nif(deep>i)printf(\"();\n\n1若有子表达式则加一层括号\n\nBtreeToExp(root->left,deep+1);\n\nprintf(“%s”,root->data);\n\n/输出操作符\n\nBtreeToExp（root->right,deep+l）;\n\nif(deep>l)printf(“)”;\n\n/若有子表达式则加一层括号\n\n#### 19. 【解答1】\n\n1算法的基本设计思想。\n\n对于采用顺序存储方式保存的二又树，根结点保存在SgBiTNodeO]中：当某结点保存在SqBiTNode【i】中时，若有左孩子，则其值保存在SqBiTNode【2i+1]中；若有右孩子，则其值保存在SqBiTNode[2i+2]中；若有双亲结点，则其值保存在SqBiTNode【（i-1）/2]中。\n\n二叉搜索树需要满足的条件是：任意一个结点值大于其左子树中的全部结点值，小于其右子树中的全部结点值。中序遍历二叉搜索树得到一个升序序列。\n\n使用整型变量va1记录中序遍历过程中已遍历结点的最大值，初值为一个负整数。若当前遍历的结点值小于或等于val，则算法返回false，否则，将val的值更新为当前结点的值。\n\n2）算法实现。\n\n## define false 0\n\n## define true i\n\ntypedef int bool;\n\nbool judgeinorderBsT（sqBiTreebt，intk，int*val）（l/初始调用时k的值是0\n\nif（k<bt.ElemNum&&bt.SqBiTNode[k]!=-1）(\n\nif(!judgeInorderBsT(bt,2*k+l,val))return false;if(bt.SqBiTNode[k]<=*val)return false;\n\n*val=bt.SqBiTNode[k];\n\nif(!judgeInorderBsT(bt,2*k+2,val))returnfalse;return true;\n\n【解答2】\n\n1算法的基本设计思想。\n\n对于采用顺序存储方式保存的二叉树，根结点保存在SgBiTNode[O]中；当某结点保存在SqBiTNode［i】中时，若有左孩子，则其值保存在SqBiTNode[2i+1]中；若有右孩子，则其值保存在SqBiTNode[2i+2]中；若有双亲结点，则其值保存在SqBiTNode［（i-1）/2]中。\n\n二又搜索树需要满足的条件是：任意一个结点值大于其左子树中的全部结点值，小于其右子树中的全部结点值。设置两个数组pmax和pmin。根据二叉搜索树的定义，SqBiTNode[i]中的值应该大于以SqBiTNode[2i+1]为根的子树中的最大值（保存在pmax【2i+1]中，小于以SBiTNode[2i+2]为根的子树中的最小值（保存在pmin[2i+1]中）。初始时，用数组SqBiTNode中前ElemNum个元素的值对数组pmax和pmin初始化。\n\n在数组SgBiTNode中从后向前扫描，扫描过程中逐一验证结点与子树之间是否满足上述的大小关系。\n\n2）算法实现。\n\n## define true 1 typedef int bool;booljudgeBsT（SgBiTreebt）intk,m,*pmin,*pmax;pmin=(int*)malloc（sizeof(int)*(bt.ElemNum)）;pmax=(int*)malloc(sizeof(int)*(bt.ElemNum))\n\n1/辅助数组初始化for(k=0;k<bt.ElemNum;k++)\n\npmin[k]=pmax[k]=bt.SqBiTNode[k];\n\n川从最后一个叶结点向根遍历for(k-bt.ElemNum-1;k>o:k--)(\n\nif(bt.SqBiTNode[k]!=-1)(\n\nmE（k-1）/2;\n\n/双亲\n\nif(k%2==1&&bt.SqBiTNode[m]>pmax[k])\n\n其为左孩子\n\npmin[m]=pmin[k];\n\nelseif(k%2==0&&bt.SqBiTNode[m]<pmin[k])\n\n1其为右孩子\n\npmax[m]=pmax[k];\n\nelse\n\nreturnfalse;\n\nreturn true;\n\n树、森林",
+   "explanation": "1）算法的基本设计思想。\n\n表达式树的中序序列加上必要的括号即为等价的中缀表达式。可以基于二叉树的中序遍历策略得到所需的表达式。\n\n表达式树中分支结点所对应的子表达式的计算次序，由该分支结点所处的位置决定。为得到正确的中缀表达式，需要在生成遍历序列的同时，在适当位置增加必要的括号。显然，表达式的最外层（对应根结点）和操作数（对应叶结点）不需要添加括号。\n\n2）算法实现。\n\n将二叉树的中序遍历递归算法稍加改造即可得本题的答案。除根结点和叶结点外，遍历到其他结点时在遍历其左子树之前加上左括号，遍历完右子树后加上右括号。\n\n```\n\nvoid BtreeToE(BTree *root) {\n\nBtreeToExp(root,1);              //根的高度为 1\n\n}\n\nvoid BtreeToExp(BTree *root,int deep) {\n\nif(root==NULL) return;           //空结点返回\n\nelse if(root->left==NULL&&root->right==NULL)   //若为叶结点\n\nprintf(\"%s\", root->data);    //输出操作数，不加括号\n\nelse{\n\nif(deep>1) printf(\"(\");      //若有子表达式则加一层括号\n\nBtreeToExp(root->left, deep+1);\n\nprintf(\"%s\", root->data);    //输出操作符\n\nBtreeToExp(root->right, deep+1);\n\nif(deep>1) printf(\")\");      //若有子表达式则加一层括号\n\n}\n\n}\n\n```",
    "answer": [],
    "id": "z18"
   },
   {
    "no": "19",
    "type": "subjective",
-   "stem": "【2022统考真题】已知非空二又树T的结点值均为正整数，采用顺序存储方式保存，数据结构定义如下： typedef structf /MAXSIZE为已定义常量 intsgBiTNode[MAx SIZE]; Ⅱ保存二叉树结点值的数组 int ElemNum; 1/实际占用的数组元素个数 SqBiTree; T中不存在的结点在数组SgBiTNode中用-1表示。例如，对于下图所示的两棵非空二叉树T,和T2,二叉树T2 二叉树T T的存储结果如下： T1.SqBiTNode T1,ElemNum=10 T的存储结果如下： T2.SqBiTNode T2.E1emNum=11 请设计一个尽可能高效的算法，判定一棵采用这种方式存储的二叉树是否为二叉搜索 树，若是，则返回true，否则，返回false。要求：1给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言描述算法，关键之处给出注释。",
+   "stem": "【2022统考真题】已知非空二叉树T的结点值均为正整数，采用顺序存储方式保存，数据结构定义如下： ``` typedef struct {              //MAX_SIZE 为已定义常量 int SqBiTNode[MAX_SIZE];  //保存二叉树结点值的数组 int ElemNum;              //实际占用的数组元素个数 } SqBiTree; ``` T中不存在的结点在数组SqBiTNode中用-1表示。例如，对于下图所示的两棵非空二叉树T₁ 和 T₂,二叉树T2 二叉树T T的存储结果如下： T1.SqBiTNode T1,ElemNum=10 T的存储结果如下： T2.SqBiTNode T2.E1emNum=11 请设计一个尽可能高效的算法，判定一棵采用这种方式存储的二叉树是否为二叉搜索 树，若是，则返回true，否则，返回false。要求：1给出算法的基本设计思想。 2）根据设计思想，采用C或C++语言描述算法，关键之处给出注释。",
    "options": [],
-   "explanation": "",
+   "explanation": "1）算法的基本设计思想。\n\n对于采用顺序存储方式保存的二叉树，根结点保存在 SqBiTNode[0] 中；当某结点保存在 SqBiTNode[i] 中时，若有左孩子，则其值保存在 SqBiTNode[2i+1] 中；若有右孩子，则其值保存在 SqBiTNode[2i+2] 中；若有双亲结点，则其值保存在 SqBiTNode[(i-1)/2] 中。\n\n二叉搜索树需要满足的条件是：任意一个结点值大于其左子树中的全部结点值，小于其右子树中的全部结点值。中序遍历二叉搜索树得到一个升序序列。\n\n使用整型变量 val 记录中序遍历过程中已遍历结点的最大值，初值为一个负整数。若当前遍历的结点值小于或等于 val，则算法返回 false，否则，将 val 的值更新为当前结点的值。\n\n2）算法实现。\n\n```\n\n#define false 0\n\n#define true 1\n\ntypedef int bool;\n\nbool judgeInorderBsT(SqBiTree bt,int k,int *val){   //初始调用时 k 的值是 0\n\nif(k<bt.ElemNum&&bt.SqBiTNode[k]!=-1){\n\nif(!judgeInorderBsT(bt,2*k+1,val)) return false;\n\nif(bt.SqBiTNode[k]<=*val) return false;\n\n*val=bt.SqBiTNode[k];\n\nif(!judgeInorderBsT(bt,2*k+2,val)) return false;\n\nreturn true;\n\n}\n\n}\n\n```\n\n**【解答2】**\n\n1算法的基本设计思想。\n\n对于采用顺序存储方式保存的二叉树，根结点保存在SqBiTNode[O]中；当某结点保存在SqBiTNode［i】中时，若有左孩子，则其值保存在SqBiTNode[2i+1]中；若有右孩子，则其值保存在SqBiTNode[2i+2]中；若有双亲结点，则其值保存在SqBiTNode［（i-1）/2]中。\n\n二叉搜索树需要满足的条件是：任意一个结点值大于其左子树中的全部结点值，小于其右子树中的全部结点值。设置两个数组pmax和pmin。根据二叉搜索树的定义，SqBiTNode[i]中的值应该大于以SqBiTNode[2i+1]为根的子树中的最大值（保存在pmax【2i+1]中，小于以SBiTNode[2i+2]为根的子树中的最小值（保存在pmin[2i+1]中）。初始时，用数组SqBiTNode中前ElemNum个元素的值对数组pmax和pmin初始化。\n\n在数组SqBiTNode中从后向前扫描，扫描过程中逐一验证结点与子树之间是否满足上述的大小关系。\n\n2）算法实现。\n\n```\n\ntypedef int bool;\n\nbool judgeBST(SqBiTree bt){\n\nint k,m,*pmin,*pmax;\n\npmin=(int *)malloc(sizeof(int)*(bt.ElemNum));\n\npmax=(int *)malloc(sizeof(int)*(bt.ElemNum));\n\nfor(k=0;k<bt.ElemNum;k++)          //辅助数组初始化\n\npmin[k]=pmax[k]=bt.SqBiTNode[k];\n\nfor(k=bt.ElemNum-1;k>0;k--){       //从最后一个叶结点向根遍历\n\nif(bt.SqBiTNode[k]!=-1){\n\nm=(k-1)/2;                 //双亲\n\nif(k%2==1&&bt.SqBiTNode[m]>pmax[k])      //其为左孩子\n\npmin[m]=pmin[k];\n\nelse if(k%2==0&&bt.SqBiTNode[m]<pmin[k])  //其为右孩子\n\npmax[m]=pmax[k];\n\nelse return false;\n\n}\n\n}\n\nreturn true;\n\n}\n\n```",
    "answer": [],
    "id": "z19"
   }
