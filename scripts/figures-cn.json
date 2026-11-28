@@ -1,0 +1,704 @@
+{
+  "图4.1": {
+    "file": "fig4-1.png",
+    "caption": "图4.1 IP网络的概念",
+    "page": 141,
+    "score": 1.0
+  },
+  "图4.2": {
+    "file": "fig4-2.png",
+    "caption": "图4.2 虚电路方式的工作原理",
+    "page": 143,
+    "score": 1.0
+  },
+  "图4.3": {
+    "file": "fig4-3.png",
+    "caption": "图4.3 数据报方式转发分组",
+    "page": 144,
+    "score": 1.0
+  },
+  "图4.4": {
+    "file": "fig4-4.png",
+    "caption": "图4.4 远程控制器确定并分发转发表中的值",
+    "page": 145,
+    "score": 1.0
+  },
+  "图4.5": {
+    "file": "fig4-5.png",
+    "caption": "图4.5 IP数据报的格式",
+    "page": 151,
+    "score": 1.0
+  },
+  "图4.6": {
+    "file": "fig4-6.png",
+    "caption": "图4.6 IP分片的例子",
+    "page": 153,
+    "score": 1.0
+  },
+  "图4.7": {
+    "file": "fig4-7.png",
+    "caption": "图4.7 分类的IP地址",
+    "page": 153,
+    "score": 1.0
+  },
+  "图4.8": {
+    "file": "fig4-8.png",
+    "caption": "图4.8 NAT路由器的工作原理",
+    "page": 155,
+    "score": 1.0
+  },
+  "图4.9": {
+    "file": "fig4-9.png",
+    "caption": "图4.9 路由聚合的例子",
+    "page": 158,
+    "score": 1.0
+  },
+  "图4.10": {
+    "file": "fig4-10.png",
+    "caption": "图4.10 使用ARP的4种典型情况",
+    "page": 161,
+    "score": 1.0
+  },
+  "图4.11": {
+    "file": "fig4-11.png",
+    "caption": "图 4.11 具有多个可选扩展首部的 IPv6 数据报的一般形式",
+    "page": 192,
+    "score": 1.0
+  },
+  "图4.12": {
+    "file": "fig4-12.png",
+    "caption": "图 4.12 IPv6 数据报的基本首部的格式",
+    "page": 192,
+    "score": 1.0
+  },
+  "图4.13": {
+    "file": "fig4-13.png",
+    "caption": "图 4.13 Bellman-Ford 算法的基本思想",
+    "page": 196,
+    "score": 1.0
+  },
+  "图4.14": {
+    "file": "fig4-14.png",
+    "caption": "图 4.14 距离向量算法实现的举例",
+    "page": 197,
+    "score": 1.0
+  },
+  "图4.15": {
+    "file": "fig4-15.png",
+    "caption": "图 4.15 自治系统和内部网关协议、外部网关协议",
+    "page": 198,
+    "score": 1.0
+  },
+  "图4.16": {
+    "file": "fig4-16.png",
+    "caption": "图 4.16 RIP 举例：链路开销改变",
+    "page": 200,
+    "score": 1.0
+  },
+  "图4.17": {
+    "file": "fig4-17.png",
+    "caption": "图 4.17 OSPF 的基本操作",
+    "page": 202,
+    "score": 1.0
+  },
+  "图4.18": {
+    "file": "fig4-18.png",
+    "caption": "图 4.18 BGP 发言人和自治系统 AS 的关系示意图",
+    "page": 203,
+    "score": 1.0
+  },
+  "图4.19": {
+    "file": "fig4-19.png",
+    "caption": "图 4.19 主干网与自治系统间路径向量的交换",
+    "page": 203,
+    "score": 1.0
+  },
+  "图4.20": {
+    "file": "fig4-20.png",
+    "caption": "图 4.20 单播与多播的比较",
+    "page": 215,
+    "score": 1.0
+  },
+  "图4.21": {
+    "file": "fig4-21.png",
+    "caption": "图 4.21 D 类 IP 地址与以太网多播地址的映射关系",
+    "page": 216,
+    "score": 1.0
+  },
+  "图4.22": {
+    "file": "fig4-22.png",
+    "caption": "图 4.22 移动 IP 的基本通信过程",
+    "page": 218,
+    "score": 1.0
+  },
+  "图4.23": {
+    "file": "fig4-23.png",
+    "caption": "图 4.23 路由器体系结构",
+    "page": 221,
+    "score": 1.0
+  },
+  "图4.24": {
+    "file": "fig4-24.png",
+    "caption": "图 4.24 一个简单的网络拓扑",
+    "page": 222,
+    "score": 1.0
+  },
+  "图4.25": {
+    "file": "fig4-25.png",
+    "caption": "图 4.25 未使用默认路由的转发表和使用了默认路由的转发表的对比",
+    "page": 222,
+    "score": 1.0
+  },
+  "图4.26": {
+    "file": "fig4-26.png",
+    "caption": "图4.26",
+    "page": 224,
+    "score": 1
+  },
+  "图4.27": {
+    "file": "fig4-27.png",
+    "caption": "图4.27",
+    "page": 225,
+    "score": 1
+  },
+  "图4.28": {
+    "file": "fig4-28.png",
+    "caption": "图4.28",
+    "page": 225,
+    "score": 1
+  },
+  "图4.29": {
+    "file": "fig4-29.png",
+    "caption": "图4.29",
+    "page": 228,
+    "score": 1
+  },
+  "图1.1": {
+    "file": "fig1-1.png",
+    "caption": "图1.1 互联网的核心部分与边缘部分",
+    "page": 14,
+    "score": 1.0
+  },
+  "图1.2": {
+    "file": "fig1-2.png",
+    "caption": "图1.2 电路交换示意图",
+    "page": 15,
+    "score": 1.0
+  },
+  "图1.3": {
+    "file": "fig1-3.png",
+    "caption": "图1.3 构成分组的过程",
+    "page": 16,
+    "score": 1.0
+  },
+  "图1.4": {
+    "file": "fig1-4.png",
+    "caption": "图1.4 三种数据交换方式的比较",
+    "page": 17,
+    "score": 1.0
+  },
+  "图1.5": {
+    "file": "fig1-5.png",
+    "caption": "图1.5 几种不同的网络拓扑结构",
+    "page": 18,
+    "score": 1.0
+  },
+  "图1.6": {
+    "file": "fig1-6.png",
+    "caption": "图1.6 链路就像一条空心管道",
+    "page": 19,
+    "score": 1.0
+  },
+  "图1.7": {
+    "file": "fig1-7.png",
+    "caption": "图1.7 网络各层数据单元的联系",
+    "page": 27,
+    "score": 1.0
+  },
+  "图1.8": {
+    "file": "fig1-8.png",
+    "caption": "图1.8 四类原语的关系",
+    "page": 28,
+    "score": 1.0
+  },
+  "图1.9": {
+    "file": "fig1-9.png",
+    "caption": "图1.9 协议、接口、服务三者之间的关系",
+    "page": 28,
+    "score": 1.0
+  },
+  "图1.10": {
+    "file": "fig1-10.png",
+    "caption": "图1.10 OSI参考模型的层次结构",
+    "page": 29,
+    "score": 1.0
+  },
+  "图1.11": {
+    "file": "fig1-11.png",
+    "caption": "图1.11 两个通信结点及它们间的一段通信链路",
+    "page": 29,
+    "score": 1.0
+  },
+  "图1.12": {
+    "file": "fig1-12.png",
+    "caption": "图1.12 某网络结构图",
+    "page": 30,
+    "score": 1.0
+  },
+  "图1.13": {
+    "file": "fig1-13.png",
+    "caption": "图1.13 TCP/IP模型的层次结构及各层的主要协议",
+    "page": 32,
+    "score": 1.0
+  },
+  "图1.14": {
+    "file": "fig1-14.png",
+    "caption": "图1.14 TCP/IP模型与OSI参考模型的层次对应关系",
+    "page": 33,
+    "score": 1.0
+  },
+  "图1.15": {
+    "file": "fig1-15.png",
+    "caption": "图1.15 网络的5层协议体系结构模型",
+    "page": 33,
+    "score": 1.0
+  },
+  "图1.16": {
+    "file": "fig1-16.png",
+    "caption": "图1.16 协议栈的通信过程示例",
+    "page": 34,
+    "score": 1.0
+  },
+  "图1.17": {
+    "file": "fig1-17.png",
+    "caption": "图1.17 传输速率、带宽和传播速率三者的区别",
+    "page": 42,
+    "score": 1.0
+  },
+  "图2.1": {
+    "file": "fig2-1.png",
+    "caption": "图2.1 通信系统模型",
+    "page": 44,
+    "score": 1.0
+  },
+  "图2.2": {
+    "file": "fig2-2.png",
+    "caption": "图2.2 常用的数字数据编码",
+    "page": 46,
+    "score": 1.0
+  },
+  "图2.3": {
+    "file": "fig2-3.png",
+    "caption": "图2.3 数字调制的三种方式",
+    "page": 47,
+    "score": 1.0
+  },
+  "图2.4": {
+    "file": "fig2-4.png",
+    "caption": "图2.4 双绞线的结构",
+    "page": 56,
+    "score": 1.0
+  },
+  "图2.5": {
+    "file": "fig2-5.png",
+    "caption": "图2.5 同轴电缆的结构",
+    "page": 56,
+    "score": 1.0
+  },
+  "图2.6": {
+    "file": "fig2-6.png",
+    "caption": "图2.6 光波在纤芯中的传播",
+    "page": 56,
+    "score": 1.0
+  },
+  "图2.7": {
+    "file": "fig2-7.png",
+    "caption": "图2.7 多模光纤",
+    "page": 56,
+    "score": 1.0
+  },
+  "图2.8": {
+    "file": "fig2-8.png",
+    "caption": "图2.8 单模光纤",
+    "page": 57,
+    "score": 1.0
+  },
+  "图2.9": {
+    "file": "fig2-9.png",
+    "caption": "图2.9 传输介质与物理层",
+    "page": 63,
+    "score": 1.0
+  },
+  "图3.1": {
+    "file": "fig3-1.png",
+    "caption": "图3.1 主机H1向H2发送数据",
+    "page": 66,
+    "score": 1.0
+  },
+  "图3.2": {
+    "file": "fig3-2.png",
+    "caption": "图3.2 从层次上看数据的流动",
+    "page": 66,
+    "score": 1.0
+  },
+  "图3.3": {
+    "file": "fig3-3.png",
+    "caption": "图3.3 只考虑数据在数据链路层的流动",
+    "page": 66,
+    "score": 1.0
+  },
+  "图3.4": {
+    "file": "fig3-4.png",
+    "caption": "图3.4 HDLC标准帧格式",
+    "page": 67,
+    "score": 0.89
+  },
+  "图3.5": {
+    "file": "fig3-5.png",
+    "caption": "图3.5 字符计数法",
+    "page": 70,
+    "score": 1.0
+  },
+  "图3.6": {
+    "file": "fig3-6.png",
+    "caption": "图3.6 字节填充法",
+    "page": 70,
+    "score": 1.0
+  },
+  "图3.7": {
+    "file": "fig3-7.png",
+    "caption": "图3.7 比特填充法",
+    "page": 71,
+    "score": 1.0
+  },
+  "图3.8": {
+    "file": "fig3-8.png",
+    "caption": "图3.8 循环冗余码的运算过程",
+    "page": 73,
+    "score": 0.95
+  },
+  "图3.9": {
+    "file": "fig3-9.png",
+    "caption": "图3.9 发送窗口控制发送方的发送速率：(a)允许发送0～4号共5个帧；(b)允许发送1～4号共4个帧；(c)不允许发送任何帧；(d)允许发送5～7号共3个帧",
+    "page": 77,
+    "score": 0.66
+  },
+  "图3.10": {
+    "file": "fig3-10.png",
+    "caption": "图3.10 W_R=1的接收窗口的意义",
+    "page": 78,
+    "score": 1.0
+  },
+  "图3.11": {
+    "file": "fig3-11.png",
+    "caption": "图3.11 GBN协议的工作原理：对出错数据帧的处理",
+    "page": 80,
+    "score": 0.95
+  },
+  "图3.12": {
+    "file": "fig3-12.png",
+    "caption": "图3.12 SR协议的工作原理：对超时和出错数据帧的处理",
+    "page": 81,
+    "score": 1.0
+  },
+  "图3.13": {
+    "file": "fig3-13.png",
+    "caption": "图3.13 停止-等待协议中数据帧和确认帧的发送时间关系",
+    "page": 81,
+    "score": 0.9
+  },
+  "图3.14": {
+    "file": "fig3-14.png",
+    "caption": "图3.14 连续ARQ协议的流水线传输可提高信道利用率",
+    "page": 82,
+    "score": 1.0
+  },
+  "图3.15": {
+    "file": "fig3-15.png",
+    "caption": "图3.15 广播信道的通信方式",
+    "page": 92,
+    "score": 1.0
+  },
+  "图3.16": {
+    "file": "fig3-16.png",
+    "caption": "图3.16 复用原理示意图",
+    "page": 92,
+    "score": 1.0
+  },
+  "图3.17": {
+    "file": "fig3-17.png",
+    "caption": "图3.17 频分复用的原理示意图",
+    "page": 93,
+    "score": 1.0
+  },
+  "图3.18": {
+    "file": "fig3-18.png",
+    "caption": "图3.18 时分复用的原理示意图",
+    "page": 93,
+    "score": 1.0
+  },
+  "图3.19": {
+    "file": "fig3-19.png",
+    "caption": "图3.19 纯ALOHA协议的工作原理",
+    "page": 95,
+    "score": 1.0
+  },
+  "图3.20": {
+    "file": "fig3-20.png",
+    "caption": "图3.20 时隙ALOHA协议的工作原理",
+    "page": 96,
+    "score": 1.0
+  },
+  "图3.21": {
+    "file": "fig3-21.png",
+    "caption": "图3.21 传播时延对载波监听的影响",
+    "page": 97,
+    "score": 1.0
+  },
+  "图3.22": {
+    "file": "fig3-22.png",
+    "caption": "图3.22 A站和B站同时向AP发送信号，发生冲突",
+    "page": 100,
+    "score": 0.65
+  },
+  "图3.23": {
+    "file": "fig3-23.png",
+    "caption": "图3.23 使用RTS和CTS帧的冲突避免",
+    "page": 100,
+    "score": 0.93
+  },
+  "图3.24": {
+    "file": "fig3-24.png",
+    "caption": "图3.24 IEEE802协议层与OSI参考模型的比较",
+    "page": 113,
+    "score": 1.0
+  },
+  "图3.25": {
+    "file": "fig3-25.png",
+    "caption": "图3.25 以太网V2标准的MAC帧格式",
+    "page": 115,
+    "score": 0.93
+  },
+  "图3.26": {
+    "file": "fig3-26.png",
+    "caption": "图3.26 基本服务集和扩展服务集",
+    "page": 117,
+    "score": 1.0
+  },
+  "图3.27": {
+    "file": "fig3-27.png",
+    "caption": "图3.27 由一些处于平等状态的便携机构成的自组网络",
+    "page": 117,
+    "score": 1.0
+  },
+  "图3.28": {
+    "file": "fig3-28.png",
+    "caption": "图3.28 802.11局域网的数据帧",
+    "page": 118,
+    "score": 0.92
+  },
+  "图3.29": {
+    "file": "fig3-29.png",
+    "caption": "图3.29 链路上的802.11帧和802.3帧",
+    "page": 119,
+    "score": 0.88
+  },
+  "图3.30": {
+    "file": "fig3-30.png",
+    "caption": "图3.30 插入VLAN标签后变成了802.1Q帧",
+    "page": 120,
+    "score": 0.94
+  },
+  "图3.31": {
+    "file": "fig3-31.png",
+    "caption": "图3.31 利用以太网交换机构成虚拟局域网",
+    "page": 120,
+    "score": 1.0
+  },
+  "图3.32": {
+    "file": "fig3-32.png",
+    "caption": "图3.32 由局域网和广域网形成的互联网",
+    "page": 127,
+    "score": 1.0
+  },
+  "图3.33": {
+    "file": "fig3-33.png",
+    "caption": "图3.33 PPP帧的格式",
+    "page": 128,
+    "score": 0.86
+  },
+  "图3.34": {
+    "file": "fig3-34.png",
+    "caption": "图3.34 PPP协议的状态图",
+    "page": 129,
+    "score": 1.0
+  },
+  "图3.35": {
+    "file": "fig3-35.png",
+    "caption": "图3.35 以太网交换机中的交换表",
+    "page": 133,
+    "score": 1.0
+  },
+  "图5.1": {
+    "file": "fig5-1.png",
+    "caption": "图5.1 传输层为相互通信的进程提供逻辑通信",
+    "page": 232,
+    "score": 1.0
+  },
+  "图5.2": {
+    "file": "fig5-2.png",
+    "caption": "图5.2 UDP数据报格式",
+    "page": 238,
+    "score": 1.0
+  },
+  "图5.3": {
+    "file": "fig5-3.png",
+    "caption": "图5.3 UDP基于端口的分用",
+    "page": 238,
+    "score": 1.0
+  },
+  "图5.4": {
+    "file": "fig5-4.png",
+    "caption": "图5.4 UDP数据报的首部和伪首部",
+    "page": 238,
+    "score": 1.0
+  },
+  "图5.5": {
+    "file": "fig5-5.png",
+    "caption": "图5.5 计算UDP检验和的例子",
+    "page": 239,
+    "score": 1.0
+  },
+  "图5.6": {
+    "file": "fig5-6.png",
+    "caption": "图5.6 TCP报文段",
+    "page": 244,
+    "score": 1.0
+  },
+  "图5.7": {
+    "file": "fig5-7.png",
+    "caption": "图5.7 用“三次握手”建立TCP连接",
+    "page": 246,
+    "score": 1.0
+  },
+  "图5.8": {
+    "file": "fig5-8.png",
+    "caption": "图5.8 用“四次挥手”释放TCP连接",
+    "page": 247,
+    "score": 1.0
+  },
+  "图5.9": {
+    "file": "fig5-9.png",
+    "caption": "图5.9 A的发送缓存区中的数据划分成TCP段",
+    "page": 248,
+    "score": 0.94
+  },
+  "图5.10": {
+    "file": "fig5-10.png",
+    "caption": "图5.10 利用可变窗口进行流量控制举例",
+    "page": 250,
+    "score": 1.0
+  },
+  "图5.11": {
+    "file": "fig5-11.png",
+    "caption": "图5.11 慢开始和拥塞避免算法的实现过程",
+    "page": 252,
+    "score": 1.0
+  },
+  "图5.12": {
+    "file": "fig5-12.png",
+    "caption": "图5.12 快恢复算法的实现过程",
+    "page": 253,
+    "score": 1.0
+  },
+  "图6.1": {
+    "file": "fig6-1.png",
+    "caption": "图6.1 C/S模型",
+    "page": 275,
+    "score": 1.0
+  },
+  "图6.2": {
+    "file": "fig6-2.png",
+    "caption": "图6.2 P2P模型",
+    "page": 275,
+    "score": 1.0
+  },
+  "图6.3": {
+    "file": "fig6-3.png",
+    "caption": "图6.3 一个域名的例子",
+    "page": 277,
+    "score": 1.0
+  },
+  "图6.4": {
+    "file": "fig6-4.png",
+    "caption": "图6.4 域名空间的树状结构",
+    "page": 278,
+    "score": 1.0
+  },
+  "图6.5": {
+    "file": "fig6-5.png",
+    "caption": "图6.5 DNS的层次结构",
+    "page": 279,
+    "score": 1.0
+  },
+  "图6.6": {
+    "file": "fig6-6.png",
+    "caption": "图6.6 两种域名解析方式工作原理",
+    "page": 280,
+    "score": 1.0
+  },
+  "图6.7": {
+    "file": "fig6-7.png",
+    "caption": "图6.7 控制连接和数据连接",
+    "page": 285,
+    "score": 1.0
+  },
+  "图6.8": {
+    "file": "fig6-8.png",
+    "caption": "图6.8 电子邮件系统最主要的组成构件",
+    "page": 291,
+    "score": 1.0
+  },
+  "图6.9": {
+    "file": "fig6-9.png",
+    "caption": "图6.9 电子邮件的发送、接收过程",
+    "page": 291,
+    "score": 1.0
+  },
+  "图6.10": {
+    "file": "fig6-10.png",
+    "caption": "图6.10 SMTP与MIME的关系",
+    "page": 292,
+    "score": 1.0
+  },
+  "图6.11": {
+    "file": "fig6-11.png",
+    "caption": "图6.11 万维网的工作过程",
+    "page": 298,
+    "score": 1.0
+  },
+  "图6.12": {
+    "file": "fig6-12.png",
+    "caption": "图6.12 请求一个万维网文档所需的时间",
+    "page": 299,
+    "score": 1.0
+  },
+  "图6.13": {
+    "file": "fig6-13.png",
+    "caption": "图6.13 使用持续连接（非流水线）",
+    "page": 299,
+    "score": 1.0
+  },
+  "图6.14": {
+    "file": "fig6-14.png",
+    "caption": "图6.14 HTTP的报文结构",
+    "page": 300,
+    "score": 1.0
+  },
+  "图6.15": {
+    "file": "fig6-15.png",
+    "caption": "图6.15 用Wireshark捕获的一个HTTP请求报文",
+    "page": 301,
+    "score": 1.0
+  }
+}
