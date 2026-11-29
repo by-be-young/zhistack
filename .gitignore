@@ -10,6 +10,7 @@ dist-ssr/
 .idea/
 .DS_Store
 Thumbs.db
+md/.obsidian/
 
 # 日志
 npm-debug.log*

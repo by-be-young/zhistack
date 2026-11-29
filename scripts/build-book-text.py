@@ -18,6 +18,10 @@ import os
 import re
 import statistics
 
+import textfix
+
+BOOK = ""
+
 HEAD_RE = re.compile(r"^(第\s*\d+\s*章|\d+(\.\d+){1,2}\s*[^\d]|\d+\.\s*[^\d])")
 SENT_END = "。！？；：…」』）!?"
 BOX_WORDS = ("注意", "命题追踪", "考点", "提示")
@@ -71,7 +75,7 @@ FIXES = [
 def fix_text(text):
     for bad, good in FIXES:
         text = text.replace(bad, good)
-    return text
+    return textfix.fix_text(text, BOOK)
 
 
 def norm(text):
@@ -257,13 +261,19 @@ def esc(text):
 
 
 SUP_FIXES = [("0～232-1", "0～2<sup>32</sup>−1")]
+SUP_CHARS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
+
+def sup_html(text):
+    """把 Unicode 上标转成 <sup>，保证任何字体都能正常显示。"""
+    return re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "<sup>" + m.group(0).translate(SUP_CHARS) + "</sup>", text)
 
 
 def html_text(text):
     out = esc(text)
     for bad, good in SUP_FIXES:
         out = out.replace(bad, good)
-    return out
+    return sup_html(out)
 
 
 def page_items(page):
@@ -440,6 +450,15 @@ def build_html(pages, sec, sub_entries, chapter_title="", end_page=None, start_y
                 frags.append(text)
                 i += 1
                 continue
+            # 独立的算式 / 位串行：单列成块，不并进正文句子
+            if textfix.is_formula(text):
+                flush_para()
+                if frags:
+                    flush_fig()
+                html.append(f'<p class="formula">{html_text(text)}</p>')
+                chars += len(text)
+                i += 1
+                continue
             if frags:
                 flush_fig()
             if is_heading(text):
@@ -487,6 +506,9 @@ def main():
     ap.add_argument("--title", default="2025 操作系统考研复习指导")
     ap.add_argument("--prefix", default="osw", help="章节 id 前缀，需与该书其他版本区分")
     args = ap.parse_args()
+
+    global BOOK
+    BOOK = args.book
 
     src = args.src or os.path.join("_ocr", args.book)
     os.makedirs(args.out, exist_ok=True)
