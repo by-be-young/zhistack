@@ -19,6 +19,12 @@ OPT_RE = re.compile(r"^([A-D])\s*[\.．、，,：:]\s*(.*)$")
 ANS_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*([A-D]+)\s*\*{0,2}$")
 SOL_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*【解答】\s*\*{0,2}$")
 KIND_RE = re.compile(r"^\*\*([一二三四]、.*)\*\*$")
+FN_BODY_RE = re.compile(r'<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>.*?</small>', re.S)
+
+
+def strip_fn_bodies(text):
+    """旧稿把脚注原文写成 fn-body；题卡只保留 sup.fn 的 data-note，不重复注文。"""
+    return FN_BODY_RE.sub("", text or "").strip()
 
 
 def split_options(line):
@@ -218,6 +224,11 @@ def parse_section(sid, lines):
         ):
             q["answerable"] = False
             q["answer"] = []
+    for q in qs:
+        q["stem"] = strip_fn_bodies(q["stem"])
+        q["explanation"] = strip_fn_bodies(q["explanation"])
+        for o in q["options"]:
+            o["text"] = strip_fn_bodies(o["text"])
     qs = [q for q in qs if q["stem"] or q["options"]]
     # 题内唯一 id：s01/z01（单选/综合各自从 01 编号，必须区分，否则作答记录互相覆盖）
     seen = {}

@@ -281,6 +281,9 @@ onBeforeUnmount(() => {
             :quiz="quiz"
             :section-id="current.id"
             :book-key="route.params.bookId"
+            @mouseover="onBodyOver"
+            @mouseout="onBodyOut"
+            @click="onBodyClick"
           />
           <div
             v-if="quizTailHtml"

@@ -783,7 +783,7 @@ def _outline_card(items, label, note=None):
             target = len(lines) - 1
         if target is not None:
             lines[target] += f'<sup class="fn" data-note="{body}" tabindex="0">{sym}</sup>'
-        lines += [">", f'> <small class="fn-body">{body}</small>']
+        # 注文只存 data-note，由悬浮/点按气泡展示；不在节末重复写 fn-body。
     return lines
 
 
@@ -865,7 +865,7 @@ def style_section(lines, sec=None):
             i = j
             continue
         if l.strip().startswith("①这两个考点将在"):
-            out.append(f"<small>{l.strip()}</small>")
+            out.append(f'<small class="fn-body">{l.strip()}</small>')
             i += 1
             continue
         m = re.match(r"^### (\d{2})\. 【解答】$", l.strip())

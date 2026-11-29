@@ -184,8 +184,8 @@
   background: color-mix(in srgb, var(--amber) 18%, transparent);
   outline: none;
 }
-.note-body small.fn-body { display: block; margin-top: 6px; }
-.note-body small.fn-body::before { content: '注　'; color: var(--doc-ink-faint); }
+/* 注文只在 sup.fn 的气泡里显示，节末不再重复排原文 */
+.note-body small.fn-body { display: none; }
 /* 页底脚注这类小字 */
 .note-body small { font-size: 0.82em; color: var(--doc-ink-faint); letter-spacing: 0.02em; }
 

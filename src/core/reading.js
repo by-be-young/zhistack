@@ -46,11 +46,19 @@ function paintSyntax(html) {
   })
 }
 
+/** 脚注正文只保留在 sup.fn 的 data-note 里，供气泡查看；正文中重复的 fn-body 一律剔除。 */
+export function stripFootnoteBodies(html) {
+  return html
+    .replace(/<p[^>]*>\s*<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>[\s\S]*?<\/small>\s*<\/p>/gi, '')
+    .replace(/<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>[\s\S]*?<\/small>/gi, '')
+    .replace(/<p[^>]*>\s*<\/p>/gi, '')
+}
+
 /** 统一的正文预处理入口。 */
 export function prepareDocHtml(html) {
   if (!html) return { html: '', shift: 0 }
   const leveled = levelHeadings(html)
-  let out = wrapTables(leveled.html)
+  let out = wrapTables(stripFootnoteBodies(leveled.html))
   if (isDarkTheme()) out = paintSyntax(out)
   return { html: out, shift: leveled.shift }
 }

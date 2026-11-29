@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
 import { clearItem, judge, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
+import { stripFootnoteBodies } from '../core/reading.js'
 import { bookMap } from '../data/index.js'
 
 const props = defineProps({
@@ -63,7 +64,7 @@ function tidyTables(text) {
 }
 
 function render(text) {
-  return md.render(tidyTables(text))
+  return md.render(tidyTables(stripFootnoteBodies(String(text || ''))))
 }
 
 function pickOf(q) {
