@@ -11,6 +11,15 @@ const book = computed(() => bookMap[route.params.bookId])
 const expanded = ref(new Set())
 const selected = ref(null)
 
+const ERRATUM = {
+  'book-cn-wd2025': 'docs/22-原书勘误.md',
+}
+const erratumUrl = computed(() => {
+  const path = ERRATUM[route.params.bookId]
+  if (!path) return ''
+  return `https://github.com/by-be-young/zhistack/blob/main/${encodeURI(path)}`
+})
+
 function pointsOf(ch) {
   return chapterKnowledge[ch.id] || []
 }
@@ -52,6 +61,14 @@ onMounted(() => {
         <div class="head-stats"><span>{{ book.author }}</span><span>{{ book.publisher }}</span></div>
       </div>
       <div style="flex: 1" />
+      <a
+        v-if="erratumUrl"
+        class="btn btn-text btn-sm"
+        :href="erratumUrl"
+        target="_blank"
+        rel="noopener"
+        title="原书印刷错误与编号异常登记"
+      >原书勘误</a>
       <button class="btn btn-primary" @click="router.push(`/library/${book.id}/read`)">
         <AppIcon name="book" :size="15" /> 在线阅读
       </button>
