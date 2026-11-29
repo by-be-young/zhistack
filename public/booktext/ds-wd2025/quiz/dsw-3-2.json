@@ -678,7 +678,7 @@
    "type": "subjective",
    "stem": "若希望循环队列中的元素都能得到利用，则需设置一个标志域tag，并以tag的值为0或1来区分队头指针front和队尾指针rear相同时的队列状态是“空”还是“满”。试编写与此结构相应的入队和出队算法。",
    "options": [],
-   "explanation": "在循环队列的类型结构中，增设一个tag的整型变量，进队时置tag为 1，出队时置tag为0（因为只有入队操作可能导致队满，也只有出队操作可能导致队空）。队列Q初始时，置tag=0、front=rear=0。这样队列的4要素如下：\n\n队空条件：Q.front==Q.rear且Q.tag==0。\n\n队满条件：Q.front==Q.rear且Q.tag==l。\n\n进队操作：Q.data[Q.rear]=x; Q.rear=(Q.rear+1)%MaxSize; Q.tag=1。\n\n出队操作：x=Q.data[Q.front];Q.front=(Q.front+1)%Maxsize;Q.tag=0。\n\n1）设“tag”法的循环队列入队算法：\n\n```c\n\nint EnQueue1(SqQueue &Q, ElemType x) {\n\nif(Q.front==Q.rear && Q.tag==1)     //两个条件都满足时则队满\n\nreturn 0;\n\nQ.data[Q.rear]=x;\n\nQ.rear=(Q.rear+1)%MaxSize;         //可能队满\n\nQ.tag=1;\n\nreturn 1;\n\n}\n\n```\n\n2）设“tag”法的循环队列出队算法：\n\n```c\n\nint DeQueue1(SqQueue &Q, ElemType &x) {\n\nif(Q.front==Q.rear && Q.tag==0)     //两个条件都满足时则队空\n\nreturn 0;\n\nx=Q.data[Q.front];\n\nQ.front=(Q.front+1)%MaxSize;        //可能队空\n\nQ.tag=0;\n\nreturn 1;\n\n}\n\n```",
+   "explanation": "在循环队列的类型结构中，增设一个tag的整型变量，进队时置tag为 1，出队时置tag为0（因为只有入队操作可能导致队满，也只有出队操作可能导致队空）。队列Q初始时，置tag=0、front=rear=0。这样队列的4要素如下：\n\n队空条件：Q.front==Q.rear且Q.tag==0。\n\n队满条件：Q.front==Q.rear且Q.tag==l。\n\n进队操作：Q.data[Q.rear]=x; Q.rear=(Q.rear+1)%MaxSize; Q.tag=1。\n\n出队操作：x=Q.data[Q.front];Q.front=(Q.front+1)%Maxsize;Q.tag=0。\n\n1）设“tag”法的循环队列入队算法：\n\n```c\nint EnQueue1(SqQueue &Q, ElemType x) {\nif(Q.front==Q.rear && Q.tag==1)     //两个条件都满足时则队满\nreturn 0;\nQ.data[Q.rear]=x;\nQ.rear=(Q.rear+1)%MaxSize;         //可能队满\nQ.tag=1;\nreturn 1;\n}\n```\n\n2）设“tag”法的循环队列出队算法：\n\n```c\nint DeQueue1(SqQueue &Q, ElemType &x) {\nif(Q.front==Q.rear && Q.tag==0)     //两个条件都满足时则队空\nreturn 0;\nx=Q.data[Q.front];\nQ.front=(Q.front+1)%MaxSize;        //可能队空\nQ.tag=0;\nreturn 1;\n}\n```",
    "answer": [],
    "id": "z01"
   },
@@ -687,7 +687,7 @@
    "type": "subjective",
    "stem": "Q是一个队列，S是一个空栈，实现将队列中的元素逆置的算法。",
    "options": [],
-   "explanation": "本题主要考查大家对队列和栈的特性与操作的理解。因为对队列的一系列操作不可能将其中的元素逆置，而栈可以将入栈的元素逆序提取出来，所以我们可以让队列中的元素逐个地出队列，入栈；全部入栈后再逐个出栈，入队列。\n\n算法的实现如下：\n\n```c\n\nvoid Reverse(Stack &S, Queue &Q) {\n\n//本算法实现将队列中的元素逆置\n\nwhile(!QueueEmpty(Q)) {\n\nx=DeQueue(Q);                   //队列中全部元素依次出队\n\nPush(S,x);                      //元素依次入栈\n\n}\n\nwhile(!StackEmpty(S)) {\n\nPop(S,x);                       //栈中全部元素依次出栈\n\nEnQueue(Q,x);                   //再入队\n\n}\n\n}\n\n```",
+   "explanation": "本题主要考查大家对队列和栈的特性与操作的理解。因为对队列的一系列操作不可能将其中的元素逆置，而栈可以将入栈的元素逆序提取出来，所以我们可以让队列中的元素逐个地出队列，入栈；全部入栈后再逐个出栈，入队列。\n\n算法的实现如下：\n\n```c\nvoid Reverse(Stack &S, Queue &Q) {\n//本算法实现将队列中的元素逆置\nwhile(!QueueEmpty(Q)) {\nx=DeQueue(Q);                   //队列中全部元素依次出队\nPush(S,x);                      //元素依次入栈\n}\nwhile(!StackEmpty(S)) {\nPop(S,x);                       //栈中全部元素依次出栈\nEnQueue(Q,x);                   //再入队\n}\n}\n```",
    "answer": [],
    "id": "z02"
   },
@@ -696,7 +696,7 @@
    "type": "subjective",
    "stem": "利用两个栈S1 和S2 来模拟一个队列，已知栈的4个运算定义如下：Push(S,x);1元素x入S Pop(S,x): /s出栈并将出栈的值赋给x StackEmpty(S); 判断栈是否为空StackOverflow(s); 1判断栈是否满如何利用栈的运算来实现该队列的3个运算（形参由读者根据居要求自己设计）？ Enqueue; 1/将元素x入队 /出队，并将出队元素存储在x中Dequeue;QueueEmptyi /判断队列是否为空",
    "options": [],
-   "explanation": "入的元素，即S1执行入栈操作。当需要出队时，则对S2执行出栈操作。因为从栈中取出元素的顺序是原顺序的逆序，所以必须先将S1中的所有元素全部出栈并入栈到S2中，再在S2中执行出栈操作，即可实现出队操作，而在执行此操作前必须判断S2是否为空，否则会导致顺序混乱。当栈S1和s2都为空时队列为空。\n\n总结如下：1对S2的出栈操作用做出队，若S2为空，则先将S1中的所有元素送入S2。\n\n2）对S1的入栈操作用作入队，若S1满，必须先保证S2为空，才能将S1中的元素全部插\n\n入S2中。\n\n入队算法：\n\n```c\n\nint EnQueue(Stack &S1, Stack &S2, ElemType e) {\n\nif(!StackOverflow(S1)) {\n\nPush(S1,e);\n\nreturn 1;\n\n}\n\nif(StackOverflow(S1) && !StackEmpty(S2)) {\n\nprintf(\"队列满\");\n\nreturn 0;\n\n}\n\nif(StackOverflow(S1) && StackEmpty(S2)) {\n\nwhile(!StackEmpty(S1)) {\n\nPop(S1,x);\n\nPush(S2,x);\n\n}\n\nPush(S1,e);\n\nreturn 1;\n\n}\n\n}\n\n```\n\n出队算法：\n\n```c\n\nvoid DeQueue(Stack &S1, Stack &S2, ElemType &x) {\n\nif(!StackEmpty(S2))\n\nPop(S2,x);\n\nelse if(StackEmpty(S1))\n\nprintf(\"队列为空\");\n\nelse {\n\nwhile(!StackEmpty(S1)) {\n\nPop(S1,x);\n\nPush(S2,x);\n\n}\n\nPop(S2,x);\n\n}\n\n}\n\n```\n\n判断队列为空的算法：\n\n```c\n\nint QueueEmpty(Stack S1, Stack S2) {\n\nif(StackEmpty(S1) && StackEmpty(S2))\n\nreturn 1;\n\nelse\n\nreturn 0;\n\n}\n\n```",
+   "explanation": "入的元素，即S1执行入栈操作。当需要出队时，则对S2执行出栈操作。因为从栈中取出元素的顺序是原顺序的逆序，所以必须先将S1中的所有元素全部出栈并入栈到S2中，再在S2中执行出栈操作，即可实现出队操作，而在执行此操作前必须判断S2是否为空，否则会导致顺序混乱。当栈S1和s2都为空时队列为空。\n\n总结如下：1对S2的出栈操作用做出队，若S2为空，则先将S1中的所有元素送入S2。\n\n2）对S1的入栈操作用作入队，若S1满，必须先保证S2为空，才能将S1中的元素全部插\n\n入S2中。\n\n入队算法：\n\n```c\nint EnQueue(Stack &S1, Stack &S2, ElemType e) {\nif(!StackOverflow(S1)) {\nPush(S1,e);\nreturn 1;\n}\nif(StackOverflow(S1) && !StackEmpty(S2)) {\nprintf(\"队列满\");\nreturn 0;\n}\nif(StackOverflow(S1) && StackEmpty(S2)) {\nwhile(!StackEmpty(S1)) {\nPop(S1,x);\nPush(S2,x);\n}\nPush(S1,e);\nreturn 1;\n}\n}\n```\n\n出队算法：\n\n```c\nvoid DeQueue(Stack &S1, Stack &S2, ElemType &x) {\nif(!StackEmpty(S2))\nPop(S2,x);\nelse if(StackEmpty(S1))\nprintf(\"队列为空\");\nelse {\nwhile(!StackEmpty(S1)) {\nPop(S1,x);\nPush(S2,x);\n}\nPop(S2,x);\n}\n}\n```\n\n判断队列为空的算法：\n\n```c\nint QueueEmpty(Stack S1, Stack S2) {\nif(StackEmpty(S1) && StackEmpty(S2))\nreturn 1;\nelse\nreturn 0;\n}\n```",
    "answer": [],
    "id": "z03"
   },

@@ -55,6 +55,9 @@ const sections = computed(() => {
   if (!toc.value) return []
   return toc.value.chapters.flatMap(c => c.sections.map(s => ({ ...s, chapterId: c.id, chapterTitle: c.title })))
 })
+// 旧分节 id 兼容：toc.aliases 为旧 id → 新 id 映射（仅 DS 书目携带，其他书无此字段）
+const resolveId = (id) => (toc.value?.aliases && toc.value.aliases[id]) || id
+
 const index = computed(() => sections.value.findIndex(s => s.id === current.value?.id))
 const prev = computed(() => (index.value > 0 ? sections.value[index.value - 1] : null))
 const next = computed(() => (index.value >= 0 && index.value < sections.value.length - 1 ? sections.value[index.value + 1] : null))
@@ -112,8 +115,9 @@ function normHeading(text) {
 
 async function load(id) {
   if (!id || !base.value) return
-  if (cache.has(id)) {
-    showSection(cache.get(id))
+  const rid = resolveId(id)
+  if (cache.has(rid)) {
+    showSection(cache.get(rid))
     await nextTick()
     window.scrollTo({ top: 0 })
     return
@@ -123,21 +127,21 @@ async function load(id) {
   try {
     let data
     if (book.value?.text?.md) {
-      const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/md/${id}.md`)
+      const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/md/${rid}.md`)
       if (!res.ok) throw new Error('HTTP ' + res.status)
-      data = { ...(sections.value.find(s => s.id === id) || { id }), md: await res.text() }
-      if (quizIndex.value.includes(id)) {
+      data = { ...(sections.value.find(s => s.id === rid) || { id: rid }), md: await res.text() }
+      if (quizIndex.value.includes(rid)) {
         try {
-          const qr = await fetch(`${import.meta.env.BASE_URL}${base.value}/quiz/${id}.json`)
+          const qr = await fetch(`${import.meta.env.BASE_URL}${base.value}/quiz/${rid}.json`)
           if (qr.ok) data.quiz = await qr.json()
         } catch (e) { /* 无题库数据则退回静态渲染 */ }
       }
     } else {
-      const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/${id}.json.gz`)
+      const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/${rid}.json.gz`)
       if (!res.ok) throw new Error('HTTP ' + res.status)
       data = JSON.parse(await readGzip(res))
     }
-    cache.set(id, data)
+    cache.set(rid, data)
     showSection(data)
     await nextTick()
     window.scrollTo({ top: 0 })

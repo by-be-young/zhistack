@@ -277,10 +277,10 @@ bool DeQueue(LinkQueue &Q, ElemType &x) {
 
 | 输出序列 | 进队出队顺序 | 输出序列 | 进队出队顺序 |
 | --- | --- | --- | --- |
-| 1,4,2,3 | （OCR 残缺，待核 PDF p.84） | 3,1,2,4 | （OCR 残缺，待核 PDF p.84） |
-| 2,4,1,3 | （OCR 残缺，待核 PDF p.84） | 4,1,2,3 | （OCR 残缺，待核 PDF p.84） |
-| 3,4,1,2 | （OCR 残缺，待核 PDF p.84） | 4,1,3,2 | （OCR 残缺，待核 PDF p.84） |
-| 3,1,4,2 | （OCR 残缺，待核 PDF p.84） | 4,3,1,2 | （OCR 残缺，待核 PDF p.84） |
+| 1,4,2,3 | S_L X_R S_L S_L S_L X_L X_R X_R | 3,1,2,4 | S_L S_L S_L X_L S_L X_R X_R X_R |
+| 2,4,1,3 | S_L S_L X_L S_L S_L X_L X_R X_R | 4,1,2,3 | S_L S_L S_L S_L X_L X_R X_R X_R |
+| 3,4,1,2 | S_L S_L S_L X_L S_L X_L X_R X_R | 4,1,3,2 | S_L S_L S_L S_L X_L X_R X_L X_R |
+| 3,1,4,2 | S_L S_L S_L X_L X_R S_L X_L X_R | 4,3,1,2 | S_L S_L S_L S_L X_L X_L X_R X_R |
 
 ![图3.13 输入受限的双端队列](img/fig3-13.png)
 *图3.13 输入受限的双端队列*
@@ -292,10 +292,10 @@ bool DeQueue(LinkQueue &Q, ElemType &x) {
 
 | 输出序列 | 进队出队顺序 | 输出序列 | 进队出队顺序 |
 | --- | --- | --- | --- |
-| 1,4,2,3 | （OCR 残缺，待核 PDF p.84） | 3,1,2,4 | （OCR 残缺，待核 PDF p.84） |
-| 2,4,1,3 | （OCR 残缺，待核 PDF p.84） | 4,1,2,3 | （OCR 残缺，待核 PDF p.84） |
-| 3,4,1,2 | （OCR 残缺，待核 PDF p.84） | 4,2,1,3 | （OCR 残缺，待核 PDF p.84） |
-| 3,1,4,2 | （OCR 残缺，待核 PDF p.84） | 4,3,1,2 | （OCR 残缺，待核 PDF p.84） |
+| 1,4,2,3 | S_L X_R S_L S_L S_R X_R X_R X_R | 3,1,2,4 | S_L S_L S_R X_R X_R S_L X_R X_R |
+| 2,4,1,3 | S_L S_R X_R S_L S_R X_R X_R X_R | 4,1,2,3 | S_L S_L S_L S_R X_R X_R X_R X_R |
+| 3,4,1,2 | S_L S_L S_R X_R S_R X_R X_R X_R | 4,2,1,3 | S_L S_R S_L S_R X_R X_R X_R X_R |
+| 3,1,4,2 | S_L S_L S_R X_R X_R S_R X_R X_R | 4,3,1,2 | S_L S_L S_R S_R X_R X_R X_R X_R |
 
 通过输出受限的双端队列不能得到的两种输出序列是 4,1,3,2 和 4,2,3,1。
 

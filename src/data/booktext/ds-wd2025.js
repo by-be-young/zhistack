@@ -2,7 +2,7 @@
 export default {
  "book": "ds-wd2025",
  "title": "2025 数据结构考研复习指导",
- "chars": 342458,
+ "chars": 371950,
  "fmt": "markdown",
  "chapters": [
   {
@@ -21,13 +21,13 @@ export default {
      "page": 18
     },
     {
-     "id": "dsw-2-x3",
-     "title": "归纳总结",
+     "id": "dsw-1-3",
+     "title": "1.3 归纳总结",
      "page": 25
     },
     {
-     "id": "dsw-2-x4",
-     "title": "思维拓展",
+     "id": "dsw-1-4",
+     "title": "1.4 思维拓展",
      "page": 25
     }
    ]
@@ -53,13 +53,13 @@ export default {
      "page": 44
     },
     {
-     "id": "dsw-3-x8",
-     "title": "归纳总结",
+     "id": "dsw-2-4",
+     "title": "2.4 归纳总结",
      "page": 76
     },
     {
-     "id": "dsw-3-x9",
-     "title": "思维拓展",
+     "id": "dsw-2-5",
+     "title": "2.5 思维拓展",
      "page": 77
     }
    ]
@@ -90,13 +90,13 @@ export default {
      "page": 118
     },
     {
-     "id": "dsw-4-x14",
-     "title": "归纳总结",
+     "id": "dsw-3-5",
+     "title": "3.5 归纳总结",
      "page": 125
     },
     {
-     "id": "dsw-4-x15",
-     "title": "思维拓展",
+     "id": "dsw-3-6",
+     "title": "3.6 思维拓展",
      "page": 126
     }
    ]
@@ -107,8 +107,8 @@ export default {
    "page": 127,
    "children": [
     {
-     "id": "dsw-5-x16",
-     "title": "*4.1 串的定义和实现",
+     "id": "dsw-4-1",
+     "title": "4.1 串的定义和实现",
      "page": 127
     },
     {
@@ -117,13 +117,13 @@ export default {
      "page": 129
     },
     {
-     "id": "dsw-5-x18",
-     "title": "归纳总结",
+     "id": "dsw-4-3",
+     "title": "4.3 归纳总结",
      "page": 141
     },
     {
-     "id": "dsw-5-x19",
-     "title": "思维拓展",
+     "id": "dsw-4-4",
+     "title": "4.4 思维拓展",
      "page": 141
     }
    ]
@@ -159,13 +159,13 @@ export default {
      "page": 205
     },
     {
-     "id": "dsw-6-x25",
-     "title": "归纳总结",
+     "id": "dsw-5-6",
+     "title": "5.6 归纳总结",
      "page": 218
     },
     {
-     "id": "dsw-6-x26",
-     "title": "思维拓展",
+     "id": "dsw-5-7",
+     "title": "5.7 思维拓展",
      "page": 218
     }
    ]
@@ -196,13 +196,13 @@ export default {
      "page": 253
     },
     {
-     "id": "dsw-7-x31",
-     "title": "归纳总结",
+     "id": "dsw-6-5",
+     "title": "6.5 归纳总结",
      "page": 289
     },
     {
-     "id": "dsw-7-x32",
-     "title": "思维拓展",
+     "id": "dsw-6-6",
+     "title": "6.6 思维拓展",
      "page": 290
     }
    ]
@@ -238,13 +238,13 @@ export default {
      "page": 345
     },
     {
-     "id": "dsw-8-x38",
-     "title": "归纳总结",
+     "id": "dsw-7-6",
+     "title": "7.6 归纳总结",
      "page": 357
     },
     {
-     "id": "dsw-8-x39",
-     "title": "思维拓展",
+     "id": "dsw-7-7",
+     "title": "7.7 思维拓展",
      "page": 358
     }
    ]
@@ -290,13 +290,13 @@ export default {
      "page": 408
     },
     {
-     "id": "dsw-8-x47",
-     "title": "归纳总结",
+     "id": "dsw-8-8",
+     "title": "8.8 归纳总结",
      "page": 418
     },
     {
-     "id": "dsw-8-x48",
-     "title": "思维拓展",
+     "id": "dsw-8-9",
+     "title": "8.9 思维拓展",
      "page": 419
     }
    ]

@@ -143,7 +143,7 @@
   {
    "no": "06",
    "type": "single",
-   "stem": "从邻接矩阵 ``` ⎡ 0  1  0  1 ⎤ ⎢ 1  0  1  0 ⎥ ⎢ 0  1  0  1 ⎥ ⎣ 0  1  0  0 ⎦ ``` 可以看出，该图共有（①）个顶点；若是有向图，则该图共有（②）条弧；若是无向图，则共有（③）条边。 ① ② ③",
+   "stem": "从邻接矩阵\n\n```\n⎡ 0  1  0  1 ⎤\n⎢ 1  0  1  0 ⎥\n⎢ 0  1  0  1 ⎥\n⎣ 0  1  0  0 ⎦\n```\n\n可以看出，该图共有（①）个顶点；若是有向图，则该图共有（②）条弧；若是无向图，则共有（③）条边。 ① ② ③",
    "options": [
     {
      "key": "A",
@@ -478,7 +478,7 @@
   {
    "no": "18",
    "type": "single",
-   "stem": "【2013 统考真题】设图的邻接矩阵 A 如下所示，各顶点的度依次是（）。 ``` ⎡ 0  1  0  1 ⎤ ⎢ 0  0  1  1 ⎥ ⎢ 0  1  0  0 ⎥ ⎣ 1  0  0  0 ⎦ ```",
+   "stem": "【2013 统考真题】设图的邻接矩阵 A 如下所示，各顶点的度依次是（）。\n\n```\n⎡ 0  1  0  1 ⎤\n⎢ 0  0  1  1 ⎥\n⎢ 0  1  0  0 ⎥\n⎣ 1  0  0  0 ⎦\n```",
    "options": [
     {
      "key": "A",
@@ -544,7 +544,7 @@
    "type": "subjective",
    "stem": "写出从图的邻接表表示转换成邻接矩阵表示的算法。",
    "options": [],
-   "explanation": "算法思想：设图的顶点分别存储在数组 v[n] 中。首先初始化邻接矩阵。遍历邻接表，在依次遍历顶点 v[i] 的边链表时，修改邻接矩阵的第 i 行的元素值。若链表边结点的值为 j，则置 arcs[i][j] = 1。遍历完邻接表时，整个转换过程结束。此算法对于无向图、有向图均适用。算法的实现如下：\n\n```c\n\nvoid Convert(ALGraph &G, int arcs[M][N]){\n\n//此算法将邻接表方式表示的图 G 转换为邻接矩阵 arcs\n\nfor(i=0;i<n;i++){            //依次遍历各顶点表结点为头的边链表\n\np=(G->v[i]).firstarc;    //取出顶点 i 的第一条出边\n\nwhile(p!=NULL){          //遍历边链表\n\narcs[i][p->adjvex]=1;\n\np=p->nextarc;        //取下一条出边\n\n}                        //while\n\n}                            //for\n\n}\n\n```",
+   "explanation": "算法思想：设图的顶点分别存储在数组 v[n] 中。首先初始化邻接矩阵。遍历邻接表，在依次遍历顶点 v[i] 的边链表时，修改邻接矩阵的第 i 行的元素值。若链表边结点的值为 j，则置 arcs[i][j] = 1。遍历完邻接表时，整个转换过程结束。此算法对于无向图、有向图均适用。算法的实现如下：\n\n```c\nvoid Convert(ALGraph &G, int arcs[M][N]){\n//此算法将邻接表方式表示的图 G 转换为邻接矩阵 arcs\nfor(i=0;i<n;i++){            //依次遍历各顶点表结点为头的边链表\np=(G->v[i]).firstarc;    //取出顶点 i 的第一条出边\nwhile(p!=NULL){          //遍历边链表\narcs[i][p->adjvex]=1;\np=p->nextarc;        //取下一条出边\n}                        //while\n}                            //for\n}\n```",
    "answer": [],
    "id": "z05"
   },
@@ -553,25 +553,25 @@
    "type": "subjective",
    "stem": "【2015 统考真题】已知含有 5 个顶点的图 G 如下图所示。 请回答下列问题： 1）写出图 G 的邻接矩阵 A（行、列下标从 0 开始）。 2）求 A²，矩阵 A² 中位于 0 行 3 列元素值的含义是什么？ 3）若已知具有 n（n≥2）个顶点的图的邻接矩阵为 B，则 Bᵐ（2≤m≤n）中非零元素的含义是什么？",
    "options": [],
-   "explanation": "考查图的邻接矩阵的性质。\n\n1）图 G 的邻接矩阵 A 如下：\n\n```\n\n⎡ 0  1  1  0  1 ⎤\n\n⎢ 1  0  0  1  1 ⎥\n\n⎢ 1  0  0  1  0 ⎥\n\n⎢ 0  1  1  0  1 ⎥\n\n⎣ 1  1  0  1  0 ⎦\n\n```\n\n2）A² 如下：\n\n```\n\n⎡ 3  1  0  3  1 ⎤\n\n⎢ 1  3  2  1  2 ⎥\n\n⎢ 0  2  2  0  2 ⎥\n\n⎢ 3  1  0  3  1 ⎥\n\n⎣ 1  2  2  1  2 ⎦\n\n```\n\n0 行 3 列的元素值 3 表示从顶点 0 到顶点 3 之间长度为 2 的路径共有 3 条。\n\n3）Bᵐ（2≤m≤n）中位于 i 行 j 列（0≤i, j≤n−1）的非零元素的含义是，图中从顶点 i 到顶点 j 的长度为 m 的路径条数。",
+   "explanation": "考查图的邻接矩阵的性质。\n\n1）图 G 的邻接矩阵 A 如下：\n\n```\n⎡ 0  1  1  0  1 ⎤\n⎢ 1  0  0  1  1 ⎥\n⎢ 1  0  0  1  0 ⎥\n⎢ 0  1  1  0  1 ⎥\n⎣ 1  1  0  1  0 ⎦\n```\n\n2）A² 如下：\n\n```\n⎡ 3  1  0  3  1 ⎤\n⎢ 1  3  2  1  2 ⎥\n⎢ 0  2  2  0  2 ⎥\n⎢ 3  1  0  3  1 ⎥\n⎣ 1  2  2  1  2 ⎦\n```\n\n0 行 3 列的元素值 3 表示从顶点 0 到顶点 3 之间长度为 2 的路径共有 3 条。\n\n3）Bᵐ（2≤m≤n）中位于 i 行 j 列（0≤i, j≤n−1）的非零元素的含义是，图中从顶点 i 到顶点 j 的长度为 m 的路径条数。",
    "answer": [],
    "id": "z06"
   },
   {
    "no": "07",
    "type": "subjective",
-   "stem": "【2021 统考真题】已知无向连通图 G 由顶点集 V 和边集 E 组成，|E|>0，当 G 中度为奇数的顶点个数为不大于 2 的偶数时，G 存在包含所有边且长度为 |E| 的路径（称为 EL 路径）。设图 G 采用邻接矩阵存储，类型定义如下： ```c typedef struct{ int numVertices,numEdges;      //图中实际的顶点数和边数 char VerticesList[MAXV];        //顶点表，MAXV 为已定义常量 int Edge[MAXV][MAXV];           //邻接矩阵 }MGraph; ``` 请设计算法 `int IsExistEL(MGraph G)`，判断 G 是否存在 EL 路径，若存在，则返回 1，否则返回 0。要求： 1）给出算法的基本设计思想。 2）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。 3）说明你所设计算法的时间复杂度和空间复杂度。",
+   "stem": "【2021 统考真题】已知无向连通图 G 由顶点集 V 和边集 E 组成，|E|>0，当 G 中度为奇数的顶点个数为不大于 2 的偶数时，G 存在包含所有边且长度为 |E| 的路径（称为 EL 路径）。设图 G 采用邻接矩阵存储，类型定义如下：\n\n```c\ntypedef struct{\nint numVertices,numEdges;      //图中实际的顶点数和边数\nchar VerticesList[MAXV];        //顶点表，MAXV 为已定义常量\nint Edge[MAXV][MAXV];           //邻接矩阵\n}MGraph;\n```\n\n请设计算法 `int IsExistEL(MGraph G)`，判断 G 是否存在 EL 路径，若存在，则返回 1，否则返回 0。要求： 1）给出算法的基本设计思想。 2）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。 3）说明你所设计算法的时间复杂度和空间复杂度。",
    "options": [],
-   "explanation": "1）算法的基本设计思想\n\n本算法题属于送分题，题干已经告诉我们算法的思想。对于采用邻接矩阵存储的无向图，在邻接矩阵的每一行（列）中，非零元素的个数为本行（列）对应顶点的度。可以依次计算连通图 G 中各顶点的度，并记录度为奇数的顶点个数，若个数为 0 或 2，则返回 1，否则返回 0。\n\n2）算法实现\n\n```c\n\nint IsExistEL(MGraph G){\n\n//采用邻接矩阵存储，判断图是否存在 EL 路径\n\nint degree,i,j,count=0;\n\nfor(i=0;i<G.numVertices;i++){\n\ndegree=0;\n\nfor(j=0;j<G.numVertices;j++)\n\ndegree+=G.Edge[i][j];      //依次计算各个顶点的度\n\nif(degree%2!=0)\n\ncount++;                    //对度为奇数的顶点计数\n\n}\n\nif(count==0||count==2)\n\nreturn 1;                      //存在 EL 路径，返回 1\n\nelse\n\nreturn 0;                      //不存在 EL 路径，返回 0\n\n}\n\n```\n\n3）时间复杂度和空间复杂度\n\n算法需要遍历整个邻接矩阵，所以时间复杂度是 O(n²)，空间复杂度是 O(1)。",
+   "explanation": "1）算法的基本设计思想\n\n本算法题属于送分题，题干已经告诉我们算法的思想。对于采用邻接矩阵存储的无向图，在邻接矩阵的每一行（列）中，非零元素的个数为本行（列）对应顶点的度。可以依次计算连通图 G 中各顶点的度，并记录度为奇数的顶点个数，若个数为 0 或 2，则返回 1，否则返回 0。\n\n2）算法实现\n\n```c\nint IsExistEL(MGraph G){\n//采用邻接矩阵存储，判断图是否存在 EL 路径\nint degree,i,j,count=0;\nfor(i=0;i<G.numVertices;i++){\ndegree=0;\nfor(j=0;j<G.numVertices;j++)\ndegree+=G.Edge[i][j];      //依次计算各个顶点的度\nif(degree%2!=0)\ncount++;                    //对度为奇数的顶点计数\n}\nif(count==0||count==2)\nreturn 1;                      //存在 EL 路径，返回 1\nelse\nreturn 0;                      //不存在 EL 路径，返回 0\n}\n```\n\n3）时间复杂度和空间复杂度\n\n算法需要遍历整个邻接矩阵，所以时间复杂度是 O(n²)，空间复杂度是 O(1)。",
    "answer": [],
    "id": "z07"
   },
   {
    "no": "08",
    "type": "subjective",
-   "stem": "【2023 统考真题】已知有向图 G 采用邻接矩阵存储，类型定义如下： ```c typedef struct{ int numVertices,numEdges;      //图中的顶点数和有向边数 char VerticesList[MAXV];        //顶点表，MAXV 为已定义常量 int Edge[MAXV][MAXV];           //邻接矩阵 }MGraph; ``` 将图中出度大于入度的顶点称为 K 顶点。例如，在下图中，顶点 a 和 b 为 K 顶点。 请设计算法 `int printVertices(MGraph G)`，对给定的任意非空有向图 G，输出 G 中所有的 K 顶点，并返回 K 顶点的个数。要求： 1）给出算法的基本设计思想。 2）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。",
+   "stem": "【2023 统考真题】已知有向图 G 采用邻接矩阵存储，类型定义如下：\n\n```c\ntypedef struct{\nint numVertices,numEdges;      //图中的顶点数和有向边数\nchar VerticesList[MAXV];        //顶点表，MAXV 为已定义常量\nint Edge[MAXV][MAXV];           //邻接矩阵\n}MGraph;\n```\n\n将图中出度大于入度的顶点称为 K 顶点。例如，在下图中，顶点 a 和 b 为 K 顶点。 请设计算法 `int printVertices(MGraph G)`，对给定的任意非空有向图 G，输出 G 中所有的 K 顶点，并返回 K 顶点的个数。要求： 1）给出算法的基本设计思想。 2）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。",
    "options": [],
-   "explanation": "1）算法的基本设计思想：采用邻接矩阵表示有向图时，一行中 1 的个数为该行对应顶点的出度，一列中 1 的个数为该列对应顶点的入度。使用一个初值为零的计数器记录 K 顶点的个数。对图 G 的每个顶点，根据邻接矩阵计算其出度 outdegree 和入度 indegree。若 outdegree−indegree>0，则输出该顶点且计数器加 1。最后返回计数器的值。\n\n2）用 C 语言描述的算法：\n\n```c\n\nint printVertices(MGraph G){\n\n//采用邻接矩阵存储，输出 K 顶点，返回个数\n\nint indegree,outdegree,k,m,count=0;\n\nfor(k=0;k<G.numVertices;k++){\n\nindegree=outdegree=0;\n\nfor(m=0;m<G.numVertices;m++)\n\noutdegree+=G.Edge[k][m];    //计算顶点的出度\n\nfor(m=0;m<G.numVertices;m++)\n\nindegree+=G.Edge[m][k];     //计算顶点的入度\n\nif(outdegree>indegree){\n\nprintf(\"%c\",G.VerticesList[k]);\n\ncount++;\n\n}\n\n}\n\nreturn count;                       //返回 K 顶点的个数\n\n}\n\n```",
+   "explanation": "1）算法的基本设计思想：采用邻接矩阵表示有向图时，一行中 1 的个数为该行对应顶点的出度，一列中 1 的个数为该列对应顶点的入度。使用一个初值为零的计数器记录 K 顶点的个数。对图 G 的每个顶点，根据邻接矩阵计算其出度 outdegree 和入度 indegree。若 outdegree−indegree>0，则输出该顶点且计数器加 1。最后返回计数器的值。\n\n2）用 C 语言描述的算法：\n\n```c\nint printVertices(MGraph G){\n//采用邻接矩阵存储，输出 K 顶点，返回个数\nint indegree,outdegree,k,m,count=0;\nfor(k=0;k<G.numVertices;k++){\nindegree=outdegree=0;\nfor(m=0;m<G.numVertices;m++)\noutdegree+=G.Edge[k][m];    //计算顶点的出度\nfor(m=0;m<G.numVertices;m++)\nindegree+=G.Edge[m][k];     //计算顶点的入度\nif(outdegree>indegree){\nprintf(\"%c\",G.VerticesList[k]);\ncount++;\n}\n}\nreturn count;                       //返回 K 顶点的个数\n}\n```",
    "answer": [],
    "id": "z08"
   }

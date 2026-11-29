@@ -966,7 +966,7 @@
    "type": "subjective",
    "stem": "试编写一个算法，判断给定的二叉树是否是二叉排序树。",
    "options": [],
-   "explanation": "对二叉排序树来说，其中序遍历序列为一个递增有序序列。因此，对给定的二叉树进行中序遍历，若始终能保持前一个值比后一个值小，则说明该二叉树是一棵二叉排序树。算法实现如下：\n\n```\n\nKeyType predt=-32767;   //predt为全局变量，保存当前结点中序前驱的值，初值为-∞\n\nint JudgeBST(BiTree bt){\n\nint b1, b2;\n\nif(bt==NULL)\n\nreturn 1;                        //空树\n\nelse{\n\nb1=JudgeBST(bt->lchild);         //判断左子树是否是二叉排序树\n\nif(b1==0 || predt>=bt->data)     //若左子树返回值为0或前驱大于或等于当前结点\n\nreturn 0;                    //则不是二叉排序树\n\npredt=bt->data;                  //保存当前结点的关键字\n\nb2=JudgeBST(bt->rchild);         //判断右子树\n\nreturn b2;                        //返回右子树的结果\n\n}\n\n}\n\n```",
+   "explanation": "对二叉排序树来说，其中序遍历序列为一个递增有序序列。因此，对给定的二叉树进行中序遍历，若始终能保持前一个值比后一个值小，则说明该二叉树是一棵二叉排序树。算法实现如下：\n\n```\nKeyType predt=-32767;   //predt为全局变量，保存当前结点中序前驱的值，初值为-∞\nint JudgeBST(BiTree bt){\nint b1, b2;\nif(bt==NULL)\nreturn 1;                        //空树\nelse{\nb1=JudgeBST(bt->lchild);         //判断左子树是否是二叉排序树\nif(b1==0 || predt>=bt->data)     //若左子树返回值为0或前驱大于或等于当前结点\nreturn 0;                    //则不是二叉排序树\npredt=bt->data;                  //保存当前结点的关键字\nb2=JudgeBST(bt->rchild);         //判断右子树\nreturn b2;                        //返回右子树的结果\n}\n}\n```",
    "answer": [],
    "id": "z05"
   },
@@ -975,7 +975,7 @@
    "type": "subjective",
    "stem": "设计一个算法，求出指定结点在给定二叉排序树中的层次。",
    "options": [],
-   "explanation": "算法思想：设二叉树采用二叉链表存储结构。在二叉排序树中，查找一次就下降一层。因此查找该结点所用的次数就是该结点在二叉排序树中的层次。采用二叉排序树非递归查找算法，用n保存查找层次，每查找一次，n就加1，直到找到相应的结点。算法如下：\n\n```\n\nint level(BiTree bt, BSTNode *p){\n\nint n=0;                              //统计查找次数\n\nBiTree t=bt;\n\nif(bt!=NULL){\n\nn++;\n\nwhile(t->data!=p->data){\n\nif(p->data<t->data)           //在左子树中查找\n\nt=t->lchild;\n\nelse                           //在右子树中查找\n\nt=t->rchild;\n\nn++;                           //层次加1\n\n}\n\n}\n\nreturn n;\n\n}\n\n```",
+   "explanation": "算法思想：设二叉树采用二叉链表存储结构。在二叉排序树中，查找一次就下降一层。因此查找该结点所用的次数就是该结点在二叉排序树中的层次。采用二叉排序树非递归查找算法，用n保存查找层次，每查找一次，n就加1，直到找到相应的结点。算法如下：\n\n```\nint level(BiTree bt, BSTNode *p){\nint n=0;                              //统计查找次数\nBiTree t=bt;\nif(bt!=NULL){\nn++;\nwhile(t->data!=p->data){\nif(p->data<t->data)           //在左子树中查找\nt=t->lchild;\nelse                           //在右子树中查找\nt=t->rchild;\nn++;                           //层次加1\n}\n}\nreturn n;\n}\n```",
    "answer": [],
    "id": "z06"
   },
@@ -984,7 +984,7 @@
    "type": "subjective",
    "stem": "利用二叉树遍历的思想编写一个判断二叉树是否是平衡二叉树的算法。",
    "options": [],
-   "explanation": "设置二叉树的平衡标记balance，以标记返回二叉树bt是否为平衡二叉树，若为平衡二叉树，则返回1，否则返回0；h为二叉树bt的高度。采用后序遍历的递归算法：1若bt为空，则高度为0，balance=1。\n\n2）若bt仅有根结点，则高度为1，balance=1。\n\n3）否则，对bt的左、右子树执行递归运算，返回左、右子树的高度和平衡标记，bt的高度为最高子树的高度加1。若左、右子树的高度差大于1，则 balance=0；若左、右子树的高度差小于或等于1，且左、右子树都平衡时，balance=1，否则 balance=0。算法如下：\n\n```\n\nvoid Judge_AVL(BiTree bt, int &balance, int &h){\n\nint bl=0, br=0, hl=0, hr=0;       //左、右子树的平衡标记和高度\n\nif(bt==NULL){\n\nh=0;                          //空树，高度为0\n\nbalance=1;\n\n}\n\nelse if(bt->lchild==NULL && bt->rchild==NULL){   //仅有根结点，则高度为1\n\nh=1;\n\nbalance=1;\n\n}\n\nelse{\n\nJudge_AVL(bt->lchild, bl, hl);    //递归判断左子树\n\nJudge_AVL(bt->rchild, br, hr);    //递归判断右子树\n\nh=(hl>hr?hl:hr)+1;\n\nif(abs(hl-hr)<2)                  //若子树高度差的绝对值<2，则看左、右子树是否都平衡\n\nbalance=bl&&br;               //&&为逻辑与，即左、右子树都平衡时，二叉树平衡\n\nelse\n\nbalance=0;\n\n}\n\n}\n\n```",
+   "explanation": "设置二叉树的平衡标记balance，以标记返回二叉树bt是否为平衡二叉树，若为平衡二叉树，则返回1，否则返回0；h为二叉树bt的高度。采用后序遍历的递归算法：1若bt为空，则高度为0，balance=1。\n\n2）若bt仅有根结点，则高度为1，balance=1。\n\n3）否则，对bt的左、右子树执行递归运算，返回左、右子树的高度和平衡标记，bt的高度为最高子树的高度加1。若左、右子树的高度差大于1，则 balance=0；若左、右子树的高度差小于或等于1，且左、右子树都平衡时，balance=1，否则 balance=0。算法如下：\n\n```\nvoid Judge_AVL(BiTree bt, int &balance, int &h){\nint bl=0, br=0, hl=0, hr=0;       //左、右子树的平衡标记和高度\nif(bt==NULL){\nh=0;                          //空树，高度为0\nbalance=1;\n}\nelse if(bt->lchild==NULL && bt->rchild==NULL){   //仅有根结点，则高度为1\nh=1;\nbalance=1;\n}\nelse{\nJudge_AVL(bt->lchild, bl, hl);    //递归判断左子树\nJudge_AVL(bt->rchild, br, hr);    //递归判断右子树\nh=(hl>hr?hl:hr)+1;\nif(abs(hl-hr)<2)                  //若子树高度差的绝对值<2，则看左、右子树是否都平衡\nbalance=bl&&br;               //&&为逻辑与，即左、右子树都平衡时，二叉树平衡\nelse\nbalance=0;\n}\n}\n```",
    "answer": [],
    "id": "z07"
   },
@@ -993,7 +993,7 @@
    "type": "subjective",
    "stem": "设计一个算法，求出给定二叉排序树中最小和最大的关键字。",
    "options": [],
-   "explanation": "在一棵二叉排序树中，最左下结点即为关键字最小的结点，最右下结点即为关键字最大的结点，本算法只要找出这两个结点即可，而不需要比较关键字。算法如下：\n\n```\n\nKeyType MinKey(BSTNode *bt){\n\nwhile(bt->lchild!=NULL)\n\nbt=bt->lchild;\n\nreturn bt->data;\n\n}\n\nKeyType MaxKey(BSTNode *bt){\n\nwhile(bt->rchild!=NULL)\n\nbt=bt->rchild;\n\nreturn bt->data;\n\n}\n\n```",
+   "explanation": "在一棵二叉排序树中，最左下结点即为关键字最小的结点，最右下结点即为关键字最大的结点，本算法只要找出这两个结点即可，而不需要比较关键字。算法如下：\n\n```\nKeyType MinKey(BSTNode *bt){\nwhile(bt->lchild!=NULL)\nbt=bt->lchild;\nreturn bt->data;\n}\nKeyType MaxKey(BSTNode *bt){\nwhile(bt->rchild!=NULL)\nbt=bt->rchild;\nreturn bt->data;\n}\n```",
    "answer": [],
    "id": "z08"
   },
@@ -1002,7 +1002,7 @@
    "type": "subjective",
    "stem": "设计一个算法，从大到小输出二叉排序树中所有值不小于k的关键字。",
    "options": [],
-   "explanation": "由二叉排序树的性质可知，右子树中所有的结点值均大于根结点值，左子树中所有的结点值均小于根结点值。为了从大到小输出，先遍历右子树，再访问根结点，后遍历左子树。算法如下：\n\n```\n\nvoid OutPut(BSTNode *bt, KeyType k){   //本算法从大到小输出二叉排序树中所有值不小于k的关键字\n\nif(bt==NULL)\n\nreturn;\n\nif(bt->rchild!=NULL)\n\nOutPut(bt->rchild, k);        //递归输出右子树结点\n\nif(bt->data>=k)                   //只输出大于或等于k的结点值\n\nprintf(\"%d\", bt->data);\n\nif(bt->lchild!=NULL)\n\nOutPut(bt->lchild, k);        //递归输出左子树的结点\n\n}\n\n```\n\n本题也可采用中序遍历加辅助栈的方法实现。",
+   "explanation": "由二叉排序树的性质可知，右子树中所有的结点值均大于根结点值，左子树中所有的结点值均小于根结点值。为了从大到小输出，先遍历右子树，再访问根结点，后遍历左子树。算法如下：\n\n```\nvoid OutPut(BSTNode *bt, KeyType k){   //本算法从大到小输出二叉排序树中所有值不小于k的关键字\nif(bt==NULL)\nreturn;\nif(bt->rchild!=NULL)\nOutPut(bt->rchild, k);        //递归输出右子树结点\nif(bt->data>=k)                   //只输出大于或等于k的结点值\nprintf(\"%d\", bt->data);\nif(bt->lchild!=NULL)\nOutPut(bt->lchild, k);        //递归输出左子树的结点\n}\n```\n\n本题也可采用中序遍历加辅助栈的方法实现。",
    "answer": [],
    "id": "z09"
   },
@@ -1011,7 +1011,7 @@
    "type": "subjective",
    "stem": "编写一个递归算法，在一棵有n个结点的、随机建立起来的二叉排序树上查找第k （1k≤n）小的元素，并返回指向该结点的指针。要求算法的平均时间复杂度为 O(log2n)。二叉排序树的每个结点中除data、lchild、rchild等数据成员外，增加 一个count成员，保存以该结点为根的子树上的结点个数。",
    "options": [],
-   "explanation": "设二叉排序树的根结点为*t，根据结点存储的信息，有以下几种情况：当t->lchild为空时，情况如下：1若t->rchild非空且k==1，则*t即为第k小的元素，查找成功。\n\n2）若t->rchild非空且 k!=1，则第k小的元素必在*t的右子树。\n\n当t->lchiid非空时，情况如下：1t->lchild->count==k-1，*t即为第k小的元素，查找成功2t->lchild->count>k-1，第k小的元素必在*t的左子树，继续到*t的左子树中查找。3t->1child->count<k-1，第k小的元素必在右子树，继续搜索右子树，寻找第k-（t->lchild->count+1）小的元素。\n\n对左右子树的搜索采用相同的规则，递归实现的算法描述如下：\n\n```\n\nBSTNode *searchSmall(BSTNode *t, int k){\n\n//在以t为根的子树上寻找第k小的元素，返回其所在结点的指针。k从1开始计算\n\n//在树结点中增加一个count数据成员，存储以该结点为根的子树的结点个数\n\nif(k<1 || k>t->count) return NULL;\n\nif(t->lchild==NULL){\n\nif(k==1) return t;\n\nelse return searchSmall(t->rchild, k-1);\n\n}\n\nelse{\n\nif(t->lchild->count==k-1) return t;\n\nif(t->lchild->count>k-1) return searchSmall(t->lchild, k);\n\nif(t->lchild->count<k-1)\n\nreturn searchSmall(t->rchild, k-(t->lchild->count+1));\n\n}\n\n}\n\n```\n\n最大查找长度取决于树的高度。由于二叉排序树是随机生成的，其高度应是 O(log2n)，算法的时间复杂度为 O(log2n)。",
+   "explanation": "设二叉排序树的根结点为*t，根据结点存储的信息，有以下几种情况：当t->lchild为空时，情况如下：1若t->rchild非空且k==1，则*t即为第k小的元素，查找成功。\n\n2）若t->rchild非空且 k!=1，则第k小的元素必在*t的右子树。\n\n当t->lchiid非空时，情况如下：1t->lchild->count==k-1，*t即为第k小的元素，查找成功2t->lchild->count>k-1，第k小的元素必在*t的左子树，继续到*t的左子树中查找。3t->1child->count<k-1，第k小的元素必在右子树，继续搜索右子树，寻找第k-（t->lchild->count+1）小的元素。\n\n对左右子树的搜索采用相同的规则，递归实现的算法描述如下：\n\n```\nBSTNode *searchSmall(BSTNode *t, int k){\n//在以t为根的子树上寻找第k小的元素，返回其所在结点的指针。k从1开始计算\n//在树结点中增加一个count数据成员，存储以该结点为根的子树的结点个数\nif(k<1 || k>t->count) return NULL;\nif(t->lchild==NULL){\nif(k==1) return t;\nelse return searchSmall(t->rchild, k-1);\n}\nelse{\nif(t->lchild->count==k-1) return t;\nif(t->lchild->count>k-1) return searchSmall(t->lchild, k);\nif(t->lchild->count<k-1)\nreturn searchSmall(t->rchild, k-(t->lchild->count+1));\n}\n}\n```\n\n最大查找长度取决于树的高度。由于二叉排序树是随机生成的，其高度应是 O(log2n)，算法的时间复杂度为 O(log2n)。",
    "answer": [],
    "id": "z10"
   }

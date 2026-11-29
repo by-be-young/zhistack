@@ -594,7 +594,7 @@
   {
    "no": "22",
    "type": "single",
-   "stem": "【2016统考真题】在有n（n>1000）个元素的升序数组A中查找关键字X。查找算法的 伪代码如下所示。 ``` k=0; while(k<n 且 A[k]<x) k=k+3; if(k<n 且 A[k]==x) 查找成功; else if(k-1<n 且 A[k-1]==x) 查找成功; else if(k-2<n 且 A[k-2]==x) 查找成功; else 查找失败; ``` 本算法与折半查找算法相比，有可能具有更少比较次数的情形是（）。",
+   "stem": "【2016统考真题】在有n（n>1000）个元素的升序数组A中查找关键字X。查找算法的 伪代码如下所示。\n\n```\nk=0;\nwhile(k<n 且 A[k]<x) k=k+3;\nif(k<n 且 A[k]==x) 查找成功;\nelse if(k-1<n 且 A[k-1]==x) 查找成功;\nelse if(k-2<n 且 A[k-2]==x) 查找成功;\nelse 查找失败;\n```\n\n本算法与折半查找算法相比，有可能具有更少比较次数的情形是（）。",
    "options": [
     {
      "key": "A",
@@ -707,7 +707,7 @@
    "type": "subjective",
    "stem": "写出折半查找的递归算法。初始调用时，low 为 1，high 为 ST.length。",
    "options": [],
-   "explanation": "算法的基本思想：根据查找的起始位置和终止位置，将查找序列一分为二，判断所查找的关键字在哪一部分，然后用新的序列的起始位置和终止位置递归求解。\n\n算法代码如下：\n\n```\n\ntypedef struct{                  //查找表的数据结构\n\nElemType *elem;             //存储空间基址，建表时按实际长度分配，0号留空\n\nint length;                 //表的长度\n\n} SSTable;\n\nint BinSearchRec(SSTable ST, ElemType key, int low, int high){\n\nif(low>high)\n\nreturn 0;\n\nmid=(low+high)/2;           //取中间位置\n\nif(key>ST.elem[mid])        //向后半部分查找\n\nBinSearchRec(ST, key, mid+1, high);\n\nelse if(key<ST.elem[mid])   //向前半部分查找\n\nBinSearchRec(ST, key, low, mid-1);\n\nelse                        //查找成功\n\nreturn mid;\n\n}\n\n```\n\n算法把规模为n的复杂问题经过多次递归调用转化为规模减半的子问题求解。时间复杂度为O(log2n)，算法中用到了一个递归工作栈，其规模与递归深度有关，也是O(log2n)。",
+   "explanation": "算法的基本思想：根据查找的起始位置和终止位置，将查找序列一分为二，判断所查找的关键字在哪一部分，然后用新的序列的起始位置和终止位置递归求解。\n\n算法代码如下：\n\n```\ntypedef struct{                  //查找表的数据结构\nElemType *elem;             //存储空间基址，建表时按实际长度分配，0号留空\nint length;                 //表的长度\n} SSTable;\nint BinSearchRec(SSTable ST, ElemType key, int low, int high){\nif(low>high)\nreturn 0;\nmid=(low+high)/2;           //取中间位置\nif(key>ST.elem[mid])        //向后半部分查找\nBinSearchRec(ST, key, mid+1, high);\nelse if(key<ST.elem[mid])   //向前半部分查找\nBinSearchRec(ST, key, low, mid-1);\nelse                        //查找成功\nreturn mid;\n}\n```\n\n算法把规模为n的复杂问题经过多次递归调用转化为规模减半的子问题求解。时间复杂度为O(log2n)，算法中用到了一个递归工作栈，其规模与递归深度有关，也是O(log2n)。",
    "answer": [],
    "id": "z04"
   },
@@ -716,7 +716,7 @@
    "type": "subjective",
    "stem": "线性表中各结点的检索概率不等时，可用如下策略提高顺序检索的效率：若找到指定的结点，则将该结点和其前驱结点（若存在）交换，使得经常被检索的结点尽量位于表的前端。试设计在顺序结构和链式结构的线性表上实现上述策略的顺序检索算法。",
    "options": [],
-   "explanation": "算法的基本思想：检索时可先从表头开始向后顺序扫描，若找到指定的结点，则将该结点和其前趋结点（若存在）交换。采用顺序表存储结构的算法实现如下：\n\n```\n\nint SeqSrch(RcdType R[], ElemType k){\n\n//顺序查找线性表，找到后和其前面的元素交换\n\nint i=0;\n\nwhile((R[i].key!=k)&&(i<n))\n\ni++;                    //从前向后顺序查找指定结点\n\nif(i<n&&i>0){\n\n//若找到，则交换\n\nreturn --i;             //交换成功，返回交换后的位置\n\n}\n\nelse return -1;             //交换失败\n\n}\n\n```\n\n链表的实现方式请读者自行思考。注意，链表方式实现的基本思想与上述思想相似，但要注意用链表实现时，在交换两个结点之前需要保存指向前一结点的指针。",
+   "explanation": "算法的基本思想：检索时可先从表头开始向后顺序扫描，若找到指定的结点，则将该结点和其前趋结点（若存在）交换。采用顺序表存储结构的算法实现如下：\n\n```\nint SeqSrch(RcdType R[], ElemType k){\n//顺序查找线性表，找到后和其前面的元素交换\nint i=0;\nwhile((R[i].key!=k)&&(i<n))\ni++;                    //从前向后顺序查找指定结点\nif(i<n&&i>0){\n//若找到，则交换\nreturn --i;             //交换成功，返回交换后的位置\n}\nelse return -1;             //交换失败\n}\n```\n\n链表的实现方式请读者自行思考。注意，链表方式实现的基本思想与上述思想相似，但要注意用链表实现时，在交换两个结点之前需要保存指向前一结点的指针。",
    "answer": [],
    "id": "z05"
   },
@@ -725,7 +725,7 @@
    "type": "subjective",
    "stem": "已知一个 n 阶矩阵 A 和一个目标值 k。该矩阵无重复元素，每行从左到右升序排列，每列从上到下升序排列。请设计一个在时间上尽可能高效的算法，判断矩阵中是否存在目标值 k。例如，矩阵为 1 4 7 2 5 8 3 6 9 目标值为 8，判断存在。要求： 1）给出算法的基本设计思想。 2）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。 3）说明你的算法的时间复杂度和空间复杂度。",
    "options": [],
-   "explanation": "1）算法的基本设计思想：从矩阵 A 的右上角（最右列）开始比较，若当前元素小于目标值，则向下寻找下一个更大的元素；若当前元素大于目标值，则从右往左依次比较，若目标值存在，则只可能在该行中。\n\n2）算法的实现：\n\n```\n\nbool findkey(int A[][], int n, int k){\n\nint i=0, j=n-1;\n\nwhile(i<n && j>=0){              //离开边界时查找结束\n\nif(A[i][j]==k) return true;  //查找成功\n\nelse if(A[i][j]>k) j--;      //向左移动，在该行内寻找目标值\n\nelse i++;                    //向下移动，查找下一个更大的元素\n\n}\n\nreturn false;                    //查找失败\n\n}\n\n```\n\n3）比较次数不超过2n次，时间复杂度为O(n)：空间复杂度为O(1)。",
+   "explanation": "1）算法的基本设计思想：从矩阵 A 的右上角（最右列）开始比较，若当前元素小于目标值，则向下寻找下一个更大的元素；若当前元素大于目标值，则从右往左依次比较，若目标值存在，则只可能在该行中。\n\n2）算法的实现：\n\n```\nbool findkey(int A[][], int n, int k){\nint i=0, j=n-1;\nwhile(i<n && j>=0){              //离开边界时查找结束\nif(A[i][j]==k) return true;  //查找成功\nelse if(A[i][j]>k) j--;      //向左移动，在该行内寻找目标值\nelse i++;                    //向下移动，查找下一个更大的元素\n}\nreturn false;                    //查找失败\n}\n```\n\n3）比较次数不超过2n次，时间复杂度为O(n)：空间复杂度为O(1)。",
    "answer": [],
    "id": "z06"
   },
