@@ -927,8 +927,8 @@
   },
   {
    "no": "34",
-   "type": "single",
-   "stem": "当前编程人员编写好的程序经过编译转换成目标文件后，各条指令的地址编号起始一般定为（①），称为（②）地址。 ① ②",
+   "type": "blanks",
+   "stem": "当前编程人员编写好的程序经过编译转换成目标文件后，各条指令的地址编号起始一般定为（①），称为（②）地址。",
    "options": [
     {
      "key": "A",
@@ -952,6 +952,59 @@
     "B",
     "C"
    ],
+   "blanks": [
+    {
+     "label": "①",
+     "mode": "single",
+     "options": [
+      {
+       "key": "A",
+       "text": "1"
+      },
+      {
+       "key": "B",
+       "text": "0"
+      },
+      {
+       "key": "C",
+       "text": "IP"
+      },
+      {
+       "key": "D",
+       "text": "CS"
+      }
+     ],
+     "answer": [
+      "B"
+     ]
+    },
+    {
+     "label": "②",
+     "mode": "single",
+     "options": [
+      {
+       "key": "A",
+       "text": "绝对"
+      },
+      {
+       "key": "B",
+       "text": "名义"
+      },
+      {
+       "key": "C",
+       "text": "逻辑"
+      },
+      {
+       "key": "D",
+       "text": "实"
+      }
+     ],
+     "answer": [
+      "C"
+     ]
+    }
+   ],
+   "answerable": true,
    "id": "s34"
   },
   {

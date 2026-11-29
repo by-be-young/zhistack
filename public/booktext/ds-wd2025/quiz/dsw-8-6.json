@@ -79,7 +79,7 @@
      "text": "O(n²), O(nlog₂n), O(n²)"
     }
    ],
-   "explanation": "各种排序算法的时间和空间复杂度、稳定性等见表 8.1。\n\n**04. ① I、IV、VI　② II、VI、VII　③ I、IV**\n\n读者应能从算法的原理上理解算法的稳定性情况。堆排序和归并排序在最坏情况下的时间复杂度与最好情况下的时间复杂度是同一数量级的，都是 O(nlog₂n)。",
+   "explanation": "各种排序算法的时间和空间复杂度、稳定性等见表 8.1。",
    "answer": [
     "C"
    ],
@@ -87,12 +87,168 @@
   },
   {
    "no": "04",
-   "type": "single",
-   "stem": "下列排序算法中属于稳定排序的是（①），平均时间复杂度为 O(nlog₂n) 的是（②），在最好的情况下，时间复杂度可以达到线性时间的有（③）。（注：多选题） I. 冒泡排序 II. 堆排序 III. 选择排序 IV. 直接插入排序 V. 希尔排序 VI. 归并排序 VII. 快速排序",
-   "options": [],
-   "explanation": "",
-   "answer": [],
-   "answerable": false,
+   "type": "blanks",
+   "stem": "下列排序算法中属于稳定排序的是（①），平均时间复杂度为 O(nlog₂n) 的是（②），在最好的情况下，时间复杂度可以达到线性时间的有（③）。（注：多选题）",
+   "options": [
+    {
+     "key": "I",
+     "text": "冒泡排序"
+    },
+    {
+     "key": "II",
+     "text": "堆排序"
+    },
+    {
+     "key": "III",
+     "text": "选择排序"
+    },
+    {
+     "key": "IV",
+     "text": "直接插入排序"
+    },
+    {
+     "key": "V",
+     "text": "希尔排序"
+    },
+    {
+     "key": "VI",
+     "text": "归并排序"
+    },
+    {
+     "key": "VII",
+     "text": "快速排序"
+    }
+   ],
+   "explanation": "读者应能从算法的原理上理解算法的稳定性情况。堆排序和归并排序在最坏情况下的时间复杂度与最好情况下的时间复杂度是同一数量级的，都是 O(nlog₂n)。",
+   "answer": [
+    "I",
+    "IV",
+    "VI",
+    "II",
+    "VI",
+    "VII",
+    "I",
+    "IV"
+   ],
+   "answerable": true,
+   "blanks": [
+    {
+     "label": "①",
+     "mode": "multi",
+     "options": [
+      {
+       "key": "I",
+       "text": "冒泡排序"
+      },
+      {
+       "key": "II",
+       "text": "堆排序"
+      },
+      {
+       "key": "III",
+       "text": "选择排序"
+      },
+      {
+       "key": "IV",
+       "text": "直接插入排序"
+      },
+      {
+       "key": "V",
+       "text": "希尔排序"
+      },
+      {
+       "key": "VI",
+       "text": "归并排序"
+      },
+      {
+       "key": "VII",
+       "text": "快速排序"
+      }
+     ],
+     "answer": [
+      "I",
+      "IV",
+      "VI"
+     ]
+    },
+    {
+     "label": "②",
+     "mode": "multi",
+     "options": [
+      {
+       "key": "I",
+       "text": "冒泡排序"
+      },
+      {
+       "key": "II",
+       "text": "堆排序"
+      },
+      {
+       "key": "III",
+       "text": "选择排序"
+      },
+      {
+       "key": "IV",
+       "text": "直接插入排序"
+      },
+      {
+       "key": "V",
+       "text": "希尔排序"
+      },
+      {
+       "key": "VI",
+       "text": "归并排序"
+      },
+      {
+       "key": "VII",
+       "text": "快速排序"
+      }
+     ],
+     "answer": [
+      "II",
+      "VI",
+      "VII"
+     ]
+    },
+    {
+     "label": "③",
+     "mode": "multi",
+     "options": [
+      {
+       "key": "I",
+       "text": "冒泡排序"
+      },
+      {
+       "key": "II",
+       "text": "堆排序"
+      },
+      {
+       "key": "III",
+       "text": "选择排序"
+      },
+      {
+       "key": "IV",
+       "text": "直接插入排序"
+      },
+      {
+       "key": "V",
+       "text": "希尔排序"
+      },
+      {
+       "key": "VI",
+       "text": "归并排序"
+      },
+      {
+       "key": "VII",
+       "text": "快速排序"
+      }
+     ],
+     "answer": [
+      "I",
+      "IV"
+     ]
+    }
+   ],
    "id": "s04"
   },
   {

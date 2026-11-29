@@ -1,24 +1,39 @@
 """把章节 Markdown 里的「本节习题精选 / 答案与解析」抽成结构化 JSON，供阅读页作答。
 
-用法：python scripts/build-book-quiz.py（读取 md/2025操作系统/*.md，输出 public/booktext/os-wd2025/quiz/）
+用法：python scripts/build-book-quiz.py（读取 md/2025操作系统/，输出 public/booktext/os-wd2025/quiz/）
 """
 import argparse
 import json
 import pathlib
 import re
 
+import booklib
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MD_DIR = ROOT / "md" / "2025操作系统"
 OUT = ROOT / "public" / "booktext" / "os-wd2025" / "quiz"
 PREFIX = "osw"
 
-SEC_RE = re.compile(r"^##\s*(\d+\.\d+)\s+(.*)$")
 H_RE = re.compile(r"^###\s*(\d+\.\d+\.\d+)?\s*(.*)$")
 STEM_RE = re.compile(r"^#{0,4}\s*(\d{1,2})\s*[\.．、，,：:]\s*(.*)$")
 OPT_RE = re.compile(r"^([A-E])\s*[\.．、，,：:]\s*(.*)$")
 ANS_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*([A-E]+(?:\s*[、,，/]\s*[A-E]+)*)\s*\*{0,2}$")
-SOL_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*【解答】\s*\*{0,2}$")
+SOL_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*【(?:解答|解析)】\s*\*{0,2}$")
+# 答案行带空标号：`**04. ① I、IV、VI　② II、VI、VII　③ I、IV**`
+MARKED_ANS_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*([①②③④⑤].*?)\s*\*{0,2}$")
+# 题区空标记行：`① A. n+1` / `② A. 绝对`
+BLANK_MARK_RE = re.compile(r"^\s*([①②③④⑤])\s*(.*)$")
+# 罗马数字选项（三空共用一组，如排序算法 I–VII）
+ROMAN_RE = re.compile(r"^(I|II|III|IV|V|VI|VII)\s*[\.．、，,：:]\s*(.*)$")
+CIRCLED = "①②③④⑤"
 KIND_RE = re.compile(r"^\*\*([一二三四]、.*)\*\*$")
+
+# 本轮已核对入库的多空题（sid, 题号）。其余带 ①②③ 分组的题本轮维持旧单组展示，后续轮次再迁。
+BLANKS_TARGETS = {
+    ("osw-2-3", "32"),   # OS 2.3 单选 32：① C ② B
+    ("osw-3-1", "34"),   # OS 3.1 单选 34：① B ② C
+    ("dsw-8-6", "04"),   # DS 8.6 单选 04：三空共用 I–VII，多选
+}
 FN_BODY_RE = re.compile(r'<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>.*?</small>', re.S)
 FN_LINE_RE = re.compile(r'^>\s*<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>(.*?)</small>\s*$', re.M | re.S)
 FN_REF_RE = re.compile(r'<sup[^>]*class="[^"]*\bfn\b')
@@ -41,8 +56,18 @@ def strip_fn_bodies(text, keep_body=False):
 
 
 def split_options(line):
-    parts = re.split(r"(?=[A-D]\s*[\.．、，,：:]\s)", line)
-    return [p.strip() for p in parts if p.strip()]
+    # 单行选项键识别（OPT_RE）已支持 A–E；这里的行内断点切分保持 A–D，
+    # 避免散文里的孤立大写字母序列（A, B, C, D, E）被误切成选项。
+    parts = [p.strip() for p in re.split(r"(?=[A-D]\s*[\.．、，,：:]\s)", line) if p.strip()]
+    # 同行五选项（A. … B. … C. … D. … E. …）：只有在已切出 A–D 四段、
+    # 且末段（D 选项文本）里出现独立 `E.` 断点时，才把 E 从 D 段里切出来；
+    # 散文里的 "A, B, C, D, E" 不满足「四段都以 A–D 键开头」，不会被误切。
+    if len(parts) >= 4 and all(re.match(r"^[A-D]\s*[.．、，,：:]", p) for p in parts[:4]):
+        m = re.search(r"\sE\s*[.．、，,：:]\s", parts[-1])
+        if m and m.start() > 2:
+            head, tail = parts[-1][: m.start()].strip(), parts[-1][m.start():].strip()
+            parts = parts[:-1] + [head, tail]
+    return parts
 
 
 def split_inline(line):
@@ -110,6 +135,100 @@ def add_parts(cur, parts, first_is_stem=False):
             cur["stem"] = append_text(cur["stem"], part, para_sep=(sep or " "))
 
 
+def _ans_tokens(text):
+    """答案串按顿号/逗号/斜杠/空白切出选项键，保留出现顺序。"""
+    return [t for t in re.split(r"[、,，/／\s]+", text or "") if t]
+
+
+def _parse_marked_segments(body):
+    """带标号答案行：`① I、IV、VI　② II、VI、VII　③ I、IV` -> {①: [...], ...}。"""
+    segs = {}
+    for m in re.finditer(rf"([{CIRCLED}])\s*([^{CIRCLED}]*)", body):
+        keys = _ans_tokens(m.group(2))
+        if keys:
+            segs[m.group(1)] = [k.upper() for k in keys]
+    return segs
+
+
+def _group_options(raw_lines):
+    """从题区原始行抽选项分组与罗马选项块。
+
+    返回 ``(groups, roman, stem_lines)``：
+    - groups: ``[{"label": "①", "options": [{key, text}]}]``，按标号出现序；
+    - roman: 无 A–E 分组时三空共用的 I–VII 选项；
+    - stem_lines: 未被识别为选项/标号行的正文行（重建题干用）。
+    """
+    groups, roman, stem_lines, focus = [], [], [], None
+    for raw in raw_lines:
+        l = raw.strip()
+        if not l:
+            continue
+        mm = BLANK_MARK_RE.match(l)
+        if mm:
+            label, rest = mm.group(1), mm.group(2).strip()
+            grp = next((g for g in groups if g["label"] == label), None)
+            if grp is None:
+                grp = {"label": label, "options": []}
+                groups.append(grp)
+            focus = grp
+            if rest:
+                for part in split_inline(rest):
+                    om = OPT_RE.match(part) or ROMAN_RE.match(part)
+                    if om and not any(o["key"] == om.group(1) for o in grp["options"]):
+                        grp["options"].append({"key": om.group(1).upper(), "text": om.group(2).strip()})
+            continue
+        om = OPT_RE.match(l)
+        if om and focus is not None:
+            if not any(o["key"] == om.group(1) for o in focus["options"]):
+                focus["options"].append({"key": om.group(1).upper(), "text": om.group(2).strip()})
+            continue
+        rm = ROMAN_RE.match(l)
+        if rm:
+            if not any(o["key"] == rm.group(1) for o in roman):
+                roman.append({"key": rm.group(1), "text": rm.group(2).strip()})
+            continue
+        stem_lines.append(raw)
+    return groups, roman, stem_lines
+
+
+def _rebuild_stem(stem_lines):
+    stem = ""
+    for part in stem_lines:
+        stem = append_text(stem, part.strip(), para_sep=" ")
+    stem = stem.strip()
+    return STEM_RE.sub(lambda m: m.group(2).strip(), stem, count=1) if STEM_RE.match(stem) else stem
+
+
+def finalize_blanks(q, ans, groups, roman):
+    """把已抽好的选项分组与答案落成 ``type: blanks`` 结构；条件不齐则回 False（维持旧模型）。"""
+    marked = ans.get("marked") or {}
+    if groups:
+        labels = [g["label"] for g in groups]
+    elif marked:
+        labels = list(marked.keys())
+    else:
+        return False
+    blanks = []
+    for label in labels:
+        options = next((g["options"] for g in groups if g["label"] == label), None) or roman
+        keys = marked.get(label, [])
+        blanks.append({"label": label, "mode": "multi" if len(keys) > 1 else "single",
+                       "options": options, "answer": keys})
+    if not marked:
+        letters = ans.get("letters_raw") or []
+        if len(letters) != len(blanks):
+            return False
+        for b, key in zip(blanks, letters):
+            b["answer"] = [key]
+            b["mode"] = "single"
+    q["blanks"] = blanks
+    q["type"] = "blanks"
+    q["options"] = blanks[0]["options"]
+    q["answer"] = [key for b in blanks for key in b["answer"]]
+    q["answerable"] = bool(q["answer"]) and all(b["options"] for b in blanks)
+    return True
+
+
 def parse_questions(lines):
     qs, cur, kind = [], None, "single"
     for raw in lines:
@@ -123,12 +242,14 @@ def parse_questions(lines):
             continue
         m = STEM_RE.match(l)
         if m and not OPT_RE.match(l):
-            cur = {"no": m.group(1).zfill(2), "type": kind, "stem": "", "options": []}
+            cur = {"no": m.group(1).zfill(2), "type": kind, "stem": "", "options": [], "_raw": []}
             qs.append(cur)
+            cur["_raw"].append(raw)
             add_parts(cur, split_inline(m.group(2).strip()), first_is_stem=True)
             continue
         if cur is None:
             continue
+        cur["_raw"].append(raw)
         add_parts(cur, split_inline(l))
     for q in qs:
         q.pop("_fs", None)
@@ -145,10 +266,16 @@ def parse_answers(lines):
             kind = "subjective" if "综合" in l else "single"
             cur = None
             continue
-        m = ANS_RE.match(l) or SOL_RE.match(l)
+        m = SOL_RE.match(l) or MARKED_ANS_RE.match(l) or ANS_RE.match(l)
         if m:
-            cur = {"kind": kind, "no": m.group(1).zfill(2),
-                   "letters": (m.group(2) if ANS_RE.match(l) else ""), "buf": []}
+            if SOL_RE.match(l):
+                letters, marked = "", {}
+            elif MARKED_ANS_RE.match(l):
+                letters, marked = "", _parse_marked_segments(m.group(2))
+            else:
+                letters, marked = m.group(2), {}
+            cur = {"kind": kind, "no": m.group(1).zfill(2), "letters": letters,
+                   "letters_raw": re.findall(r"[A-E]", letters), "marked": marked, "buf": []}
             ans.append(cur)
             continue
         if cur is not None and l:
@@ -160,8 +287,17 @@ def parse_answers(lines):
         for line in a.pop("buf"):
             text = append_text(text, line, para_sep=(fence_sep(st, line) or "\n\n"))
         out.append({"kind": a["kind"], "no": a["no"], "letters": a["letters"],
+                    "letters_raw": a.get("letters_raw", []), "marked": a.get("marked", {}),
                     "text": text.strip()})
     return out
+
+
+def _demote(line):
+    """节文件标题比旧章文件高一级，解析前降回旧章文件原始层级，保证题卡文本与旧管线一致。"""
+    m = re.match(r"^(#{1,5})\s+(.*)$", line)
+    if not m:
+        return line
+    return "#" * (len(m.group(1)) + 1) + " " + m.group(2)
 
 
 def parse_section(sid, lines):
@@ -190,18 +326,26 @@ def parse_section(sid, lines):
     for q in qs:
         key = ("subjective" if q["type"] == "subjective" else "single", q["no"])
         pool = pools.get(key) or []
-        a = pool.pop(0) if pool else {"letters": "", "text": ""}
+        a = pool.pop(0) if pool else {"letters": "", "letters_raw": [], "marked": {}, "text": ""}
         found = [c for c in "ABCDE" if c in a["letters"]]
         q["explanation"] = a["text"]
+        q["_ans"] = a
         if q["type"] == "subjective":
             q["answer"] = []
         else:
             q["answer"] = found
             if not found:
                 q["answerable"] = False
+    # 已核对的多空题：按空重组选项与答案；其余题维持旧单组模型。
+    for q in qs:
+        if (sid, q["no"]) not in BLANKS_TARGETS:
+            continue
+        groups, roman, stem_lines = _group_options(q.pop("_raw", []))
+        if finalize_blanks(q, q.pop("_ans", {}), groups, roman):
+            q["stem"] = _rebuild_stem(stem_lines)
     # OCR 偶发把整组选项吞进题干（如 '…分别是（。A.1500μs…B.1550μs…'）：先按 A. 把尾巴重新切出来
     for q in qs:
-        if q["type"] == "subjective" or len(q["options"]) >= 4:
+        if q["type"] in ("subjective", "blanks") or len(q["options"]) >= 4:
             continue
         m = re.search(r"A\s*[\.．]\s*\S", q["stem"])
         if not m or m.start() == 0:
@@ -215,6 +359,8 @@ def parse_section(sid, lines):
 
     # OCR 偶发把选项粘成一段（缺分隔符，如 '…完成B操作系统为…'）：答案键在选项里找不到时，就地切一刀
     for q in qs:
+        if q["type"] == "blanks":
+            continue
         keys = {o["key"] for o in q["options"]}
         for a in q.get("answer", []):
             if a in keys:
@@ -256,7 +402,7 @@ def parse_section(sid, lines):
                     keys.add(a)
                     break
     for q in qs:
-        if q["type"] != "subjective" and (
+        if q["type"] not in ("subjective", "blanks") and (
             not q["options"]
             or len(q["options"]) < 2
             # 整组选项都只剩「A. A」式空壳（OCR 把选项文字全切走）才判不可答；
@@ -274,6 +420,9 @@ def parse_section(sid, lines):
         q["explanation"] = strip_fn_bodies(q["explanation"], keep_body=keep_fn_body)
         for o in q["options"]:
             o["text"] = strip_fn_bodies(o["text"], keep_body=keep_fn_body)
+    for q in qs:
+        q.pop("_ans", None)
+        q.pop("_raw", None)
     qs = [q for q in qs if q["stem"] or q["options"]]
     # 题内唯一 id：s01/z01（单选/综合各自从 01 编号，必须区分，否则作答记录互相覆盖）
     seen = {}
@@ -294,22 +443,14 @@ def main():
     src, out, prefix = pathlib.Path(args.src), pathlib.Path(args.out), args.prefix
     out.mkdir(parents=True, exist_ok=True)
     index = []
-    for f in sorted(src.glob("第*章*.md")):
-        lines = f.read_text(encoding="utf-8").splitlines()
-        heads = []
-        for i, l in enumerate(lines):
-            m = SEC_RE.match(l)
-            if m:
-                heads.append((i, m.group(1), m.group(2)))
-        for k, (i, no, title) in enumerate(heads):
-            body = lines[i + 1: heads[k + 1][0] if k + 1 < len(heads) else len(lines)]
-            sid = f"{prefix}-{no.replace('.', '-')}"
-            quiz = parse_section(sid, body)
-            if not quiz or not quiz["questions"]:
-                continue
-            (out / f"{sid}.json").write_text(json.dumps(quiz, ensure_ascii=False, indent=1), encoding="utf-8")
-            index.append(sid)
-            print(f"[quiz] {sid}: {len(quiz['questions'])} 题")
+    for sid, _no, _title, _path, lines in booklib.iter_sections(src, prefix):
+        body = [_demote(x) for x in booklib.section_body(lines)]
+        quiz = parse_section(sid, body)
+        if not quiz or not quiz["questions"]:
+            continue
+        (out / f"{sid}.json").write_text(json.dumps(quiz, ensure_ascii=False, indent=1), encoding="utf-8")
+        index.append(sid)
+        print(f"[quiz] {sid}: {len(quiz['questions'])} 题")
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
 
 

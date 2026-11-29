@@ -7,7 +7,10 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const QUIZ_DIR = process.env.QUIZ_DIR ? path.resolve(process.env.QUIZ_DIR) : path.join(ROOT, 'public/booktext/os-wd2025/quiz')
+// 默认扫描三本书的 quiz（blanks 跨书分布，单书目录达不到总量阈值）；QUIZ_DIR 可覆盖为单一临时目录
+const QUIZ_DIRS = process.env.QUIZ_DIR
+  ? [path.resolve(process.env.QUIZ_DIR)]
+  : ['os-wd2025', 'cn-wd2025', 'ds-wd2025'].map(b => path.join(ROOT, 'public/booktext', b, 'quiz'))
 
 // localStorage 桩
 const store = new Map()
@@ -17,8 +20,12 @@ globalThis.localStorage = {
   removeItem: k => store.delete(k),
 }
 
-const find = fs.readdirSync(QUIZ_DIR).filter(f => f.endsWith('.json') && f !== 'index.json')
-const all = find.map(f => JSON.parse(fs.readFileSync(path.join(QUIZ_DIR, f), 'utf8')))
+const all = []
+for (const dir of QUIZ_DIRS) {
+  for (const f of fs.readdirSync(dir).filter(n => n.endsWith('.json') && n !== 'index.json')) {
+    all.push(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
+  }
+}
 
 test('每节题目 id 唯一且格式合法', () => {
   for (const sec of all) {
@@ -48,7 +55,7 @@ test('选择题答案必须落在选项内；综合题无答案', () => {
   }
 })
 
-const { judge, record, sectionItems, clearItem, resetSection, stats } = await import(
+const { judge, judgeBlank, judgeBlanks, flattenBlanks, record, sectionItems, clearItem, resetSection, stats } = await import(
   pathToFileURL(path.join(ROOT, 'src/core/bookquiz.js')).href
 )
 
@@ -103,4 +110,58 @@ test('stats：综合题不计入可判分总数', () => {
   assert.equal(s.wrong, 1)
   assert.equal(s.gradable, 2)
   assert.equal(s.rate, 50)
+})
+
+test('多空题数据：blanks 结构与兼容字段一致', () => {
+  let n = 0
+  for (const sec of all) {
+    for (const q of sec.questions) {
+      if (q.type !== 'blanks') continue
+      n += 1
+      assert.ok(Array.isArray(q.blanks) && q.blanks.length >= 2, `${sec.id}/${q.id} blanks 为空`)
+      assert.equal(q.answerable === false, !q.blanks.length, `${sec.id}/${q.id} answerable 与 blanks 不一致`)
+      const labels = q.blanks.map(b => b.label)
+      assert.equal(new Set(labels).size, labels.length, `${sec.id}/${q.id} 空标号重复`)
+      for (const b of q.blanks) {
+        assert.ok(['single', 'multi'].includes(b.mode), `${sec.id}/${q.id}/${b.label} mode 非法`)
+        const keys = b.options.map(o => o.key)
+        assert.equal(new Set(keys).size, keys.length, `${sec.id}/${q.id}/${b.label} 选项键重复`)
+        assert.ok(b.answer.length > 0, `${sec.id}/${q.id}/${b.label} 无答案`)
+        if (b.mode === 'single') assert.equal(b.answer.length, 1, `${sec.id}/${q.id}/${b.label} 单选空答案多于 1`)
+        for (const a of b.answer) assert.ok(keys.includes(a), `${sec.id}/${q.id}/${b.label} 答案 ${a} 不在本空选项内`)
+      }
+      if (q.answerable !== false) {
+        assert.deepEqual(q.answer, q.blanks.flatMap(b => b.answer), `${sec.id}/${q.id} 兼容 answer 不等于各空拼接`)
+        assert.deepEqual(q.options, q.blanks[0].options, `${sec.id}/${q.id} 兼容 options 不等于第一空选项`)
+      }
+    }
+  }
+  assert.ok(n >= 3, `期望至少 3 道多空题，实际 ${n}`)
+})
+
+test('judgeBlank：逐空集合判分', () => {
+  const b = { answer: ['C'] }
+  assert.equal(judgeBlank(b, ['C']), true)
+  assert.equal(judgeBlank(b, ['D']), false)
+  assert.equal(judgeBlank({ answer: ['I', 'IV', 'VI'] }, ['VI', 'I', 'IV']), true)
+  assert.equal(judgeBlank({ answer: ['I', 'IV', 'VI'] }, ['I', 'IV']), false)
+  assert.equal(judgeBlank({ answer: [] }, ['A']), false)
+})
+
+test('judgeBlanks：全空皆对才算整题对', () => {
+  const q = {
+    blanks: [
+      { label: '①', answer: ['C'] },
+      { label: '②', answer: ['B'] },
+    ],
+  }
+  assert.equal(judgeBlanks(q, { '①': { pick: ['C'] }, '②': { pick: ['B'] } }).all, true)
+  assert.equal(judgeBlanks(q, { '①': { pick: ['C'] }, '②': { pick: ['C'] } }).all, false)
+  assert.equal(judgeBlanks(q, { '①': { pick: ['C'] } }).all, false, '缺空不得判对')
+  assert.deepEqual(judgeBlanks(q, { '①': { pick: ['C'] }, '②': { pick: ['B'] } }).byBlank, { '①': true, '②': true })
+})
+
+test('flattenBlanks：按空序拼兼容 pick', () => {
+  const q = { blanks: [{ label: '①', answer: ['C'] }, { label: '②', answer: ['B'] }, { label: '③', answer: ['I', 'IV'] }] }
+  assert.deepEqual(flattenBlanks(q, { '①': { pick: ['C'] }, '②': { pick: ['B'] }, '③': { pick: ['IV', 'I'] } }), ['C', 'B', 'IV', 'I'])
 })

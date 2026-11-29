@@ -66,6 +66,34 @@ export function judge(question, pick) {
   return right !== '' && right === got
 }
 
+/** 单空判分：与 judge 同口径（集合相等） */
+export function judgeBlank(blank, pick) {
+  const right = (blank?.answer || []).slice().sort().join('')
+  const got = (Array.isArray(pick) ? pick : [pick]).filter(Boolean).slice().sort().join('')
+  return right !== '' && right === got
+}
+
+/** 多空题判分：逐空判定，全部空都对才算整题对 */
+export function judgeBlanks(question, state) {
+  const blanks = question?.blanks || []
+  const byBlank = {}
+  for (const b of blanks) {
+    byBlank[b.label] = judgeBlank(b, state?.[b.label]?.pick)
+  }
+  return { all: blanks.length > 0 && blanks.every(b => byBlank[b.label]), byBlank }
+}
+
+/** 各空 pick 按空序拼成一维数组，写入兼容字段 pick */
+export function flattenBlanks(question, state) {
+  const out = []
+  for (const b of question?.blanks || []) {
+    const pick = state?.[b.label]?.pick
+    if (Array.isArray(pick)) out.push(...pick.filter(Boolean))
+    else if (pick) out.push(pick)
+  }
+  return out
+}
+
 export function stats(questions, items) {
   let answered = 0, correct = 0, wrong = 0
   for (const q of questions) {

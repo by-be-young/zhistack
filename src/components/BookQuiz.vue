@@ -2,7 +2,7 @@
 import { computed, reactive, ref } from 'vue'
 import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
-import { clearItem, judge, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
+import { clearItem, judge, judgeBlank, judgeBlanks, flattenBlanks, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
 import { stripFootnoteBodies } from '../core/reading.js'
 import { bookMap } from '../data/index.js'
 
@@ -81,8 +81,77 @@ const isMulti = q => q.type === 'multiple' || (q.answer || []).length > 1
 
 /** 已判定（单选/多选提交后）；多选题勾选中 correct 为 null，不算锁定 */
 const isLocked = q => {
+  if (q.type === 'blanks') return blanksDone(q)
   const it = items[q.id]
   return !!it && typeof it.correct === 'boolean'
+}
+
+/* ---------- 多空题（type: blanks）：每空一组选项，按空判分 ---------- */
+const isBlanks = q => q.type === 'blanks'
+const blanksOf = q => q.blanks || []
+const blankAnswerText = q => blanksOf(q).map(b => `${b.label}${(b.answer || []).join('')}`).join(' ')
+
+function blankRecord(q) {
+  const it = items[q.id]
+  return (it && it.blanks) || {}
+}
+
+function blankPickOf(q, label) {
+  const st = blankRecord(q)[label]
+  if (!st) return []
+  return Array.isArray(st.pick) ? st.pick : st.pick ? [st.pick] : []
+}
+
+function blankDone(q, label) {
+  const st = blankRecord(q)[label]
+  return !!st && typeof st.correct === 'boolean'
+}
+
+function blanksDone(q) {
+  const bs = blanksOf(q)
+  return bs.length > 0 && bs.every(b => blankDone(q, b.label))
+}
+
+/** 合并单空状态并落盘；整题 correct 只在全部空都判定后才给布尔值 */
+function commitBlanks(q, state) {
+  const labels = blanksOf(q).map(b => b.label)
+  const complete = labels.every(l => state[l] && typeof state[l].correct === 'boolean')
+  const all = complete && labels.every(l => state[l].correct)
+  const r = record(props.bookKey, props.sectionId, q.id,
+    { blanks: state, pick: flattenBlanks(q, state), correct: complete ? all : null })
+  items[q.id] = r.item
+  if (!r.ok) toast.value = '记录未能写入本地存储，本次作答仅保留在当前页面'
+  emit('answered')
+}
+
+function chooseBlank(q, blank, key) {
+  if (blankDone(q, blank.label) || !(blank.answer || []).length) return
+  let pick = blankPickOf(q, blank.label)
+  if (blank.mode === 'multi') {
+    pick = pick.includes(key) ? pick.filter(k => k !== key) : [...pick, key]
+    commitBlanks(q, { ...blankRecord(q), [blank.label]: { pick, correct: null } })
+    return
+  }
+  pick = [key]
+  commitBlanks(q, { ...blankRecord(q), [blank.label]: { pick, correct: judgeBlank(blank, pick) } })
+}
+
+function submitBlank(q, blank) {
+  const pick = blankPickOf(q, blank.label)
+  if (!pick.length || blankDone(q, blank.label)) return
+  commitBlanks(q, { ...blankRecord(q), [blank.label]: { pick, correct: judgeBlank(blank, pick) } })
+}
+
+const blankOptClass = (q, blank, key) => {
+  const st = blankRecord(q)[blank.label]
+  if (!st) return ''
+  const picked = blankPickOf(q, blank.label).includes(key)
+  if (typeof st.correct !== 'boolean') return picked ? 'is-pick' : ''
+  const right = (blank.answer || []).includes(key)
+  if (right && st.correct === false) return 'is-right'
+  if (picked && st.correct) return 'is-right'
+  if (picked && st.correct === false) return 'is-wrong'
+  return ''
 }
 
 function choose(q, key) {
@@ -177,7 +246,7 @@ const optClass = (q, key) => {
         <span class="bq-text" v-html="render(q.stem)" />
       </div>
 
-      <div v-if="q.type !== 'subjective'" class="bq-opts" :class="{ single: q.options.length <= 3 }">
+      <div v-if="q.type !== 'subjective' && !isBlanks(q)" class="bq-opts" :class="{ single: q.options.length <= 3 }">
         <button
           v-for="o in q.options" :key="o.key"
           class="bq-opt" :class="optClass(q, o.key)"
@@ -192,12 +261,44 @@ const optClass = (q, key) => {
         </p>
       </div>
       <div
-        v-if="q.type !== 'subjective' && isMulti(q) && !isLocked(q)"
+        v-if="q.type !== 'subjective' && !isBlanks(q) && isMulti(q) && !isLocked(q)"
         class="bq-submit"
       >
         <button class="btn btn-sm" :disabled="!pickOf(q).length" @click="submitMulti(q)">
           提交答案（{{ pickOf(q).length }}/{{ q.answer.length }}）
         </button>
+      </div>
+
+      <div v-if="isBlanks(q)" class="bq-blanks">
+        <div
+          v-for="b in blanksOf(q)" :key="b.label"
+          class="bq-blank" :class="{ done: blankDone(q, b.label) }"
+        >
+          <div class="bq-blank-head">
+            <span class="bq-blank-label mono">{{ b.label }}</span>
+            <span class="bq-blank-mode dim">{{ b.mode === 'multi' ? '多选' : '单选' }}</span>
+            <span v-if="blankDone(q, b.label)" class="bq-blank-flag" :class="blankRecord(q)[b.label].correct ? 'ok' : 'no'">
+              {{ blankRecord(q)[b.label].correct ? '✓' : '✗' }}
+            </span>
+          </div>
+          <div class="bq-opts" :class="{ single: b.options.length <= 3 }">
+            <button
+              v-for="o in b.options" :key="o.key"
+              class="bq-opt" :class="blankOptClass(q, b, o.key)"
+              :disabled="blankDone(q, b.label) || !b.answer?.length || !q.answer?.length"
+              @click="chooseBlank(q, b, o.key)"
+            >
+              <span class="bq-key mono">{{ o.key }}</span>
+              <span class="bq-opt-text">{{ o.text }}</span>
+            </button>
+          </div>
+          <div v-if="b.mode === 'multi' && !blankDone(q, b.label) && b.answer?.length" class="bq-submit">
+            <button class="btn btn-sm" :disabled="!blankPickOf(q, b.label).length" @click="submitBlank(q, b)">
+              提交本空（{{ blankPickOf(q, b.label).length }}/{{ b.answer.length }}）
+            </button>
+          </div>
+        </div>
+        <p v-if="!q.answer?.length" class="bq-note">本题暂无参考答案，暂不参与统计。</p>
       </div>
 
       <div v-if="q.type === 'subjective'" class="bq-subjective">
@@ -214,7 +315,7 @@ const optClass = (q, key) => {
 
       <div v-if="q.type !== 'subjective' && isLocked(q)" class="bq-result">
         <span class="bq-flag" :class="items[q.id].correct ? 'ok' : 'no'">
-          {{ items[q.id].correct ? '✓ 正确' : '✗ 错误' }}{{ q.answer?.length ? ' · 正确答案 ' + q.answer.join('') : '' }}
+          {{ items[q.id].correct ? '✓ 正确' : '✗ 错误' }}{{ q.answer?.length ? ' · 正确答案 ' + (isBlanks(q) ? blankAnswerText(q) : q.answer.join('')) : '' }}
         </span>
         <details class="bq-sol" :open="!items[q.id].correct">
           <summary>解析</summary>
@@ -251,6 +352,15 @@ const optClass = (q, key) => {
 .bq-opt.is-right { border-color: #3fa66b; background: color-mix(in srgb, #3fa66b 14%, var(--bg)); }
 .bq-opt.is-wrong { border-color: #d4687a; background: color-mix(in srgb, #d4687a 14%, var(--bg)); }
 .bq-note { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.78em; color: var(--doc-ink-faint); }
+/* 多空题：每空一组选项，空与空之间用虚线卡片分隔 */
+.bq-blanks { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.bq-blank { padding: 10px 12px; border: 1px dashed var(--doc-rule); border-radius: 10px; }
+.bq-blank.done { border-style: solid; border-color: color-mix(in srgb, var(--mint) 35%, var(--doc-rule)); }
+.bq-blank-head { display: flex; align-items: center; gap: 8px; font-size: 0.84em; }
+.bq-blank-label { font-weight: 700; color: var(--doc-ink-soft); }
+.bq-blank-flag { font-weight: 700; }
+.bq-blank-flag.ok { color: #3fa66b; }
+.bq-blank-flag.no { color: #d4687a; }
 .bq-submit { margin-top: 10px; }
 .bq-result { margin-top: 10px; display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .bq-flag { font-size: 0.85em; font-weight: 700; }
