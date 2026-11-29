@@ -30,23 +30,14 @@
 
 4）剩余区。代码中的其余部分。
 
-while(true)(
-
-1进入区
-
-entry section;
-
-critical section;
-
-/临界区
-
-exit section;
-
-退出区
-
-remainder section;
-
-1/剩余区
+```c
+while(true){
+    entry section;          //进入区
+    critical section;       //临界区
+    exit section;           //退出区
+    remainder section;      //剩余区
+}
+```
 
 ### 2. 同步
 
@@ -78,33 +69,19 @@ remainder section;
 
 该算法设置一个公用整型变量turn，指示允许进入临界区的进程编号，当turn=0时，表示允许Po进入临界区；当turn=1时，表示允许P,进入临界区。进程退出临界区时将临界区的使用权赋给另一个进程，当P,退出临界区时，将tum置为j（i=0、j=1或i=1、j=0）。
 
-进程Po:
-
-进程P:
-
-while(turn!=l);
-
-1进入区
-
+```c
+// 进程P0
 while(turn!=0);
-
 critical section;
+turn=1;
+remainder section;
 
+// 进程P1
+while(turn!=1);
 critical section;
-
-/临界区
-
 turn=0;
-
-/退出区
-
-turn=l;
-
-剩余区
-
 remainder section;
-
-remainder section;
+```
 
 该算法可以实现每次只允许一个进程进入临界区。但两个进程必须交替进入临界区，若某个进程不再进入临界区，则另一个进程也将无法进入临界区（违背“空闲让进”准则）。这样很容易造成资源利用不充分。若P。顺利进入临界区并从临界区离开，则此时临界区是空闲的，但PI并没有进入临界区的打算，而turn=1一直成立，则P。就无法再次进入临界区。
 
@@ -112,39 +89,21 @@ remainder section;
 
 该算法设置一个布尔型数组flag[2]，用来标记各个进程想进入临界区的意愿，flag[i]=true表示P,想要进入临界区（=0或1）。P,进入临界区前，先检查对方是否想进入临界区，若想，则等待；否则，将flag[i]置为true后，再进入临界区；当P,退出临界区时，将flag[i]置为false。
 
-进程Po:
-
-进程Pi:
-
-while(flag[l]);
-
-while(flag[0]);
-
-/进入区
-
-flag[l]=true;
-
-/进入区
-
+```c
+// 进程P0
+while(flag[1]);
 flag[0]=true;
-
 critical section;
-
-critical section;
-
-川临界区
-
 flag[0]=false;
-
-flag[l]=false;
-
-/退出区
-
-Ⅱ剩余区
-
 remainder section;
 
+// 进程P1
+while(flag[0]);
+flag[1]=true;
+critical section;
+flag[1]=false;
 remainder section;
+```
 
 优点：不用交替进入，可连续使用。缺点：P₀和P₁可能同时进入临界区。按序列①②③④执行时，即检查对方标志后和设置自己的标志前可能发生进程切换，结果双方都检查通过，会同时进入临界区（违背“忙则等待”准则）。原因在于检查和设置操作不是一气呵成的。
 
@@ -152,39 +111,21 @@ remainder section;
 
 算法二先检查对方的标志，再设置自己的标志，但这两个操作又无法一气呵成，于是使得两个进程同时进入临界区的问题。因此，想到先设置后检查法，以避免上述问题。算法三先设置自己的标志，再检查对方的标志，若对方的标志为true，则等待；否则，进入临界区。
 
-进程Po:
-
-进程Pi:
-
-/进入区
-
+```c
+// 进程P0
 flag[0]=true;
-
-flag[l]=true;
-
-while(flag[ll);
-
-while(flag[o]);
-
-/进入区
-
+while(flag[1]);
 critical section;
-
-critical section;
-
-/临界区
-
-退出区
-
-flag[o]=false;
-
-flag[l]=false;
-
+flag[0]=false;
 remainder section;
 
+// 进程P1
+flag[1]=true;
+while(flag[0]);
+critical section;
+flag[1]=false;
 remainder section;
-
-剩余区
+```
 
 按序列①②③④执行时，即两个进程依次设置自己的标志，并依次检查对方的标志，发现对方也想进入临界区，双方都争着进入临界区，结果谁也进不了（违背“空闲让进”准则），于是因各个进程都长期无法访问临界区而导致“饥饿”现象（违背“有限等待”准则）。
 
@@ -194,43 +135,23 @@ remainder section;
 >
 > Peterson算法结合了算法一和算法三的思想，利用flag[]解决互斥访问问题，而利用turn解决“饥饿”问题。若双方都争着进入临界区，则可让进程将进入临界区的机会谦让给对方。也就是说，在每个进程进入临界区之前，先设置自己的flag标志，再设置允许进入turn标志；之后，再同时检测对方的flag和turn标志，以保证双方同时要求进入临界区时，只允许一个进程进入。
 
-进程Po:
-
-进程Pi:
-
+```c
+// 进程P0
 flag[0]=true;
+turn=1;
+while(flag[1]&&turn==1);
+critical section;
+flag[0]=false;
+remainder section;
 
+// 进程P1
 flag[1]=true;
-
-/进入区
-
 turn=0;
-
-/进入区
-
-turn=l;
-
-while(flag[l]&&turn==l);
-
 while(flag[0]&&turn==0);
-
-/进入区
-
 critical section;
-
-critical section;
-
-/临界区
-
-flag[o]=false;
-
-flag[l]=false;
-
-/退出区
-
+flag[1]=false;
 remainder section;
-
-remainder section;
+```
 
 1剩余区
 
@@ -248,13 +169,13 @@ remainder section;
 >
 > 当一个进程正在执行它的临界区代码时，防止其他进程进入其临界区的最简单方法是关中断。因为CPU只在发生中断时引起进程切换，因此屏蔽中断能够保证当前运行的进程让临界区代码顺利地执行完，进而保证互斥的正确实现，然后执行开中断。其典型模式为
 
-..
-
-关中断；
-
-临界区；
-
-开中断；
+```c
+...
+关中断;
+临界区;
+开中断;
+...
+```
 
 这种方法的缺点：①限制了CPU交替执行程序的能力，因此系统效率会明显降低。②对内核来说，在它执行更新变量的几条指令期间，关中断是很方便的，但将关中断的权限交给用户则很不明智，若一个进程关中断后不再开中断，则系统可能会因此终止。③不适用于多处理器系统，因为在一个CPU上关中断并不能防止进程在其他CPU上执行相同的临界区代码。
 
@@ -262,37 +183,25 @@ remainder section;
 
 借助一条硬件指令——TestAndSet指令（简称TS指令）实现互斥，这条指令是原子操作。其功能是读出指定标志后将该标志设置为真。指令的功能描述如下：
 
-boolean TestAndSet(boolean *lock) (
-
-boolean old;
-
-old=*lock;
-
-/old用来存放lock的旧值
-
-lock=true;
-
-l无论之前是否已加锁，都将lock置为true
-
-return old;
-
-/返回lock的旧值
+```c
+boolean TestAndSet(boolean *lock) {
+    boolean old;
+    old=*lock;              //old用来存放lock的旧值
+    *lock=true;             //无论之前是否已加锁，都将lock置为true
+    return old;             //返回lock的旧值
+}
+```
 
 > **命题追踪**　TestAndSet指令实现互斥的分析（2016）
 >
 > 当用TS指令管理临界区时，为每个临界资源设置一个共享布尔变量lock，表示该资源的两种状态：true表示正被占用（已加锁）；false表示空闲（未加锁），初值为false，所以可将lock视为一把锁。进程在进入临界区之前，先用TS指令检查lock值：①若为false，则表示没有进程在临界区，可以进入，并将lock置为true，这意味着关闭了临界资源（加锁），使任何进程都不能进入临界区；②若为true，则表示有进程在临界区中，进入循环等待，直到当前访问临界区的进程退出时解锁（将lock置为false）。利用TS指令实现互斥的过程描述如下：
 
-while TestAndSet(&lock);
-
-/加锁并检查
-
-进程的临界区代码段；
-
-lock=false;
-
-1/解锁
-
-进程的其他代码；
+```c
+while TestAndSet(&lock);    //加锁并检查
+进程的临界区代码段;
+lock=false;                 //解锁
+进程的其他代码;
+```
 
 相比于软件实现方法，TS指令将“加锁”和“检查”操作用硬件的方式变成了一气呵成的原子操作。相比于关中断方法，由于“锁”是共享的，这种方法适用于多处理器系统。缺点是，暂时无法进入临界区的进程会占用CPU循环执行TS指令，因此不能实现“让权等待”。
 
@@ -300,13 +209,13 @@ lock=false;
 
 Swap指令的功能是交换两个字（字节）的内容。其功能描述如下：
 
-Swap(boolean *a, boolean *b)(
-
-boolean temp=*a;
-
-*a=*b;
-
-*b=temp;
+```c
+Swap(boolean *a, boolean *b) {
+    boolean temp=*a;
+    *a=*b;
+    *b=temp;
+}
+```
 
 > **注意**　以上对TS和 Swap指令的描述仅为功能描述，它们由硬件逻辑实现，不会被中断。
 
@@ -314,17 +223,14 @@ boolean temp=*a;
 >
 > 用Swap指令管理临界区时，为每个临界资源设置一个共享布尔变量lock，初值为false；在每个进程中再设置一个局部布尔变量key，初值为true，用于与lock交换信息。从逻辑上看，Swap指令和TS指令实现互斥的方法并无太大区别，都先记录此时临界区是否已加锁（记录在变量key中），再将锁标志lock置为true，最后检查key，若key为false，则说明之前没有其他进程对临界区加锁，于是跳出循环，进入临界区。其处理过程描述如下：
 
+```c
 boolean key=true;
-
 while(key!=false)
-
-Swap(&lock, &key);
-
-进程的临界区代码段；
-
+    Swap(&lock, &key);
+进程的临界区代码段;
 lock=false;
-
-进程的其他代码；
+进程的其他代码;
+```
 
 用硬件指令方法实现互斥的优点：①简单、容易验证其正确性；②适用于任意数目的进程，支持多处理器系统；③支持系统中有多个临界区，只需为每个临界区设立一个布尔变量。缺点：①等待进入临界区的进程会占用CPU执行while循环，不能实现“让权等待”；②从等待进程中随机选择一个进程进入临界区，有的进程可能一直选不上，从而导致“饥饿”现象。
 
@@ -334,25 +240,16 @@ lock=false;
 
 解决临界区最简单的工具就是互斥锁（mutex lock）。一个进程在进入临界区时调用acquire()函数，以获得锁；在退出临界区时调用release()函数，以释放锁。每个互斥锁有一个布尔变量available，表示锁是否可用。如果锁是可用的，调用acquire()会成功，且锁不再可用。当一个进程试图获取不可用的锁时，会被阻塞，直到锁被释放。其过程描述如下：
 
-acquire（(
-
-获得锁的定义
-
-while(!available)
-
-1/忙等待
-
-available=false;
-
-/获得锁
-
-/释放锁的定义
-
-release()(
-
-available=true;
-
-/释放锁
+```c
+acquire() {                 //获得锁的定义
+    while(!available)
+        ;                   //忙等待
+    available=false;        //获得锁
+}
+release() {                 //释放锁的定义
+    available=true;         //释放锁
+}
+```
 
 acquire(）或release(）的执行必须是原子操作，因此互斥锁通常采用硬件机制来实现。
 
@@ -372,23 +269,15 @@ acquire(）或release(）的执行必须是原子操作，因此互斥锁通常�
 
 整型信号量被定义为一个用于表示资源数目的整型量S，相比于普通整型变量，对整型信号量的操作只有三种：初始化、wait操作和signal操作。wait操作和signal操作可描述为
 
-wait(s)(
-
-1相当于进入区
-
-while(s<=0);
-
-/若资源数不够，则一直循环等待
-
-S=S-1;
-
-1若资源数够，则占用一个资源
-
-/相当于退出区
-
-sighal(S)t
-
-S=S+1;
+```c
+wait(S) {                   //相当于进入区
+    while(S<=0);           //若资源数不够，则一直循环等待
+    S=S-1;                 //若资源数够，则占用一个资源
+}
+signal(S) {                 //相当于退出区
+    S=S+1;                 //使用完后，就释放一个资源
+}
+```
 
 使用完后，就释放一个资源
 
@@ -398,27 +287,24 @@ S=S+1;
 
 记录型信号量机制是一种不存在“忙等”现象的进程同步机制。除了需要一个用于代表资源数目的整型变量value外，再增加一个进程链表L，用于链接所有等待该资源的进程。记录型信号量得名于采用了记录型的数据结构。记录型信号量可描述为
 
-typedef struct(
-
-int value;
-
-struct process *L;
-
-semaphore;
+```c
+typedef struct{
+    int value;
+    struct process *L;
+} semaphore;
+```
 
 相应的wait(S)和signal(S)的操作如下。
 
-void wait(semaphore s)(
-
-1/相当于申请资源
-
-S.value--;
-
-if(s.value<0)(
-
-add this process to s.L;
-
-block(S.L);
+```c
+void wait(semaphore S){     //相当于申请资源
+    S.value--;
+    if(S.value<0){
+        add this process to S.L;
+        block(S.L);
+    }
+}
+```
 
 > **命题追踪**　wait()操作导致线程状态的变化（2023）
 
@@ -426,17 +312,15 @@ block(S.L);
 >
 > 对信号量S的一次P操作，表示进程请求一个该类资源，因此执行S.value--，使系统中可供分配的该类资源数减1。当S.value<0时，表示该类资源已分配完毕，因此应调用block原语进行自我阻塞（当前运行的进程：运行态→阻塞态），主动放弃CPU，并插入该类资源的等待队列S.L，可见该机制遵循了“让权等待”准则。
 
-void signal(semaphore S)f
-
-刀相当于释放资源
-
-S.value++;
-
-if(s.value<=0)(
-
-remove a process P from S.L;
-
-wakeup(P);
+```c
+void signal(semaphore S){    //相当于释放资源
+    S.value++;
+    if(S.value<=0){
+        remove a process P from S.L;
+        wakeup(P);
+    }
+}
+```
 
 对信号量S的一次V操作，表示进程释放一个该类资源，因此执行S.value++，使系统中可供分配的该类资源数加1。若加1后仍是S.value≤0，则表示仍有进程在等待该类资源，因此应调用wakeup原语将S.L中的第一个进程唤醒（被唤醒进程：阻塞态→就绪态）。
 
@@ -446,25 +330,23 @@ wakeup(P);
 >
 > 为了使多个进程能互斥地访问某个临界资源，需要为该资源设置一个互斥信号量S，其初值为1（可用资源数为1），然后将各个进程访问该资源的临界区置于P(S)和V(S)之间。这样，每个要访问该资源的进程在进入临界区之前，都要先对S执行P操作，若该资源此刻未被访问，则本次P操作必然成功，进程便可进入自己的临界区。这时，若再有其他进程也要进入自己的临界区，由于对S执行P操作必然失败，因此主动阻塞，从而保证了该资源能被互斥访问。当访问该资源的进程退出临界区后，要对S执行V操作，以便释放该临界资源。其实现如下：
 
-semaphore S=1;
-
-1初始化信号量，初值为1
-
-P1 ( f
-
-准备访问临界资源，加锁
-
-P(S);
-
-进程P1的临界区；
-
-V(S) ;
-
-/访问结束，解锁
-
-> P21　·　P(S):　·　准备访问临界资源，加锁
-
-进程P2的临界区；
+```c
+semaphore S=1;              //初始化信号量，初值为1
+P1 () {
+    ...
+    P(S);                   //准备访问临界资源，加锁
+    进程P1的临界区;
+    V(S);                   //访问结束，解锁
+    ...
+}
+P2 () {
+    ...
+    P(S);                   //准备访问临界资源，加锁
+    进程P2的临界区;
+    V(S);                   //访问结束，解锁
+    ...
+}
+```
 
 /访问结束，解锁
 
@@ -478,29 +360,20 @@ S的取值范围为（-1, 0, 1）。当S=1时，表示两个进程都未进入�
 >
 > 同步源于进程之间的相互合作，需要让本来异步的并发进程相互配合，有序推进。例如，进程P₁和P₂并发执行，由于存在异步性，因此二者推进的次序是不确定的，若P₂的语句y要使用P₁的语句x的运行结果，则必须保证语句y一定在语句x之后执行。为了实现这种同步关系，需要设置一个同步信号量S，其初值为0（可以这么理解：刚开始没有这种资源，P₂需要使用这种资源，而它又只能由P₁产生这种资源）。其实现如下：
 
-/初始化信号量，初值为0
-
-semaphore S=0;
-
-PI (
-
-x;
-
-/执行语句x
-
-V(S);
-
-//告诉进程P2，语句x已经完成
-
-P2 () t
-
-/检查语句x是否运行完成
-
-P(S);
-
-1获得X的运行结果，执行语句y
-
-yi
+```c
+semaphore S=0;              //初始化信号量，初值为0
+P1 () {
+    x;                      //执行语句x
+    V(S);                   //告诉进程P2，语句x已经完成
+    ...
+}
+P2 () {
+    ...
+    P(S);                   //检查语句x是否运行完成
+    y;                      //获得x的运行结果，执行语句y
+    ...
+}
+```
 
 若先执行到V(S)，则执行S++后S=1。之后P₂执行到P(S)时，由于S=1，表示此时有可用资源，执行S--后S=0，P操作不执行block原语，而继续往下执行语句y。
 
@@ -520,63 +393,39 @@ PV操作实现同步互斥的简单总结：在同步问题中，若某个行为
 
 其实，每对前驱关系都是一个同步问题，因此要为每对前驱关系设置一个同步信号量，其初值均为0，在“前驱操作”之后，对相应的同步信号量执行V操作，在“后继操作”之前，对相应的同步信号量执行P操作。为保证S₁→S₂, S₁→S₃, S₂→S₄, S₂→S₅, S₃→S₆, S₄→S₆, S₅→S₆的前驱关系，需分别设置同步信号量a12, a13, a24, a25, a36, a46, a56。其实现如下：
 
-semaphorea12=a13=a24=a25=a36=a46=a56=0；l/初始化信号量
-
-v(a12);V(a13);
-
-//S1已经运行完成
-
-S2()1
-
-P(a12);
-
-/检查S1是否运行完成
-
-v(a24);v(a25);
-
-I/S2已经运行完成
-
-S30
-
-P(al3):
-
-/检查S1是否已经运行完成
-
-V(a36);
-
-I/S3已经运行完成
-
-S41
-
-P(a24);
-
-//检查S2是否已经运行完成
-
-v(a46);
-
-I/S4已经运行完成
-
-s50 t
-
-P(a25);
-
-/检查S2是否已经运行完成
-
-v(a56);
-
-//S5已经运行完成
-
-$6() t
-
-P(a36) ;
-
-/检查S3是否已经运行完成
-
-P(a46);
-
-检查S4是否已经运行完成
-
-P(a56);
+```c
+semaphore a12=a13=a24=a25=a36=a46=a56=0;  //初始化信号量
+S1 () {
+    ...;
+    V(a12);V(a13);          //S1已经运行完成
+}
+S2 () {
+    P(a12);                 //检查S1是否运行完成
+    ...;
+    V(a24);V(a25);          //S2已经运行完成
+}
+S3 () {
+    P(a13);                 //检查S1是否已经运行完成
+    ...;
+    V(a36);                 //S3已经运行完成
+}
+S4 () {
+    P(a24);                 //检查S2是否已经运行完成
+    ...;
+    V(a46);                 //S4已经运行完成
+}
+S5 () {
+    P(a25);                 //检查S2是否已经运行完成
+    ...;
+    V(a56);                 //S5已经运行完成
+}
+S6 () {
+    P(a36);                 //检查S3是否已经运行完成
+    P(a46);                 //检查S4是否已经运行完成
+    P(a56);                 //检查S5是否已经运行完成
+    ...;
+}
+```
 
 /检查S5是否已经运行完成
 
@@ -610,59 +459,31 @@ P(a56);
 
 生产者-消费者进程的描述如下：
 
-/临界区互斥信号量semaphore mutex=l;semaphore empty=n;空闲缓冲区semaphore full=0;/缓冲区初始化为空producer(){
-
-I. 生产者进程
-
-while(l)(
-
-produce an item in nextpi
-
-川生产数据
-
-P（empty）；（要用什么，P一下）
-
-/获取空缓冲区单元
-
-P（mutex）；（互斥夹紧）
-
-1/进入临界区
-
-add nextptobuffer;（行为）
-
-/将数据放入缓冲区
-
-V（mutex）；（互斥夹紧）
-
-离开临界区，释放互斥信号量
-
-V（full）;（提供什么，v一下）
-
-/满缓冲区数加1
-
-> consumer()f　·　1消费者进程　·　while(l)
-
-P(full);
-
-/获取满缓？中区单元
-
-P(mutex);
-
-进入临界区
-
-removeanitem from buffer;
-
-Ⅱ从缓冲区中取出数据
-
-/离开临界区，释放互斥信号量
-
-V(mutex);
-
-V（empty）;
-
-空缓冲区数加1
-
-consume the item;
+```c
+semaphore mutex=1;          //临界区互斥信号量
+semaphore empty=n;          //空闲缓冲区
+semaphore full=0;           //缓冲区初始化为空
+producer() {                //生产者进程
+    while(1) {
+        produce an item in nextp;   //生产数据
+        P(empty);           //获取空缓冲区单元
+        P(mutex);           //进入临界区
+        add nextp to buffer;       //将数据放入缓冲区
+        V(mutex);           //离开临界区，释放互斥信号量
+        V(full);            //满缓冲区数加1
+    }
+}
+consumer() {                //消费者进程
+    while(1) {
+        P(full);            //获取满缓冲区单元
+        P(mutex);           //进入临界区
+        remove an item from buffer; //从缓冲区中取出数据
+        V(mutex);           //离开临界区，释放互斥信号量
+        V(empty);            //空缓冲区数加1
+        consume the item;   //消费数据
+    }
+}
+```
 
 消费数据
 
@@ -688,65 +509,41 @@ consume the item;
 
 3）信号量设置。首先将信号量plate设置互斥信号量，表示是否允许向盘子放入水果，初值为1表示允许放入，且只允许放入一个。信号量apple表示盘子中是否有苹果，初值为0表示盘子为空，不许取，apple=1表示可以取。信号量orange表示盘子中是否有橘子，初值为0表示盘子为空，不许取，orange=1表示可以取。
 
-解决该问题的代码如下：semaphore plate=1,apple=0,orange=0;父亲进程dad()
-
-while(l)t
-
-prepare an apple;
-
-P(plate);
-
-/互斥向盘中取、放水果
-
-put the apple on the plate;
-
-/同盘中放苹果
-
-1/允许取苹果
-
-v(apple);
-
-> mom()t　·　母亲进程　·　while(l)f
-
-prepare an orange;
-
-/互向盘中取、放水果
-
-P(plate);
-
-put the orange on the plate;
-
-/向盘中放橘子
-
-V(orange);
-
-> 1允许取橘子　·　son()t　·　1儿子进程　·　while(l)　·　1互斥向盘中取橘子
-
-P(orange);
-
-take an orange from theplate;
-
-V(plate);
-
-1允许向盘中取、放水果
-
-eat the orange;
-
-1/女儿进程daughter()f
-
-while(1)t
-
-P(apple);
-
-/互向盘中取苹果
-
-take an apple from the plate;
-
-V(plate);
-
-/允许向盘中取、放水果
-
-eat the apple;
+```c
+semaphore plate=1, apple=0, orange=0;
+dad() {                     //父亲进程
+    while(1) {
+        prepare an apple;
+        P(plate);           //互斥向盘中取、放水果
+        put the apple on the plate;  //向盘中放苹果
+        V(apple);           //允许取苹果
+    }
+}
+mom() {                     //母亲进程
+    while(1) {
+        prepare an orange;
+        P(plate);           //互斥向盘中取、放水果
+        put the orange on the plate;  //向盘中放橘子
+        V(orange);          //允许取橘子
+    }
+}
+son() {                     //儿子进程
+    while(1) {
+        P(orange);          //互斥向盘中取橘子
+        take an orange from the plate;
+        V(plate);           //允许向盘中取、放水果
+        eat the orange;
+    }
+}
+daughter() {                //女儿进程
+    while(1) {
+        P(apple);           //互斥向盘中取苹果
+        take an apple from the plate;
+        V(plate);           //允许向盘中取、放水果
+        eat the apple;
+    }
+}
+```
 
 进程间的关系如图2.11所示。dadO和daughterO、momO和sonO必须连续执行，正因为如此，也只能在女儿拿走苹果后或儿子拿走橘子后才能释放盘子，即V(plate）操作。
 
@@ -760,73 +557,33 @@ eat the apple;
 
 3）信号量设置。首先设置信号量count为计数器，用于记录当前读者的数量，初值为0：设置mutex为互信号量，用于保护更新count变量时的互斥：设置互斥信号量rw，用于保证读者和写者的互斥访问。
 
-代码如下：int count=0;
-
-用于记录当前的读者数量semaphore mutex=l;
-
-l/用于保护更新count变量时的互semaphore rw=l;
-
-用丁保证读者和写者互地访间文件writer()(
-
-写者进程
-
-while(1)(
-
-P(rw);
-
-/互访问共享文件
-
-writingi
-
-川写入
-
-v(rw);
-
-/释放共享文件
-
-> reader(0　·　1读者进程　·　while(l)
-
-P(mutex);
-
-/互斥访问count变量
-
-if(count==0)
-
-/当第一个读进程读共享文件时
-
-P(rw):
-
-/阻止写进程写
-
-count++;
-
-1读者计数器加1
-
-V(mutex);
-
-/释放互斥变量count
-
-reading;
-
-1/读取
-
-P(mutex);
-
-/互访问count变量
-
-count--;
-
-/读者计数器减1
-
-/当最后一个读进程读完共享文件
-
-if(count==0)
-
-v(rw);
-
-川允许写进程写
-
-V(mutex);
+```c
+int count=0;                //用于记录当前的读者数量
+semaphore mutex=1;          //用于保护更新count变量时的互斥
+semaphore rw=1;             //用于保证读者和写者互斥地访问文件
+writer() {                  //写者进程
+    while(1) {
+        P(rw);              //互斥访问共享文件
+        writing;            //写入
+        V(rw);              //释放共享文件
+    }
+}
+reader() {                  //读者进程
+    while(1) {
+        P(mutex);           //互斥访问count变量
+        if(count==0)        //当第一个读进程读共享文件时
+            P(rw);           //阻止写进程写
+        count++;            //读者计数器加1
+        V(mutex);           //释放互斥变量count
+        reading;            //读取
+        P(mutex);           //互斥访问count变量
+        count--;            //读者计数器减1
+        if(count==0)        //当最后一个读进程读完共享文件
+            V(rw);          //允许写进程写
+        V(mutex);           //释放互斥变量count
+    }
+}
+```
 
 /释放互斥变量count
 
@@ -834,99 +591,38 @@ V(mutex);
 
 若希望写进程优先，即当有读进程正在读共享文件时，有写进程请求访问，这时应禁正后续读进程的请求，等到已在共享文件的读进程执行完毕，立即让写进程执行，只有在无写进程执行的情况下才允许读进程再次运行。为此，增加一个信号量并在上面程序的writerO和readero函数中各增加一对PV操作，就可以得到写进程优先的解决程序。
 
-int count=0;
-
-/用丁记录当前的读者数量
-
-semaphore mutex=l;
-
-l/用于保护更新count变量时的互斥
-
-semaphore rw=l;
-
-/用丁保证读者和写者互用地访问文件
-
-semaphore w=l;
-
-用于实现“写优先”
-
-writer()(
-
-//写者进程
-
-> while(1)　·　P(w):　·　1在无写进程请求时进入
-
-P(rw);
-
-/互斥访问共享文件
-
-writingi
-
-V(rw);
-
-/释放共享文件
-
-V(w) ;
-
-1恢复对共享文件的访问
-
-reader()
-
-//读者进程
-
-while(l)t
-
-1在无写进程请求时进入
-
-P(w);
-
-P(mutex);
-
-//互斥访问count变量
-
-if（count==0）
-
-/当第一个读进程读共享文件时
-
-P(rw);
-
-1/阻止写进程写
-
-count++;
-
-/读者计数器加1
-
-V(mutex);
-
-//释放互斥变量count
-
-V(w) ;
-
-1恢复对共享文件的访问
-
-reading;
-
-1/读取
-
-P(mutex);
-
-/互斥访问count变量
-
-/读者计数器减1
-
-count--;
-
-if（count==0）
-
-/当最启一个读进程读完共享文件
-
-v(rw);
-
-11允许写进程写
-
-v(mutex);
-
-//释放互斥变量count
+```c
+int count=0;                //用于记录当前的读者数量
+semaphore mutex=1;          //用于保护更新count变量时的互斥
+semaphore rw=1;             //用于保证读者和写者互斥地访问文件
+semaphore w=1;             //用于实现“写优先”
+writer() {                  //写者进程
+    while(1) {
+        P(w);               //在无写进程请求时进入
+        P(rw);              //互斥访问共享文件
+        writing;            //写入
+        V(rw);              //释放共享文件
+        V(w);               //恢复对共享文件的访问
+    }
+}
+reader() {                  //读者进程
+    while(1) {
+        P(w);               //在无写进程请求时进入
+        P(mutex);           //互斥访问count变量
+        if(count==0)        //当第一个读进程读共享文件时
+            P(rw);           //阻止写进程写
+        count++;            //读者计数器加1
+        V(mutex);           //释放互斥变量count
+        V(w);               //恢复对共享文件的访问
+        reading;            //读取
+        P(mutex);           //互斥访问count变量
+        count--;            //读者计数器减1
+        if(count==0)        //当最后一个读进程读完共享文件
+            V(rw);          //允许写进程写
+        V(mutex);           //释放互斥变量count
+    }
+}
+```
 
 这里的写进程优先是相对而言的，有些书上将这个算法称为读写公平法，即读写进程具有一样的优先级。当一个写进程访问文件时，若先有一些读进程要求访问文件，后有另一个写进程要求访问文件，则当前访问文件的进程结束对文件的写操作时，会是一个读进程而不是一个写进程占用文件（在信号量W的阻塞队列上，因为读进程先来，因此排在阻塞队列队首，而V操作唤醒进程时唤醒的是队首进程，所以说这重的写优先是相对的，想要了解如何做到真正写者优先，可参考其他相关资料。
 
@@ -948,33 +644,19 @@ v(mutex);
 
 3）信号量设置。定义互斥信号量数组chopstick[5]=（1,1,1,1,1），用于对5个筷子的互斥访问。哲学家按顺序编号为0～4，哲学家i左边筷子的编号为i，哲学家右边筷子的编号为（i + 1）%5。
 
-semaphorechopstick[5]=（1,1,1,1，1];/定义信号量数组chopstick[5]，并初始化pit
-
-li号哲学家的进程
-
-dof
-
-P(chopstick[i]);
-
-/取左边筷子
-
-/取右边筷子
-
-P（chopstick[（i+1）5l）;
-
-1/进餐
-
-eat;
-
-V(chopstick[il);
-
-放回左边筷子
-
-V（chopstick【（i+1）号5]）;
-
-放回右边筷子
-
-think;
+```c
+semaphore chopstick[5]={1,1,1,1,1};  //定义信号量数组chopstick[5]，并初始化
+Pi() {                      //i号哲学家的进程
+    do{
+        P(chopstick[i]);            //取左边筷子
+        P(chopstick[(i+1)%5]);      //取右边筷子
+        eat;                        //进餐
+        V(chopstick[i]);            //放回左边筷子
+        V(chopstick[(i+1)%5]);      //放回右边筷子
+        think;                      //思考
+    } while(1);
+}
+```
 
 思考
 
@@ -982,41 +664,22 @@ think;
 
 为防止死锁发生，可对哲学家进程施加一些限制条件，比如至多允许4名哲学家同时进餐：仅当一名哲学家左右两边的筷子都可用时，才允许他抓起筷子；对哲学家顺序编号，要求奇数号哲学家先拿左边的筷子，然后拿右边的筷子，而偶数号哲学家刚好相反制定的正确规则如下：假设采用第二种方法，当一名哲学家左右两边的筷子都可用时，才允许他抓起筷子。
 
-semaphorechopstick[5]=（1,1,1,1,1]；1初始化信号量semaphore mutex=l;/设置取筷子的信号量Pit
-
-> li号哲学家的进程　·　dof　·　1在取筷子前获得互量
-
-P(mutex);
-
-P(chopstick[il);
-
-/取左边筷子
-
-P(chopstick[(i+l)%5l);
-
-/取右边筷子
-
-V(mutex）;
-
-1释放取筷子的信号量
-
-1进餐
-
-eat;
-
-V(chopstick[il)i
-
-放回左边筷子
-
-放回右边筷子
-
-V(chopstick[(i+1)%5]);
-
-思考
-
-think;
-
-while(1l);
+```c
+semaphore chopstick[5]={1,1,1,1,1};  //初始化信号量
+semaphore mutex=1;                  //设置取筷子的信号量
+Pi() {                               //i号哲学家的进程
+    do{
+        P(mutex);                   //在取筷子前获得互斥量
+        P(chopstick[i]);            //取左边筷子
+        P(chopstick[(i+1)%5]);      //取右边筷子
+        V(mutex);                    //释放取筷子的信号量
+        eat;                         //进餐
+        V(chopstick[i]);            //放回左边筷子
+        V(chopstick[(i+1)%5]);      //放回右边筷子
+        think;                       //思考
+    } while(1);
+}
+```
 
 熟悉ACM或有过相关训练的读者都应知道贪心算法，哲学家进餐问题的思想其实与心算法的思想截然相反，贪心算法强调争取眼前认为最好的，而不考虑后续会有什么后果。若哲学家进餐问题用贪心算法来解决，即只要眼前有筷子能拿起就拿起的话，就会出现死锁。然而，若不仅考虑眼前的一步，而且考虑下一步，即不因为有筷子能拿起就拿起，而考虑能不能一次拿起两根筷子才做决定的话，就会避免死锁问题，这就是哲学家进餐问题的思维精髓。
 
@@ -1038,93 +701,48 @@ while(1l);
 
 代码如下：
 
-intnum=0;
-
-/存储随机数
-
-semaphore offer1=O;
-
-/定义信号量对应烟草和纸组合的资源
-
-semaphore offer2=0;
-
-定义信号量对应烟草和胶水组合的资源
-
-semaphore offer3=O
-
-/定义信号量对应纸和胶水组合的资源
-
-semaphore finish=O;
-
-小定义信号量表示抽烟是否完成
-
-process Pl()t
-
-1供应者
-
-while(l)(
-
-num++;
-
-num=num%3
-
-if(numm=0)
-
-v(offer1);
-
-/提供烟草和纸
-
-else if(num==l)
-
-V(offer2);
-
-1/提供烟草和胶水
-
-else
-
-v(offer3);
-
-1/提供纸和胶水
-
-任意两种材料放在桌子上：
-
-P(finish);
-
-process P2()1
-
-用有烟草者
-
-while(l)f
-
-P(offer3);
-
-拿纸和胶水，卷成烟，抽掉；
-
-V(finish);
-
-process p3 ()t
-
-/拥有纸者
-
-while(l)(
-
-P(offer2);
-
-拿烟草和胶水，卷成烟，抽掉；
-
-V(finish);
-
-process P4()t
-
-/拥有胶水者
-
-while(l)(
-
-P(offer1);
-
-拿烟草和纸，卷成烟，抽掉；
-
-v(finish);
+```c
+int num=0;                          //存储随机数
+semaphore offer1=0;                  //定义信号量对应烟草和纸组合的资源
+semaphore offer2=0;                 //定义信号量对应烟草和胶水组合的资源
+semaphore offer3=0;                 //定义信号量对应纸和胶水组合的资源
+semaphore finish=0;                 //定义信号量表示抽烟是否完成
+process P1() {                      //供应者
+    while(1) {
+        num++;
+        num=num%3;
+        if(num==0)
+            V(offer1);              //提供烟草和纸
+        else if(num==1)
+            V(offer2);              //提供烟草和胶水
+        else
+            V(offer3);              //提供纸和胶水
+        任意两种材料放在桌子上;
+        P(finish);
+    }
+}
+process P2() {                      //拥有烟草者
+    while(1) {
+        P(offer3);
+        拿纸和胶水，卷成烟，抽掉;
+        V(finish);
+    }
+}
+process P3() {                      //拥有纸者
+    while(1) {
+        P(offer2);
+        拿烟草和胶水，卷成烟，抽掉;
+        V(finish);
+    }
+}
+process P4() {                      //拥有胶水者
+    while(1) {
+        P(offer1);
+        拿烟草和纸，卷成烟，抽掉;
+        V(finish);
+    }
+}
+```
 
 ## 2.3.6 管程
 
@@ -1691,31 +1309,26 @@ D. 2,0
 
 52.【2010统考真题】进程P。和进程Pi的共享变量定义及其初值为：boolean flag[2];int turn=0;flag[o]=false; flag[i]=false;若进程P.和进程Pi访问临界资源的类C代码实现如下：
 
-1/进程Po
-
-//进程P1 void PO()
-
-void Pl ()
-
-while(true)
-
-while(true)
-
-flag[o]=true;turn=l;
-
-flag[l]=true;turn=o;
-
-while(flag[1l]&&(turn==l));
-
-while(flag[0]&&(turn==0));
-
-临界区；
-
-临界区；
-
-flag[o]=false;
-
-flag[l]=false;
+```c
+// 进程P0
+void P0() {
+    while(true) {
+        flag[0]=true;turn=1;
+        while(flag[1]&&(turn==1));
+        临界区;
+        flag[0]=false;
+    }
+}
+// 进程P1
+void P1() {
+    while(true) {
+        flag[1]=true;turn=0;
+        while(flag[0]&&(turn==0));
+        临界区;
+        flag[1]=false;
+    }
+}
+```
 
 则并发执行进程P。和进程P时产生的情况是（I）。
 
@@ -1725,17 +1338,12 @@ C. 能保证进程互斥进入临界区，会出现“饥饿”现象D能保证�
 
 53.【2011统考真题】有两个并发执行的进程P和进程P2，共享初值为1的变量x。P,对x加1，P2对x减1。加1和减1操作的指令序列分别如下：1加1操作
 
-/减1操作loadRl,x//取x到寄存器R1
-
-loadR2,x/
-
-//取×到寄存器R2 inc Rl
-
-dec R2
-
-X，R1/将R1的内容存入x
-
-X,R2//将R2的内容存入X store
+```c
+//加1操作                      //减1操作
+load R1,x  //取x到寄存器R1     load R2,x  //取x到寄存器R2
+inc R1                        dec R2
+store x,R1 //将R1的内容存入x   store x,R2 //将R2的内容存入x
+```
 
 store两个操作完成后，x的值（）。
 
@@ -1744,45 +1352,18 @@ B. 只能为 1
 C. 可能为 0,1或2  
 D. 可能为-1,0,1或2
 
-1/进程PI
-
-I/进程P2
-
-int x=0;
-
-int x=0;
-
-Thread1()
-
-Thread3()
-
-int a:
-
-int a;
-
-a=l;
-
-x+=l:
-
-a=x;
-
-X+=3:
-
-Thread2()
-
-Thread4()
-
-int a;
-
-int b:
-
-a=2;
-
-X+=2;
-
-b=x;
-
-X+=4;
+```c
+// 进程P1                    // 进程P2
+int x=0;                   int x=0;
+Thread1() {                Thread3() {
+    int a;                     int a;
+    a=1; x+=1;                 a=x; x+=3;
+}                          }
+Thread2() {                Thread4() {
+    int a;                     int b;
+    a=2; x+=2;                 b=x; x+=4;
+}                          }
+```
 
 下列选项中，需要互斥执行的操作是（）。
 
@@ -1793,13 +1374,15 @@ D. X+=1 与x+=3
 
 55.【2016统考真题】使用TSL（TestandSetLock）指令实现进程互斥的伪代码如下所示。
 
-dot
-
-while(TSL(&lock));
-
-critical section;
-
-lock=FALSE;
+```c
+do{
+    ...
+    while(TSL(&lock));
+    critical section;
+    lock=FALSE;
+    ...
+} while(TRUE);
+```
 
 I while(TRUE);下列与该实现机制相关的叙述中，正确的是（）。
 
@@ -1819,39 +1402,12 @@ D. 管程中定义的变量只能被管程内的过程访问
 
 57.【2018统考真题】属于同一进程的两个线程thread1和thread2并发执行，共享初值为0的全局变量x。thread1和thread2实现对全局变量x加1的机器级代码描述如下。
 
-threadi
-
-thread2 mov
-
-R1,X
-
-(x)-R1
-
-mov
-
-R2,X
-
-//(x)-R2
-
-inc
-
-R1
-
-/(R1)+1→R1
-
-inc
-
-R2
-
-//(R2)+1-R2 Aou
-
-X,R1
-
-II(R1)-X
-
-mov
-
-X,R2
+```c
+// thread1                    // thread2
+mov R1,x    //(x)→R1          mov R2,x    //(x)→R2
+inc R1      //(R1)+1→R1        inc R2      //(R2)+1→R2
+mov x,R1    //(R1)→x           mov x,R2    //(R2)→x
+```
 
 //(R2)-→X在所有可能白的指令执行序列中，使x的值为2的序列个数是（）。
 
@@ -2005,19 +1561,22 @@ While(TRUE)
 
 21.【2015统考真题】有A，B两人通过信箱进行辩论，每个人都从自己的信箱中取得对方的问题。将答案和向对方提出的新问题组成一个邮件放入对方的邮箱中。假设A的信箱最多放M个邮件，B的信箱最多放N个邮件。初始时A的信箱中有x个邮件（O<x<M），B的信箱中有y个邮件（0<y<N）。辩论者每取出一个邮件，邮件数减1。A和B两人的操作过程描述如下：
 
-> CoBegin　·　Al　·　while(TRUE)　·　while(TRUE)
-
-从A的信箱中取出一个邮件；
-
-从B的信箱中取出一个邮件；
-
-回答问题并提出一个新问题；
-
-回答问题并提出一个新问题；
-
-将新邮件放入B的信箱；
-
-将新邮件放入A的信箱；
+```c
+CoBegin
+// A
+while(TRUE){
+    从A的信箱中取出一个邮件;
+    回答问题并提出一个新问题;
+    将新邮件放入B的信箱;
+}
+// B
+while(TRUE){
+    从B的信箱中取出一个邮件;
+    回答问题并提出一个新问题;
+    将新邮件放入A的信箱;
+}
+CoEnd
+```
 
 CoEnd当信箱不为空时，辩论者才能从信箱中取邮件，否则等待。当信箱不满时，辩论者才能将新邮件放入信箱，否则等待。请添加必要的信号量和PV【或wait()，signal()］操作，以实现上述过程的同步。要求写出完整的过程，并说明信号量的含义和初值。
 
@@ -2025,45 +1584,46 @@ CoEnd当信箱不为空时，辩论者才能从信箱中取邮件，否则等待
 
 > 复数的结构类型定义　·　thread1　·　thread3
 
+```c
+// 复数的结构类型定义
 typedef struct
+{
+    float a;
+    float b;
+} cnum;
+cnum x,y,z;    //全局变量
 
-cnumw;
+// 计算两个复数之和
+cnum add(cnum p, cnum q)
+{
+    cnum s;
+    s.a=p.a+q.a;
+    s.b=p.b+q.b;
+    return s;
+}
 
-cnum w;
-
-float a;
-
-w=add(x,y);
-
-wa=l;
-
-float b:
-
-w.b=1;
-
-cnum;
-
-z=add(z,w):
-
-cnumx，y，z；l全局变量
-
-y=add(y, w);
-
-thread2
-
-I/计算两个复数之和
-
-cnumadd(cnump,cnumq)
-
-cnum w;
-
-w=add(y,z);
-
-cnum s;
-
-s.a=p.a+q.a;
-
-s.b=p.b+q.b;
+// thread1
+{
+    cnum w;
+    w=add(x,y);
+    ...
+}
+// thread2
+{
+    cnum w;
+    w=add(y,z);
+    ...
+}
+// thread3
+{
+    cnum w;
+    w.a=1;
+    w.b=1;
+    z=add(z,w);
+    y=add(y,w);
+    ...
+}
+```
 
 return s:请添加必要的信号量和P,V【或wait(),signal()]操作，要求确保线程互访问临界资源，并且最大限度地并发执行。
 
@@ -2077,55 +1637,46 @@ return s:请添加必要的信号量和P,V【或wait(),signal()]操作，要求�
 
 方法2
 
-功能描述Semaphore S;
-
+```c
+// 功能描述
 Semaphore S;
+wait(S){
+    while(S<=0);
+    S=S-1;
+}
+signal(S){
+    S=S+1;
+}
 
-Semaphore S;wait(s)(
+// 方法1
+wait(S){
+    关中断;
+    while(S<=0);
+    S=S-1;
+    开中断;
+}
+signal(S){
+    关中断;
+    S=S+1;
+    开中断;
+}
 
-wait(S)(
-
-wait(s)(
-
-while(s<=0);
-
-关中断；
-
-关中断；
-
-S=S-1;
-
-while(S<=0);
-
-while(s<=0)(
-
-开中断；
-
-S=S-1;
-
-关中断；
-
-开中断；
-
-S=S-1;
-
-开中断；signal(s)f
-
-signal(s)(
-
-signal(s)(
-
-S=S+1;
-
-关中断；
-
-关中断：
-
-S-$+1;
-
-S=S+1;
-
-开中断；
+// 方法2
+wait(S){
+    关中断;
+    while(S<=0){
+        开中断;
+        关中断;
+    }
+    S=S-1;
+    开中断;
+}
+signal(S){
+    关中断;
+    S=S+1;
+    开中断;
+}
+```
 
 开中断；请回答下列问题。
 
@@ -2141,29 +1692,25 @@ S=S+1;
 
 > 进程与线程125　·　某同学编写的伪代码　·　newSwapO的代码
 
-bool lock = FALSE;
+```c
+// 某同学编写的伪代码
+bool lock=FALSE;    //共享变量
+...
+bool key=TRUE;
+if(key==TRUE)
+    swap key,lock;  //交换key和lock的值
+临界区;
+lock=TRUE;
+...
 
-1/共享变量
-
-void newSwap( bool *a, bool *b )
-
-bool key = TRUE;
-
-进入区
-
-bool temp = *a;
-
-I if (key == TRUE)
-
-*a =*b;
-
-*b = temp,swap key, lock,/交换key和lock的值
-
-临界区；
-
-lock = TRUE;
-
-退出区
+// newSwap()的代码
+void newSwap(bool *a, bool *b)
+{
+    bool temp=*a;
+    *a=*b;
+    *b=temp;
+}
+```
 
 (a)
 
@@ -2415,6 +1962,7 @@ P和P2两个并发进程的执行结果是不确定的，它们都对同一变�
 
 显然，两次执行结果不同，所以这两个并发进程不能正确运行。可将这个程序改为：
 
+```c
 int x;
 
 semaphore S=l;
@@ -2454,11 +2002,13 @@ V(S):
 V(S);
 
 u=t;
+```
 
 **02. 【解答】**
 
 使用信号量mutex控制两个进程互访问临界资源（仓库），使用同步信号量Sa和Sb（分别代表产品A与B的还可容纳的数量差，以及产品B与A的还可容纳的数量差）满足条件2和条件3。代码如下：
 
+```c
 Semaphore Sa=M-1,Sb=N-1;
 
 1访问仓库的互斥信号量
@@ -2491,68 +2041,38 @@ V(mutex);
 V(sb) ;
 
 V(Sa);
+```
 
 **03. 【解答】**
 
 顾客进店后按序取号，并等待叫号：销售人员空闲后也按序叫号，并销售面包。因此同步算法只要对顾客取号和销售人员叫号进行合理同步即可。我们使用两个变量i和分别记录当前的取号值和叫号值，并各自使用一个互斥信号量用于对1和进行访问和修改。
 
+```c
 int i=0,j=0;
-
-semaphore mutex i=l,mutex j=l;
-
-consumer()
-
-/顾客
-
-进入面包店；
-
-P(mutexi);
-
-/互斥访问i
-
-取号i；
-
-i++;
-
-//释放对i的访问
-
-V(mutex i);
-
-等待叫号i并购买面包；
-
-Seller()(
-
-1/销售人员
-
-while(l)(
-
-/互斥访问了
-
-P(mutex_j);
-
-if(j<i)t
-
-1号已有顾客取走并等待
-
-叫号j：
-
-j++;
-
-v(mutex_j);
-
-/释放对的访问
-
-销售面包；
-
-/暂时没有顾客在等待
-
-elsef
-
-v(mutexj);
-
-/释放对j的访问
-
-休息片刻；
+semaphore mutex_i=1,mutex_j=1;
+Consumer() {                    //顾客
+    进入面包店;
+    P(mutex_i);                //互斥访问i
+    取号i;
+    i++;
+    V(mutex_i);                //释放对i的访问
+    等待叫号i并购买面包;
+}
+Seller() {                      //销售人员
+    while(1) {
+        P(mutex_j);            //互斥访问j
+        if(j<i) {              //号j已有顾客取走并等待
+            叫号j;
+            j++;
+            V(mutex_j);        //释放对j的访问
+            销售面包;
+        } else {               //暂时没有顾客在等待
+            V(mutex_j);        //释放对j的访问
+            休息片刻;
+        }
+    }
+}
+```
 
 **04. 【解答】**
 
@@ -2560,166 +2080,82 @@ v(mutexj);
 
 A. 车间的工作过程可描述为：
 
-while(l)(
-
-生产一个产品A；
-
-P(emptyl);
-
-判断货架F1是否有空
-
-/互斥访问货架F1
-
-P(mutex1);
-
-将产品A存放到货架F1上：
-
-V(mutex1);
-
-/释放货架F1
-
-v(fulll);
-
-货架F1上的零件A的个数加1
-
-B. 车间的工作过程可描述为：
-
-while(l)(
-
-生产一个产品B；
-
-P(empty2);
-
-/判断货架F2是否有空
-
-/互斥访问货架F2
-
-P(mutex2);
-
-将产品B存放到货架F2上；
-
-V(mutex2);
-
-/释放货架F2
-
-v(ful12);
-
-//货架F2上的零件B的个数加1
-
-装配车间的工作过程可描述为：
-
-while（1）
-
-P(fulll);
-
-/判断货架F1上是否有产品A
-
-P(mutex1);
-
-互斥访问货架F1
-
-从货架F1上取一个A产品
-
-V(mutex1);
-
-/释放货架F1
-
-V（empty1）
-
-/货架F1上的空闲空间数加1
-
-P(ful12);
-
-断货架F2上是否有产品B
-
-P(mutex2);
-
-//互斥访问货架F2
-
-从货架F2上取一个B产品
-
-V(mutex2);
-
-/释放货架F2
-
-V（empty2）;
-
-1货架F2上的空闲空间数加1
-
-将取得的A产品和B产品组装成产品；
+```c
+// A车间的工作过程可描述为:
+while(1){
+    生产一个产品A;
+    P(empty1);               //判断货架F1是否有空
+    P(mutex1);               //互斥访问货架F1
+    将产品A存放到货架F1上;
+    V(mutex1);               //释放货架F1
+    V(full1);                //货架F1上的零件A的个数加1
+}
+// B车间的工作过程可描述为:
+while(1){
+    生产一个产品B;
+    P(empty2);               //判断货架F2是否有空
+    P(mutex2);               //互斥访问货架F2
+    将产品B存放到货架F2上;
+    V(mutex2);               //释放货架F2
+    V(full2);                //货架F2上的零件B的个数加1
+}
+// 装配车间的工作过程可描述为:
+while(1){
+    P(full1);                //判断货架F1上是否有产品A
+    P(mutex1);               //互斥访问货架F1
+    从货架F1上取一个A产品;
+    V(mutex1);               //释放货架F1
+    V(empty1);               //货架F1上的空闲空间数加1
+    P(full2);                //判断货架F2上是否有产品B
+    P(mutex2);               //互斥访问货架F2
+    从货架F2上取一个B产品;
+    V(mutex2);               //释放货架F2
+    V(empty2);               //货架F2上的空闲空间数加1
+    将取得的A产品和B产品组装成产品;
+}
+```
 
 **05. 【解答】**
 
 从井中取水并放入水缸是一个连续的动作，可视为一个进程：从缸中取水可视为另一个进程。设水井和水缸为临界资源，引入well和vat：三个水桶无论是从开中取水还是将水倒入水缸都是一次一个，应该给它们一个信号量pail，抢不到水桶的进程只好等待。水缸满时，不可以再放水，设置empty信号量来控制入水量；水缸空时，不可以取水，设置full信号量来控制。本题需要设置5个信号量来进行控制：
 
-semaphore well=l;
-
-1/用于互地访问水井
-
-1/用于互斥地访问水缸
-
-semaphore vat=l;
-
-semaphore empty=l0;
-
-/用于表示水缸中剩余空间能容纳的水的桶数
-
-semaphore full=0;
-
-/表示水缸中的水的桶数
-
-semaphore pail=3;
-
-/表示有多少个水桶可以用，初值为3
-
-/老和尚
-
-whille(l)(
-
-P(full);
-
-P(pail);
-
-P(vat);
-
-从水缸中打一桶水；
-
-v(vat);
-
-V(empty);
-
-喝水；
-
-v(pail);
-
-1小和尚
-
-while(1)
-
-P(empty);
-
-P(pail);
-
-P(well) ;
-
-从井中打一桶水；
-
-V(well) ;
-
-P(vat);
-
-将水倒入水缸中
-
-V(vat);
-
-v(full);
-
-V(pail);
+```c
+semaphore well=1;           //用于互斥地访问水井
+semaphore vat=1;            //用于互斥地访问水缸
+semaphore empty=10;         //用于表示水缸中剩余空间能容纳的水的桶数
+semaphore full=0;           //表示水缸中的水的桶数
+semaphore pail=3;           //表示有多少个水桶可以用，初值为3
+//老和尚
+while(1){
+    P(full);
+    P(pail);
+    P(vat);
+    从水缸中打一桶水;
+    V(vat);
+    V(empty);
+    喝水;
+    V(pail);
+}
+//小和尚
+while(1){
+    P(empty);
+    P(pail);
+    P(well);
+    从井中打一桶水;
+    V(well);
+    P(vat);
+    将水倒入水缸中;
+    V(vat);
+    V(full);
+    V(pail);
+}
+```
 
 **06. 【解答】**
 
 为了控制三个进程依次使用输入设备进行输入，需分别设置三个信号量S1S2，S3，其中S1的初值为1，S2和S3的初值为0。使用上述信号量后，三个进程不会同时使用输入设备，因此不必再为输入设备设置互斥信号量。另外，还需要设置信号量Sb，Sy，Sz来表示数据b是否已经输入，以及y，z是否已计算完成，它们的初值均为0。三个进程的动作可描述为：
 
+```c
 P(S1);
 
 从输入设备输入数据a;
@@ -2759,11 +2195,13 @@ P(Sy);
 Z-y+c-ai
 
 V(Sz) ;
+```
 
 **07. 【解答】**
 
 1）桥上每次只能有一辆车行驶，所以只要设置一个信号量bridge就可判断桥是否使用，若在使用中，等待：若无人使用，则执行P操作进入：出桥后，执行V操作。
 
+```c
 用于互斥地访问桥semaphore bridge=l;Ntos()(
 
 川从北向南
@@ -2841,6 +2279,7 @@ if(countNs==0)
 V(bridge);
 
 V(mutexNS）;
+```
 
 **08. 【解答】**
 
@@ -2870,6 +2309,7 @@ V(mutexNS）;
 
 分析上述解法易见，当工人1推进速度较快时，箱中空位置可能完全被车架占满或只留有一个存放车轮的位置，此时工人3同时取2个车轮将无法得到，而工人2又无法将新加工的车轮放入箱中：当工人2推进速度较快时，箱中空位置可能完全被车轮占满，而此时工人3取车架将无法得到，而工人1又无法将新加工的车架放入箱中。上述两种情况都意味着死锁。为防止死锁的发生，箱中车架的数量不可超过N-2，车轮的数量不可超过N-1，这些限制可以用两个信号量来表达。具体解答如下。
 
+```c
 1空位置
 
 semaphore empty=N;
@@ -2979,11 +2419,13 @@ V(s2);
 组装为一台车；
 
 while(i):
+```
 
 **10. 【解答】**
 
 P,Q构成消费者-生产者关系，因此设三个信号量full,empty,mutex。full和empty用来控制缓冲池状态，mutex用来互斥进入。R既为消费者又为生产者，因此必须在执行前判断状态，若empty=1，则执行生产者功能：若full==1，执行消费者功能。
 
+```c
 semaphore full=0;
 
 /表示缓冲区的产品
@@ -3047,6 +2489,7 @@ consume one;
 v(mutex);
 
 v(empty);
+```
 
 **11. 【解答】**
 
@@ -3054,6 +2497,7 @@ v(empty);
 
 2）信号量customers用来记录等候理发的顾客数，并用作阻塞理发师进程，初值为0。3信号量barbers用来记录正在等候顾客的理发师数，并用作阻塞顾客进程，初值为0。4信号量mutex用于互，初值为1。
 
+```c
 1/等候理发的顾客数
 
 int waiting=0;int chairs=n;
@@ -3129,11 +2573,13 @@ else
 V(mutex);
 
 Ⅱ人满，离开
+```
 
 **12. 【解答】**
 
 电影院一次只能放映一部影片，希望观看的观众可能有不同的爱好，但每次只能满足部分观众的需求，即希望观看另外两部影片的用户只能等待。分别为三部影片设置三个信号量sO,sl,s2，初值分别为1，1，1。电影院一次只能放一部影片，因此需要互使用。由于观看影片的观众有多个，因此必须分别设置三个计数器（初值都是0），用来统计观众个数。当然，计数器是个共享变量，需要互斥使用。
 
+```c
 semaphores=l,s0=l,sl=l,s2=1;
 
 intcount0=0,countl=0,count2=0;
@@ -3221,11 +2667,13 @@ if(count2==0)
 v(s);
 
 v(s2);
+```
 
 **13. 【解答】**
 
 在汽车行驶过程中，驾驶员活动与售票员活动之间的同步关系为：售票员关车门后，向驾驶员发开车信号，驾驶员接到开车信号后启动车辆，在汽车正常行驶过程中售票员售票，到站时驾驶员停车，售票员在车停后开门让乘客上下车。因此，驾驶员启动车辆的动作必须与售票员关车门的动作同步：售票员开车门的动作也必须与驾驶员停车同步。应设置两个信号量S1,S2：S1表示是否允许驾驶员启动汽车（初值为0）：S2表示是否允许售票员开门（初值为0）。
 
+```c
 semaphore s1=0,s2=0;
 
 Proceduredriver
@@ -3257,11 +2705,13 @@ V(S2);
 开车门：
 
 上下乘客：
+```
 
 **14. 【解答】**
 
 本题是一个典型的利用信号量实现前驱关系的同步问题。
 
+```c
 Semaphorea=b=c=d=e=f=g=h=O;
 
 1定义进程执行顺序的信号量
@@ -3357,11 +2807,13 @@ P(h);
 执行P6的任务；
 
 CoEnd
+```
 
 **15. 【解答】**
 
 本题是经典的生产者一消费者问题。把缓冲区的每20个字视为一个基本单位，因此缓冲区共有1000/20=50个空位。设置互斥信号量mutex，用于对缓冲区的访问：还需要设置两个同步信号量：full表示缓冲区已有多少数据，empty表示缓冲区还有多少空位置。
 
+```c
 Semaphore mutex=l;
 
 /互斥使用缓冲区
@@ -3399,11 +2851,13 @@ v(empty)iprint();
 V(full);
 
 V(empty)iprint();
+```
 
 **16. 【解答】**
 
 供应者与3个抽烟者分别是同步关系。由于供应者无法同时满足两个或以上的抽烟者，3个抽烟者对抽烟这个动作互斥（或者理解为互访问桌子）。显然这里有4个进程。供应者作为生产者向3个抽烟者提供材料。设置信号量offer1,offer2，offer3分别表示烟草和纸组合的资源、烟草和胶水组合的资源、纸和胶水组合的资源，信号量finish用于互斥进行抽烟动作。代码如下：
 
+```c
 int num=0;
 
 存储随机数
@@ -3485,6 +2939,7 @@ P(offer1):
 拿烟草和纸，卷成烟，抽掉；
 
 V(finish);
+```
 
 **17. 【解答】**
 
@@ -3492,6 +2947,7 @@ V(finish);
 
 同步问题：Pl,P2因为奇数的放置与取用而同步，设同步信号量odd：Pi，P3因为偶数的放置与取用而同步，设置同步信号量even：P，P2，P因为共享缓冲区，设同步信号量empty，初值为N。程序如下：semaphore mutex=l;缓冲区操作互斥信号量semaphore odd=,even=0;/奇数、偶数进程的同步信号量semaphore empty=N;1空缓冲区单元个数信号量cobegint
 
+```c
 Process Pl ()
 
 while(True)
@@ -3571,6 +3027,7 @@ V(empty);
 counteven();
 
 Icoend
+```
 
 **18. 【解答】**
 
@@ -3578,6 +3035,7 @@ Icoend
 
 同步问题：顾客需要获得空座位等待叫号。营业员空闲时，将选取一位顾客并为其服务。空座位的有、无影响等待顾客的数量，顾客的有无决定了营业员是否能开始服务，因此分别设置信号量empty和full来实现这一同步关系。另外，顾客获得空座位后，需要等待叫号和被服务。这样，顾客与营业员就服务何时开始又构成了一个同步关系，定义信号量service来完成这一同步过程。
 
+```c
 semaphore empty=10;
 
 /空座位的数量，初值为10
@@ -3641,11 +3099,13 @@ V(service);
 为顾客服务；
 
 Icoend
+```
 
 **19. 【解答】**
 
 出入口一次仅允许一人通过，设置互斥信号量mutex，初值为1。博物馆最多可以同时容纳500人，因此设置信号量empty，初值为500
 
+```c
 semaphore empty=500;
 
 /博物馆可以容纳的最多人数
@@ -3685,6 +3145,7 @@ V(empty);
 //可容纳人数增1
 
 coend
+```
 
 **20. 【解答】**
 
@@ -3692,6 +3153,7 @@ coend
 
 设置4个变量mutex1，mutex2，empty和full，mutex1用于控制一个消费者进程在一个周期（10次）内对缓冲区的访问，初值为1；mutex2用于控制进程单次互斥地访问缓冲区，初值为1；empty代表缓冲区的空位数，初值为1000full代表缓冲区的产品数，初值为0，具体进程描述如下：
 
+```c
 1用于实现生产者之间的互斥semaphore mutex1=l;
 
 1/用于实现消费者之间的互斥semaphore mutex2-1i semaphore empty=1000;//空缓冲区数semaphore full=o;//非空缓冲区数producer ()f
@@ -3747,11 +3209,13 @@ V(empty);
 消费这件产品：
 
 V(mutex1);
+```
 
 **21. 【解答】**
 
 本题是一个典型的生产者-消费者问题。A和B既是生产者，又是消费者。首先分析题中的互关系，信箱A和信箱B作为生产者-消费者问题中的缓冲区，需要互斥访问，因此设置两个信号量mutexA和mutexB。然后分析A和B的同步关系，A有两个动作，分别是从信箱A中件可以取，信箱B中有空间可以放。B的分析同理。因此本题的所有信号量设置如下：
 
+```c
 //FullA表示A的信箱中的邮件数量
 
 semaphore Full A = x,semaphoreEmpty_A=M-x；// Empty_A表示A的信箱中还可存放的邮件数量
@@ -3769,9 +3233,11 @@ l/ mutex_A用于A的信箱互斥
 // mutex B用于B的信箱互斥
 
 semaphore mutex_ B = 1;
+```
 
 互斥信号量的PV操作直接放置在对信箱操作的前后。在A取邮件之前需执行P(FullA）来检查信箱A中是否有邮件可取，取出邮件之后需执行V(Empty_A)，表示新增了一个邮件大小的空间；在A将邮件放入邮箱B之前需执行P(Empty_B）来检车信箱B中是否有空间可以放，放完邮件之后需执行V(Full B)，表示信箱B增加了一个邮件。B的分析同理。
 
+```c
 > Cobegin　·　while(TRUE)　·　while(TRUE):
 
 P(Full_A);
@@ -3811,6 +3277,7 @@ V(mutex_A);
 V(Full_ B);
 
 V(Full_A),Coend
+```
 
 **22. 【解答】**
 
@@ -3826,14 +3293,17 @@ V(Full_A),Coend
 
 其次，找互斥关系，根据什么原则呢？答案是读者-写者原则。读和读之间不需要互斥，读和写之间、写和写之间需要互斥。因此，本题的互斥关系如下：第一对，thread1和thread3之间需要对变量y的访问互斥；第二对，线程2和线程3之间需要对变量y的访问互斥；第三对，线程2和线程3之间需要对变量z访问的互斥。正确找出所有互斥关系后，接下来的操作就很简单。因为有三组互斥关系，所以定义三个互斥信号量，分别为mutex_yl=1、mutex_y2=1和mutex_z=1，然后分别将它们加到线程代码段的相应位置。例如，在线程1 的w=add(x,y）和线程3 的y=add(y,w）上下用mutexyl夹住；在线程2的w=add(y,z）和线程3的z=add(z,w）上下用mutex_y2夹住；在线程2的w=add(y,z）和线程3的y=add(y,w）上下用mutex_z夹住。
 
+```c
 semaphoremutex_yl=l；/mutex_yl用于thread1与thread3对变量y的互斥访问
 
 semaphore mutex_y2=l；/mutex_y2 用于thread2与thread3 对变量y的互斥访问
 
 semaphore mutex_z=l；/mutex_z用于thread2与thread3对变量z的互斥访问
+```
 
 互斥代码如下：
 
+```c
 > thread1　·　thread2　·　thread3
 
 cnum w;
@@ -3877,6 +3347,7 @@ y=add(y,w);
 signal(mutex_y1);
 
 signal(mutex_y2);
+```
 
 **23. 【解答】**
 
@@ -3884,6 +3355,7 @@ signal(mutex_y2);
 
 本题可以用碗这个限制资源来避免死锁：当碗的数量m小于哲学家的数量n时，可以直接让碗的资源量等于m，确保不会出现所有哲学家都拿一侧筷子而无限等待另一侧筷子进而造成死锁的情况；当碗的数量m大于或等于哲学家的数量n时，为了让碗起到同样的限制效果，我们让碗的资源量等于n-1，这样就能保证最多只有n-1名哲学家同时进餐，所以得到碗的资源量为minn-1，m。在进行PV操作时，碗的资源量起限制哲学家取筷子的作用，所以需要先对碗的资源量进行P操作。具体过程如下：
 
+```c
 1信号量
 
 semaphore bowl;
@@ -3933,11 +3405,13 @@ V(chopsticks[(i+1)%n]);
 V(bowl);
 
 CoEnd
+```
 
 **24. 【解答】**
 
 本题是一个典型的利用信号量实现前驱关系的同步问题。首先画出各个操作之间的执行顺序图，可以看出，A、B、D的执行不需要任何前提条件。执行完A和B之后才能执行C，存在两对同步关系：A→C和B→C，设置两个同步变量SAC=0和SBC=0，完成A和B之后分别执行V(SAC）和V(SBC)，表示A或B已完成：执行C之前需要执行P(SAC）和P(SBC)，检查A和B是否完成。执行完C和D之后才能执行E，也存在两对同步关系：C→E和D一E，因此再设置两个同步变量SCE=O和SDE=O，完成C和D之后分别执行V(SCE和V(SDE，表示C或D已完成：执行E之前需要执行P(SCE）和P(SDE)，检查C和D是否完成。
 
+```c
 semaphore SAC=
 
 0;
@@ -3999,6 +3473,7 @@ P(SCE);
 P(SDE)
 
 完成动作E；CoEnd
+```
 
 **25. 【解答】**
 
@@ -4012,6 +3487,7 @@ P(SDE)
 
 本题是一个典型的利用信号量实现前驱关系的同步问题。需要强调的是，只有不同进程之间的操作才需要进行同步。进程T1依次执行A、E、F，进程T2依次执行B、C、D。我们需要分析哪些操作必须在另一个进程的某个操作完成之后才能执行。由图可知，对进程T1来说，E必须在进程T2执行完C后才能执行：对进程T2来说，C必须在进程T执行完A后才能执行。因此，有两对同步关系：A-C和C-→E。为了实现这两对同步关系，定义两个同步信号量SAc和ScE。进程T1执行完A后，发出信号signal(SAc)，表示A已执行完成；进程T2准备执行C之前，等待信号wait(SAc)，检查A是否执行完成。同理，进程T2执行完C后，发出信号signal(ScE)，表示C已执行完成：进程T1准备执行E之前，等待信号wait(ScE），检查C是否执行完成。这样就保证了两个进程之间的同步。
 
+```c
 semaphoreSAc=0,//描述A、C之间的同步关系
 
 semaphoreScE=0://描述C、E之间的同步关系
@@ -4029,6 +3505,7 @@ wait(SAc);
 wait(ScE);
 
 signal(ScE),D.
+```
 
 **27. 【解答】**
 

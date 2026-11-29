@@ -260,6 +260,32 @@ const optClass = (q, key) => {
 .bq-sol summary { cursor: pointer; font-size: 0.82em; color: var(--doc-ink-faint); }
 .bq-expl { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--bg); font-size: 0.88em; line-height: 1.85; color: var(--doc-ink-soft); }
 .bq-expl :deep(p) { margin: 0 0 0.5em; }
+/* 解析里的 ```c 围栏代码块：沿用正文同样的等宽衬底，避免裸 pre 挤成一段散文 */
+.bq-expl :deep(pre),
+.bq-text :deep(pre) {
+  margin: 0.7em 0;
+  padding: 0.85em 1em;
+  border: 1px solid var(--doc-code-line);
+  border-radius: 10px;
+  background: var(--doc-code-bg);
+  color: var(--doc-code-ink);
+  font-family: var(--font-code);
+  font-size: 0.92em;
+  line-height: 1.72;
+  tab-size: 4;
+  overflow-x: auto;
+}
+.bq-expl :deep(pre code),
+.bq-text :deep(pre code) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;
+}
 .bq-self { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .bq-self .on { border-color: var(--mint); color: var(--mint); }
 .bq-confirm { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--doc-rule); border-radius: 9px; font-size: 0.85em; display: flex; gap: 10px; align-items: center; }

@@ -60,10 +60,31 @@ def append_text(text, part, para_sep=" "):
     return head + sep + p
 
 
+def fence_sep(state, line):
+    """围栏感知拼接分隔符：围栏内外都用单个换行，避免 ```c 代码块被空行撑散或被空格吞进段落。
+
+    返回 None 表示沿用调用方默认分隔符。
+    """
+    s = line.strip()
+    if s.startswith("```"):
+        sep = "\n" if state["fence"] else "\n\n"   # 开围栏另起段，闭围栏紧贴末行
+        state["fence"] = not state["fence"]
+        state["after"] = not state["fence"]
+        return sep
+    if state["fence"]:
+        return "\n"
+    if state["after"]:
+        state["after"] = False
+        return "\n\n"                             # 代码块之后重新起段
+    return None
+
+
 def add_parts(cur, parts, first_is_stem=False):
+    st = cur.setdefault("_fs", {"fence": False, "after": False})
     for i, part in enumerate(parts):
+        sep = fence_sep(st, part)
         if i == 0 and first_is_stem:
-            cur["stem"] = append_text(cur["stem"], part)
+            cur["stem"] = append_text(cur["stem"], part, para_sep=(sep or " "))
             continue
         m = OPT_RE.match(part)
         if m and cur["type"] != "subjective":
@@ -71,9 +92,9 @@ def add_parts(cur, parts, first_is_stem=False):
                 continue  # 防御：同一题内重复键不追加
             cur["options"].append({"key": m.group(1).upper(), "text": m.group(2).strip()})
         elif m and cur["type"] == "subjective":
-            cur["stem"] = append_text(cur["stem"], part)
+            cur["stem"] = append_text(cur["stem"], part, para_sep=(sep or " "))
         else:
-            cur["stem"] = append_text(cur["stem"], part)
+            cur["stem"] = append_text(cur["stem"], part, para_sep=(sep or " "))
 
 
 def parse_questions(lines):
@@ -96,6 +117,8 @@ def parse_questions(lines):
         if cur is None:
             continue
         add_parts(cur, split_inline(l))
+    for q in qs:
+        q.pop("_fs", None)
     return qs
 
 
@@ -120,8 +143,9 @@ def parse_answers(lines):
     out = []
     for a in ans:
         text = ""
+        st = {"fence": False, "after": False}
         for line in a.pop("buf"):
-            text = append_text(text, line, para_sep="\n\n")
+            text = append_text(text, line, para_sep=(fence_sep(st, line) or "\n\n"))
         out.append({"kind": a["kind"], "no": a["no"], "letters": a["letters"],
                     "text": text.strip()})
     return out
