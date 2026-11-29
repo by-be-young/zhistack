@@ -15,16 +15,29 @@ PREFIX = "osw"
 SEC_RE = re.compile(r"^##\s*(\d+\.\d+)\s+(.*)$")
 H_RE = re.compile(r"^###\s*(\d+\.\d+\.\d+)?\s*(.*)$")
 STEM_RE = re.compile(r"^#{0,4}\s*(\d{1,2})\s*[\.．、，,：:]\s*(.*)$")
-OPT_RE = re.compile(r"^([A-D])\s*[\.．、，,：:]\s*(.*)$")
-ANS_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*([A-D]+)\s*\*{0,2}$")
+OPT_RE = re.compile(r"^([A-E])\s*[\.．、，,：:]\s*(.*)$")
+ANS_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*([A-E]+(?:\s*[、,，/]\s*[A-E]+)*)\s*\*{0,2}$")
 SOL_RE = re.compile(r"^#{0,4}\s*\*{0,2}(\d{1,2})\.\s*【解答】\s*\*{0,2}$")
 KIND_RE = re.compile(r"^\*\*([一二三四]、.*)\*\*$")
 FN_BODY_RE = re.compile(r'<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>.*?</small>', re.S)
+FN_LINE_RE = re.compile(r'^>\s*<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>(.*?)</small>\s*$', re.M | re.S)
+FN_REF_RE = re.compile(r'<sup[^>]*class="[^"]*\bfn\b')
 
 
-def strip_fn_bodies(text):
-    """旧稿把脚注原文写成 fn-body；题卡只保留 sup.fn 的 data-note，不重复注文。"""
-    return FN_BODY_RE.sub("", text or "").strip()
+def strip_fn_bodies(text, keep_body=False):
+    """旧稿把脚注原文写成 fn-body；题卡只保留 sup.fn 的 data-note，不重复注文。
+
+    keep_body=True 时本节没有任何 sup.fn 引用（没有 data-note 可显示），
+    把注文降级为纯文本保留，避免题卡里注文整条丢失。
+    """
+    t = text or ""
+    if keep_body:
+        t = FN_LINE_RE.sub(lambda m: re.sub(r"<[^>]+>", "", m.group(1)).strip(), t)
+    else:
+        t = FN_LINE_RE.sub("", t)
+    t = FN_BODY_RE.sub("", t)
+    t = re.sub(r"(?m)^>\s*$", "", t)  # 注文被剔走后残留的空引用行
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
 
 
 def split_options(line):
@@ -178,7 +191,7 @@ def parse_section(sid, lines):
         key = ("subjective" if q["type"] == "subjective" else "single", q["no"])
         pool = pools.get(key) or []
         a = pool.pop(0) if pool else {"letters": "", "text": ""}
-        found = [c for c in "ABCD" if c in a["letters"]]
+        found = [c for c in "ABCDE" if c in a["letters"]]
         q["explanation"] = a["text"]
         if q["type"] == "subjective":
             q["answer"] = []
@@ -206,6 +219,8 @@ def parse_section(sid, lines):
         for a in q.get("answer", []):
             if a in keys:
                 continue
+            # 四选项题缺一个键，或五选项题缺 E，才从题干/选项里就地切出该选项
+            allow = len(q["options"]) == 3 or (a == "E" and len(q["options"]) == 4)
             # OCR 把选项键粘进题干中间（如 '1M 3D.2³²B'）
             m2 = re.search(rf"\s*{a}\s*[\.．]\s*(.+)$", q["stem"])
             if m2 and len(q["options"]) == 3:
@@ -214,7 +229,7 @@ def parse_section(sid, lines):
                 keys.add(a)
                 continue
             # OCR 丢掉分隔符，选项直接粘在上一行末尾（如 '…文件的名称A仅I、II'）
-            if len(q["options"]) == 3:
+            if allow:
                 for mm in reversed(list(re.finditer(rf"(?<=[\u4e00-\u9fa5]){a}(?=[^\s])", q["stem"]))):
                     tail = q["stem"][mm.end():].strip()
                     if 2 <= len(tail) <= 40:
@@ -225,7 +240,7 @@ def parse_section(sid, lines):
                 if a in keys:
                     continue
             # OCR 丢掉选项键、把短选项粘在题干末尾（如 '（）。 由用户确定'）
-            if len(q["options"]) == 3:
+            if allow:
                 m = re.search(r"[）)]\s*([^）)]{1,40})$", q["stem"])
                 if m:
                     q["options"].append({"key": a, "text": m.group(1).strip()})
@@ -244,15 +259,21 @@ def parse_section(sid, lines):
         if q["type"] != "subjective" and (
             not q["options"]
             or len(q["options"]) < 2
-            or any(re.fullmatch(r"[A-Da-d][.．]?", o["text"]) for o in q["options"])
+            # 整组选项都只剩「A. A」式空壳（OCR 把选项文字全切走）才判不可答；
+            # 单个选项是合法单字母（如 'a'、'C'）或图片型空文本不算残缺
+            or all(re.fullmatch(r"[A-Ea-e][.．]?", (o.get("text") or "").strip())
+                   and (o.get("text") or "").strip(" .．").upper() == o["key"].upper()
+                   for o in q["options"])
         ):
             q["answerable"] = False
             q["answer"] = []
+    # 本节若无 sup.fn 引用（题卡拿不到 data-note），注文降级为纯文本保留
+    keep_fn_body = not any(FN_REF_RE.search(l) for l in lines[q_start:])
     for q in qs:
-        q["stem"] = strip_fn_bodies(q["stem"])
-        q["explanation"] = strip_fn_bodies(q["explanation"])
+        q["stem"] = strip_fn_bodies(q["stem"], keep_body=keep_fn_body)
+        q["explanation"] = strip_fn_bodies(q["explanation"], keep_body=keep_fn_body)
         for o in q["options"]:
-            o["text"] = strip_fn_bodies(o["text"])
+            o["text"] = strip_fn_bodies(o["text"], keep_body=keep_fn_body)
     qs = [q for q in qs if q["stem"] or q["options"]]
     # 题内唯一 id：s01/z01（单选/综合各自从 01 编号，必须区分，否则作答记录互相覆盖）
     seen = {}

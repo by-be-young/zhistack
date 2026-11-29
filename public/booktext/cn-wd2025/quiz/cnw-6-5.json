@@ -79,7 +79,7 @@
      "text": "UDP的 25 端口"
     }
    ],
-   "explanation": "HTTP在传输层使用TCP，端口号为80。TCP的25号端口是为SMTP保留的。\n\n**04. ①C ②C**\n\n因为不知道服务器的IP地址，所以先要用DNS进行域名解析，然后使用HTTP进行用户和服务器之间的交互。需要用到的传输层协议是UDP（DNS使用）和TCP（HTTP使用）。",
+   "explanation": "HTTP在传输层使用TCP，端口号为80。TCP的25号端口是为SMTP保留的。",
    "answer": [
     "A"
    ],
@@ -107,9 +107,10 @@
      "text": "TELNET、HTTP"
     }
    ],
-   "explanation": "",
-   "answer": [],
-   "answerable": false,
+   "explanation": "因为不知道服务器的IP地址，所以先要用DNS进行域名解析，然后使用HTTP进行用户和服务器之间的交互。需要用到的传输层协议是UDP（DNS使用）和TCP（HTTP使用）。",
+   "answer": [
+    "C"
+   ],
    "id": "s04"
   },
   {

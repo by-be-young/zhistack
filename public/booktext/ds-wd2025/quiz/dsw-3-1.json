@@ -332,8 +332,9 @@
     }
    ],
    "explanation": "执行前3句后，栈st内的值为a,b，其中b为栈顶元素；执行第4句后，栈顶元素b出栈，x的值为b；执行最后一句，读取栈顶元素的值，x的值为a。",
-   "answer": [],
-   "answerable": false,
+   "answer": [
+    "A"
+   ],
    "id": "s12"
   },
   {
