@@ -1,22 +1,15 @@
-"""把 md/2025操作系统/第X章*.md（人工校订后的章文件）按 ## x.y 拆成阅读页用的分节 md。
+"""把书稿按节拆成阅读页用的分节 md。
 
-只做拆章与标题降级，不读 OCR、不跑润色，避免覆盖人工改动。
+新结构：章目录下每节一个 md（首行 `# x.y 标题`）；旧章文件结构兼容回退。
+只做拆节，不读 OCR、不跑润色，避免覆盖人工改动。
 用法：python scripts/sync-book-sections.py
 """
 import argparse
 import pathlib
-import re
+
+import booklib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SEC_RE = re.compile(r"^##\s+(\d+\.\d+)\s+(.*)$")
-
-
-def promote(line):
-    """章文件比阅读页多一级标题：## 节 -> #，### 小节 -> ##。"""
-    m = re.match(r"^(#{2,6})\s+(.*)$", line)
-    if not m:
-        return line
-    return "#" * (len(m.group(1)) - 1) + " " + m.group(2)
 
 
 def main():
@@ -28,15 +21,10 @@ def main():
     SRC, OUT, PREFIX = pathlib.Path(args.src), pathlib.Path(args.out), args.prefix
     OUT.mkdir(parents=True, exist_ok=True)
     index = []
-    for f in sorted(SRC.glob("第*章*.md")):
-        lines = f.read_text(encoding="utf-8").splitlines()
-        heads = [(i, m.group(1)) for i, l in enumerate(lines) if (m := SEC_RE.match(l))]
-        for k, (i, no) in enumerate(heads):
-            body = lines[i: heads[k + 1][0] if k + 1 < len(heads) else len(lines)]
-            sid = f"{PREFIX}-{no.replace('.', '-')}"
-            out = [promote(x) if x.startswith("##") else x for x in body]
-            (OUT / f"{sid}.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
-            index.append(sid)
+    for sid, _no, _title, _path, lines in booklib.iter_sections(SRC, PREFIX):
+        (OUT / f"{sid}.md").write_text(
+            "\n".join(lines).rstrip() + "\n", encoding="utf-8")
+        index.append(sid)
     print(f"[sync] {len(index)} 节")
     return index
 

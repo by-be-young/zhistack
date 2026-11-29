@@ -18,6 +18,8 @@ import numpy as np
 import pymupdf
 from PIL import Image
 
+import booklib
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BOOKS = {
     "cn": {
@@ -101,15 +103,19 @@ def bands_of(img, lines, sx, sy):
 
 
 def md_caps(md_dir, ch):
-    f = next(md_dir.glob(f"第{ch}章-*.md"))
+    """按章目录下全部节文件（节序）收集图题，记录 file:line；兼容旧章文件回退。"""
+    chapters = [p for p in booklib.chapter_dirs(md_dir) if re.search(rf"第{ch}章", p.name)]
+    files = booklib.section_files(chapters[0]) if chapters else []
     caps = []
-    for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-        m = re.match(r"^\*图\s*(\d+)\s*[.．]\s*(\d+)[^*]*\*", line.strip())
-        if not m:
-            continue
-        inner = line.strip().strip("*")
-        caps.append({"ch": int(m.group(1)), "n": int(m.group(2)), "md_line": i, "text": inner})
-    return f, caps
+    for sf in files:
+        for i, line in enumerate(sf.read_text(encoding="utf-8").splitlines(), 1):
+            m = re.match(r"^\*图\s*(\d+)\s*[.．]\s*(\d+)[^*]*\*", line.strip())
+            if not m:
+                continue
+            inner = line.strip().strip("*")
+            caps.append({"ch": int(m.group(1)), "n": int(m.group(2)),
+                         "md_file": sf.name, "md_line": i, "text": inner})
+    return files[0] if files else None, caps
 
 
 def find_caption_page(ocr, cap, pages):

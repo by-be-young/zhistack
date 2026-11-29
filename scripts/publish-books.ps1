@@ -44,7 +44,7 @@ foreach ($b in $targets) {
     $paths += "$($b.out)/md"
     $paths += "$($b.out)/quiz"
 }
-& $git add -- $paths
+& $git add -A -- $paths
 if ($LASTEXITCODE -ne 0) { throw 'git add 失败' }
 
 & $git diff --cached --quiet
