@@ -97,18 +97,15 @@ function subjectiveOf(p) {
 
       <div class="paper-grid">
         <article v-for="p in block.rows" :key="p.id" class="paper-card card card-pad card-hover"
-          :class="{ 'paper-external': p.externalHref }"
           :style="{ '--accent': p.group === '408' ? 'var(--sub-ds)' : p.group === 'math' ? 'var(--sub-math)' : p.group === 'en' ? 'var(--sub-en)' : 'var(--sub-pol)' }">
           <div class="spread" style="align-items: flex-start">
             <div class="row" style="gap: 8px; flex-wrap: wrap">
-              <span class="chip amber">{{ p.year }} 原卷</span>
               <span v-if="p.group === '408'" class="chip">408</span>
               <span v-for="s in p.subjects" :key="s" class="chip sub-chip" :style="{ '--sub': `var(--sub-${s})` }">
                 <span class="dot" />{{ subjectMap[s]?.short }}
               </span>
-              <span v-if="p.externalHref" class="chip">资料库原卷</span>
             </div>
-            <span class="mono tiny dim">{{ p.externalHref ? '公式完整' : `${p.questionCount} 题` }}</span>
+            <span class="mono tiny dim">{{ p.questionCount }} 题</span>
           </div>
 
           <h2 class="paper-title">{{ p.title }}</h2>
@@ -116,8 +113,7 @@ function subjectiveOf(p) {
           <div class="paper-meta">
             <span><AppIcon name="clock" :size="14" /> {{ p.durationMin }} 分钟</span>
             <span><AppIcon name="target" :size="14" /> 满分 {{ p.totalScore }}</span>
-            <span v-if="!p.externalHref" class="mono">{{ subjectiveOf(p).label }} · {{ subjectiveOf(p).score }} 分</span>
-            <span v-else class="mono">题干含公式 · 站内查看</span>
+            <span v-if="subjectiveOf(p).count" class="mono">{{ subjectiveOf(p).label }} · {{ subjectiveOf(p).score }} 分</span>
           </div>
 
           <div v-if="p.sections" class="paper-sections tiny dim">
@@ -126,20 +122,14 @@ function subjectiveOf(p) {
 
           <div class="paper-foot">
             <div class="paper-score">
-              <template v-if="p.externalHref">
-                <span class="dim">原卷入口</span>
-              </template>
-              <template v-else-if="best(p)">
+              <template v-if="best(p)">
                 <b>{{ best(p).rawPoints ?? best(p).score }}</b><span>/ {{ p.totalScore }} 分</span>
               </template>
               <template v-else><span class="dim">未作答</span></template>
             </div>
             <div class="row" style="gap: 6px">
-              <a v-if="!p.externalHref && p.sourceUrl" :href="p.sourceUrl" target="_blank" rel="noopener" class="btn btn-text btn-sm src-link" title="查看原卷">
-                <AppIcon name="arrow-right" :size="13" /><span>原卷</span>
-              </a>
               <button class="btn btn-primary btn-sm" @click="start(p)">
-                <AppIcon :name="p.externalHref ? 'book' : 'play'" :size="13" /> {{ p.externalHref ? '打开原卷' : '开始' }}
+                <AppIcon name="play" :size="13" /> 开始
               </button>
             </div>
           </div>
@@ -190,7 +180,6 @@ function subjectiveOf(p) {
 @media (max-width: 480px) {
   .head-stats { gap: 12px; }
   .head-stats b { font-size: 13px; }
-  .src-link { display: none; }
   .paper-foot { padding-top: 10px; }
   .paper-meta { gap: 8px; }
 }

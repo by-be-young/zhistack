@@ -1,21 +1,14 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { bookMap, subjectMap, chapterKnowledge, chapterQuestions, knowledgeById } from '../data/index.js'
-import { getMeta, putPdf, removePdf, openPdfAt } from '../storage/pdfStore.js'
-import { archive, save } from '../storage/archive.js'
-import { recordBookOpen } from '../core/record.js'
-import { toast } from '../core/toast.js'
+import { bookMap, subjectMap, chapterKnowledge, chapterQuestions } from '../data/index.js'
 import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
 
 const route = useRoute()
 const router = useRouter()
 const book = computed(() => bookMap[route.params.bookId])
-const meta = ref(null)
 const expanded = ref(new Set())
-const offset = ref(0)
-const fileInput = ref(null)
 const selected = ref(null)
 
 function pointsOf(ch) {
@@ -33,95 +26,21 @@ function toggle(chId) {
   expanded.value = s
 }
 
-async function refreshMeta() {
-  if (!book.value) return
-  meta.value = await getMeta(book.value.id)
-  offset.value = archive.settings.pdfOffset[book.value.id] || 0
-}
-
-async function pickPdf() {
-  if (!book.value) return
-  try {
-    if ('showOpenFilePicker' in window) {
-      const [handle] = await window.showOpenFilePicker({
-        types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }],
-        multiple: false
-      })
-      const file = await handle.getFile()
-      await putPdf(book.value.id, file, handle)
-      await refreshMeta()
-      toast('已挂载，刷新后仍可跳页', 'info')
-    } else {
-      fileInput.value?.click()
-    }
-  } catch (e) {
-    if (e?.name !== 'AbortError') toast('挂载失败：' + (e?.message || '未知错误'), 'error')
-  }
-}
-
-async function onFile(e) {
-  const file = e.target.files?.[0]
-  if (!file) return
-  if (!file.name.toLowerCase().endsWith('.pdf')) {
-    toast('仅支持 PDF 文件', 'error')
-    return
-  }
-  await putPdf(book.value.id, file, null)
-  await refreshMeta()
-  toast('已挂载（当前浏览器刷新后需重新挂载）', 'info')
-}
-
-async function unmount() {
-  if (!book.value) return
-  await removePdf(book.value.id)
-  await refreshMeta()
-  toast('已解除挂载', 'info')
-}
-
-function setOffset() {
-  if (!book.value) return
-  archive.settings.pdfOffset[book.value.id] = Number(offset.value) || 0
-  save(true)
-  toast('页码偏移已保存', 'info')
-}
-
-async function openPage(page) {
-  if (!book.value) return
-  if (!meta.value) {
-    toast('请先挂载教材 PDF', 'warn')
-    return
-  }
-  const r = await openPdfAt(book.value.id, page, Number(offset.value) || 0)
-  if (r.ok) {
-    recordBookOpen(archive, book.value.id, page)
-    save()
-  } else {
-    const map = {
-      unmounted: '尚未挂载 PDF',
-      'no-idb': '当前浏览器不支持本地文件存储',
-      'need-permission': '文件访问权限已失效，请重新挂载',
-      'popup-blocked': '浏览器拦截了新窗口，请允许后重试'
-    }
-    toast(map[r.reason] || '打开失败', 'warn')
-  }
-}
-
 function pick(ch) {
   selected.value = ch.id
 }
 
-onMounted(async () => {
+onMounted(() => {
   const first = book.value?.chapters[0]?.id
   if (first) {
     expanded.value = new Set([first])
     selected.value = first
   }
-  await refreshMeta()
 })
 </script>
 
 <template>
-  <div class="page" v-if="book">
+  <div class="page" v-if="book && book.text">
     <div class="row" style="margin-bottom: 18px">
       <button class="btn btn-text btn-sm" @click="router.push('/library')"><AppIcon name="arrow-left" :size="14" /> 书库</button>
     </div>
@@ -130,33 +49,12 @@ onMounted(async () => {
       <div>
         <div class="eyebrow">{{ subjectMap[book.subject]?.name }} · {{ book.edition }}</div>
         <h1 class="page-title">{{ book.title }}</h1>
-        <div class="head-stats"><span>{{ book.author }}</span><span>{{ book.publisher }}</span><span><b>{{ book.pages }}</b> 页</span></div>
+        <div class="head-stats"><span>{{ book.author }}</span><span>{{ book.publisher }}</span></div>
       </div>
       <div style="flex: 1" />
-      <div class="row">
-        <button v-if="book.text" class="btn btn-primary" @click="router.push(`/library/${book.id}/read`)">
-          <AppIcon name="book" :size="15" /> 在线阅读
-        </button>
-        <button v-if="!meta" class="btn" :class="book.text ? 'btn-ghost' : 'btn-primary'" @click="pickPdf"><AppIcon name="upload" :size="15" /> 挂载 PDF</button>
-        <template v-else>
-          <span class="chip active"><AppIcon name="check" :size="11" /> {{ meta.name }}</span>
-          <button class="btn btn-ghost btn-sm" @click="unmount">解除</button>
-        </template>
-      </div>
-    </div>
-
-    <div v-if="meta" class="card card-pad mount-bar">
-      <div class="row" style="gap: 14px">
-        <div class="tiny dim">
-          页码偏移 <span class="mono">{{ offset }}</span>（PDF 物理页 = 印刷页 + 偏移）
-        </div>
-        <div class="row" style="gap: 6px">
-          <button class="icon-btn" @click="offset--; setOffset()" aria-label="偏移减一">−</button>
-          <input v-model.number="offset" class="input" style="width: 72px; height: 34px; padding: 4px 8px" type="number" />
-          <button class="icon-btn" @click="offset++; setOffset()" aria-label="偏移加一">+</button>
-        </div>
-        <span class="tiny dim">挂载于 {{ meta.at?.slice(0, 10) }} · 刷新后{{ meta.mode === 'handle' ? '仍可用' : '需重新挂载' }}</span>
-      </div>
+      <button class="btn btn-primary" @click="router.push(`/library/${book.id}/read`)">
+        <AppIcon name="book" :size="15" /> 在线阅读
+      </button>
     </div>
 
     <div class="grid split-book" style="margin-top: 16px">
@@ -167,16 +65,14 @@ onMounted(async () => {
             <button class="ch-row" :class="{ active: selected === ch.id }" @click="toggle(ch.id); pick(ch)">
               <AppIcon :name="expanded.has(ch.id) ? 'chevron-down' : 'chevron-right'" :size="14" />
               <span class="ch-title">{{ ch.title }}</span>
-              <span class="mono tiny dim">{{ chapterQuestions[ch.id]?.length || 0 }}</span>
             </button>
             <div v-if="expanded.has(ch.id) && ch.children" class="children">
               <button
                 v-for="sub in ch.children" :key="sub.id"
                 class="sub-row" :class="{ active: selected === sub.id }"
-                @click="book.text ? router.push(`/library/${book.id}/read/${sub.id}`) : pick(sub)"
+                @click="router.push(`/library/${book.id}/read/${sub.id}`)"
               >
                 <span>{{ sub.title }}</span>
-                <span class="mono tiny dim">p.{{ sub.page }}</span>
               </button>
             </div>
           </div>
@@ -191,17 +87,12 @@ onMounted(async () => {
               {{ (book.chapters.flatMap(c => [c, ...(c.children || [])]).find(c => c.id === selected)?.title) }}
             </h2>
           </div>
-          <button v-if="book.text" class="btn btn-primary btn-sm" @click="router.push(`/library/${book.id}/read/${selected}`)">
+          <button class="btn btn-primary btn-sm" @click="router.push(`/library/${book.id}/read/${selected}`)">
             <AppIcon name="book" :size="14" /> 阅读本节
-          </button>
-          <button v-else class="btn btn-ghost btn-sm" @click="openPage((book.chapters.flatMap(c => [c, ...(c.children || [])]).find(c => c.id === selected)?.page) || 1)">
-            <AppIcon name="book" :size="14" /> 打开书页
           </button>
         </div>
 
         <div class="row tiny dim" style="margin: 10px 0 18px">
-          <span>印刷页 p.{{ (book.chapters.flatMap(c => [c, ...(c.children || [])]).find(c => c.id === selected)?.page) }}</span>
-          <span>·</span>
           <span>{{ pointsOf(book.chapters.find(c => c.id === selected) || { id: selected }).length }} 个知识点</span>
           <span>·</span>
           <span>{{ questionsOf(book.chapters.find(c => c.id === selected) || { id: selected }).length }} 道题</span>
@@ -218,21 +109,17 @@ onMounted(async () => {
             </div>
             <div class="row" style="gap: 6px">
               <span class="chip">{{ k.difficulty === 1 ? '基础' : k.difficulty === 2 ? '进阶' : '综合' }}</span>
-              <button class="btn btn-text btn-sm" @click="openPage(k.bookRefs[0]?.page || 1)">p.{{ k.bookRefs[0]?.page }}</button>
             </div>
           </div>
         </div>
-        <EmptyState v-else icon="book" title="本章暂无知识点索引" text="可以直接挂载 PDF 翻书，或在知识点页按考点编号检索。" />
+        <EmptyState v-else icon="book" title="本章暂无知识点索引" text="可以回到知识点页按考点编号检索。" />
       </section>
     </div>
-
-    <input ref="fileInput" type="file" accept="application/pdf,.pdf" style="display: none" @change="onFile" />
   </div>
-  <div v-else class="page"><EmptyState title="书目不存在" text="返回书库重新选择。" /></div>
+  <div v-else class="page"><EmptyState title="书目不存在或未上线" text="返回书库重新选择。" /></div>
 </template>
 
 <style scoped>
-.mount-bar { border-style: dashed; }
 .tree { display: flex; flex-direction: column; gap: 2px; }
 .chapter { }
 .ch-row {

@@ -110,27 +110,13 @@ function onSelect(key) {
         </span>
         <span v-if="q.material" class="chip">材料题</span>
         <span v-if="isSubjective" class="chip">{{ q.score || 10 }} 分</span>
-        <span v-if="q.source === 'real'" class="chip amber q-source-chip">真题 {{ q.year }} · 第 {{ q.number }} 题</span>
-        <span v-else class="chip" :class="{ lilac: q.difficulty === 3, amber: q.difficulty === 2 }">难度 {{ q.difficulty }}</span>
-        <span v-if="q.source === 'adapted'" class="chip lilac">改编 · {{ q.year }}</span>
+        <span class="chip" :class="{ lilac: q.difficulty === 3, amber: q.difficulty === 2 }">难度 {{ q.difficulty }}</span>
       </div>
       <span class="mono dim tiny" v-if="total">{{ index + 1 }} / {{ total }}</span>
     </div>
 
     <div v-if="qHtml?.stemHtml" class="stem katex-html-block" v-html="qHtml.stemHtml" />
     <div v-else class="stem"><RichText :text="q.stem" :allow-math="!isEn" /></div>
-
-    <div v-if="q.figureNote" class="figure-note tiny dim">
-      <AppIcon name="image" :size="13" />
-      <span>{{ q.figureNote }}</span>
-    </div>
-
-    <div v-if="q.noteId" class="figure-note tiny">
-      <AppIcon name="bookopen" :size="13" />
-      <a :href="`#/notes/${q.noteId}`" target="_blank" rel="noopener" style="color: var(--mint)">
-        本题在资料库的原题页（含图示与详解）
-      </a>
-    </div>
 
     <div v-if="zoomSrc" class="zoom-mask" @click="zoomSrc = ''">
       <img :src="zoomSrc" alt="题图" />
@@ -244,7 +230,6 @@ function onSelect(key) {
 .katex-html-block :deep(img) { display: block; max-width: 100%; height: auto; margin: 12px 0; border-radius: 6px; }
 .otext :deep(img) { display: block; max-width: 100%; max-height: 160px; width: auto; height: auto; margin: 2px 0; }
 .stem :deep(.codeblock) { font-size: 12.5px; }
-.figure-note { display: flex; align-items: center; gap: 6px; padding: 8px 10px; margin-bottom: 14px; border: 1px dashed var(--line); border-radius: 8px; }
 .kp-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .kp-chip { font-size: 11.5px; padding: 4px 9px; }
 .figures { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
@@ -303,7 +288,6 @@ body:not(.ink-pen-lock) .option:hover:not(:disabled) { border-color: var(--line-
 .material-review summary { cursor: pointer; font-size: 12px; color: var(--text-3); }
 .mr-block { margin-top: 10px; padding: 10px 12px; border-left: 2px solid var(--line-strong); background: var(--bg-0); font-size: 13px; line-height: 1.85; }
 @media (max-width: 640px) {
-  .q-source-chip { display: none; }
   .qhead > .mono { white-space: nowrap; flex: 0 0 auto; }
 }
 </style>

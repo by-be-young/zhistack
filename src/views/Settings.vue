@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { archive, exportJSON, importArchive, inspectImport, applyImport, backupList, restoreBackup, resetArchive, usage, save } from '../storage/archive.js'
-import { subjects, subjectMap, books, dataVersion } from '../data/index.js'
+import { subjects, dataVersion } from '../data/index.js'
 import { useApp } from '../stores/app.js'
 import { dayKey } from '../core/time.js'
 import { toast } from '../core/toast.js'
@@ -33,12 +33,6 @@ const themes = [
 ]
 
 function setTheme(id) { app.setTheme(id) }
-
-function diffOffset(bookId) {
-  const v = archive.settings.pdfOffset[bookId] || 0
-  app.setOffset(bookId, v)
-  toast('页码偏移已保存', 'info')
-}
 
 function download() {
   const blob = new Blob([exportJSON()], { type: 'application/json' })
@@ -167,23 +161,6 @@ onMounted(() => {
           </div>
           <button class="btn btn-ghost btn-sm" @click="archive.settings.guideDone = false; save(true); toast('已重置引导', 'info')">重置</button>
         </div>
-      </section>
-
-      <section class="card card-pad">
-        <div class="card-label">PDF OFFSET</div>
-        <h2 class="set-h">书页页码偏移</h2>
-        <div class="tiny dim" style="margin-bottom: 8px">偏移 = 物理页 − 印刷页</div>
-        <table class="table">
-          <thead><tr><th>书目</th><th>科目</th><th style="width: 140px">偏移</th><th style="width: 90px" /></tr></thead>
-          <tbody>
-            <tr v-for="b in books" :key="b.id">
-              <td>{{ b.title }}</td>
-              <td><span class="chip sub-chip" :style="{ '--sub': `var(--sub-${b.subject})` }"><span class="dot" />{{ subjectMap[b.subject]?.short }}</span></td>
-              <td><input v-model.number="archive.settings.pdfOffset[b.id]" class="input" type="number" style="height: 32px" /></td>
-              <td><button class="btn btn-text btn-sm" @click="diffOffset(b.id)">保存</button></td>
-            </tr>
-          </tbody>
-        </table>
       </section>
 
       <section class="card card-pad">

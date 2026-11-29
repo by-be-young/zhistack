@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
         <section class="card card-pad note-sheet">
           <div v-if="loading" class="dim" style="padding: 40px 0; text-align: center">正在载入正文…</div>
           <div v-else-if="failed" class="dim" style="padding: 40px 0; text-align: center">
-            这篇还没有镜像到本地。<a :href="n.source" target="_blank" rel="noopener" style="color: var(--mint)">去原站阅读 →</a>
+            正文暂不可用。
           </div>
           <div v-else class="note-body" ref="bodyRef" v-html="html" @click="onClick" />
         </section>
@@ -224,9 +224,6 @@ onBeforeUnmount(() => {
               <span class="tiny dim">下一篇</span>
               <span class="pn-title">{{ next.title }}</span>
             </router-link>
-          </div>
-          <div class="src-line tiny dim">
-            内容来自 <a :href="n.source" target="_blank" rel="noopener">计算机考研杂货铺 · csgraduates.com</a>，原文版权归原作者所有，此处仅作个人学习归档，如有异议可移除。
           </div>
         </section>
       </div>
@@ -267,8 +264,6 @@ onBeforeUnmount(() => {
 .pn.right { text-align: right; margin-left: auto; }
 .pn-title { font-size: 13.5px; color: var(--text); }
 .pn:hover .pn-title { color: var(--mint); }
-.src-line { border-top: 1px dashed var(--line); padding-top: 10px; line-height: 1.7; }
-.src-line a { color: var(--text-2); text-decoration: underline; }
 @media (max-width: 980px) {
   .note-layout { grid-template-columns: minmax(0, 1fr); }
   .note-side { position: static; order: -1; }

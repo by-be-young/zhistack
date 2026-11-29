@@ -187,7 +187,7 @@ const optClass = (q, key) => {
           <span class="bq-opt-text">{{ o.text }}</span>
         </button>
         <p v-if="!q.answer?.length" class="bq-note">
-          {{ q.options.length ? '本题原书未提供答案，暂不参与统计。' : '本题题干/选项未能从原书识别，暂不参与统计。' }}
+          {{ q.options.length ? '本题暂无参考答案，暂不参与统计。' : '题干或选项暂未完整识别，暂不参与统计。' }}
         </p>
       </div>
       <div

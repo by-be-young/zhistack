@@ -233,8 +233,6 @@ onBeforeUnmount(() => {
         <h1 class="page-title">{{ book.title }}</h1>
         <div class="head-stats">
           <span v-if="current">第 {{ index + 1 }} / {{ sections.length }} 节</span>
-          <span v-if="current">原书 p.{{ current.page }}–{{ current.endPage }}</span>
-          <span v-if="current"><b>{{ (current.chars || 0).toLocaleString() }}</b> 字</span>
           <span class="chip">{{ percent }}%</span>
         </div>
       </div>
@@ -258,7 +256,6 @@ onBeforeUnmount(() => {
           >
             <span class="toc-sec-no">{{ sec.no }}</span>
             <span class="toc-sec-title">{{ sec.title.replace(sec.no, '').trim() }}</span>
-            <span class="toc-sec-pg mono">{{ sec.page }}</span>
           </button>
         </div>
       </aside>
@@ -269,8 +266,6 @@ onBeforeUnmount(() => {
         <template v-else-if="current">
           <div class="reader-meta">
             <span class="mono">{{ current.no }}</span>
-            <span class="dim">p.{{ current.page }}–{{ current.endPage }}</span>
-            <span class="dim">OCR 录入 · 个别字符可能有误</span>
           </div>
           <div
             ref="bodyRef"
@@ -308,7 +303,7 @@ onBeforeUnmount(() => {
           <div v-if="current.subs?.length" class="reader-subs">
             <div class="card-label">本节目录</div>
             <button v-for="s in current.subs" :key="s.id" class="sub-link" @click="anchor(s.id)">
-              {{ s.title }} <span class="mono dim">p.{{ s.page }}</span>
+              {{ s.title }}
             </button>
           </div>
         </template>
@@ -319,7 +314,7 @@ onBeforeUnmount(() => {
     </div>
   </div>
   <div v-else class="page">
-    <EmptyState title="该书没有全文数据" text="返回书库，或改用 PDF 挂载方式。" />
+    <EmptyState title="该书暂无全文" text="返回书库重新选择已上线的书目。" />
   </div>
 </template>
 
@@ -339,7 +334,7 @@ onBeforeUnmount(() => {
 .toc-chapter { margin-bottom: 14px; }
 .toc-ch-title { font-size: 12.5px; font-weight: 600; color: var(--text); padding: 4px 2px 6px; border-bottom: 1px dashed var(--line); margin-bottom: 4px; }
 .toc-sec {
-  display: grid; grid-template-columns: 44px minmax(0, 1fr) 26px; align-items: baseline; gap: 6px;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: baseline; gap: 6px;
   width: 100%; padding: 6px 4px; border: 0; border-radius: 6px; background: transparent;
   text-align: left; color: var(--text-2); cursor: pointer; font-size: 12.5px; line-height: 1.5;
 }
@@ -348,7 +343,6 @@ body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--t
 .toc-sec.active .toc-sec-no { color: var(--mint); }
 .toc-sec-no { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
 .toc-sec-title { min-width: 0; }
-.toc-sec-pg { font-size: 10.5px; color: var(--text-3); text-align: right; }
 .reader-main { min-height: 60vh; min-width: 0; }
 .reader-meta { display: flex; gap: 12px; align-items: center; font-size: 12px; color: var(--text-3); padding-bottom: 12px; border-bottom: 1px dashed var(--line); margin-bottom: 18px; }
 /* 正文排版全部由 styles/notes.css 的 .note-body 规则负责（见 docs/04 §3.1）。

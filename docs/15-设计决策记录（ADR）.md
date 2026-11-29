@@ -30,15 +30,15 @@
 
 ---
 
-## ADR-003 存档放 localStorage，PDF 放 IndexedDB
+## ADR-003 学习存档放 localStorage，不引入 IndexedDB
 
-**背景**：学习存档小（< 200 KB）、需同步读写；PDF 大（数十 MB）、只需按需读取。
+**背景**：学习存档小（< 200 KB）、需同步读写；早期版本曾用 IndexedDB 存本地 PDF，但该功能已移除。
 
-**决策**：分而治之。存档单 key 整体读写；PDF 存 Blob。
+**决策**：只用 localStorage 单 key 整体读写；书目正文改为 `public/booktext` 按节加载，不接收本地文件。
 
-**备选**：全部 IndexedDB（异步复杂）、全部 localStorage（容量不够）。
+**备选**：IndexedDB（无大文件需求，异步成本不划算）、远端数据库（产品要求单机可用）。
 
-**后果**：存档读写简单、可原子替换、易导出；PDF 不拖慢主流程。风险是 localStorage 同步写入可能阻塞，已用防抖与体积上限控制。
+**后果**：存档读写简单、可原子替换、易导出；无文件存储与迁移负担。风险是 localStorage 同步写入可能阻塞，已用防抖与体积上限控制。
 
 ---
 

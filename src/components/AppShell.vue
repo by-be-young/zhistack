@@ -37,7 +37,7 @@ const mobileNavs = [
 ]
 
 const moreNavs = [
-  { to: '/library', name: '书库', icon: 'book', desc: '教材章节与页码' },
+  { to: '/library', name: '书库', icon: 'book', desc: '已上线教材全文' },
   { to: '/mistakes', name: '错题', icon: 'alert', desc: '错题本与重练' },
   { to: '/gacha', name: '卡册', icon: 'cards', desc: '知识卡与集章' },
   { to: '/tasks', name: '任务', icon: 'tasks', desc: '每日每周任务' },

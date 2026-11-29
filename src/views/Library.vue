@@ -1,13 +1,12 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { books, subjectMap, subjects, chapterKnowledge, chapterQuestions } from '../data/index.js'
-import { getMeta } from '../storage/pdfStore.js'
-import AppIcon from '../components/AppIcon.vue'
 
 const filter = ref('')
-const metas = ref({})
+const mountedBooks = computed(() => books.filter(b => b.text))
+const availableSubjects = computed(() => subjects.filter(s => mountedBooks.value.some(b => b.subject === s.id)))
 
-const visible = computed(() => filter.value ? books.filter(b => b.subject === filter.value) : books)
+const visible = computed(() => filter.value ? mountedBooks.value.filter(b => b.subject === filter.value) : mountedBooks.value)
 
 function countOf(book) {
   let points = 0
@@ -18,12 +17,6 @@ function countOf(book) {
   }
   return { points, questions }
 }
-
-onMounted(async () => {
-  for (const b of books) {
-    metas.value[b.id] = await getMeta(b.id).catch(() => null)
-  }
-})
 </script>
 
 <template>
@@ -32,16 +25,16 @@ onMounted(async () => {
       <div>
         <div class="eyebrow">LIBRARY</div>
         <h1 class="page-title">书库与章节索引</h1>
-        <div class="head-stats"><span><b>{{ books.length }}</b> 本</span><span><b>{{ books.reduce((n, b) => n + b.chapters.length, 0) }}</b> 章</span></div>
+        <div class="head-stats"><span><b>{{ mountedBooks.length }}</b> 本</span><span><b>{{ mountedBooks.reduce((n, b) => n + b.chapters.length, 0) }}</b> 章</span></div>
       </div>
       <div style="flex: 1" />
       <div class="pill-tabs">
         <button class="chip clickable" :class="{ active: !filter }" @click="filter = ''">全部</button>
         <button
-          v-for="s in subjects" :key="s.id"
+          v-for="s in availableSubjects" :key="s.id"
           class="chip clickable"
           :class="{ active: filter === s.id }"
-          @click="filter = s.id"
+          @click="filter = filter === s.id ? '' : s.id"
         >{{ s.short }}</button>
       </div>
     </div>
@@ -58,9 +51,6 @@ onMounted(async () => {
             <span class="chip sub-chip" :style="{ '--sub': `var(--sub-${b.subject})` }">
               <span class="dot" />{{ subjectMap[b.subject]?.short }}
             </span>
-            <span v-if="b.text" class="chip active"><AppIcon name="book" :size="11" /> 全文已录入</span>
-            <span v-else-if="metas[b.id]" class="chip active"><AppIcon name="check" :size="11" /> 已挂载</span>
-            <span v-else class="chip">未挂载</span>
           </div>
           <h2 class="book-title">{{ b.title }}</h2>
           <div class="tiny dim">{{ b.author }} · {{ b.edition }} · {{ b.publisher }}</div>

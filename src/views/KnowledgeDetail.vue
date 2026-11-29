@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { knowledgeById, subjectMap, questionsByKnowledge, bookMap, books } from '../data/index.js'
+import { knowledgeById, subjectMap, questionsByKnowledge, books } from '../data/index.js'
 import { masteryOf, knowledgeStats, reasonList } from '../core/diagnose.js'
 import { archive, save } from '../storage/archive.js'
 import { recordKnowledgeView } from '../core/record.js'
@@ -21,7 +21,6 @@ const m = computed(() => k.value ? masteryOf(archive, k.value.id) : null)
 const stats = computed(() => k.value ? knowledgeStats(archive, k.value.id) : null)
 const qs = computed(() => k.value ? (questionsByKnowledge[k.value.id] || []) : [])
 const related = computed(() => (k.value?.related || []).map(id => knowledgeById[id]).filter(Boolean))
-const bookRefs = computed(() => (k.value?.bookRefs || []).map(r => ({ ...r, book: bookMap[r.bookId] })))
 const noteLinks = computed(() => ((k.value && knowledgeNotes[k.value.id]) || []).map(id => noteById[id]).filter(Boolean).slice(0, 3))
 const reasons = computed(() => {
   if (!k.value || !m.value) return []
@@ -44,10 +43,6 @@ function setManual(v) {
   st.manual = st.manual === v ? null : v
   save(true)
   toast(st.manual ? '已标记' : '已取消标记', 'info')
-}
-
-function openBook(r) {
-  router.push(`/library/${r.bookId}`)
 }
 
 function chapterTitle() {
@@ -113,7 +108,7 @@ onMounted(() => {
 
         <section v-if="noteLinks.length" class="card card-pad">
           <div class="card-label">NOTES</div>
-          <h2 style="font-size: 18px; margin-bottom: 10px">站内讲义</h2>
+          <h2 style="font-size: 18px; margin-bottom: 10px">相关讲义</h2>
           <div class="rel-grid">
             <router-link v-for="n in noteLinks" :key="n.id" :to="`/notes/${n.id}`" class="rel-card">
               <div class="tiny dim">{{ n.section || '资料库' }} · 约 {{ n.minutes }} 分钟</div>
@@ -183,19 +178,6 @@ onMounted(() => {
             <button class="btn btn-sm" :class="stats?.manual === 'review' ? 'btn-primary' : 'btn-ghost'" @click="setManual('review')">需复习</button>
           </div>
         </section>
-
-        <section class="card card-pad">
-          <div class="card-label">BOOK REF</div>
-          <h2 style="font-size: 16px; margin: 4px 0 10px">教材页码</h2>
-          <div v-for="r in bookRefs" :key="r.bookId" class="bookref">
-            <div class="tiny" style="font-weight: 500">{{ r.book?.title }}</div>
-            <div class="spread" style="margin-top: 4px">
-              <span class="mono tiny dim">p.{{ r.page }} · {{ r.confidence === 'exact' ? '精确' : '约' }}</span>
-              <button class="btn btn-text btn-sm" @click="openBook(r)">打开书库 →</button>
-            </div>
-          </div>
-          <div class="tiny dim" style="margin-top: 10px">页码为印刷页，跳转时会自动加上你在浏览器里设置的偏移。</div>
-        </section>
       </div>
     </div>
   </div>
@@ -220,7 +202,5 @@ onMounted(() => {
 body:not(.ink-pen-lock) .rel-card:hover { border-color: var(--line-strong); color: var(--text); }
 .parts { display: flex; flex-direction: column; gap: 9px; }
 .reasons-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 4px; }
-.bookref { padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.bookref:last-child { border-bottom: 0; }
 .side { position: sticky; top: 72px; }
 </style>

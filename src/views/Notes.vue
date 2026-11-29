@@ -56,7 +56,6 @@ function prioText(p) {
           <span><b>{{ total }}</b> 篇</span>
           <span><b>{{ noteGroups.length }}</b> 个栏目</span>
           <span><b>{{ highCount }}</b> 篇高频</span>
-          <span class="dim">来源：计算机考研杂货铺</span>
         </div>
       </div>
     </div>
