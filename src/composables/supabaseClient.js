@@ -7,6 +7,8 @@ let client = null
 export function getSupabase() {
   if (client) return client
   if (!isSupabaseConfigured()) return null
-  client = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+  client = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, {
+    db: { schema: 'kaoyan' }
+  })
   return client
 }

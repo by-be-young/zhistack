@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import { initArchive } from './storage/archive.js'
 import { initSupabase } from './composables/useAuth'
+import { initCloud } from './cloud/sync.js'
 import 'katex/dist/katex.min.css'
 import './styles/base.css'
 import './styles/notes.css'
@@ -15,6 +16,7 @@ async function boot() {
   const { default: router, prefetchNavViews } = await import('./router/index.js')
 
   createApp(App).use(router).mount('#app')
+  initCloud()
 
   // 撤掉首屏装载层：两帧之后，避免在挂载还未绘制时就闪一下
   function dropBoot() {

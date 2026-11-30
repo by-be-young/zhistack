@@ -157,6 +157,9 @@ export function saveNow() {
       lastBackupDay = day
     }
     localStorage.setItem(KEY, JSON.stringify(payload))
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(new window.CustomEvent('zhizhan:archive-saved', { detail: { updatedAt: payload.updatedAt } }))
+    }
     return true
   } catch (e) {
     if (e?.name === 'QuotaExceededError') {
@@ -186,6 +189,19 @@ function rotateBackup(payload) {
     }
     localStorage.setItem(BACKUP_KEYS[0], JSON.stringify(payload))
   } catch (e) { /* 备份失败不阻断主流程 */ }
+}
+
+export function backupNow() {
+  if (readOnly) return false
+  try {
+    const payload = JSON.parse(JSON.stringify(archive))
+    payload.updatedAt = nowISO()
+    rotateBackup(payload)
+    lastBackupDay = dayKey()
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function backupList() {

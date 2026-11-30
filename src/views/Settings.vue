@@ -9,6 +9,7 @@ import { toast } from '../core/toast.js'
 import ModalDialog from '../components/ModalDialog.vue'
 import AuthModal from '../components/AuthModal.vue'
 import AuthBrands from '../components/AuthBrands.vue'
+import CloudPanel from '../components/CloudPanel.vue'
 import AppIcon from '../components/AppIcon.vue'
 
 const appVersion = '1.0.0'
@@ -189,6 +190,8 @@ onMounted(() => {
         </div>
         <AuthBrands />
       </section>
+
+      <CloudPanel @login="authOpen = true" />
 
       <section class="card card-pad">
         <div class="card-label">DATA</div>
