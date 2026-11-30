@@ -22,9 +22,11 @@ export async function initSupabase() {
   // 先注册监听，再恢复会话；await getSession 让 OAuth 回调的 hash 在路由挂载前处理完
   sb.auth.onAuthStateChange((_event, session) => applySession(session))
   try {
-    const { data } = await sb.auth.getSession()
+    const { data, error } = await sb.auth.getSession()
+    if (error) console.warn('[auth] getSession error', error.message, error.code)
     applySession(data.session)
-  } catch {
+  } catch (e) {
+    console.warn('[auth] getSession failed', e)
     applySession(null)
   }
 }
@@ -90,8 +92,11 @@ async function loginWithGitHub() {
     throw new Error('provider is not enabled: GitHub')
   }
 
-  // 回调回到当前站点根路径，去掉 hash，避免 hash 路由把 access_token 改写掉
-  const redirectTo = `${window.location.origin}${window.location.pathname}`
+  // 回调必须落到“带 query、无 hash”的地址：
+  // 1) 去掉 hash，避免 hash 路由把 access_token 改写掉；
+  // 2) 带一个 query，强制整页重新加载，避免同路径仅 hash 变化时浏览器不重载，
+  //    Supabase 客户端没有机会在启动时解析 #access_token。
+  const redirectTo = `${window.location.origin}${window.location.pathname}?oauth=github`
   const { error } = await sb.auth.signInWithOAuth({
     provider: 'github',
     options: { redirectTo }
