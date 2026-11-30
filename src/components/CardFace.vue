@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { knowledgeById, subjectMap } from '../data/index.js'
 import { rarityMeta } from '../data/cards.js'
 import { cardArtFor, cardArtSrcSet } from '../data/cardArt.js'
@@ -21,6 +21,7 @@ const accent = computed(() => `var(--sub-${props.card.subject})`)
 
 const failed = ref(false)
 const loaded = ref(false)
+const imgEl = ref(null)
 
 const artSrc = computed(() => cardArtFor(cardTheme.value, props.card.id, 'large'))
 const artSrcSet = computed(() => cardArtSrcSet(cardTheme.value, props.card.id))
@@ -44,9 +45,20 @@ function onError() {
   failed.value = true
 }
 
-watch([artSrc, () => props.owned], () => {
+// 复盘：抽卡弹窗里的图常常已在挂载前解码完成，load 事件不会再补发，
+// 只靠 @load 会让骨架层一直盖在卡面上。挂载/换主题后主动核对 complete。
+function syncLoaded() {
+  const img = imgEl.value
+  if (img && img.complete && img.naturalWidth > 0) loaded.value = true
+}
+
+onMounted(() => nextTick(syncLoaded))
+
+watch([artSrc, () => props.owned], async () => {
   loaded.value = false
   failed.value = false
+  await nextTick()
+  syncLoaded()
 })
 </script>
 
@@ -61,6 +73,7 @@ watch([artSrc, () => props.owned], () => {
   >
     <template v-if="showArt">
       <img
+        ref="imgEl"
         class="cf-art"
         :class="{ loaded }"
         :src="artSrc"
