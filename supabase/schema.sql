@@ -405,13 +405,13 @@ begin
    returning * into v_row;
 
   -- 服务端硬性保留最近 5 个历史版本，防止客户端异常/重复推送导致版本堆积
-  delete from kaoyan.archive_versions
-   where user_id = v_uid
-     and revision not in (
-       select revision
-         from kaoyan.archive_versions
-        where user_id = v_uid
-        order by revision desc
+  delete from kaoyan.archive_versions av
+   where av.user_id = v_uid
+     and av.revision not in (
+       select av2.revision
+         from kaoyan.archive_versions av2
+        where av2.user_id = v_uid
+        order by av2.revision desc
         limit 5
      );
 
@@ -468,13 +468,13 @@ begin
   end if;
 
   -- 恢复同样会新增一个历史版本，服务端保持最近 5 个
-  delete from kaoyan.archive_versions
-   where user_id = v_uid
-     and revision not in (
-       select revision
-         from kaoyan.archive_versions
-        where user_id = v_uid
-        order by revision desc
+  delete from kaoyan.archive_versions av
+   where av.user_id = v_uid
+     and av.revision not in (
+       select av2.revision
+         from kaoyan.archive_versions av2
+        where av2.user_id = v_uid
+        order by av2.revision desc
         limit 5
      );
 
