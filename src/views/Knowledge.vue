@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { knowledge, knowledgeById, subjectMap, subjects, questionsByKnowledge, books } from '../data/index.js'
 import { searchKnowledge, highlightSegments } from '../core/search.js'
@@ -16,6 +16,49 @@ const subject = ref(route.query.subject || '')
 const difficulty = ref(route.query.difficulty || '')
 const masteryFilter = ref(route.query.mastery || '')
 const chapter = ref(route.query.chapter || '')
+const searchInput = ref(null)
+const RECENT_KEY = 'zhizhan.search.recent'
+const recent = ref([])
+let recentTimer = null
+
+function readRecent() {
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')
+    recent.value = Array.isArray(list) ? list.filter(x => typeof x === 'string').slice(0, 6) : []
+  } catch (e) { recent.value = [] }
+}
+
+function rememberSearch(value = q.value) {
+  const word = String(value || '').trim()
+  if (!word) return
+  recent.value = [word, ...recent.value.filter(x => x !== word)].slice(0, 6)
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent.value)) } catch (e) { /* 本地存不下就不记 */ }
+}
+
+function clearRecent() {
+  recent.value = []
+  try { localStorage.removeItem(RECENT_KEY) } catch (e) { /* ignore */ }
+}
+
+function useRecent(word) {
+  q.value = word
+  searchInput.value?.focus()
+}
+
+function onSearchKey(e) {
+  if (e.key === 'Enter') { rememberSearch(); return }
+  if (e.key === 'Escape') { q.value = ''; e.target.blur() }
+}
+
+function onGlobalKey(e) {
+  const tag = document.activeElement?.tagName
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
+  if ((e.key === '/' && !inField) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault()
+    searchInput.value?.focus()
+    searchInput.value?.select()
+  }
+}
 
 const chapterOptions = computed(() => {
   const list = []
@@ -64,6 +107,11 @@ function setMastery(v) {
   masteryFilter.value = masteryFilter.value === v ? '' : v
 }
 
+watch(q, value => {
+  clearTimeout(recentTimer)
+  const word = String(value || '').trim()
+  if (word.length >= 2) recentTimer = setTimeout(() => rememberSearch(word), 1200)
+})
 watch([q, subject, difficulty, masteryFilter, chapter], () => {
   router.replace({ query: {
     ...(q.value ? { q: q.value } : {}),
@@ -98,7 +146,14 @@ function chapterLabel(k) {
 }
 
 onMounted(() => {
+  readRecent()
+  window.addEventListener('keydown', onGlobalKey)
   if (!q.value && !subject.value) subject.value = ''
+})
+
+onBeforeUnmount(() => {
+  clearTimeout(recentTimer)
+  window.removeEventListener('keydown', onGlobalKey)
 })
 </script>
 
@@ -115,10 +170,20 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="searchbar" style="margin-bottom: 14px">
+    <div class="searchbar" style="margin-bottom: 8px">
       <AppIcon name="search" :size="18" />
-      <input v-model="q" type="search" placeholder="试试 TLB、KMP、拥塞控制、页表…" aria-label="搜索知识点" />
-      <span class="kbd">⌘K</span>
+      <input
+        ref="searchInput" v-model="q" type="search"
+        placeholder="试试 TLB、KMP、拥塞控制、页表…" aria-label="搜索知识点"
+        @keydown="onSearchKey" @blur="rememberSearch"
+      />
+      <span class="kbd">⌘K / /</span>
+    </div>
+
+    <div v-if="recent.length && !q" class="recent-row tiny dim">
+      <span>最近搜索</span>
+      <button v-for="word in recent" :key="word" class="chip clickable" @click="useRecent(word)">{{ word }}</button>
+      <button class="btn btn-text btn-sm" @click="clearRecent">清空</button>
     </div>
 
     <div class="row filter-row" style="margin-bottom: 10px">
@@ -155,6 +220,7 @@ onMounted(() => {
         :to="`/knowledge/${r.k.id}`"
         class="k-card card card-hover"
         :style="{ '--accent': 'var(--sub-' + r.k.subject + ')' }"
+        @click="rememberSearch"
       >
         <div class="row" style="justify-content: space-between; gap: 10px">
           <div class="row" style="gap: 8px">
@@ -202,6 +268,8 @@ onMounted(() => {
 .k-card-sum { font-size: 12.5px; line-height: 1.7; }
 .k-card-foot { display: flex; justify-content: space-between; border-top: 1px dashed var(--line); padding-top: 9px; margin-top: 2px; }
 mark { background: color-mix(in srgb, var(--mint) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.recent-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.recent-row > span { margin-right: 2px; }
 @media (max-width: 900px) {
   .k-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .k-card { padding: 12px 13px; gap: 6px; }

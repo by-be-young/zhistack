@@ -63,6 +63,35 @@ export function prepareDocHtml(html) {
   return { html: out, shift: leveled.shift }
 }
 
+/**
+ * 书内习题会由 BookQuiz 交互卡片接管，正文里的原题与答案整段需要切掉，
+ * 否则同一节会出现两遍题目、且答案提前暴露。
+ * 标题层级在 prepareDocHtml 中已被上提，因此按实际 h1–h6 遍历；部分书写作「试题精选」。
+ */
+export function stripExerciseSection(html) {
+  const headingRe = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi
+  let hm
+  while ((hm = headingRe.exec(html))) {
+    const headingText = hm[2].replace(/<[^>]*>/g, '')
+    if (/(?:试题|习题)精选/.test(headingText)) return html.slice(0, hm.index)
+  }
+  return html
+}
+
+/** 按目录顺序给标题写入锚点 id；在 v-html 渲染前完成，避免渲染后时机竞争。 */
+export function decorateHeadingIds(html, subs = []) {
+  if (!html || !subs.length) return html
+  let k = 0
+  return html.replace(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi, (m, level, attrs, inner) => {
+    if (k >= subs.length) return m
+    const text = inner.replace(/<[^>]*>/g, '')
+    if (text.replace(/[\s·．.、　]+/g, '') !== String(subs[k].title || '').replace(/[\s·．.、　]+/g, '')) return m
+    const id = String(subs[k].id || '').replace(/[&"<>]/g, ch => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[ch]))
+    k += 1
+    return `<h${level}${attrs} id="${id}">${inner}</h${level}>`
+  })
+}
+
 /** 监听主题切换，回调里重新渲染正文。 */
 export function watchTheme(cb) {
   const root = document.documentElement

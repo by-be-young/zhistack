@@ -1,14 +1,17 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import { initArchive } from './storage/archive.js'
+import { installImageFallback } from './core/imageFallback.js'
 import { initSupabase } from './composables/useAuth'
 import { initCloud } from './cloud/sync.js'
+import { initProfile } from './cloud/profile.js'
 import 'katex/dist/katex.min.css'
 import './styles/base.css'
 import './styles/notes.css'
 
 async function boot() {
   initArchive()
+  installImageFallback()
 
   // 先让 Supabase 处理 OAuth 回调的 hash，再挂载 hash 路由；
   // 否则 createWebHashHistory 会把 #access_token 改写成 #/access_token。
@@ -17,6 +20,7 @@ async function boot() {
 
   createApp(App).use(router).mount('#app')
   initCloud()
+  initProfile()
 
   // 撤掉首屏装载层：两帧之后，避免在挂载还未绘制时就闪一下
   function dropBoot() {

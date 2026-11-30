@@ -2,8 +2,9 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { archive } from '../storage/archive.js'
-import { papers, subjectMap, questionById } from '../data/index.js'
+import { papers, subjectMap, loadPaperQuestions } from '../data/index.js'
 import { createSession } from '../stores/practice.js'
+import { toast } from '../core/toast.js'
 import AppIcon from '../components/AppIcon.vue'
 
 const router = useRouter()
@@ -42,9 +43,15 @@ function best(p) {
   return rows.reduce((a, b) => (b.score > a.score ? b : a))
 }
 
-function start(p) {
+async function start(p) {
   if (p.externalHref) {
     router.push(p.externalHref.replace(/^#/, ''))
+    return
+  }
+  try {
+    await loadPaperQuestions()
+  } catch (e) {
+    toast('真题题库加载失败，请刷新重试', 'warn')
     return
   }
   const s = createSession({ mode: 'paper', paperId: p.id, title: p.title, durationMin: p.durationMin })
@@ -52,13 +59,13 @@ function start(p) {
 }
 
 function subjectiveOf(p) {
-  const rows = (p.qids || []).map(id => questionById[id]).filter(q => q?.type === 'subjective')
-  const fill = rows.filter(q => q.subtype === 'fill').length
+  const count = p.subjectiveCount || 0
+  const fill = p.subjectiveFill || 0
   return {
-    count: rows.length,
+    count,
     fill,
-    score: rows.reduce((s, q) => s + (q.score || 0), 0),
-    label: fill ? `主观 ${rows.length - fill} 题 + 填空 ${fill} 题` : `主观 ${rows.length} 题`
+    score: p.subjectiveScore || 0,
+    label: fill ? `主观 ${count - fill} 题 + 填空 ${fill} 题` : `主观 ${count} 题`
   }
 }
 
@@ -140,7 +147,7 @@ function subjectiveOf(p) {
     <div v-if="!list.length" class="card card-pad">
       <div class="empty" style="padding: 28px 0">
         <h4>这一科目还没有原卷</h4>
-        <p>真题包按年份陆续扩充，可先在练习中心做原创题。</p>
+        <p>真题包按年份陆续扩充，可先在练习中心做站内题。</p>
       </div>
     </div>
 

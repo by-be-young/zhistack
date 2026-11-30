@@ -470,6 +470,15 @@ body:not(.ink-pen-lock) .table tr:hover td { background: var(--bg-2); }
    Windows 的 Direct Manipulation Stylus 会把笔当触摸处理，只有 touch-action 能拦住它滚屏 */
 body.ink-pen-lock { touch-action: none; }
 
+/* 图片兜底：加载失败时不留空洞，跟随容器宽度显示提示 */
+img.img-broken { display: none !important; }
+.img-fallback-note {
+  display: block; padding: 12px 14px; margin: 8px 0;
+  border: 1px dashed var(--line-strong); border-radius: 8px;
+  color: var(--text-3); font-size: 12.5px; line-height: 1.6;
+  background: var(--bg-1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

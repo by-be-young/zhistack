@@ -3,13 +3,18 @@ import { computed, ref } from 'vue'
 import ModalDialog from './ModalDialog.vue'
 import AuthBrands from './AuthBrands.vue'
 import { useAuth } from '../composables/useAuth'
+import { useProfile } from '../cloud/profile.js'
 
 const props = defineProps({ visible: { type: Boolean, default: false } })
 const emit = defineEmits(['update:visible', 'authed'])
 
 const auth = useAuth()
+const profile = useProfile()
 const configured = auth.isConfigured()
 const showGitHub = computed(() => configured && auth.canUseGitHub())
+const displayName = computed(() => profile.state.nickname || (auth.state.user?.email || '').split('@')[0] || '考生')
+const avatarChar = computed(() => Array.from(displayName.value || '?').slice(0, 1).join('').toUpperCase())
+const avatarUrl = computed(() => (/^https?:\/\//.test(profile.state.avatarSeed || '') ? profile.state.avatarSeed : ''))
 
 const mode = ref('login')
 const email = ref('')
@@ -138,14 +143,19 @@ async function doLogout() {
 
     <template v-else-if="auth.state.user">
       <div class="account-box">
-        <div class="account-avatar" aria-hidden="true">{{ (auth.state.user.email || '?').slice(0, 1).toUpperCase() }}</div>
+        <div class="account-avatar" aria-hidden="true">
+          <img v-if="avatarUrl" :src="avatarUrl" alt="" referrerpolicy="no-referrer" />
+          <template v-else>{{ avatarChar }}</template>
+        </div>
         <div class="account-meta">
           <div class="account-label">当前账号</div>
+          <div class="account-nick">{{ displayName }}</div>
+          <div class="account-sign tiny dim">{{ profile.state.signature || '还没有个性签名' }}</div>
           <div class="account-email mono">{{ auth.state.user.email || '已登录' }}</div>
         </div>
       </div>
       <AuthBrands />
-      <p class="account-note">两边登录状态各自保存，同一浏览器同一站点内刷新不会掉线。</p>
+      <p class="account-note">昵称与个性签名可在设置页随时修改；两边登录状态各自保存，同一浏览器同一站点内刷新不会掉线。</p>
       <div class="account-actions">
         <button class="btn btn-primary" type="button" :disabled="busy" @click="doLogout">
           {{ busy ? '请稍候…' : '退出登录' }}
@@ -245,9 +255,12 @@ async function doLogout() {
 .auth-notice p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--text-3); }
 .auth-notice code { padding: 2px 6px; border-radius: 6px; background: var(--bg-3); color: var(--mint); font-size: 11.5px; word-break: break-all; }
 .account-box { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); }
-.account-avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #0B0D10; font-family: var(--font-mono); font-weight: 700; font-size: 17px; }
+.account-avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #0B0D10; font-family: var(--font-mono); font-weight: 700; font-size: 17px; overflow: hidden; }
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .account-meta { min-width: 0; }
 .account-label { font-size: 11px; color: var(--text-3); }
+.account-nick { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-sign { margin: 1px 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-email { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-note { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--text-3); }
 .account-actions { margin-top: 16px; }

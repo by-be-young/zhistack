@@ -1,8 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { archive, save } from '../storage/archive.js'
-import { questionById, subjectMap, subjects, knowledgeById } from '../data/index.js'
+import { questionById, subjectMap, subjects, knowledgeById, loadPaperQuestions } from '../data/index.js'
 import { createSession } from '../stores/practice.js'
 import { relativeDay, nowISO } from '../core/time.js'
 import { toast } from '../core/toast.js'
@@ -14,6 +14,14 @@ const router = useRouter()
 const stageTab = ref('open')
 const subject = ref('')
 const expanded = ref(null)
+const ready = ref(false)
+
+onMounted(async () => {
+  if (Object.keys(archive.mistakes).some(qid => !questionById[qid])) {
+    try { await loadPaperQuestions() } catch (e) { toast('部分真题题目加载失败', 'warn') }
+  }
+  ready.value = true
+})
 
 const stageMeta = {
   new: { label: '待重做', color: 'rose' },
@@ -23,7 +31,7 @@ const stageMeta = {
 
 const all = computed(() => Object.values(archive.mistakes).map(m => ({
   ...m,
-  q: questionById[m.qid],
+  q: ready.value ? questionById[m.qid] : null,
   knowledge: knowledgeById[m.knowledgeId]
 })).filter(m => m.q))
 
@@ -46,18 +54,23 @@ function toggle(qid) {
   expanded.value = expanded.value === qid ? null : qid
 }
 
-function practiceOne(m) {
-  const kids = [m.knowledgeId]
-  const s = createSession({ mode: 'mistake', subjects: [m.q.subject], count: 1, knowledgeIds: kids, title: '单题重练' })
+async function practiceOne(m) {
+  if (!questionById[m.qid]) {
+    try { await loadPaperQuestions() } catch (e) { toast('真题题目加载失败，请重试', 'warn'); return }
+  }
+  const s = createSession({ mode: 'mistake', subjects: [m.q.subject], count: 1, questionIds: [m.qid], title: '单题重练' })
   if (s) router.push(`/practice/session/${s.id}`)
 }
 
-function practiceAll() {
-  const kids = [...new Set(openList.value.map(m => m.knowledgeId))]
-  if (!kids.length) return
+async function practiceAll() {
+  const qids = openList.value.map(m => m.qid)
+  if (!qids.length) return
+  if (qids.some(id => !questionById[id])) {
+    try { await loadPaperQuestions() } catch (e) { toast('真题题目加载失败，请重试', 'warn'); return }
+  }
   const s = createSession({
     mode: 'mistake', subjects: subject.value ? [subject.value] : archive.settings.subjects,
-    count: 10, knowledgeIds: kids, title: '错题重练'
+    count: qids.length, questionIds: qids, title: '错题重练'
   })
   if (s) router.push(`/practice/session/${s.id}`)
 }
@@ -125,7 +138,8 @@ function clearAllMastered() {
       <button v-if="stageTab === 'mastered' && counts.mastered" class="btn btn-text btn-sm" @click="clearAllMastered">清空出本记录</button>
     </div>
 
-    <div v-if="list.length" class="m-list">
+    <div v-if="!ready" class="card card-pad dim">正在加载真题错题…</div>
+    <div v-else-if="list.length" class="m-list">
       <article v-for="m in list" :key="m.qid" class="card card-pad m-card">
         <div class="spread" style="gap: 10px">
           <div class="row" style="gap: 8px">

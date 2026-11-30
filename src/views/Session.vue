@@ -3,8 +3,10 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { practice, resumeDraft, pickAnswer, setTextAnswer, clearAnswer, toggleMark, goTo, next, prev, tick, submitSession, discardDraft, persistDraft, setSelfGrades } from '../stores/practice.js'
 import { archive } from '../storage/archive.js'
-import { questionById, subjectMap, paperById } from '../data/index.js'
+import { questionById, subjectMap, paperById, loadPaperQuestions } from '../data/index.js'
 import { toast } from '../core/toast.js'
+import { answeredCountOf } from '../core/answers.js'
+import { SELF_LEVELS } from '../core/selfGrade.js'
 import QuestionCard from '../components/QuestionCard.vue'
 import QuestionNav from '../components/QuestionNav.vue'
 import TimerRing from '../components/TimerRing.vue'
@@ -24,12 +26,14 @@ const error = ref('')
 const showSubmit = ref(false)
 const showGrade = ref(false)
 const showCard = ref(false)
+const cardFilter = ref('all')
 const showQuit = ref(false)
 const autoSubmitting = ref(false)
 const selfGrades = ref({})
 const materialOpen = ref(true)
 const paperHtml = ref({})
 const gradeRoot = ref(null)
+const dataReady = ref(false)
 
 const s = computed(() => practice.session)
 const titleShort = computed(() => {
@@ -39,7 +43,7 @@ const titleShort = computed(() => {
   return raw.replace(' 原卷', '').replace('数学（一）', '数一').replace('英语（一）', '英一')
 })
 const qid = computed(() => s.value?.qids[s.value.index])
-const current = computed(() => qid.value ? questionById[qid.value] : null)
+const current = computed(() => (dataReady.value && qid.value) ? questionById[qid.value] : null)
 const inkKey = computed(() => {
   if (!s.value) return ''
   const cur = current.value
@@ -50,8 +54,8 @@ const inkKey = computed(() => {
 })
 const inkDisabled = computed(() => showSubmit.value || showGrade.value || showQuit.value || showCard.value)
 const selected = computed(() => (qid.value && s.value?.answers[qid.value]) || [])
-const subjectiveList = computed(() => (s.value?.qids || []).map(id => questionById[id]).filter(q => q?.type === 'subjective'))
-const answeredCount = computed(() => s.value ? Object.values(s.value.answers).filter(a => (typeof a === 'string' ? a.trim() : a.length)).length : 0)
+const subjectiveList = computed(() => dataReady.value ? (s.value?.qids || []).map(id => questionById[id]).filter(q => q?.type === 'subjective') : [])
+const answeredCount = computed(() => s.value ? answeredCountOf(s.value.answers) : 0)
 const unanswered = computed(() => (s.value?.count || 0) - answeredCount.value)
 
 watch(() => current.value?.material?.key || qid.value, () => { materialOpen.value = true })
@@ -99,6 +103,12 @@ function beginSubmit() {
   }
   selfGrades.value = init
   showGrade.value = true
+}
+
+function openCard(filter = 'all') {
+  cardFilter.value = filter
+  showSubmit.value = false
+  showCard.value = true
 }
 
 function gradeRatio(qid) {
@@ -161,7 +171,7 @@ function onKey(e) {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (!practice.session || practice.session.id !== route.params.sid) {
     const d = resumeDraft()
     if (!d || d.id !== route.params.sid) {
@@ -172,6 +182,17 @@ onMounted(() => {
       error.value = '这套练习已结束或草稿已过期'
       return
     }
+  }
+  try {
+    const missing = (practice.session?.qids || []).some(id => !questionById[id])
+    if (missing) await loadPaperQuestions()
+    if ((practice.session?.qids || []).some(id => !questionById[id])) {
+      throw new Error('missing questions')
+    }
+    dataReady.value = true
+  } catch (e) {
+    error.value = '题目加载失败，请刷新重试'
+    return
   }
   timer = setInterval(() => {
     if (!practice.session || practice.session.finished) return
@@ -193,7 +214,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="s" class="session-page">
+  <div v-if="s && dataReady" class="session-page">
     <header class="s-top">
       <div class="row" style="gap: 10px; min-width: 0">
         <button class="icon-btn" aria-label="退出" @click="requestQuit"><AppIcon name="arrow-left" :size="16" /></button>
@@ -207,7 +228,7 @@ onBeforeUnmount(() => {
         <button v-if="current?.material" class="btn btn-ghost btn-sm top-icon-btn" @click="materialOpen = !materialOpen">
           <AppIcon name="bookopen" :size="14" /><span>{{ materialOpen ? '收起' : '材料' }}</span>
         </button>
-        <button class="btn btn-ghost btn-sm answer-card-btn top-icon-btn" @click="showCard = true">
+        <button class="btn btn-ghost btn-sm answer-card-btn top-icon-btn" @click="openCard('all')">
           <AppIcon name="grid" :size="14" /><span>答题卡</span>
         </button>
         <button class="btn btn-primary btn-sm top-submit" :disabled="autoSubmitting" @click="showSubmit = true">
@@ -259,7 +280,7 @@ onBeforeUnmount(() => {
       </div>
 
       <aside class="s-side card card-pad">
-        <QuestionNav :qids="s.qids" :answers="s.answers" :marked="s.marked" :index="s.index" @go="goTo" />
+        <QuestionNav v-model:filter="cardFilter" :qids="s.qids" :answers="s.answers" :marked="s.marked" :index="s.index" @go="goTo" />
         <div class="side-legend tiny dim">
           <span><i class="lg done" />已答</span>
           <span><i class="lg" />未答</span>
@@ -274,19 +295,23 @@ onBeforeUnmount(() => {
     <ModalDialog :open="showSubmit" title="确认交卷" width="420" @close="showSubmit = false">
       <div class="tiny dim" style="line-height: 1.9">
         <div>共 {{ s.count }} 题，已答 {{ answeredCount }} 题。</div>
-        <div v-if="unanswered" style="color: var(--amber)">还有 {{ unanswered }} 题未答，未答按错题计。</div>
+        <div v-if="unanswered" style="color: var(--amber)">还有 {{ unanswered }} 题未答，未答按 0 分计，不进入错题本。</div>
         <div v-else style="color: var(--mint)">全部作答完毕。</div>
       </div>
       <template #footer>
+        <button v-if="unanswered" class="btn btn-text" @click="openCard('unanswered')">查看未答</button>
         <button class="btn btn-text" @click="showSubmit = false">继续答题</button>
         <button class="btn btn-primary" @click="beginSubmit">确认交卷</button>
       </template>
     </ModalDialog>
 
     <ModalDialog :open="showGrade" title="主观题自评" width="760" @close="showGrade = false">
-      <p class="small muted" style="margin-bottom: 14px">
-        对照参考答案，为每道主观题选择得分比例。系统按“满分 × 比例”计分，60% 及以上计入答对；未作答或 0% 计 0 分。
+      <p class="small muted" style="margin-bottom: 10px">
+        对照参考答案，为每道主观题选择档位。系统按“满分 × 档位比例”计分，最高档 100% 为满分；60% 及以上计入答对，但主观题不计入成就，也不计入“做对题”任务。
       </p>
+      <div class="grade-scale tiny dim">
+        <span v-for="l in SELF_LEVELS" :key="l.pct">{{ l.pct }}% {{ l.label }}</span>
+      </div>
       <div ref="gradeRoot" class="grade-list">
         <div v-for="q in subjectiveList" :key="q.id" class="grade-item">
           <div class="spread" style="align-items: flex-start; gap: 12px">
@@ -300,10 +325,11 @@ onBeforeUnmount(() => {
           <div v-else class="grade-ref"><RichText :text="q.referenceAnswer" :allow-math="q.subject !== 'en'" /></div>
           <div class="grade-actions">
             <button
-              v-for="p in [0, 20, 40, 60, 80, 100]" :key="p"
-              class="chip clickable" :class="{ active: Math.round(gradeRatio(q.id) * 100) === p }"
-              @click="setRatio(q.id, p)"
-            >{{ p }}%</button>
+              v-for="l in SELF_LEVELS" :key="l.pct"
+              class="chip clickable" :class="{ active: Math.round(gradeRatio(q.id) * 100) === l.pct }"
+              :title="l.label"
+              @click="setRatio(q.id, l.pct)"
+            >{{ l.pct }}%</button>
             <span class="tiny dim">本题得分 {{ Math.round(q.score * gradeRatio(q.id) * 10) / 10 }} / {{ q.score }}</span>
           </div>
         </div>
@@ -324,11 +350,16 @@ onBeforeUnmount(() => {
     </ModalDialog>
 
     <ModalDialog :open="showCard" title="答题卡" width="420" @close="showCard = false">
-      <QuestionNav :qids="s.qids" :answers="s.answers" :marked="s.marked" :index="s.index" @go="i => { goTo(i); showCard = false }" />
+      <QuestionNav v-model:filter="cardFilter" :qids="s.qids" :answers="s.answers" :marked="s.marked" :index="s.index" @go="i => { goTo(i); showCard = false }" />
       <template #footer>
+        <button v-if="unanswered" class="btn btn-text" @click="cardFilter = 'unanswered'">只看未答</button>
         <button class="btn btn-primary" @click="showCard = false">继续答题</button>
       </template>
     </ModalDialog>
+  </div>
+
+  <div v-else-if="s && !dataReady && !error" class="page">
+    <div class="card card-pad dim">正在加载真题题目…</div>
   </div>
 
   <div v-else class="page">
@@ -379,6 +410,8 @@ onBeforeUnmount(() => {
 .katex-html-block { line-height: 1.9; overflow-x: auto; }
 .katex-html-block :deep(.katex) { font-size: 1.04em; }
 .katex-html-block :deep(img) { display: block; max-width: 100%; height: auto; margin: 8px 0; }
+.grade-scale { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 12px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 8px; background: var(--bg-1); }
+.grade-scale span { white-space: nowrap; }
 .grade-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .s-side { position: sticky; top: 84px; }
 .side-legend { display: flex; gap: 12px; margin-top: 12px; }

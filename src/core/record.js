@@ -3,7 +3,10 @@ import { POINTS, STREAK } from './config.js'
 import { award } from './points.js'
 import { bump, checkAchievements, ensurePeriods } from './tasks.js'
 import { dayKey, nowISO, daysSince } from './time.js'
+import { hasAnswer } from './answers.js'
 import { LIMITS } from './config.js'
+
+const itemAnswered = item => item.answered ?? (item.type === 'subjective' ? hasAnswer(item.text) : hasAnswer(item.keys))
 
 function ensureDedupeDay(p) {
   const day = dayKey()
@@ -17,21 +20,22 @@ export function updateStreak(archive) {
   const p = archive.profile
   const day = dayKey()
   const last = p.streak.lastDate
-  if (last === day) return { current: p.streak.current, isNew: false }
+  if (last === day) return { current: p.streak.current, isNew: false, gained: 0 }
   if (last && daysSince(last) === 1) p.streak.current += 1
   else p.streak.current = 1
   p.streak.lastDate = day
   p.streak.longest = Math.max(p.streak.longest, p.streak.current)
 
   p.milestones ||= []
+  let gained = 0
   for (const m of STREAK.milestones) {
     const key = `streak-${m.days}`
     if (p.streak.current >= m.days && !p.milestones.includes(key)) {
       p.milestones.push(key)
-      award(archive, 'streak', m.reward, `连续打卡 ${m.days} 天`, { capped: false })
+      gained += award(archive, 'streak', m.reward, `连续打卡 ${m.days} 天`, { capped: false })
     }
   }
-  return { current: p.streak.current, isNew: true }
+  return { current: p.streak.current, isNew: true, gained }
 }
 
 /**
@@ -57,6 +61,11 @@ export function recordSession(archive, session, graded) {
     const stats = (archive.knowledge[q.knowledgeId] ||= {
       attempts: 0, correct: 0, views: 0, lastAt: null, manual: null, bookOpens: 0
     })
+    const answered = itemAnswered(item)
+
+    // 未答题不进入掌握度、错题本，也不发答题积分。
+    if (!answered) continue
+
     stats.attempts += 1
     if (item.correct) stats.correct += 1
     stats.lastAt = nowISO()
@@ -88,7 +97,7 @@ export function recordSession(archive, session, graded) {
         mk.releasedAt = null
         mk.knowledgeId = q.knowledgeId
       }
-    } else if (mk && mk.stage !== 'mastered') {
+    } else if (item.correct && mk && mk.stage !== 'mastered') {
       mk.rightStreak = (mk.rightStreak || 0) + 1
       mk.lastAt = nowISO()
       mk.lastResult = 'right'
@@ -134,25 +143,38 @@ export function recordSession(archive, session, graded) {
     gained += award(archive, 'session', 5, `完成 ${graded.total} 题`, { dedupeKey: `sess:${session.id}` })
   }
 
-  // 总量与科目统计
-  p.totals.answered += graded.total
+  // 总量与科目统计：未答题不计入“已做”，主观题不计入成就用的客观正确数
+  const objective = graded.items.filter(i => i.type !== 'subjective')
+  const objectiveAnswered = objective.filter(itemAnswered)
+  const objectiveCorrect = objectiveAnswered.filter(i => i.correct).length
+  p.totals.answered += graded.answered
   p.totals.correct += graded.correctCount
+  p.totals.objectiveAnswered = (p.totals.objectiveAnswered || 0) + objectiveAnswered.length
+  p.totals.objectiveCorrect = (p.totals.objectiveCorrect || 0) + objectiveCorrect
   p.totals.sessions += 1
   p.totals.seconds += durationSec
 
   const sessionSubjects = [...new Set(graded.items.map(i => questionById[i.qid]?.subject).filter(Boolean))]
   for (const sid of sessionSubjects) {
     const s = (p.subjectStats[sid] ||= { answered: 0, correct: 0, sessions: 0 })
+    s.objectiveAnswered ||= 0
+    s.objectiveCorrect ||= 0
     s.sessions += 1
     for (const item of graded.items) {
-      if (questionById[item.qid]?.subject !== sid) continue
+      if (questionById[item.qid]?.subject !== sid || !itemAnswered(item)) continue
       s.answered += 1
-      if (item.correct) s.correct += 1
+      if (item.type !== 'subjective') {
+        s.objectiveAnswered += 1
+        if (item.correct) {
+          s.correct += 1
+          s.objectiveCorrect += 1
+        }
+      }
     }
   }
 
   const d = archive.daily[day] || (archive.daily[day] = { answered: 0, correct: 0, seconds: 0 })
-  d.answered += graded.total
+  d.answered += graded.answered
   d.correct += graded.correctCount
   d.seconds += durationSec
 
@@ -165,8 +187,12 @@ export function recordSession(archive, session, graded) {
     subjects: sessionSubjects,
     count: graded.total,
     answered: graded.answered,
+    unanswered: graded.total - graded.answered,
     correct: graded.correctCount,
     accuracy: graded.accuracy,
+    objectiveCount: objective.length,
+    objectiveAnswered: objectiveAnswered.length,
+    objectiveCorrect,
     score: graded.score,
     rawPoints: graded.rawPoints,
     totalPoints: graded.totalPoints,
@@ -179,17 +205,20 @@ export function recordSession(archive, session, graded) {
   if (archive.sessions.length > LIMITS.sessions) archive.sessions.length = LIMITS.sessions
 
   const streak = updateStreak(archive)
+  gained += streak.gained || 0
 
-  bump(archive, 'answered', graded.total)
-  bump(archive, 'correct', graded.correctCount)
+  bump(archive, 'answered', graded.answered)
+  bump(archive, 'correct', objectiveCorrect)
   bump(archive, 'paperDone', 1)
-  if (session.mode === 'mistake') bump(archive, 'mistakeReview', graded.total)
+  if (session.mode === 'mistake') bump(archive, 'mistakeReview', graded.answered)
   if (cleared.length) bump(archive, 'mistakeCleared', cleared.length)
 
   const unlocked = checkAchievements(archive)
+  const bonus = unlocked.reduce((n, def) => n + (def.reward || 0), 0)
 
   return {
     gained,
+    bonus,
     newMistakes,
     cleared,
     streak,

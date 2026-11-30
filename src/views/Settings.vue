@@ -1,9 +1,10 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { archive, exportJSON, importArchive, inspectImport, applyImport, backupList, restoreBackup, resetArchive, usage, save } from '../storage/archive.js'
-import { subjects, dataVersion } from '../data/index.js'
+import { subjects, dataVersion, knowledge, questions, cards, papers } from '../data/index.js'
 import { useApp } from '../stores/app.js'
 import { useAuth } from '../composables/useAuth'
+import { useProfile, NICKNAME_MAX, SIGNATURE_MAX } from '../cloud/profile.js'
 import { dayKey } from '../core/time.js'
 import { toast } from '../core/toast.js'
 import ModalDialog from '../components/ModalDialog.vue'
@@ -16,8 +17,18 @@ const appVersion = '1.0.0'
 
 const app = useApp()
 const auth = useAuth()
+const profile = useProfile()
 const authOpen = ref(false)
-const theme = computed(() => archive.settings.theme || 'dark')
+const editOpen = ref(false)
+const nickDraft = ref('')
+const signatureDraft = ref('')
+const profileError = ref('')
+
+const displayName = computed(() => profile.state.nickname || (auth.state.user?.email || '').split('@')[0] || '考生')
+const avatarChar = computed(() => Array.from(displayName.value || '?').slice(0, 1).join('').toUpperCase())
+const avatarUrl = computed(() => (/^https?:\/\//.test(profile.state.avatarSeed || '') ? profile.state.avatarSeed : ''))
+const signatureText = computed(() => profile.state.signature || '还没有个性签名')
+const theme = computed(() => archive.settings.theme || 'light')
 const partial = computed({
   get: () => archive.settings.partialCredit !== false,
   set: v => { archive.settings.partialCredit = v; save(true) }
@@ -31,10 +42,11 @@ const showReset = ref(false)
 const resetWord = ref('')
 const fileInput = ref(null)
 const importing = ref(false)
+const paperTotal = computed(() => papers.reduce((n, p) => n + (p.questionCount || 0), 0))
 
 const themes = [
-  { id: 'dark', name: '深色', desc: '默认，低亮度环境更稳' },
-  { id: 'light', name: '浅色', desc: '白纸感，适合白天' },
+  { id: 'dark', name: '深色', desc: '低亮度环境更稳' },
+  { id: 'light', name: '浅色', desc: '默认，白纸感适合白天' },
   { id: 'system', name: '跟随系统', desc: '按系统外观自动切换' }
 ]
 
@@ -73,6 +85,7 @@ function confirmImport() {
   importing.value = true
   applyImport(pending.value.payload)
   importing.value = false
+  app.applyTheme(theme.value)
   pending.value = null
   toast('导入完成，页面数据已刷新', 'info')
   refreshBackups()
@@ -83,6 +96,7 @@ function refreshBackups() { backups.value = backupList() }
 function doRestore(b) {
   const r = restoreBackup(b.index)
   if (!r.ok) { toast('备份不可用', 'error'); return }
+  app.applyTheme(theme.value)
   toast(`已恢复到 ${b.at ? b.at.slice(0, 16).replace('T', ' ') : '备份点'}`, 'info')
   refreshBackups()
 }
@@ -102,9 +116,49 @@ function fmtBytes(n) {
   return `${(n / 1024 / 1024).toFixed(2)} MB`
 }
 
+function openProfileEditor() {
+  if (!auth.state.user) return
+  nickDraft.value = profile.state.nickname || displayName.value
+  signatureDraft.value = profile.state.signature || ''
+  profileError.value = ''
+  editOpen.value = true
+}
+
+async function saveProfile() {
+  profileError.value = ''
+  const nick = nickDraft.value
+  if (!nick.trim()) {
+    profileError.value = '昵称不能为空'
+    return
+  }
+  if (nick.trim().length > NICKNAME_MAX) {
+    profileError.value = `昵称最多 ${NICKNAME_MAX} 个字符`
+    return
+  }
+  if (signatureDraft.value.length > SIGNATURE_MAX) {
+    profileError.value = `个性签名最多 ${SIGNATURE_MAX} 个字符`
+    return
+  }
+  try {
+    await profile.save({ nickname: nick, signature: signatureDraft.value })
+    editOpen.value = false
+    toast('昵称与个性签名已更新', 'info')
+  } catch (e) {
+    profileError.value = e.message || '保存失败'
+  }
+}
+
+watch(() => auth.state.user?.id, id => {
+  if (!id) {
+    editOpen.value = false
+    profileError.value = ''
+  }
+})
+
 onMounted(() => {
   app.applyTheme(theme.value)
   refreshBackups()
+  if (auth.state.user) profile.refresh()
 })
 </script>
 
@@ -173,21 +227,32 @@ onMounted(() => {
         <div class="card-label">ACCOUNT</div>
         <h2 class="set-h">账号</h2>
         <div v-if="auth.state.user" class="account-row">
-          <div class="account-avatar" aria-hidden="true">{{ (auth.state.user.email || '?').slice(0, 1).toUpperCase() }}</div>
-          <div class="account-meta">
-            <div class="tiny" style="font-weight: 600">已登录</div>
-            <div class="tiny dim mono">{{ auth.state.user.email || '已登录' }}</div>
-            <div class="tiny dim">白浪旗下各平台账号互通</div>
+          <div class="account-avatar" aria-hidden="true">
+            <img v-if="avatarUrl" :src="avatarUrl" alt="" referrerpolicy="no-referrer" />
+            <template v-else>{{ avatarChar }}</template>
           </div>
-          <button class="btn btn-ghost btn-sm" @click="authOpen = true">管理账号</button>
+          <div class="account-meta">
+            <div class="account-line">
+              <span class="account-name">{{ displayName }}</span>
+              <span class="account-badge">已登录</span>
+            </div>
+            <div class="account-sign tiny" :class="{ dim: !profile.state.signature }">{{ signatureText }}</div>
+            <div class="tiny dim mono account-email">{{ auth.state.user.email || '已登录' }}</div>
+          </div>
+          <div class="account-actions">
+            <button class="btn btn-ghost btn-sm" @click="openProfileEditor">编辑资料</button>
+            <button class="btn btn-text btn-sm" @click="authOpen = true">管理账号</button>
+          </div>
         </div>
         <div v-else class="account-row">
           <div class="account-meta">
             <div class="tiny" style="font-weight: 600">还没有登录</div>
-            <div class="tiny dim">白浪旗下各平台账号互通；支持 GitHub 或邮箱登录。</div>
+            <div class="tiny dim">登录后可设置昵称与个性签名；白浪旗下各平台账号互通，支持 GitHub 或邮箱登录。</div>
           </div>
           <button class="btn btn-primary btn-sm" @click="authOpen = true">登录 / 注册</button>
         </div>
+        <div v-if="auth.state.user && profile.state.loading" class="tiny dim profile-note">正在同步账号资料…</div>
+        <div v-if="profile.state.error" class="tiny profile-error">{{ profile.state.error }}</div>
         <AuthBrands />
       </section>
 
@@ -224,7 +289,7 @@ onMounted(() => {
           <div><span class="dim tiny">应用版本</span><span class="mono tiny">{{ appVersion }}</span></div>
           <div><span class="dim tiny">数据版本</span><span class="mono tiny">{{ dataVersion }}</span></div>
           <div><span class="dim tiny">存档结构</span><span class="mono tiny">v{{ archive.schemaVersion }}</span></div>
-          <div><span class="dim tiny">题库规模</span><span class="tiny">153 考点 · 482 题 · 84 卡</span></div>
+          <div><span class="dim tiny">题库规模</span><span class="tiny">站内题 {{ questions.length }} · 原卷题 {{ paperTotal }} · {{ knowledge.length }} 考点 · {{ cards.length }} 卡</span></div>
         </div>
       </section>
     </div>
@@ -232,6 +297,48 @@ onMounted(() => {
     <input ref="fileInput" type="file" accept="application/json,.json" style="display: none" @change="onFile" />
 
     <AuthModal v-model:visible="authOpen" />
+
+    <ModalDialog :open="editOpen" title="编辑资料" width="440" @close="editOpen = false">
+      <div class="profile-form">
+        <div class="profile-preview">
+          <div class="account-avatar" aria-hidden="true">
+            <img v-if="avatarUrl" :src="avatarUrl" alt="" referrerpolicy="no-referrer" />
+            <template v-else>{{ avatarChar }}</template>
+          </div>
+          <div class="profile-preview-meta">
+            <div class="profile-preview-name">{{ nickDraft.trim() || '考生' }}</div>
+            <div class="profile-preview-sign tiny dim">{{ signatureDraft.trim() || '还没有个性签名' }}</div>
+          </div>
+        </div>
+
+        <label class="profile-label" for="profile-nickname">昵称</label>
+        <div class="profile-field">
+          <input
+            id="profile-nickname" v-model="nickDraft" class="input" type="text"
+            :maxlength="NICKNAME_MAX" placeholder="给自己起个名字" autocomplete="nickname"
+          />
+          <span class="tiny dim mono profile-count">{{ nickDraft.trim().length }}/{{ NICKNAME_MAX }}</span>
+        </div>
+
+        <label class="profile-label" for="profile-signature">个性签名</label>
+        <div class="profile-field is-textarea">
+          <textarea
+            id="profile-signature" v-model="signatureDraft" class="input" rows="3"
+            :maxlength="SIGNATURE_MAX" placeholder="一句话介绍自己（可留空）"
+          />
+          <span class="tiny dim mono profile-count">{{ signatureDraft.length }}/{{ SIGNATURE_MAX }}</span>
+        </div>
+
+        <p class="tiny dim profile-hint">昵称只用于展示，不占账号主键，随时可以修改；签名可随时清空。</p>
+        <div v-if="profileError" class="tiny profile-error" role="alert">{{ profileError }}</div>
+      </div>
+      <template #footer>
+        <button class="btn btn-text" @click="editOpen = false">取消</button>
+        <button class="btn btn-primary" :disabled="profile.state.saving || !nickDraft.trim()" @click="saveProfile">
+          {{ profile.state.saving ? '保存中…' : '保存' }}
+        </button>
+      </template>
+    </ModalDialog>
 
     <ModalDialog :open="!!pending" title="导入备份" width="440" @close="pending = null">
       <div v-if="pending" class="tiny" style="line-height: 2">
@@ -277,12 +384,37 @@ onMounted(() => {
 .switch.on i { left: 20px; background: var(--mint); }
 .usage { padding: 4px 0 6px; }
 .account-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
-.account-avatar { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #0B0D10; font-family: var(--font-mono); font-weight: 700; font-size: 16px; }
+.account-avatar { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #0B0D10; font-family: var(--font-mono); font-weight: 700; font-size: 16px; overflow: hidden; }
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .account-meta { flex: 1; min-width: 0; }
 .account-meta .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.account-name { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-badge { flex: 0 0 auto; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--mint) 35%, var(--line)); color: var(--mint); font-size: 10.5px; font-weight: 700; }
+.account-sign { margin-top: 2px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-email { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.profile-note { margin-top: 8px; }
+.profile-error { margin-top: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--rose) 30%, var(--line)); background: color-mix(in srgb, var(--rose) 8%, transparent); color: var(--rose); }
+.profile-form { display: flex; flex-direction: column; }
+.profile-preview { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+.profile-preview-meta { min-width: 0; }
+.profile-preview-name { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-preview-sign { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-label { margin: 4px 0 6px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.profile-field { position: relative; }
+.profile-field > .input { padding-right: 70px; }
+.profile-field.is-textarea > .input { min-height: 76px; padding-bottom: 24px; line-height: 1.6; resize: vertical; }
+.profile-count { position: absolute; right: 11px; bottom: 8px; pointer-events: none; }
+.profile-hint { margin: 12px 0 0; line-height: 1.6; }
 .backup-list { border-top: 1px dashed var(--line); padding-top: 6px; }
 .bk-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 12.5px; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
 .about > div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 4px 0; }
-@media (max-width: 760px) { .theme-grid { grid-template-columns: minmax(0, 1fr); } .about { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .theme-grid { grid-template-columns: minmax(0, 1fr); }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .account-row { flex-wrap: wrap; }
+  .account-actions { width: 100%; justify-content: flex-start; padding-left: 50px; }
+}
 </style>

@@ -3,7 +3,7 @@ import { archive, save } from '../storage/archive.js'
 import { buildPaper, recentQuestionIds } from '../core/paper.js'
 import { gradeSession } from '../core/grade.js'
 import { recordSession, recordMistakeReview } from '../core/record.js'
-import { paperById } from '../data/index.js'
+import { paperById, questionById } from '../data/index.js'
 import { toast } from '../core/toast.js'
 import { nowISO } from '../core/time.js'
 
@@ -20,7 +20,8 @@ function newId() {
 
 export function createSession({
   mode = 'mock', subjects = [], count = 10, durationMin = 0,
-  year = null, knowledgeIds = [], chapter = null, title = '', paperId = null
+  year = null, knowledgeIds = [], chapter = null, title = '', paperId = null,
+  questionIds = [], includePaper = false
 }) {
   const paper = paperId ? paperById[paperId] : null
   let qids = []
@@ -33,9 +34,20 @@ export function createSession({
     count = qids.length
     durationMin = paper.durationMin || durationMin
     title = title || paper.title
+  } else if (questionIds?.length) {
+    // 错题重练等场景按原始题号精确发放，不再按考点随机换题。
+    const valid = questionIds.filter(qid => questionById[qid])
+    qids = [...new Set(valid)]
+    if (!qids.length) {
+      toast('这些题目已不在题库中，换一个筛选试试', 'error')
+      return null
+    }
+    subjects = [...new Set(qids.map(qid => questionById[qid].subject))]
+    count = qids.length
+    available = count
   } else {
     const recentQids = recentQuestionIds(archive.sessions)
-    const built = buildPaper({ subjects, count, year, knowledgeIds, chapter, recentQids })
+    const built = buildPaper({ subjects, count, year, knowledgeIds, chapter, recentQids, includePaper})
     qids = built.qids
     shortage = built.shortage
     available = built.available
@@ -55,6 +67,7 @@ export function createSession({
     paperId: paper?.id || null,
     paperTitle: paper?.title || '',
     title: title || modeLabel(mode),
+    includePaper: Boolean(includePaper),
     subjects,
     qids,
     answers: {},
@@ -78,7 +91,7 @@ export function createSession({
 
 function modeLabel(mode) {
   return {
-    mock: '模拟组卷', real: '真题改编', paper: '真题原卷', mistake: '错题重练', weak: '专项练习', free: '自由练习'
+    mock: '模拟组卷', real: '真题改编', paper: '真题原卷', mistake: '错题重练', weak: '专项练习', review: '今日复习', free: '自由练习'
   }[mode] || '练习'
 }
 

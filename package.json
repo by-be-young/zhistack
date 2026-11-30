@@ -10,7 +10,10 @@
     "build": "npm run validate && vite build",
     "preview": "vite preview",
     "test:data": "node scripts/validate-data.mjs",
-    "test:quiz": "node --test scripts/test-quiz.mjs"
+    "test:quiz": "node --test scripts/test-quiz.mjs",
+    "test:core": "node --test scripts/test-core.mjs",
+    "test:fuzz": "node --test scripts/test-fuzz.mjs",
+    "test": "node --test scripts/test-core.mjs scripts/test-fuzz.mjs scripts/test-quiz.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

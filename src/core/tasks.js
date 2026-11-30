@@ -1,4 +1,4 @@
-import { dailyTasks, weeklyTasks, achievementDefs, cardsBySubject, subjects } from '../data/index.js'
+import { dailyTasks, weeklyTasks, achievementDefs, cardsBySubject, subjects, questionById } from '../data/index.js'
 import { dayKey, weekKey, weekDays, nowISO } from './time.js'
 import { POINTS } from './config.js'
 import { award } from './points.js'
@@ -89,11 +89,27 @@ function achievementDone(id, archive) {
   switch (id) {
     case 'a-first-paper': return (p.totals?.sessions || 0) >= 1
     case 'a-first-perfect':
-      return (archive.sessions || []).some(s => s.count >= 10 && s.correct === s.count)
-    case 'a-100-questions': return (p.totals?.answered || 0) >= 100
-    case 'a-1000-questions': return (p.totals?.answered || 0) >= 1000
+      return (archive.sessions || []).some(s => {
+        // 新数据：主观题完全不参与“满分”判定，只要求客观题全部作答且全对。
+        if (s.objectiveCount != null) {
+          return s.objectiveCount >= 10 &&
+            s.objectiveAnswered === s.objectiveCount &&
+            s.objectiveCorrect === s.objectiveCount
+        }
+        // 旧摘要无法还原单题类型：只要 qids 含主观题就不补发，避免自评混入成就。
+        const qids = s.qids || []
+        if (qids.some(id => !questionById[id])) return false
+        if (qids.some(id => questionById[id]?.type === 'subjective')) return false
+        return s.count >= 10 && s.correct === s.count
+      })
+    case 'a-100-questions': return (p.totals?.objectiveAnswered ?? p.totals?.answered ?? 0) >= 100
+    case 'a-1000-questions': return (p.totals?.objectiveAnswered ?? p.totals?.answered ?? 0) >= 1000
     case 'a-subject-80':
-      return Object.values(p.subjectStats || {}).some(s => s.answered >= 30 && s.answered > 0 && s.correct / s.answered >= 0.8)
+      return Object.values(p.subjectStats || {}).some(s => {
+        const answered = s.objectiveAnswered ?? s.answered ?? 0
+        const correct = s.objectiveCorrect ?? s.correct ?? 0
+        return answered >= 30 && correct / answered >= 0.8
+      })
     case 'a-clear-10': return (p.clearedCount || 0) >= 10
     case 'a-streak-30': return (p.streak?.longest || 0) >= 30
     case 'a-collect-one':

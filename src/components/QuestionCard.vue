@@ -17,6 +17,34 @@ const props = defineProps({
 const emit = defineEmits(['select', 'text'])
 const zoomSrc = ref('')
 const root = ref(null)
+const figError = ref({})
+const figRetry = ref({})
+
+function failFigure(fi) {
+  figError.value = { ...figError.value, [fi]: true }
+}
+function retryFigure(fi) {
+  const next = { ...figError.value }
+  delete next[fi]
+  figError.value = next
+  figRetry.value = { ...figRetry.value, [fi]: (figRetry.value[fi] || 0) + 1 }
+}
+
+watch(() => props.q?.id, () => {
+  figError.value = {}
+  figRetry.value = {}
+  zoomSrc.value = ''
+})
+
+/** 题库里的题图路径是站点根绝对路径或已带 base，部署在子路径时需要统一成可请求的 URL。 */
+function assetSrc(src) {
+  const s = String(src || '')
+  if (!s || /^(?:https?:)?\/\//.test(s) || /^(?:data|blob):/.test(s)) return s
+  const base = import.meta.env.BASE_URL || '/'
+  if (base !== '/' && s.startsWith(base)) return s
+  if (s.startsWith('/')) return `${base}${s.slice(1)}`
+  return `${base}${s}`
+}
 
 function renderTex() {
   if (!root.value) return
@@ -122,8 +150,16 @@ function onSelect(key) {
       <img :src="zoomSrc" alt="题图" />
     </div>
     <div v-if="q.figures?.length" class="figures">
-      <figure v-for="(f, fi) in q.figures" :key="fi" @click="zoomSrc = f.src">
-        <img :src="f.src" :alt="f.alt || '题目配图'" loading="lazy" />
+      <figure v-for="(f, fi) in q.figures" :key="fi" @click="!figError[fi] && (zoomSrc = assetSrc(f.src))">
+        <div v-if="figError[fi]" class="figure-error">
+          <span>题图加载失败</span>
+          <button class="btn btn-ghost btn-sm" @click.stop="retryFigure(fi)">重试</button>
+        </div>
+        <img
+          v-else :key="`${fi}-${figRetry[fi] || 0}`"
+          :src="assetSrc(f.src)" :alt="f.alt || '题目配图'"
+          data-local-fallback="1" @error="failFigure(fi)"
+        />
         <figcaption v-if="f.caption">{{ f.caption }}</figcaption>
       </figure>
     </div>
@@ -234,6 +270,11 @@ function onSelect(key) {
 .kp-chip { font-size: 11.5px; padding: 4px 9px; }
 .figures { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
 .figures figure { margin: 0; text-align: center; }
+.figure-error {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 18px 14px; border: 1px dashed var(--line-strong); border-radius: 10px;
+  color: var(--text-3); font-size: 12.5px; background: var(--bg-1);
+}
 .figures img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); cursor: zoom-in; }
 .zoom-mask { position: fixed; inset: 0; z-index: 1200; background: rgba(8, 10, 9, 0.94); display: flex; align-items: flex-start; justify-content: flex-start; overflow: auto; padding: 8px; }
 .zoom-mask img { max-width: none; max-height: none; flex: 0 0 auto; border-radius: 4px; background: #fff; }

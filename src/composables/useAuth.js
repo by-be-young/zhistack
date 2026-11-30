@@ -36,7 +36,9 @@ function applySession(session) {
     state.user = {
       id: session.user.id,
       email: session.user.email,
-      createdAt: session.user.created_at
+      createdAt: session.user.created_at,
+      metadata: session.user.user_metadata || {},
+      provider: session.user.app_metadata?.provider || ''
     }
   } else {
     state.user = null

@@ -16,18 +16,23 @@ export function dayKey(d = new Date()) {
 
 export function weekKey(d = new Date()) {
   const t = shiftToDay(d)
-  const date = new Date(t.getFullYear(), t.getMonth(), t.getDate())
+  // ISO 8601：以周四所在的年份与周数编号，跨年周不会出现 W00。
+  const date = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)
   const day = (date.getDay() + 6) % 7
   date.setDate(date.getDate() - day + 3)
-  const firstThursday = new Date(date.getFullYear(), 0, 4)
-  const diff = Math.round((date - firstThursday) / 86400000)
-  const week = 1 + Math.floor(diff / 7)
-  return `${date.getFullYear()}-W${pad(week)}`
+  const year = date.getFullYear()
+  const jan4 = new Date(year, 0, 4, 12)
+  const jan4Day = (jan4.getDay() + 6) % 7
+  jan4.setDate(jan4.getDate() - jan4Day + 3)
+  const diff = Math.round((date - jan4) / 86400000)
+  const week = 1 + Math.round(diff / 7)
+  return `${year}-W${pad(week)}`
 }
 
-export function weekDays() {
-  const t = shiftToDay()
-  const date = new Date(t.getFullYear(), t.getMonth(), t.getDate())
+export function weekDays(now = new Date()) {
+  const t = shiftToDay(now)
+  // 用当天正午构造，避免 00:00 被 04:00 日界再次前移一天。
+  const date = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)
   const day = (date.getDay() + 6) % 7
   const monday = new Date(date)
   monday.setDate(date.getDate() - day)
@@ -42,7 +47,11 @@ export function daysSince(iso, now = new Date()) {
   if (!iso) return 999
   const t = new Date(iso)
   if (Number.isNaN(t.getTime())) return 999
-  return Math.max(0, Math.floor((shiftToDay(now) - shiftToDay(t)) / 86400000))
+  const a = shiftToDay(t)
+  const b = shiftToDay(now)
+  const ms = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())
+    - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())
+  return Math.max(0, Math.round(ms / 86400000))
 }
 
 export function nowISO() {

@@ -37,6 +37,7 @@ async function load(id) {
   shift.value = 0
   failed.value = false
   if (cache.has(id)) {
+    loading.value = false
     rawHtml.value = cache.get(id).raw
     toc.value = cache.get(id).toc
     renderBody()

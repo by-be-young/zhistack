@@ -2,11 +2,12 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { archive, save } from '../storage/archive.js'
-import { subjects, subjectMap, knowledgeById, questions, papers } from '../data/index.js'
+import { subjects, subjectMap, knowledgeById, questions, papers, paperQuestions, questionById, loadPaperQuestions, isPaperQuestionsLoaded } from '../data/index.js'
 import { diagnose } from '../core/diagnose.js'
-import { createSession } from '../stores/practice.js'
+import { createSession, discardDraft } from '../stores/practice.js'
 import { relativeDay } from '../core/time.js'
 import { toast } from '../core/toast.js'
+import { answeredCountOf } from '../core/answers.js'
 import AppIcon from '../components/AppIcon.vue'
 import ProgressRing from '../components/ProgressRing.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -16,6 +17,8 @@ const mode = ref('mock')
 const picked = ref([...archive.settings.subjects])
 const count = ref(10)
 const duration = ref(0)
+const includePaper = ref(Boolean(archive.settings.includePaper))
+const paperLoading = ref(false)
 const weak = ref(diagnose(archive))
 
 const modes = [
@@ -33,43 +36,182 @@ const weakList = computed(() => weak.value.coldStart ? [] : weak.value.items.sli
 const counts = computed(() => {
   const out = {}
   for (const s of subjects) {
-    out[s.id] = questions.filter(q => !q.retired && q.subject === s.id).length
+    out[s.id] = questions.filter(q => !q.retired && !q.paperOnly && q.subject === s.id).length
   }
   return out
 })
 
-const pool = computed(() => picked.value.reduce((n, s) => n + (counts.value[s] || 0), 0))
+const paperCounts = computed(() => {
+  const out = {}
+  for (const s of subjects) {
+    out[s.id] = paperQuestions.filter(q => !q.retired && q.paperOnly && q.subject === s.id).length
+  }
+  return out
+})
 
-const canStart = computed(() => picked.value.length > 0)
+const mistakeCounts = computed(() => {
+  const out = Object.fromEntries(subjects.map(s => [s.id, 0]))
+  for (const m of openMistakes.value) {
+    const sid = knowledgeById[m.knowledgeId]?.subject
+    if (sid && out[sid] != null) out[sid] += 1
+  }
+  return out
+})
+
+const selectedMistakes = computed(() => openMistakes.value
+  .filter(m => picked.value.includes(knowledgeById[m.knowledgeId]?.subject))
+  .sort((a, b) => String(a.lastAt || '').localeCompare(String(b.lastAt || ''))))
+
+const weakKids = computed(() => weak.value.coldStart ? [] : weak.value.items
+  .filter(w => picked.value.includes(w.knowledge.subject))
+  .map(w => w.knowledge.id))
+
+const weakPool = computed(() => {
+  if (!weakKids.value.length) return 0
+  const source = includePaper.value ? [...questions, ...paperQuestions] : questions
+  return source.filter(q => !q.retired && (includePaper.value || !q.paperOnly) && weakKids.value.includes(q.knowledgeId)).length
+})
+
+const pool = computed(() => picked.value.reduce((n, s) => n + (counts.value[s] || 0) + (includePaper.value ? (paperCounts.value[s] || 0) : 0), 0))
+const paperPool = computed(() => picked.value.reduce((n, s) => n + (paperCounts.value[s] || 0), 0))
+const paperScopeLabel = computed(() => {
+  if (paperLoading.value) return '正在加载原卷题库…'
+  if (!includePaper.value) return '仅站内题'
+  if (!paperQuestions.length) return '原卷题按需加载'
+  return `原卷题 ${paperPool.value} 道入池`
+})
+const paperQuestionCount = computed(() => papers.reduce((n, p) => n + (p.questionCount || 0), 0))
+
+const canStart = computed(() => {
+  if (mode.value === 'paper') return true
+  if (mode.value === 'mistake') return picked.value.length > 0 && selectedMistakes.value.length > 0
+  return picked.value.length > 0
+})
+const startLabel = computed(() => {
+  if (mode.value === 'paper') return '去真题库选题'
+  if (mode.value === 'mistake') return `错题重练 · ${selectedMistakes.value.length} 题`
+  if (mode.value === 'weak') return `薄弱专项 · ${Math.min(Number(count.value), weakPool.value)} 题`
+  return `开始 · ${Math.min(Number(count.value), pool.value)} 题`
+})
+const startHint = computed(() => {
+  if (mode.value === 'paper') return '整套发放'
+  if (mode.value === 'mistake') {
+    return selectedMistakes.value.length
+      ? `当前科目待清 ${selectedMistakes.value.length} 道，一次全部练`
+      : '当前科目没有待清错题'
+  }
+  if (mode.value === 'weak') {
+    if (!weakKids.value.length) return '所选科目暂无薄弱考点'
+    return `按 ${weakKids.value.length} 个薄弱考点定向抽题${includePaper.value ? '，含原卷题' : ''}`
+  }
+  return includePaper.value ? '站内题 + 原卷题混合抽取，近期题后置' : '仅站内题，近期题后置'
+})
+
+async function ensurePaperLoaded() {
+  if (isPaperQuestionsLoaded()) return true
+  if (paperLoading.value) return false
+  paperLoading.value = true
+  try {
+    await loadPaperQuestions()
+    return true
+  } catch (e) {
+    toast('真题题库加载失败，请重试或保持仅站内题', 'warn')
+    return false
+  } finally {
+    paperLoading.value = false
+  }
+}
+
+async function toggleIncludePaper() {
+  if (paperLoading.value) return
+  if (!includePaper.value) {
+    const ok = await ensurePaperLoaded()
+    if (!ok) return
+  }
+  includePaper.value = !includePaper.value
+  archive.settings.includePaper = includePaper.value
+  save()
+}
 
 function toggleSubject(id) {
   const i = picked.value.indexOf(id)
-  if (i >= 0) picked.value.splice(i, 1)
-  else picked.value.push(id)
+  if (i >= 0) {
+    if (picked.value.length === 1) { toast('至少保留一个科目', 'warn'); return }
+    picked.value.splice(i, 1)
+  } else {
+    picked.value.push(id)
+  }
   archive.settings.subjects = [...picked.value]
   save()
 }
 
-function start() {
+async function start() {
   if (mode.value === 'paper') { router.push('/papers'); return }
-  if (!canStart.value) { toast('至少保留一个科目', 'warn'); return }
+  if (!canStart.value) {
+    toast(mode.value === 'mistake' ? '当前科目没有待清错题' : '至少保留一个科目', 'warn')
+    return
+  }
+  if (mode.value === 'mistake') { startMistake(); return }
+  if (mode.value === 'weak') { startWeakMode(); return }
+  if (includePaper.value) {
+    const ok = await ensurePaperLoaded()
+    if (!ok) return
+  }
   const n = Number(count.value)
   const s = createSession({
     mode: mode.value, subjects: picked.value, count: n,
-    durationMin: Number(duration.value) || 0
+    durationMin: Number(duration.value) || 0,
+    includePaper: includePaper.value && mode.value === 'mock',
+    title: includePaper.value ? '模拟组卷 · 含原卷题' : ''
   })
   if (s) router.push(`/practice/session/${s.id}`)
 }
 
-function startWeak(kid) {
-  const s = createSession({ mode: 'weak', subjects: [knowledgeById[kid].subject], count: 8, knowledgeIds: [kid], title: '薄弱专项' })
+async function startWeak(kid) {
+  if (includePaper.value) {
+    const ok = await ensurePaperLoaded()
+    if (!ok) return
+  }
+  const s = createSession({
+    mode: 'weak', subjects: [knowledgeById[kid].subject], count: 8,
+    knowledgeIds: [kid], title: '薄弱专项', includePaper: includePaper.value
+  })
   if (s) router.push(`/practice/session/${s.id}`)
 }
 
-function startMistake() {
-  const kids = [...new Set(openMistakes.value.map(m => m.knowledgeId).filter(Boolean))]
-  if (!kids.length) { toast('错题本已清空，去综合练习吧', 'info'); return }
-  const s = createSession({ mode: 'mistake', subjects: picked.value, count: 10, knowledgeIds: kids, title: '错题重练' })
+async function startWeakMode() {
+  const kids = weakKids.value.slice(0, 6)
+  if (!kids.length) {
+    toast(weak.value.coldStart ? '先完成一次综合练习，才能诊断出薄弱考点' : '所选科目暂无薄弱考点，直接综合练习即可', 'info')
+    return
+  }
+  if (includePaper.value) {
+    const ok = await ensurePaperLoaded()
+    if (!ok) return
+  }
+  const s = createSession({
+    mode: 'weak', subjects: picked.value, count: Number(count.value),
+    durationMin: 0, knowledgeIds: kids, title: '薄弱专项',
+    includePaper: includePaper.value
+  })
+  if (s) router.push(`/practice/session/${s.id}`)
+}
+
+async function startMistake() {
+  const qids = selectedMistakes.value.map(m => m.qid)
+  if (!qids.length) {
+    toast(openMistakes.value.length ? '当前科目没有待清错题，换个科目或清空筛选试试' : '错题本已清空，去综合练习吧', 'info')
+    return
+  }
+  if (qids.some(id => !questionById[id])) {
+    try { await loadPaperQuestions() } catch (e) { toast('真题题目加载失败，请重试', 'warn'); return }
+  }
+  const valid = qids.filter(id => questionById[id])
+  if (!valid.length) { toast('错题题目已失效，请刷新重试', 'warn'); return }
+  const s = createSession({
+    mode: 'mistake', subjects: picked.value, count: valid.length,
+    questionIds: valid, title: '错题重练'
+  })
   if (s) router.push(`/practice/session/${s.id}`)
 }
 
@@ -77,10 +219,8 @@ function resume() {
   router.push(`/practice/session/${archive.draft.session.id}`)
 }
 
-function modeAction(m) {
-  if (m.id === 'mistake') { startMistake(); return }
-  mode.value = m.id
-  start()
+function discard() {
+  discardDraft()
 }
 
 onMounted(() => {
@@ -95,7 +235,8 @@ onMounted(() => {
         <div class="eyebrow">PRACTICE</div>
         <h1 class="page-title">练习中心</h1>
         <div class="head-stats">
-          <span><b>{{ questions.length }}</b> 题</span>
+          <span><b>{{ questions.length }}</b> 站内题</span>
+          <span><b>{{ paperQuestionCount }}</b> 原卷题</span>
           <span><b>{{ subjects.length }}</b> 科</span>
           <span><b>{{ archive.sessions.length }}</b> 次练习</span>
         </div>
@@ -107,12 +248,12 @@ onMounted(() => {
         <div class="draft-icon"><AppIcon name="play" :size="18" /></div>
         <div class="draft-info">
           <div class="draft-title">{{ draft.title }}</div>
-          <div class="tiny dim">{{ draft.count }} 题 · 已答 {{ Object.values(draft.answers || {}).filter(a => a.length).length }} 题</div>
+          <div class="tiny dim">{{ draft.count }} 题 · 已答 {{ answeredCountOf(draft.answers) }} 题</div>
         </div>
       </div>
       <div class="draft-actions">
         <button class="btn btn-primary btn-sm" @click="resume">继续</button>
-        <button class="btn btn-text btn-sm" @click="archive.draft = null; save(true)">丢弃</button>
+        <button class="btn btn-text btn-sm" @click="discard">丢弃</button>
       </div>
     </div>
 
@@ -139,7 +280,13 @@ onMounted(() => {
         </h2>
 
         <div v-if="mode !== 'paper'" class="field">
-          <div class="spread"><label class="label">科目</label><span class="tiny dim">已选 {{ picked.length }} 科 · 题库 {{ pool }} 题</span></div>
+          <div class="spread">
+            <label class="label">科目</label>
+            <span class="tiny dim">
+              已选 {{ picked.length }} 科 ·
+              {{ mode === 'mistake' ? `待清 ${selectedMistakes.length} 题` : `题库 ${pool} 题` }}
+            </span>
+          </div>
           <div class="row" style="margin-top: 8px">
             <button
               v-for="s in subjects" :key="s.id"
@@ -148,12 +295,12 @@ onMounted(() => {
               @click="toggleSubject(s.id)"
             >
               <span class="dot" />{{ s.name }}
-              <span class="mono tiny">{{ counts[s.id] }}</span>
+              <span class="mono tiny">{{ mode === 'mistake' ? mistakeCounts[s.id] : counts[s.id] }}</span>
             </button>
           </div>
         </div>
 
-        <div v-if="mode !== 'paper'" class="field">
+        <div v-if="mode === 'mock' || mode === 'weak'" class="field">
           <div class="label">题量</div>
           <div class="row" style="margin-top: 8px">
             <button
@@ -164,7 +311,26 @@ onMounted(() => {
           </div>
         </div>
 
-        <div v-if="mode !== 'paper'" class="field">
+        <div v-if="mode === 'mock' || mode === 'weak'" class="field">
+          <div class="spread">
+            <label class="label">抽题范围</label>
+            <span class="tiny dim">{{ paperScopeLabel }}</span>
+          </div>
+          <button
+            class="paper-toggle" :class="{ active: includePaper, loading: paperLoading }"
+            :aria-pressed="includePaper" :disabled="paperLoading"
+            @click="toggleIncludePaper"
+          >
+            <span class="switch"><i /></span>
+            <span class="paper-toggle-text">
+              真题原卷题一起参与抽题
+              <small>可选；关闭时只从站内题抽取，开启后按同一套组卷规则混合抽题</small>
+            </span>
+            <AppIcon v-if="includePaper" name="check" :size="14" />
+          </button>
+        </div>
+
+        <div v-if="mode === 'mock'" class="field">
           <div class="label">限时</div>
           <div class="row" style="margin-top: 8px">
             <button class="chip clickable" :class="{ active: duration === 0 }" @click="duration = 0">不限时</button>
@@ -176,16 +342,16 @@ onMounted(() => {
 
         <div v-if="mode === 'paper'" class="paper-mini">
           <span><b>{{ papers.length }}</b> 套</span>
-          <span><b>{{ papers.reduce((n, p) => n + p.questionCount, 0) }}</b> 题</span>
+          <span><b>{{ paperQuestionCount }}</b> 题</span>
           <span><b>{{ papers.reduce((n, p) => n + p.durationMin, 0) }}</b> 分钟</span>
         </div>
 
         <div class="row" style="margin-top: 22px">
           <button class="btn btn-primary" :disabled="!canStart && mode !== 'paper'" @click="start">
             <AppIcon :name="mode === 'paper' ? 'trophy' : 'play'" :size="15" />
-            {{ mode === 'paper' ? '去真题库选题' : `开始 · ${Math.min(count, pool)} 题` }}
+            {{ startLabel }}
           </button>
-          <span class="tiny dim">{{ mode === 'paper' ? '整套发放' : '近期题后置' }}</span>
+          <span class="tiny dim">{{ startHint }}</span>
         </div>
       </section>
 
@@ -249,6 +415,19 @@ onMounted(() => {
 .mode-name { font-size: 14px; font-weight: 600; }
 .mode-check { position: absolute; top: 10px; right: 10px; color: var(--mint); }
 .field { margin-bottom: 18px; }
+.paper-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg-2); color: var(--text-2); text-align: left; cursor: pointer;
+}
+.paper-toggle.active { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 6%, var(--bg-1)); color: var(--text); }
+.paper-toggle:disabled { opacity: .65; cursor: wait; }
+.paper-toggle-text { flex: 1; min-width: 0; font-size: 13px; }
+.paper-toggle-text small { display: block; margin-top: 2px; color: var(--text-3); font-size: 11.5px; line-height: 1.5; }
+.switch { width: 30px; height: 17px; padding: 2px; border-radius: 999px; background: var(--line-strong); flex: 0 0 auto; transition: background .15s; }
+.switch i { display: block; width: 13px; height: 13px; border-radius: 50%; background: var(--bg-1); transition: transform .15s; }
+.paper-toggle.active .switch { background: var(--mint); }
+.paper-toggle.active .switch i { transform: translateX(13px); }
 .label { font-size: 12px; color: var(--text-2); }
 .sub-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; font-size: 13px; }
 .sub-toggle.active { border-color: var(--sub); color: var(--text); background: color-mix(in srgb, var(--sub) 8%, transparent); }
@@ -275,5 +454,11 @@ body:not(.ink-pen-lock) .hist-row:hover { color: var(--text); }
   .head-stats { gap: 12px; }
   .head-stats b { font-size: 13px; }
   .sub-toggle { flex: 1 1 46%; justify-content: center; }
+}
+@media (max-width: 520px) {
+  .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode-card { flex-direction: row; align-items: center; padding: 11px 10px; }
+  .mode-name { font-size: 13px; }
+  .head-stats { flex-wrap: wrap; gap: 8px 12px; }
 }
 </style>

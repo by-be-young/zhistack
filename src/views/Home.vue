@@ -5,9 +5,11 @@ import { archive, save } from '../storage/archive.js'
 import { useApp } from '../stores/app.js'
 import { createSession } from '../stores/practice.js'
 import { diagnose, coldStartPath } from '../core/diagnose.js'
+import { buildReviewQueue } from '../core/review.js'
 import { ensurePeriods, claim } from '../core/tasks.js'
-import { questionById, subjectMap, paperById } from '../data/index.js'
+import { questionById, subjectMap, paperById, loadPaperQuestions } from '../data/index.js'
 import { dayKey, relativeDay } from '../core/time.js'
+import { answeredCountOf } from '../core/answers.js'
 import { toast } from '../core/toast.js'
 import { POINTS } from '../core/config.js'
 import AppIcon from '../components/AppIcon.vue'
@@ -31,11 +33,16 @@ const draft = computed(() => archive.draft)
 const draftInfo = computed(() => {
   const d = draft.value?.session
   if (!d) return null
-  const answered = Object.values(d.answers || {}).filter(a => a.length).length
-  return { ...d, answered, at: draft.value.at }
+  return { ...d, answered: answeredCountOf(d.answers), at: draft.value.at }
 })
 
+const reviewQueue = computed(() => buildReviewQueue(archive, 10))
+
 const lastSession = computed(() => archive.sessions[0] || null)
+const todayPoints = computed(() => {
+  const dp = archive.profile.dailyPoints
+  return dp?.date === dayKey() ? dp.value || 0 : 0
+})
 
 function spread(list, n = 4) {
   if (list.length <= n) return list
@@ -64,6 +71,27 @@ function startWeak(knowledgeIds) {
   const s = createSession({
     mode: 'weak', subjects: archive.settings.subjects, count: 8,
     knowledgeIds, title: '薄弱专项'
+  })
+  if (s) router.push(`/practice/session/${s.id}`)
+}
+
+async function startReview() {
+  const qids = reviewQueue.value.slice()
+  if (!qids.length) { toast('还没有可复习的题目，先做一套练习', 'info'); return }
+  if (qids.some(id => !questionById[id])) {
+    try { await loadPaperQuestions() } catch (e) {
+      toast('复习题中的原卷题加载失败，请稍后重试', 'warn')
+      return
+    }
+  }
+  const valid = qids.filter(id => questionById[id])
+  if (!valid.length) { toast('复习题已失效，请刷新重试', 'warn'); return }
+  const s = createSession({
+    mode: 'review',
+    subjects: [...new Set(valid.map(id => questionById[id].subject).filter(Boolean))],
+    count: valid.length,
+    questionIds: valid,
+    title: '今日复习'
   })
   if (s) router.push(`/practice/session/${s.id}`)
 }
@@ -129,8 +157,8 @@ onMounted(() => {
       </div>
       <div class="card card-pad">
         <div class="card-label">本日积分</div>
-        <div class="stat-row"><b class="display">{{ archive.profile.dailyPoints.value || 0 }}</b><span class="dim tiny">/ {{ POINTS.dailyCap }}</span></div>
-        <div class="bar thin amber mt-8"><i :style="{ width: Math.min(100, (archive.profile.dailyPoints.value || 0) / POINTS.dailyCap * 100) + '%' }" /></div>
+        <div class="stat-row"><b class="display">{{ todayPoints }}</b><span class="dim tiny">/ {{ POINTS.dailyCap }}</span></div>
+        <div class="bar thin amber mt-8"><i :style="{ width: Math.min(100, todayPoints / POINTS.dailyCap * 100) + '%' }" /></div>
       </div>
       <div class="card card-pad">
         <div class="card-label">错题待清</div>
@@ -144,6 +172,21 @@ onMounted(() => {
 
     <div class="grid g-main">
       <div class="stack">
+        <section class="card card-pad review-card">
+          <div class="spread">
+            <div class="card-label">DAILY REVIEW</div>
+            <span class="chip mint">{{ reviewQueue.length }} 道</span>
+          </div>
+          <h2 style="font-size: 20px; margin: 4px 0 6px">今日复习</h2>
+          <div class="tiny dim" style="line-height: 1.8">错题优先，再按薄弱考点补齐，先把该还的账还掉。</div>
+          <div class="row" style="margin-top: 14px">
+            <button class="btn btn-primary btn-sm" :disabled="!reviewQueue.length" @click="startReview">
+              <AppIcon name="repeat" :size="14" /> 开始今日复习
+            </button>
+            <router-link to="/mistakes" class="btn btn-text btn-sm">错题本 →</router-link>
+          </div>
+        </section>
+
         <section class="card card-pad continue-card">
           <div class="spread">
             <div class="card-label">CONTINUE</div>
@@ -167,7 +210,7 @@ onMounted(() => {
           <template v-else-if="lastSession">
             <h2 class="continue-title">{{ lastSession.count }} 题 · 正确率 {{ lastSession.accuracy }}%</h2>
             <div class="row tiny dim" style="margin: 8px 0 14px">
-              <span>{{ lastSession.correct }} / {{ lastSession.count }} 全对</span>
+              <span>{{ lastSession.correct }} / {{ lastSession.count }} 正确</span>
               <span>·</span>
               <span>{{ Math.round(lastSession.durationSec / 60) }} 分钟</span>
               <span>·</span>

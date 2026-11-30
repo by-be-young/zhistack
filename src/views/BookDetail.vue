@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { bookMap, subjectMap, chapterKnowledge, chapterQuestions } from '../data/index.js'
 import AppIcon from '../components/AppIcon.vue'
@@ -39,13 +39,19 @@ function pick(ch) {
   selected.value = ch.id
 }
 
-onMounted(() => {
+function initBook() {
   const first = book.value?.chapters[0]?.id
   if (first) {
     expanded.value = new Set([first])
     selected.value = first
+  } else {
+    expanded.value = new Set()
+    selected.value = null
   }
-})
+}
+
+onMounted(initBook)
+watch(() => route.params.bookId, initBook)
 </script>
 
 <template>

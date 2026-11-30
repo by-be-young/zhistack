@@ -20,7 +20,7 @@ const routes = [
   { path: '/tasks', name: 'tasks', component: () => import('../views/Tasks.vue'), meta: { title: '任务', crumb: 'TASKS' } },
   { path: '/stats', name: 'stats', component: () => import('../views/Stats.vue'), meta: { title: '统计', crumb: 'STATS' } },
   { path: '/settings', name: 'settings', component: () => import('../views/Settings.vue'), meta: { title: '设置', crumb: 'SETTINGS' } },
-  { path: '/:pathMatch(.*)*', redirect: '/' }
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/NotFound.vue'), meta: { title: '页面不存在', crumb: '404' } }
 ]
 
 // 路径 -> 加载器：路由、预取、hover 预热共用同一份

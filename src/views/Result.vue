@@ -1,27 +1,32 @@
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { archive } from '../storage/archive.js'
 import { loadLastResult, createSession } from '../stores/practice.js'
-import { questionById, subjectMap } from '../data/index.js'
+import { questionById, subjectMap, loadPaperQuestions } from '../data/index.js'
 import { subjectBreakdown } from '../core/grade.js'
 import { secondsToClock } from '../core/time.js'
+import { hasAnswer } from '../core/answers.js'
 import QuestionCard from '../components/QuestionCard.vue'
 import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
 
 const route = useRoute()
 const router = useRouter()
+const ready = ref(false)
 
 const full = computed(() => {
   const r = loadLastResult()
   return r && r.id === route.params.sid ? r : null
 })
 const summary = computed(() => archive.sessions.find(x => x.id === route.params.sid) || null)
+const totalGained = computed(() => (full.value?.summary?.gained || 0) + (full.value?.summary?.bonus || 0))
 const graded = computed(() => full.value?.graded || null)
 const breakdown = computed(() => graded.value ? subjectBreakdown(graded.value.items) : {})
 
-const wrongItems = computed(() => (graded.value?.items || []).filter(i => i.type !== 'subjective' && !i.correct))
+const itemAnswered = i => i.answered ?? (i.type === 'subjective' ? hasAnswer(i.text) : hasAnswer(i.keys))
+const answeredWrongItems = computed(() => (graded.value?.items || []).filter(i => itemAnswered(i) && i.type !== 'subjective' && !i.correct))
+const unansweredItems = computed(() => (graded.value?.items || []).filter(i => !itemAnswered(i)))
 const scored = computed(() => full.value?.graded?.score ?? summary.value?.score ?? 0)
 const rawPoints = computed(() => full.value?.graded?.rawPoints ?? summary.value?.rawPoints ?? null)
 const totalPoints = computed(() => full.value?.graded?.totalPoints ?? summary.value?.totalPoints ?? null)
@@ -32,14 +37,23 @@ const duration = computed(() => {
   return secondsToClock(sec)
 })
 
-function retryWrong() {
-  const kids = [...new Set(wrongItems.value.map(i => i.knowledgeId).filter(Boolean))]
-  if (!kids.length) return
+async function retry(medium, qids, title) {
+  if (!qids.length) return
+  if (qids.some(id => !questionById[id])) await loadPaperQuestions()
   const s = createSession({
-    mode: 'mistake', subjects: [...new Set(wrongItems.value.map(i => questionById[i.qid]?.subject).filter(Boolean))],
-    count: wrongItems.value.length, knowledgeIds: kids, title: '错题重练'
+    mode: medium,
+    subjects: [...new Set(qids.map(id => questionById[id]?.subject).filter(Boolean))],
+    count: qids.length, questionIds: qids, title
   })
   if (s) router.push(`/practice/session/${s.id}`)
+}
+
+function retryWrong() {
+  retry('mistake', answeredWrongItems.value.map(i => i.qid), '错题重练')
+}
+
+function retryUnanswered() {
+  retry('review', unansweredItems.value.map(i => i.qid), '重练未答')
 }
 
 function summaryText() {
@@ -50,11 +64,17 @@ function summaryText() {
   return '先别急着加量，把错题涉及的知识点各回看一遍再练。'
 }
 
-onMounted(() => {})
+onMounted(async () => {
+  const items = full.value?.graded?.items || []
+  if (items.some(i => !questionById[i.qid])) {
+    try { await loadPaperQuestions() } catch (e) { /* 由题目卡显示缺失状态 */ }
+  }
+  ready.value = true
+})
 </script>
 
 <template>
-  <div class="page result-page" v-if="summary || full">
+  <div class="page result-page" v-if="ready && (summary || full)">
     <div class="page-head">
       <div>
         <div class="eyebrow">RESULT · {{ (summary?.mode || 'practice').toUpperCase() }}</div>
@@ -69,8 +89,11 @@ onMounted(() => {})
       <div style="flex: 1" />
       <div class="row">
         <router-link :to="isPaper ? '/papers' : '/practice'" class="btn btn-ghost">{{ isPaper ? '再选一套' : '再练一套' }}</router-link>
-        <button v-if="wrongItems.length" class="btn btn-primary" @click="retryWrong">
-          <AppIcon name="alert" :size="14" /> 重练错题 {{ wrongItems.length }}
+        <button v-if="answeredWrongItems.length" class="btn btn-primary" @click="retryWrong">
+          <AppIcon name="alert" :size="14" /> 重练错题 {{ answeredWrongItems.length }}
+        </button>
+        <button v-if="unansweredItems.length" class="btn btn-ghost" @click="retryUnanswered">
+          <AppIcon name="grid" :size="14" /> 重练未答 {{ unansweredItems.length }}
         </button>
       </div>
     </div>
@@ -87,16 +110,16 @@ onMounted(() => {})
           <b>{{ accuracy }}%</b>
         </div>
         <div class="hs">
-          <span class="mono tiny dim">全对题</span>
+          <span class="mono tiny dim">正确题</span>
           <b>{{ graded?.correctCount ?? summary?.correct }}<small>/ {{ summary?.count }}</small></b>
         </div>
         <div class="hs">
           <span class="mono tiny dim">未答</span>
-          <b>{{ (graded?.total ?? summary?.count) - (graded?.answered ?? summary?.count) }}</b>
+          <b>{{ (graded?.total ?? summary?.count ?? 0) - (graded?.answered ?? summary?.answered ?? summary?.count ?? 0) }}</b>
         </div>
         <div class="hs" v-if="full?.summary">
           <span class="mono tiny dim">本次积分</span>
-          <b style="color: var(--amber)">+{{ full.summary.gained }}</b>
+          <b style="color: var(--amber)">+{{ totalGained }}</b>
         </div>
         <div class="hs" v-if="full?.summary?.streak?.isNew">
           <span class="mono tiny dim">连续</span>
@@ -123,8 +146,8 @@ onMounted(() => {})
       <section class="card card-pad">
         <div class="card-label">REWARD</div>
         <div v-if="full?.summary" class="reward-list">
-          <div class="tiny dim">答对 +{{ full.summary.gained }} 积分（含题目、会话与错题出本）</div>
-          <div v-for="id in full.summary.unlocked?.slice(0, 3)" :key="id" class="chip lilac">{{ id }}</div>
+          <div class="tiny dim">答题 +{{ full.summary.gained }} 积分（含题目、会话、错题出本与打卡里程碑）<span v-if="full.summary.bonus"> · 成就 +{{ full.summary.bonus }}</span></div>
+          <div v-for="a in full.summary.unlocked?.slice(0, 3)" :key="a.id || a" class="chip lilac">{{ a.title || a }}</div>
           <div v-if="full.summary.newMistakes?.length" class="tiny" style="color: var(--rose)">
             新增 {{ full.summary.newMistakes.length }} 道错题，已进入错题本
           </div>
@@ -144,6 +167,10 @@ onMounted(() => {})
         </div>
         <span class="tiny dim">展开即可看答案与解析</span>
       </div>
+      <div v-if="unansweredItems.length" class="review-unanswered tiny dim">
+        本次有 {{ unansweredItems.length }} 道未答，按 0 分计，不进入错题本。
+        <button class="btn btn-text btn-sm" @click="retryUnanswered">重练未答</button>
+      </div>
       <div class="review-list">
         <QuestionCard
           v-for="(it, i) in graded.items" :key="it.qid"
@@ -155,6 +182,9 @@ onMounted(() => {})
     <section v-else class="card card-pad">
       <EmptyState icon="info" title="仅保留本次摘要" text="逐题解析随下一次交卷覆盖。若需长期复盘，可在错题本中查看。" />
     </section>
+  </div>
+  <div v-else-if="!ready" class="page">
+    <div class="card card-pad dim">正在加载真题题目…</div>
   </div>
   <div v-else class="page">
     <EmptyState icon="alert" title="找不到这次练习" text="可能已被清理，或链接不完整。">
@@ -175,6 +205,7 @@ onMounted(() => {})
 .subject-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .reward-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; align-items: flex-start; }
 .review-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.review-unanswered { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 8px; background: var(--bg-1); }
 @media (max-width: 900px) {
   .hero { flex-direction: column; }
   .hero-score { border-right: 0; border-bottom: 1px dashed var(--line); padding: 20px; }

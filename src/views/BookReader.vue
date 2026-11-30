@@ -6,7 +6,7 @@ import { bookMap, subjectMap } from '../data/index.js'
 import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
 import BookQuiz from '../components/BookQuiz.vue'
-import { prepareDocHtml, watchTheme } from '../core/reading.js'
+import { prepareDocHtml, stripExerciseSection, decorateHeadingIds, watchTheme } from '../core/reading.js'
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
 // 行内只允许 <sup>/<sub>/<b>/<i> 这类排版标签，其余原始 HTML 直接转义
@@ -28,7 +28,7 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
   if (src.startsWith('img/') && base.value) {
     tokens[idx].attrSet('src', `${import.meta.env.BASE_URL}${base.value}/img/${src.slice(4)}`)
   }
-  tokens[idx].attrSet('loading', 'lazy')
+  tokens[idx].attrSet('loading', 'eager')
   return defaultImage(tokens, idx, options, env, self)
 }
 
@@ -50,6 +50,8 @@ const quizIndex = ref([])
 const fnTip = ref(null)
 const cache = new Map()
 const zoom = ref(17)
+const lineHeight = ref(2)
+const tocOpen = ref(false)
 
 const sections = computed(() => {
   if (!toc.value) return []
@@ -74,49 +76,29 @@ async function readGzip(res) {
 }
 
 function showSection(data) {
-  current.value = data
+  const visibleSubs = (data?.subs || []).filter(s => !(data?.quiz && /(?:试题|习题)精选|答案与解析/.test(s.title || '')))
+  current.value = data ? { ...data, subs: visibleSubs } : null
   const text = data?.md != null ? md.render(data.md) : (data?.html || '')
   const html = prepareDocHtml(text).html
   let body = html
   let tail = ''
   quiz.value = data?.quiz || null
   if (data?.quiz) {
-    // 「本节习题精选」整块换成作答视图；答案与解析已并入每张题卡，原答案节不再重复渲染
-    const m = /<h2[^>]*>[\s\S]{0,80}?习题精选[\s\S]{0,20}?<\/h2>/i.exec(html)
-    if (m) {
-      body = html.slice(0, m.index)
-      tail = ''
-    }
+    // 「本节习题精选」整块换成作答视图；答案与解析已并入每张题卡，原题与答案不再重复渲染
+    body = stripExerciseSection(html)
   }
+  body = decorateHeadingIds(body, visibleSubs)
   bodyHtml.value = body
   quizTailHtml.value = tail
-  if (data?.md != null) nextTick(decorateHeadings)
-}
-
-/** Markdown 的标题没有 id，按顺序挂上目录里的锚点，供「本节目录」跳转。 */
-function decorateHeadings() {
-  if (!current.value?.subs?.length) return
-  const subs = current.value.subs
-  let k = 0
-  for (const root of [bodyRef.value, tailRef.value]) {
-    if (!root) continue
-    root.querySelectorAll('h2').forEach(h => {
-      if (k < subs.length && normHeading(h.textContent) === normHeading(subs[k].title)) {
-        h.id = subs[k].id
-        k += 1
-      }
-    })
-  }
-}
-
-function normHeading(text) {
-  return (text || '').replace(/[\s·．.、　]+/g, '')
 }
 
 async function load(id) {
   if (!id || !base.value) return
+  failed.value = false
   const rid = resolveId(id)
+  const token = ++loadSeq
   if (cache.has(rid)) {
+    loading.value = false
     showSection(cache.get(rid))
     await nextTick()
     window.scrollTo({ top: 0 })
@@ -141,19 +123,21 @@ async function load(id) {
       if (!res.ok) throw new Error('HTTP ' + res.status)
       data = JSON.parse(await readGzip(res))
     }
+    if (token !== loadSeq) return
     cache.set(rid, data)
     showSection(data)
     await nextTick()
     window.scrollTo({ top: 0 })
   } catch (e) {
-    failed.value = true
+    if (token === loadSeq) failed.value = true
   } finally {
-    loading.value = false
+    if (token === loadSeq) loading.value = false
   }
 }
 
 function open(sec) {
-  if (!sec || sec.id === current.value?.id) return
+  if (!sec || sec.id === current.value?.id) { tocOpen.value = false; return }
+  tocOpen.value = false
   router.push({ name: 'book-read', params: { bookId: route.params.bookId, sectionId: sec.id } })
 }
 
@@ -195,12 +179,19 @@ function onBodyClick(e) {
 }
 
 let unwatchTheme = null
+let loadSeq = 0
 
-onMounted(async () => {
-  if (!book.value?.text) return
-  unwatchTheme = watchTheme(() => {
-    if (current.value) showSection(current.value)
-  })
+async function loadToc(preferredId) {
+  loadSeq += 1
+  toc.value = null
+  quizIndex.value = []
+  current.value = null
+  bodyHtml.value = ''
+  quiz.value = null
+  quizTailHtml.value = ''
+  cache.clear()
+  loading.value = true
+  failed.value = false
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/toc.json`)
     if (!res.ok) throw new Error('HTTP ' + res.status)
@@ -209,14 +200,34 @@ onMounted(async () => {
       const qi = await fetch(`${import.meta.env.BASE_URL}${base.value}/quiz/index.json`)
       if (qi.ok) quizIndex.value = await qi.json()
     } catch (e) { quizIndex.value = [] }
-    const wanted = route.params.sectionId || sections.value[0]?.id
+    const wanted = preferredId || route.params.sectionId || sections.value[0]?.id
     await load(wanted)
   } catch (e) {
     failed.value = true
+  } finally {
+    loading.value = false
   }
+}
+
+onMounted(async () => {
+  unwatchTheme = watchTheme(() => {
+    if (current.value) showSection(current.value)
+  })
+  if (!book.value?.text) return
+  await loadToc()
 })
 
-watch(() => route.params.sectionId, id => { if (id) load(id) })
+watch(
+  () => [route.params.bookId, route.params.sectionId],
+  ([bookId, sectionId], [oldBookId]) => {
+    if (!book.value?.text) return
+    if (bookId !== oldBookId) {
+      loadToc(sectionId)
+      return
+    }
+    if (sectionId) load(sectionId)
+  }
+)
 
 onBeforeUnmount(() => {
   if (unwatchTheme) unwatchTheme()
@@ -241,15 +252,40 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <div style="flex: 1" />
-      <div class="row" style="gap: 6px">
-        <button class="icon-btn" aria-label="缩小字号" @click="zoom = Math.max(15, zoom - 1)">−</button>
-        <span class="tiny dim mono" style="width: 42px; text-align: center">{{ zoom }}px</span>
-        <button class="icon-btn" aria-label="放大字号" @click="zoom = Math.min(23, zoom + 1)">+</button>
-      </div>
     </div>
 
+    <div class="reader-toolbar">
+      <div class="rt-main">
+        <span class="mono tiny dim">{{ current?.no || '' }}</span>
+        <span class="rt-title">{{ current?.title || book.title }}</span>
+      </div>
+      <div class="rt-actions">
+        <button class="btn btn-text btn-sm toc-toggle" @click="tocOpen = !tocOpen">
+          <AppIcon name="grid" :size="13" /> 目录
+        </button>
+        <span class="rt-progress mono">{{ percent }}%</span>
+        <div class="rt-control" title="行距">
+          <button class="icon-btn rt-btn" aria-label="减小行距" @click="lineHeight = Math.max(1.7, lineHeight - 0.15)">−</button>
+          <span class="tiny dim mono">行距</span>
+          <button class="icon-btn rt-btn" aria-label="增大行距" @click="lineHeight = Math.min(2.4, lineHeight + 0.15)">+</button>
+        </div>
+        <div class="rt-control" title="字号">
+          <button class="icon-btn rt-btn" aria-label="缩小字号" @click="zoom = Math.max(15, zoom - 1)">A−</button>
+          <span class="tiny dim mono">{{ zoom }}</span>
+          <button class="icon-btn rt-btn" aria-label="放大字号" @click="zoom = Math.min(23, zoom + 1)">A+</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" :disabled="!prev" @click="open(prev)">
+          <AppIcon name="chevron-left" :size="14" /> 上一节
+        </button>
+        <button class="btn btn-ghost btn-sm" :disabled="!next" @click="open(next)">
+          下一节 <AppIcon name="chevron-right" :size="14" />
+        </button>
+      </div>
+    </div>
+    <div class="reader-progress"><i :style="{ width: percent + '%' }" /></div>
+
     <div class="grid reader-grid">
-      <aside class="card card-pad reader-toc">
+      <aside class="card card-pad reader-toc" :class="{ 'toc-open': tocOpen }">
         <div class="card-label" style="margin-bottom: 8px">CONTENTS</div>
         <div v-for="ch in toc?.chapters || []" :key="ch.id" class="toc-chapter">
           <div class="toc-ch-title">{{ ch.title }}</div>
@@ -274,7 +310,7 @@ onBeforeUnmount(() => {
           <div
             ref="bodyRef"
             class="note-body reader-body"
-            :style="{ fontSize: zoom + 'px' }"
+            :style="{ fontSize: zoom + 'px', lineHeight: lineHeight }"
             v-html="bodyHtml"
             @mouseover="onBodyOver"
             @mouseout="onBodyOut"
@@ -293,7 +329,7 @@ onBeforeUnmount(() => {
             v-if="quizTailHtml"
             ref="tailRef"
             class="note-body reader-body"
-            :style="{ fontSize: zoom + 'px' }"
+            :style="{ fontSize: zoom + 'px', lineHeight: lineHeight }"
             v-html="quizTailHtml"
             @mouseover="onBodyOver"
             @mouseout="onBodyOut"
@@ -333,11 +369,28 @@ onBeforeUnmount(() => {
   background: var(--bg); color: var(--text-2); box-shadow: 0 10px 30px rgba(0,0,0,.14);
   font-size: 12.5px; line-height: 1.7; pointer-events: none;
 }
-.reader-head { margin-bottom: 14px; flex-wrap: wrap; row-gap: 10px; }
+.reader-head { margin-bottom: 10px; flex-wrap: wrap; row-gap: 10px; }
+.reader-toolbar {
+  position: sticky; top: 56px; z-index: 12;
+  display: flex; align-items: center; gap: 10px; justify-content: space-between;
+  margin-bottom: 4px; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-1) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+.rt-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.rt-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.rt-control { display: inline-flex; align-items: center; gap: 2px; padding: 0 3px; border-left: 1px dashed var(--line); }
+.rt-btn { width: 25px; height: 25px; font-size: 11px; border-radius: 5px; }
+.rt-progress { font-size: 11px; color: var(--mint); min-width: 34px; text-align: right; }
+.toc-toggle { display: none; }
+.reader-progress { height: 2px; margin-bottom: 10px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.reader-progress i { display: block; height: 2px; background: var(--mint); transition: width .3s var(--ease); }
 .reader-grid { grid-template-columns: 262px minmax(0, 1fr); gap: 16px; align-items: start; }
 /* 网格子项默认 min-width:auto，宽表会把右栏撑出视口，这里显式收住 */
 .reader-grid > * { min-width: 0; }
-.reader-toc { position: sticky; top: 18px; max-height: calc(100vh - 40px); overflow: auto; }
+.reader-toc { position: sticky; top: 112px; max-height: calc(100vh - 124px); overflow: auto; }
 .toc-chapter { margin-bottom: 14px; }
 .toc-ch-title { font-size: 12.5px; font-weight: 600; color: var(--text); padding: 4px 2px 6px; border-bottom: 1px dashed var(--line); margin-bottom: 4px; }
 .toc-sec {
@@ -360,7 +413,17 @@ body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--t
 .sub-link { background: none; border: 0; padding: 2px 0; color: var(--text-2); font-size: 12.5px; cursor: pointer; text-align: left; }
 body:not(.ink-pen-lock) .sub-link:hover { color: var(--mint); }
 @media (max-width: 900px) {
+  .reader-head { margin-bottom: 8px; }
+  .reader-toolbar { top: 52px; padding: 7px 8px; gap: 6px; }
+  .rt-main { display: none; }
+  .rt-actions { justify-content: flex-start; gap: 3px; width: 100%; }
+  .toc-toggle { display: inline-flex; }
+  .rt-control { padding: 0 2px; }
   .reader-grid { grid-template-columns: minmax(0, 1fr); }
-  .reader-toc { position: static; max-height: 32vh; }
+  .reader-toc {
+    position: fixed; z-index: 40; left: 12px; right: 12px; top: 104px;
+    display: none; max-height: 58vh; box-shadow: 0 18px 50px rgba(0, 0, 0, .22);
+  }
+  .reader-toc.toc-open { display: block; }
 }
 </style>

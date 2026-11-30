@@ -1,9 +1,10 @@
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
 import { clearItem, judge, judgeBlank, judgeBlanks, flattenBlanks, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
 import { stripFootnoteBodies } from '../core/reading.js'
+import { SELF_LEVELS, selfPctOfItem } from '../core/selfGrade.js'
 import { bookMap } from '../data/index.js'
 
 const props = defineProps({
@@ -26,6 +27,17 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
   return defaultImage(tokens, idx, options, env, self)
 }
 const items = reactive({ ...sectionItems(props.bookKey, props.sectionId) })
+
+// 缓存命中或组件复用时不会重新 setup；切小节必须同步换成本节的作答记录。
+watch(
+  () => [props.bookKey, props.sectionId],
+  ([bookKey, sectionId]) => {
+    for (const key of Object.keys(items)) delete items[key]
+    Object.assign(items, bookKey && sectionId ? sectionItems(bookKey, sectionId) : {})
+    filter.value = 'all'
+    confirmReset.value = false
+  }
+)
 const filter = ref('all')
 const confirmReset = ref(false)
 const toast = ref('')
@@ -183,8 +195,17 @@ function submitMulti(q) {
 
 function toggleMulti(q, key) { choose(q, key) }
 
-function selfCheck(q, ok) {
-  const r = record(props.bookKey, props.sectionId, q.id, { pick: ok ? 'self-ok' : 'self-ng', correct: null })
+function selfPct(q) {
+  return selfPctOfItem(items[q.id])
+}
+
+function selfCheck(q, pct) {
+  const n = Number(pct)
+  const r = record(props.bookKey, props.sectionId, q.id, {
+    pick: `self-${n}`,
+    selfRatio: n / 100,
+    correct: null
+  })
   items[q.id] = r.item
   if (!r.ok) toast.value = '记录未能写入本地存储，本次作答仅保留在当前页面'
   emit('answered')
@@ -304,8 +325,12 @@ const optClass = (q, key) => {
       <div v-if="q.type === 'subjective'" class="bq-subjective">
         <div class="bq-self">
           <span class="dim">自评：</span>
-          <button class="btn btn-ghost btn-sm" :class="{ on: items[q.id]?.pick === 'self-ok' }" @click="selfCheck(q, true)">会</button>
-          <button class="btn btn-ghost btn-sm" :class="{ on: items[q.id]?.pick === 'self-ng' }" @click="selfCheck(q, false)">不会</button>
+          <button
+            v-for="l in SELF_LEVELS" :key="l.pct"
+            class="btn btn-ghost btn-sm" :class="{ on: selfPct(q) === l.pct }"
+            :title="l.label" @click="selfCheck(q, l.pct)"
+          >{{ l.pct }}%</button>
+          <span class="bq-self-hint">最高档 100% 计满分；主观题不计入正确率与成就</span>
         </div>
         <details class="bq-sol" :open="!!items[q.id]?.pick">
           <summary>查看参考答案</summary>
@@ -396,8 +421,9 @@ const optClass = (q, key) => {
   line-height: inherit;
   white-space: pre;
 }
-.bq-self { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.bq-self { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .bq-self .on { border-color: var(--mint); color: var(--mint); }
+.bq-self-hint { flex-basis: 100%; font-size: 0.75em; color: var(--doc-ink-faint); }
 .bq-confirm { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--doc-rule); border-radius: 9px; font-size: 0.85em; display: flex; gap: 10px; align-items: center; }
 .bq-toast { margin-top: 8px; font-size: 0.8em; color: var(--amber); }
 @media (max-width: 720px) {

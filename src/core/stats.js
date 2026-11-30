@@ -1,15 +1,19 @@
-import { dayKey, weekDays } from './time.js'
+import { dayKey, shiftToDay, weekDays } from './time.js'
 import { knowledge } from '../data/index.js'
 import { masteryOf } from './diagnose.js'
 
 export function heatmap(archive, weeks = 12) {
-  const endKey = dayKey()
+  const today = dayKey()
+  const t = shiftToDay(new Date())
+  const anchor = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)
+  const monday = new Date(anchor)
+  monday.setDate(anchor.getDate() - ((anchor.getDay() + 6) % 7) - (weeks - 1) * 7)
   const cells = []
-  const end = new Date()
-  for (let i = weeks * 7 - 1; i >= 0; i--) {
-    const d = new Date(end)
-    d.setDate(end.getDate() - i)
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(monday)
+    d.setDate(monday.getDate() + i)
     const key = dayKey(d)
+    if (key > today) break
     const count = archive.daily?.[key]?.answered || 0
     cells.push({ key, count, level: levelOf(count), weekday: (d.getDay() + 6) % 7 })
   }
@@ -28,7 +32,8 @@ function levelOf(n) {
 
 export function trend(archive, days = 7) {
   const out = []
-  const end = new Date()
+  const t = shiftToDay(new Date())
+  const end = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(end)
     d.setDate(end.getDate() - i)

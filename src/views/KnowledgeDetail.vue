@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { knowledgeById, subjectMap, questionsByKnowledge, books } from '../data/index.js'
 import { masteryOf, knowledgeStats, reasonList } from '../core/diagnose.js'
@@ -56,11 +56,17 @@ function chapterTitle() {
   return k.value.chapterId
 }
 
-onMounted(() => {
-  if (k.value) {
-    recordKnowledgeView(archive, k.value.id)
-    save()
-  }
+function markViewed() {
+  if (!k.value) return
+  recordKnowledgeView(archive, k.value.id)
+  save()
+}
+
+onMounted(markViewed)
+
+watch(() => route.params.kid, () => {
+  markViewed()
+  window.scrollTo({ top: 0 })
 })
 </script>
 

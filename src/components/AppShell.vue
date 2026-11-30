@@ -1,8 +1,9 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useApp } from '../stores/app.js'
 import { useAuth } from '../composables/useAuth'
+import { useProfile } from '../cloud/profile.js'
 import { navState } from '../core/routeProgress.js'
 import { warmRoute } from '../router/index.js'
 import AppIcon from './AppIcon.vue'
@@ -11,12 +12,28 @@ import AuthModal from './AuthModal.vue'
 const route = useRoute()
 const app = useApp()
 const auth = useAuth()
+const profile = useProfile()
 const { archive, level } = app
 const authOpen = ref(false)
+const offline = ref(typeof navigator !== 'undefined' && navigator.onLine === false)
+const authLabel = computed(() => (auth.state.user ? (profile.state.nickname || '已登录') : '登录'))
+const authTitle = computed(() => {
+  if (!auth.state.user) return '登录或注册账号'
+  const nick = profile.state.nickname ? `${profile.state.nickname} · ` : ''
+  return `已登录：${nick}${auth.state.user.email || ''}`
+})
 
-const theme = ref(archive.settings.theme || 'light')
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
-const isDark = computed(() => theme.value === 'dark' || (theme.value === 'system' && systemDark.matches))
+function syncOnline() {
+  offline.value = navigator.onLine === false
+}
+function reloadPage() {
+  window.location.reload()
+}
+
+const theme = computed(() => archive.settings.theme || 'light')
+const mq = window.matchMedia('(prefers-color-scheme: dark)')
+const systemDark = ref(mq.matches)
+const isDark = computed(() => theme.value === 'dark' || (theme.value === 'system' && systemDark.value))
 const isSession = computed(() => route.path.startsWith('/practice/session'))
 
 const navs = [
@@ -72,12 +89,26 @@ function onNavClick(to) {
 }
 
 function toggleTheme() {
-  const next = isDark.value ? 'light' : 'dark'
-  theme.value = next
-  app.setTheme(next)
+  app.setTheme(isDark.value ? 'light' : 'dark')
 }
 
-onMounted(() => app.applyTheme(theme.value))
+function onSchemeChange(e) {
+  systemDark.value = e.matches
+  if (theme.value === 'system') app.applyTheme('system')
+}
+
+onMounted(() => {
+  app.applyTheme(theme.value)
+  if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSchemeChange)
+  window.addEventListener('online', syncOnline)
+  window.addEventListener('offline', syncOnline)
+})
+
+onBeforeUnmount(() => {
+  if (typeof mq.removeEventListener === 'function') mq.removeEventListener('change', onSchemeChange)
+  window.removeEventListener('online', syncOnline)
+  window.removeEventListener('offline', syncOnline)
+})
 </script>
 
 <template>
@@ -114,6 +145,11 @@ onMounted(() => app.applyTheme(theme.value))
     </nav>
 
     <div class="main-wrap">
+      <div v-if="offline" class="offline-bar" role="status">
+        <AppIcon name="alert" :size="13" />
+        <span>当前处于离线状态，已加载的页面可继续使用；新页面、真题和图片可能暂时无法加载。</span>
+        <button class="btn btn-text btn-sm" @click="reloadPage">重试</button>
+      </div>
       <header v-if="!route.meta.bare" class="topbar">
         <div class="crumb">
           <span>ZHI·STACK</span>
@@ -136,11 +172,11 @@ onMounted(() => app.applyTheme(theme.value))
         </div>
         <button
           class="top-stat auth-stat" :class="{ mint: auth.state.user }"
-          :title="auth.state.user ? `已登录：${auth.state.user.email}` : '登录或注册账号'"
+          :title="authTitle"
           @click="authOpen = true"
         >
           <AppIcon name="user" :size="13" />
-          <span>{{ auth.state.user ? '已登录' : '登录' }}</span>
+          <span>{{ authLabel }}</span>
         </button>
         <button class="icon-btn" :aria-label="isDark ? '切换到浅色' : '切换到深色'" @click="toggleTheme">
           <AppIcon :name="isDark ? 'sun' : 'moon'" :size="16" />
@@ -197,5 +233,13 @@ onMounted(() => app.applyTheme(theme.value))
   background: var(--bg-2);
   font-family: var(--font-sans);
 }
+.auth-stat span { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }
 .auth-stat:hover { border-color: var(--mint); color: var(--mint); }
+.offline-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 9px 16px; font-size: 12.5px; color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 10%, var(--bg-1));
+  border-bottom: 1px solid color-mix(in srgb, var(--amber) 26%, var(--line));
+}
+.offline-bar span { flex: 1; min-width: 180px; }
 </style>

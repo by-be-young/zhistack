@@ -1,10 +1,12 @@
 // 构建前数据校验：主键、引用、枚举、答案合法性、分布。
 import { knowledge } from '../src/data/knowledge/index.js'
-import { questions, allQuestions } from '../src/data/questions/index.js'
+import { questions, allQuestions, loadPaperQuestions } from '../src/data/questions/index.js'
 import { papers } from '../src/data/papers/index.js'
 import { books, chaptersByBook } from '../src/data/books.js'
 import { cards } from '../src/data/cards.js'
 import { subjects } from '../src/data/subjects.js'
+
+await loadPaperQuestions()
 
 const errors = []
 const warnings = []
@@ -109,7 +111,7 @@ for (const s of subjects) {
 
 if (!questions.some(q => q.type === 'multiple')) warn('题库缺少多选题')
 
-console.log(`知识点 ${knowledge.length} · 原创题 ${questions.length} · 真题 ${allQuestions.length - questions.length} · 试卷 ${papers.length} · 书目 ${books.length} · 知识卡 ${cards.length}`)
+console.log(`知识点 ${knowledge.length} · 站内题 ${questions.length} · 原卷题 ${allQuestions.length - questions.length} · 试卷 ${papers.length} · 书目 ${books.length} · 知识卡 ${cards.length}`)
 console.log(`覆盖：${subjects.map(s => `${s.short} ${knowledge.filter(k => k.subject === s.id).length} 点 / ${questions.filter(q => q.subject === s.id).length} 题`).join('，')}`)
 
 if (warnings.length) {

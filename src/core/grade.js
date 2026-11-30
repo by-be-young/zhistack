@@ -34,9 +34,9 @@ export function gradeSession(session, { partialCredit = true } = {}) {
     const keys = isSubjective ? [] : (raw || [])
     const text = isSubjective ? String(raw || '') : ''
     const maxScore = Number(q?.score) || 1
-    const ratio = isSubjective ? selfRatio(session, qid) : partialScore(q, keys, partialCredit)
-    const correct = isSubjective ? ratio >= 0.6 : isCorrect(q, keys)
     const answered = isSubjective ? text.trim().length > 0 : keys.length > 0
+    const ratio = isSubjective ? (answered ? selfRatio(session, qid) : 0) : partialScore(q, keys, partialCredit)
+    const correct = answered && (isSubjective ? ratio >= 0.6 : isCorrect(q, keys))
     return {
       qid,
       keys,

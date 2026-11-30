@@ -1,4 +1,4 @@
-import { questions, questionsByKnowledge, knowledgeById } from '../data/index.js'
+import { allQuestions, questionsByKnowledge, knowledgeById } from '../data/index.js'
 
 function shuffle(arr) {
   const a = [...arr]
@@ -9,9 +9,9 @@ function shuffle(arr) {
   return a
 }
 
-export function availableCount({ subjects = [], year = null, knowledgeIds = [] }) {
-  return questions.filter(q => {
-    if (q.retired || q.paperOnly) return false
+export function availableCount({ subjects = [], year = null, knowledgeIds = [], includePaper = false }) {
+  return allQuestions.filter(q => {
+    if (q.retired || (!includePaper && q.paperOnly)) return false
     if (subjects.length && !subjects.includes(q.subject)) return false
     if (year && q.year !== year) return false
     if (knowledgeIds.length && !knowledgeIds.includes(q.knowledgeId)) return false
@@ -23,10 +23,10 @@ export function availableCount({ subjects = [], year = null, knowledgeIds = [] }
  * 以知识点为桶轮转抽题，保证覆盖广度，单知识点占比不超过 30%。
  */
 export function buildPaper({
-  subjects = [], count = 10, year = null, knowledgeIds = [], recentQids = [], chapter = null
+  subjects = [], count = 10, year = null, knowledgeIds = [], recentQids = [], chapter = null, includePaper = false
 }) {
-  let pool = questions.filter(q => {
-    if (q.retired || q.paperOnly) return false
+  let pool = allQuestions.filter(q => {
+    if (q.retired || (!includePaper && q.paperOnly)) return false
     if (subjects.length && !subjects.includes(q.subject)) return false
     if (year && q.year !== year) return false
     return true
