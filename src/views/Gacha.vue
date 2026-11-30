@@ -11,9 +11,11 @@ import CardFace from '../components/CardFace.vue'
 import ModalDialog from '../components/ModalDialog.vue'
 import EmptyState from '../components/EmptyState.vue'
 import AppIcon from '../components/AppIcon.vue'
+import { cardArtFor } from '../data/cardArt.js'
+import { cardTheme } from '../core/theme.js'
 
 const tab = ref('ds')
-const onlyOwned = ref(false)
+const cardFilter = ref('all')
 const reveal = ref(null)
 const revealKey = ref(0)
 const confirmCard = ref(null)
@@ -30,11 +32,19 @@ const stamps = computed(() => stampStates(owned.value))
 const history = computed(() => (archive.cards?.history || []).slice(0, 20))
 
 const pool = computed(() => {
-  let list = cardsBySubject[tab.value] || []
-  if (onlyOwned.value) list = list.filter(c => owned.value[c.id])
+  const all = cardsBySubject[tab.value] || []
+  let list = all
+  if (cardFilter.value === 'owned') list = all.filter(c => owned.value[c.id])
+  if (cardFilter.value === 'missing') list = all.filter(c => !owned.value[c.id])
   return [...list].sort((a, b) => rarityOrder.indexOf(a.rarity) - rarityOrder.indexOf(b.rarity))
 })
+const tabMissing = computed(() => (cardsBySubject[tab.value] || []).filter(c => !owned.value[c.id]).length)
 const collected = computed(() => cards.filter(c => owned.value[c.id]).length)
+const heroDeck = computed(() => ['c-ds-12', 'c-math-12', 'c-en-12'].map((id, i) => ({
+  id,
+  cls: `d${i + 1}`,
+  src: cardArtFor(cardTheme.value, id, 'thumb')
+})))
 
 function doPull(n) {
   if (busy.value) return
@@ -115,9 +125,9 @@ function costOf(card) {
 
       <div class="gh-visual" aria-hidden="true">
         <div class="deck">
-          <div class="deck-card d1" />
-          <div class="deck-card d2" />
-          <div class="deck-card d3"><AppIcon name="sparkle" :size="18" /></div>
+          <div v-for="c in heroDeck" :key="c.id" class="deck-card" :class="c.cls">
+            <img :src="c.src" alt="" width="360" height="480" decoding="async" loading="eager" fetchpriority="low" draggable="false" />
+          </div>
         </div>
       </div>
 
@@ -156,9 +166,11 @@ function costOf(card) {
         >{{ s.short }} <span class="mono tiny">{{ (cardsBySubject[s.id] || []).filter(c => owned[c.id]).length }}/{{ (cardsBySubject[s.id] || []).length }}</span></button>
       </div>
       <div style="flex: 1" />
-      <label class="row tiny dim" style="gap: 6px; cursor: pointer">
-        <input v-model="onlyOwned" type="checkbox" /> 只看已收集
-      </label>
+      <div class="row" style="gap: 5px">
+        <button class="chip clickable" :class="{ active: cardFilter === 'all' }" @click="cardFilter = 'all'">全部</button>
+        <button class="chip clickable" :class="{ active: cardFilter === 'missing' }" @click="cardFilter = 'missing'">未收集 {{ tabMissing }}</button>
+        <button class="chip clickable" :class="{ active: cardFilter === 'owned' }" @click="cardFilter = 'owned'">已收集</button>
+      </div>
     </div>
 
     <div class="card-grid">
@@ -170,13 +182,13 @@ function costOf(card) {
       </div>
     </div>
 
-    <ModalDialog :open="!!reveal" title="抽取结果" width="720" @close="closeReveal">
+    <ModalDialog :open="!!reveal" title="抽取结果" :width="720" @close="closeReveal">
       <div :key="revealKey" class="reveal-grid" :class="{ ten: revealCards.length > 1 }">
         <div
           v-for="(r, i) in revealCards" :key="i"
           class="reveal-item" :style="{ animationDelay: (i * 60) + 'ms' }"
         >
-          <CardFace :card="r.card" owned :count="archive.cards.owned[r.card.id]?.count || 0" :small="revealCards.length > 1" />
+          <CardFace :card="r.card" owned :priority="true" :count="archive.cards.owned[r.card.id]?.count || 0" :small="revealCards.length > 1" />
           <div class="tiny" style="margin-top: 6px; text-align: center">
             <span class="rail" :class="r.rarity.toLowerCase()">{{ r.rarity }}</span>
             <span v-if="r.dup" class="dim"> ×{{ archive.cards.owned[r.card.id]?.count }} · +{{ r.shards }} 碎片</span>
@@ -191,7 +203,7 @@ function costOf(card) {
       </template>
     </ModalDialog>
 
-    <ModalDialog :open="!!confirmCard" title="碎片兑换" width="380" @close="confirmCard = null">
+    <ModalDialog :open="!!confirmCard" title="碎片兑换" :width="380" @close="confirmCard = null">
       <div v-if="confirmCard">
         <p class="small">用 <b class="mono">{{ costOf(confirmCard) }}</b> 碎片兑换「{{ confirmCard.name }}」？</p>
         <p class="tiny dim" style="margin-top: 8px">当前碎片 {{ shards }}，兑换后剩余 {{ shards - costOf(confirmCard) }}。</p>
@@ -202,7 +214,7 @@ function costOf(card) {
       </template>
     </ModalDialog>
 
-    <ModalDialog :open="showHistory" title="抽卡记录" width="520" @close="showHistory = false">
+    <ModalDialog :open="showHistory" title="抽卡记录" :width="520" @close="showHistory = false">
       <div v-if="history.length" class="hist">
         <div v-for="(h, i) in history" :key="i" class="h-row">
           <span class="rail" :class="h.rarity.toLowerCase()">{{ h.rarity }}</span>
@@ -234,11 +246,12 @@ function costOf(card) {
 .pity-mini .bar { flex: 1; }
 .gh-visual { display: grid; place-items: center; }
 .deck { position: relative; width: 108px; height: 100px; }
-.deck-card { position: absolute; width: 54px; height: 72px; border-radius: 8px; border: 1px solid var(--line-strong); background: linear-gradient(150deg, var(--bg-2), var(--bg-1)); box-shadow: 0 8px 16px rgba(0,0,0,.18); }
-.deck-card::before { content: ''; position: absolute; inset: 7px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--lilac) 26%, transparent); }
+.deck-card { position: absolute; width: 54px; height: 72px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: 0 8px 16px rgba(0,0,0,.18); overflow: hidden; }
+.deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.deck-card::before { content: ''; position: absolute; inset: 7px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--lilac) 26%, transparent); z-index: 2; pointer-events: none; }
 .d1 { left: 2px; top: 16px; transform: rotate(-12deg); }
 .d2 { left: 27px; top: 8px; transform: rotate(1deg); }
-.d3 { left: 52px; top: 14px; transform: rotate(12deg); display: grid; place-items: center; color: var(--lilac); border-color: color-mix(in srgb, var(--lilac) 50%, var(--line)); }
+.d3 { left: 52px; top: 14px; transform: rotate(12deg); border-color: color-mix(in srgb, var(--amber) 50%, var(--line)); }
 .d3::before { border-color: color-mix(in srgb, var(--amber) 45%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--amber) 16%, transparent); }
 .gh-actions { display: flex; flex-direction: column; gap: 8px; }
 .pull-btn { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
@@ -253,17 +266,20 @@ function costOf(card) {
 .stamp { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .stamp-ring { width: 52px; height: 52px; border-radius: 50%; border: 1px dashed var(--line-strong); display: grid; place-items: center; color: var(--text-3); font-size: 11px; }
 .stamp.done .stamp-ring { border: 1px solid var(--sub); color: var(--sub); background: color-mix(in srgb, var(--sub) 8%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sub) 10%, transparent); font-family: var(--font-display); font-size: 18px; }
-.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
 .cell-wrap { position: relative; cursor: pointer; }
 .ex-tag { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, var(--lilac) 20%, var(--bg-1)); border: 1px solid var(--line); color: var(--text-2); }
 .reveal-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.reveal-grid:not(.ten) { grid-template-columns: minmax(0, 220px); justify-content: center; }
+.reveal-grid:not(.ten) { grid-template-columns: minmax(0, 280px); justify-content: center; }
 .reveal-item { animation: pop .42s var(--ease) both; }
 .reveal-item :deep(.cardface) { animation: flip .3s var(--ease) both; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 @keyframes flip { from { transform: rotateY(80deg); opacity: .4; } }
 .hist { display: flex; flex-direction: column; max-height: 420px; overflow: auto; }
 .h-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
+@media (max-width: 1100px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
 @media (max-width: 900px) {
   .gacha-hero { grid-template-columns: minmax(0, 1fr) 110px; gap: 12px 14px; padding: 16px; }
   .gh-actions { grid-column: 1 / -1; flex-direction: row; }
@@ -291,3 +307,4 @@ function costOf(card) {
   .head-stats { gap: 12px; }
 }
 </style>
+

@@ -1,39 +1,102 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { knowledgeById, subjectMap } from '../data/index.js'
 import { rarityMeta } from '../data/cards.js'
+import { cardArtFor, cardArtSrcSet } from '../data/cardArt.js'
+import { cardTheme } from '../core/theme.js'
 import AppIcon from './AppIcon.vue'
 
 const props = defineProps({
   card: { type: Object, required: true },
   owned: { type: Boolean, default: false },
   count: { type: Number, default: 0 },
-  small: Boolean
+  small: Boolean,
+  priority: Boolean
 })
 
 const subject = computed(() => subjectMap[props.card.subject])
 const knowledge = computed(() => knowledgeById[props.card.knowledgeId])
 const rarity = computed(() => rarityMeta[props.card.rarity] || {})
 const accent = computed(() => `var(--sub-${props.card.subject})`)
+
+const failed = ref(false)
+const loaded = ref(false)
+
+const artSrc = computed(() => cardArtFor(cardTheme.value, props.card.id, 'large'))
+const artSrcSet = computed(() => cardArtSrcSet(cardTheme.value, props.card.id))
+const imgSizes = computed(() => (
+  props.small
+    ? '(max-width: 480px) 44vw, (max-width: 1100px) 30vw, 600px'
+    : '(max-width: 900px) 90vw, 600px'
+))
+const showArt = computed(() => props.owned && !failed.value && !!artSrc.value)
+const artAlt = computed(() => {
+  const sub = subject.value?.name || ''
+  const rar = rarity.value?.name || ''
+  return `${props.card.name}，${sub}${rar}知识卡`
+})
+
+function onLoad() {
+  loaded.value = true
+}
+
+function onError() {
+  failed.value = true
+}
+
+watch([artSrc, () => props.owned], () => {
+  loaded.value = false
+  failed.value = false
+})
 </script>
 
 <template>
-  <div class="cardface" :class="[card.rarity.toLowerCase(), { small, locked: !owned }]" :style="{ '--accent': accent }">
-    <div class="motif" :data-motif="card.motif" />
-    <div class="glow" v-if="card.rarity === 'SSR'" />
-    <div class="cf-top">
-      <span class="mono cf-id">{{ subject?.short }} · {{ card.id.slice(-2) }}</span>
-      <span class="rail" :class="card.rarity.toLowerCase()">{{ card.rarity }}</span>
-    </div>
-    <div class="cf-mid">
-      <div v-if="!owned" class="cf-lock"><AppIcon name="lock" :size="18" /></div>
-      <div class="cf-name">{{ owned ? card.name : '???' }}</div>
-      <div v-if="owned" class="cf-line">{{ card.line }}</div>
-    </div>
-    <div class="cf-bottom">
-      <span class="cf-kn">{{ owned ? knowledge?.title : '???' }}</span>
-      <span v-if="count > 1" class="cf-count mono">×{{ count }}</span>
-    </div>
+  <div
+    class="cardface"
+    :class="[
+      card.rarity.toLowerCase(),
+      { small, locked: !owned, 'has-art': showArt }
+    ]"
+    :style="{ '--accent': accent }"
+  >
+    <template v-if="showArt">
+      <img
+        class="cf-art"
+        :class="{ loaded }"
+        :src="artSrc"
+        :srcset="artSrcSet"
+        :sizes="imgSizes"
+        :alt="artAlt"
+        width="600"
+        height="800"
+        decoding="async"
+        :loading="priority ? 'eager' : 'lazy'"
+        :fetchpriority="priority ? 'high' : 'auto'"
+        draggable="false"
+        @load="onLoad"
+        @error="onError"
+      />
+      <span class="cf-skeleton" :class="{ loaded }" aria-hidden="true" />
+      <span v-if="count > 1" class="cf-count has-art-count mono">×{{ count }}</span>
+    </template>
+
+    <template v-else>
+      <div class="motif" :data-motif="card.motif" />
+      <div class="glow" v-if="card.rarity === 'SSR'" />
+      <div class="cf-top">
+        <span class="mono cf-id">{{ subject?.short }} · {{ card.id.slice(-2) }}</span>
+        <span class="rail" :class="card.rarity.toLowerCase()">{{ card.rarity }}</span>
+      </div>
+      <div class="cf-mid">
+        <div v-if="!owned" class="cf-lock"><AppIcon name="lock" :size="18" /></div>
+        <div class="cf-name">{{ owned ? card.name : '???' }}</div>
+        <div v-if="owned" class="cf-line">{{ card.line }}</div>
+      </div>
+      <div class="cf-bottom">
+        <span class="cf-kn">{{ owned ? knowledge?.title : '???' }}</span>
+        <span v-if="count > 1" class="cf-count mono">×{{ count }}</span>
+      </div>
+    </template>
   </div>
 </template>
 
@@ -56,10 +119,83 @@ const accent = computed(() => `var(--sub-${props.card.subject})`)
 .cardface.r { border-color: color-mix(in srgb, var(--sky) 40%, transparent); }
 .cardface.sr { border-color: color-mix(in srgb, var(--lilac) 50%, transparent); }
 .cardface.ssr { border-color: color-mix(in srgb, var(--amber) 60%, transparent); }
-.cardface.locked { filter: saturate(0.18); opacity: .82; border-style: dashed; background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--bg-2) 88%, transparent) 0 8px, var(--bg-1) 8px 16px); }
+.cardface.locked {
+  filter: saturate(0.18);
+  opacity: .82;
+  border-style: dashed;
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--bg-2) 88%, transparent) 0 8px, var(--bg-1) 8px 16px);
+}
 .cardface.locked .motif { opacity: .22; }
+.cardface.locked::before {
+  content: '';
+  position: absolute;
+  left: 22%;
+  top: 18%;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--text-3) 34%, transparent);
+  pointer-events: none;
+}
+.cardface.locked::after {
+  content: '';
+  position: absolute;
+  left: 30%;
+  top: 25%;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--text-3) 18%, transparent);
+  pointer-events: none;
+}
 .cf-lock { width: 34px; height: 34px; border-radius: 50%; border: 1px dashed var(--line-strong); display: grid; place-items: center; color: var(--text-3); margin-bottom: 10px; background: color-mix(in srgb, var(--bg-2) 60%, transparent); }
 .cardface.small .cf-lock { width: 28px; height: 28px; margin-bottom: 6px; }
+
+/* 已拥有：整张卡面就是生成好的 SVG 画面，组件只负责装载与裁切。 */
+.cardface.has-art {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--bg-2);
+  box-shadow: var(--card-shadow);
+}
+.cardface.has-art.small { border-radius: 10px; }
+.cf-art,
+.cf-skeleton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cf-art {
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity .34s var(--ease);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.cf-art.loaded { opacity: 1; }
+.cf-skeleton {
+  background: linear-gradient(118deg, var(--bg-3), var(--bg-1) 44%, var(--bg-3));
+  opacity: 1;
+  transition: opacity .34s var(--ease);
+  pointer-events: none;
+}
+.cf-skeleton.loaded { opacity: 0; }
+.has-art-count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--bg-1) 84%, transparent);
+  color: var(--amber);
+  backdrop-filter: blur(6px);
+}
+.cardface.small .has-art-count { right: 6px; bottom: 6px; font-size: 9px; padding: 1px 5px; }
 
 .motif {
   position: absolute; inset: 0; opacity: 0.5; z-index: -1;
@@ -98,3 +234,5 @@ const accent = computed(() => `var(--sub-${props.card.subject})`)
 .cardface.locked .cf-kn { letter-spacing: .1em; }
 .cf-count { font-size: 10px; color: var(--amber); }
 </style>
+
+

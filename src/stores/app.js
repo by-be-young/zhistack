@@ -7,6 +7,7 @@ import { taskList, claimedCount, checkAchievements } from '../core/tasks.js'
 import { recordKnowledgeView, recordBookOpen } from '../core/record.js'
 import { stampStates } from '../core/gacha.js'
 import { toast } from '../core/toast.js'
+import { syncCardTheme } from '../core/theme.js'
 
 export function useApp() {
   const level = computed(() => levelOf(archive.profile.points || 0))
@@ -27,6 +28,7 @@ export function useApp() {
     const root = document.documentElement
     const dark = mode === 'dark' || (mode === 'system' && !window.matchMedia('(prefers-color-scheme: light)').matches)
     root.dataset.theme = dark ? 'dark' : 'light'
+    syncCardTheme()
   }
 
   function toggleSubject(id) {
