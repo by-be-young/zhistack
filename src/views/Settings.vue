@@ -3,14 +3,18 @@ import { computed, onMounted, ref } from 'vue'
 import { archive, exportJSON, importArchive, inspectImport, applyImport, backupList, restoreBackup, resetArchive, usage, save } from '../storage/archive.js'
 import { subjects, dataVersion } from '../data/index.js'
 import { useApp } from '../stores/app.js'
+import { useAuth } from '../composables/useAuth'
 import { dayKey } from '../core/time.js'
 import { toast } from '../core/toast.js'
 import ModalDialog from '../components/ModalDialog.vue'
+import AuthModal from '../components/AuthModal.vue'
 import AppIcon from '../components/AppIcon.vue'
 
 const appVersion = '1.0.0'
 
 const app = useApp()
+const auth = useAuth()
+const authOpen = ref(false)
 const theme = computed(() => archive.settings.theme || 'dark')
 const partial = computed({
   get: () => archive.settings.partialCredit !== false,
@@ -164,6 +168,26 @@ onMounted(() => {
       </section>
 
       <section class="card card-pad">
+        <div class="card-label">ACCOUNT</div>
+        <h2 class="set-h">账号</h2>
+        <div v-if="auth.state.user" class="account-row">
+          <div class="account-avatar" aria-hidden="true">{{ (auth.state.user.email || '?').slice(0, 1).toUpperCase() }}</div>
+          <div class="account-meta">
+            <div class="tiny" style="font-weight: 600">已登录</div>
+            <div class="tiny dim mono">{{ auth.state.user.email || '已登录' }}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" @click="authOpen = true">管理账号</button>
+        </div>
+        <div v-else class="account-row">
+          <div class="account-meta">
+            <div class="tiny" style="font-weight: 600">还没有登录</div>
+            <div class="tiny dim">与日语站共用同一个账号；支持 GitHub 或邮箱登录。</div>
+          </div>
+          <button class="btn btn-primary btn-sm" @click="authOpen = true">登录 / 注册</button>
+        </div>
+      </section>
+
+      <section class="card card-pad">
         <div class="card-label">DATA</div>
         <h2 class="set-h">数据与备份</h2>
         <div class="usage">
@@ -200,6 +224,8 @@ onMounted(() => {
     </div>
 
     <input ref="fileInput" type="file" accept="application/json,.json" style="display: none" @change="onFile" />
+
+    <AuthModal v-model:visible="authOpen" />
 
     <ModalDialog :open="!!pending" title="导入备份" width="440" @close="pending = null">
       <div v-if="pending" class="tiny" style="line-height: 2">
@@ -244,6 +270,10 @@ onMounted(() => {
 .switch.on { background: color-mix(in srgb, var(--mint) 22%, transparent); border-color: var(--mint); }
 .switch.on i { left: 20px; background: var(--mint); }
 .usage { padding: 4px 0 6px; }
+.account-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.account-avatar { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #0B0D10; font-family: var(--font-mono); font-weight: 700; font-size: 16px; }
+.account-meta { flex: 1; min-width: 0; }
+.account-meta .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .backup-list { border-top: 1px dashed var(--line); padding-top: 6px; }
 .bk-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 12.5px; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }

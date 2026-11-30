@@ -2,13 +2,17 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useApp } from '../stores/app.js'
+import { useAuth } from '../composables/useAuth'
 import { navState } from '../core/routeProgress.js'
 import { warmRoute } from '../router/index.js'
 import AppIcon from './AppIcon.vue'
+import AuthModal from './AuthModal.vue'
 
 const route = useRoute()
 const app = useApp()
+const auth = useAuth()
 const { archive, level } = app
+const authOpen = ref(false)
 
 const theme = ref(archive.settings.theme || 'light')
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
@@ -130,6 +134,14 @@ onMounted(() => app.applyTheme(theme.value))
           <AppIcon name="flame" :size="13" />
           <span>{{ archive.profile.streak.current }} 天</span>
         </div>
+        <button
+          class="top-stat auth-stat" :class="{ mint: auth.state.user }"
+          :title="auth.state.user ? `已登录：${auth.state.user.email}` : '登录或注册账号'"
+          @click="authOpen = true"
+        >
+          <AppIcon name="user" :size="13" />
+          <span>{{ auth.state.user ? '已登录' : '登录' }}</span>
+        </button>
         <button class="icon-btn" :aria-label="isDark ? '切换到浅色' : '切换到深色'" @click="toggleTheme">
           <AppIcon :name="isDark ? 'sun' : 'moon'" :size="16" />
         </button>
@@ -174,5 +186,16 @@ onMounted(() => app.applyTheme(theme.value))
         </router-link>
       </div>
     </div>
+
+    <AuthModal v-model:visible="authOpen" />
   </div>
 </template>
+
+<style scoped>
+.auth-stat {
+  cursor: pointer;
+  background: var(--bg-2);
+  font-family: var(--font-sans);
+}
+.auth-stat:hover { border-color: var(--mint); color: var(--mint); }
+</style>
