@@ -60,10 +60,10 @@ function requestUpload() {
   doUpload()
 }
 
-async function doUpload() {
+async function doUpload({ force = false } = {}) {
   confirmMode.value = null
   try {
-    const row = await cloud.upload()
+    const row = await cloud.upload({ force })
     if (row) toast(`已上传到云端 · revision ${row.revision}`, 'info')
   } catch (e) {
     if (e.code !== 'E_CONFLICT') toast(e.message || '上传失败', 'error')
@@ -90,7 +90,7 @@ async function doPull() {
 }
 
 async function confirmAction() {
-  if (confirmMode.value === 'upload') await doUpload()
+  if (confirmMode.value === 'upload') await doUpload({ force: true })
   else if (confirmMode.value === 'pull') await doPull()
 }
 </script>
