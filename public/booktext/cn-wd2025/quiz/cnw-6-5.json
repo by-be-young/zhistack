@@ -87,8 +87,8 @@
   },
   {
    "no": "04",
-   "type": "single",
-   "stem": "从某个已知的URL获得一个万维网文档时，若该万维网服务器的IP地址开始时并不知 道，则需要用到的应用层协议有（①），需要用到的传输层协议有（②）。",
+   "type": "blanks",
+   "stem": "从某个已知的URL获得一个万维网文档时，若该万维网服务器的IP地址开始时并不知道，则需要用到的应用层协议有（①），需要用到的传输层协议有（②）。",
    "options": [
     {
      "key": "A",
@@ -109,8 +109,62 @@
    ],
    "explanation": "因为不知道服务器的IP地址，所以先要用DNS进行域名解析，然后使用HTTP进行用户和服务器之间的交互。需要用到的传输层协议是UDP（DNS使用）和TCP（HTTP使用）。",
    "answer": [
+    "C",
     "C"
    ],
+   "blanks": [
+    {
+     "label": "①",
+     "mode": "single",
+     "options": [
+      {
+       "key": "A",
+       "text": "FTP、HTTP"
+      },
+      {
+       "key": "B",
+       "text": "DNS、FTP"
+      },
+      {
+       "key": "C",
+       "text": "DNS、HTTP"
+      },
+      {
+       "key": "D",
+       "text": "TELNET、HTTP"
+      }
+     ],
+     "answer": [
+      "C"
+     ]
+    },
+    {
+     "label": "②",
+     "mode": "single",
+     "options": [
+      {
+       "key": "A",
+       "text": "UDP"
+      },
+      {
+       "key": "B",
+       "text": "TCP"
+      },
+      {
+       "key": "C",
+       "text": "UDP、TCP"
+      },
+      {
+       "key": "D",
+       "text": "TCP、IP"
+      }
+     ],
+     "answer": [
+      "C"
+     ]
+    }
+   ],
+   "answerable": true,
    "id": "s04"
   },
   {

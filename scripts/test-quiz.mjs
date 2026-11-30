@@ -112,6 +112,22 @@ test('stats：综合题不计入可判分总数', () => {
   assert.equal(s.rate, 50)
 })
 
+test('题干 ≥2 个（①）空位的题必须迁移为 blanks', () => {
+  let n = 0
+  for (const sec of all) {
+    for (const q of sec.questions) {
+      if (q.type === 'subjective') continue
+      const ph = (String(q.stem || '').match(/[（(]\s*[①②③④⑤]\s*[）)]/g) || []).length
+      if (ph >= 2) {
+        n += 1
+        assert.equal(q.type, 'blanks', `${sec.id}/${q.id} 有 ${ph} 个空但仍是 ${q.type}`)
+        assert.equal((q.blanks || []).length, ph, `${sec.id}/${q.id} blanks 数与题干空位数不一致`)
+      }
+    }
+  }
+  assert.ok(n >= 14, `期望至少 14 道题干多空题，实际 ${n}`)
+})
+
 test('多空题数据：blanks 结构与兼容字段一致', () => {
   let n = 0
   for (const sec of all) {
@@ -136,7 +152,7 @@ test('多空题数据：blanks 结构与兼容字段一致', () => {
       }
     }
   }
-  assert.ok(n >= 3, `期望至少 3 道多空题，实际 ${n}`)
+  assert.ok(n >= 14, `期望至少 14 道多空题，实际 ${n}`)
 })
 
 test('judgeBlank：逐空集合判分', () => {

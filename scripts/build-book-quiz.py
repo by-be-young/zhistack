@@ -28,12 +28,7 @@ ROMAN_RE = re.compile(r"^(I|II|III|IV|V|VI|VII)\s*[\.．、，,：:]\s*(.*)$")
 CIRCLED = "①②③④⑤"
 KIND_RE = re.compile(r"^\*\*([一二三四]、.*)\*\*$")
 
-# 本轮已核对入库的多空题（sid, 题号）。其余带 ①②③ 分组的题本轮维持旧单组展示，后续轮次再迁。
-BLANKS_TARGETS = {
-    ("osw-2-3", "32"),   # OS 2.3 单选 32：① C ② B
-    ("osw-3-1", "34"),   # OS 3.1 单选 34：① B ② C
-    ("dsw-8-6", "04"),   # DS 8.6 单选 04：三空共用 I–VII，多选
-}
+# 多空题自动识别：题干出现 ≥2 个（①）且答案字母数与空数一致时迁移为 blanks。
 FN_BODY_RE = re.compile(r'<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>.*?</small>', re.S)
 FN_LINE_RE = re.compile(r'^>\s*<small\b[^>]*class="[^"]*\bfn-body\b[^"]*"[^>]*>(.*?)</small>\s*$', re.M | re.S)
 FN_REF_RE = re.compile(r'<sup[^>]*class="[^"]*\bfn\b')
@@ -155,10 +150,23 @@ def _group_options(raw_lines):
 
     返回 ``(groups, roman, stem_lines)``：
     - groups: ``[{"label": "①", "options": [{key, text}]}]``，按标号出现序；
+      无标号的连续 A–E 选项块按出现顺序补 ①②③…，用于原书未印空标号的双空题；
     - roman: 无 A–E 分组时三空共用的 I–VII 选项；
     - stem_lines: 未被识别为选项/标号行的正文行（重建题干用）。
     """
     groups, roman, stem_lines, focus = [], [], [], None
+
+    def new_group(label=None):
+        nonlocal focus
+        if label is None:
+            label = next((c for c in CIRCLED if not any(g["label"] == c for g in groups)), None)
+            if label is None:
+                return None
+        grp = {"label": label, "options": []}
+        groups.append(grp)
+        focus = grp
+        return grp
+
     for raw in raw_lines:
         l = raw.strip()
         if not l:
@@ -168,19 +176,26 @@ def _group_options(raw_lines):
             label, rest = mm.group(1), mm.group(2).strip()
             grp = next((g for g in groups if g["label"] == label), None)
             if grp is None:
-                grp = {"label": label, "options": []}
-                groups.append(grp)
-            focus = grp
-            if rest:
+                grp = new_group(label)
+            else:
+                focus = grp
+            if rest and grp:
                 for part in split_inline(rest):
                     om = OPT_RE.match(part) or ROMAN_RE.match(part)
                     if om and not any(o["key"] == om.group(1) for o in grp["options"]):
                         grp["options"].append({"key": om.group(1).upper(), "text": om.group(2).strip()})
             continue
         om = OPT_RE.match(l)
-        if om and focus is not None:
-            if not any(o["key"] == om.group(1) for o in focus["options"]):
-                focus["options"].append({"key": om.group(1).upper(), "text": om.group(2).strip()})
+        if om:
+            # 无空标号的首个选项块，或第二个 A 开头的新块（原书只在第二组印了②）
+            if focus is None or (om.group(1).upper() == "A" and any(o["key"] == "A" for o in focus["options"])):
+                focus = new_group()
+            if focus is None:
+                continue
+            for part in split_inline(l):
+                pm = OPT_RE.match(part)
+                if pm and not any(o["key"] == pm.group(1).upper() for o in focus["options"]):
+                    focus["options"].append({"key": pm.group(1).upper(), "text": pm.group(2).strip()})
             continue
         rm = ROMAN_RE.match(l)
         if rm:
@@ -199,19 +214,36 @@ def _rebuild_stem(stem_lines):
     return STEM_RE.sub(lambda m: m.group(2).strip(), stem, count=1) if STEM_RE.match(stem) else stem
 
 
-def finalize_blanks(q, ans, groups, roman):
-    """把已抽好的选项分组与答案落成 ``type: blanks`` 结构；条件不齐则回 False（维持旧模型）。"""
+def finalize_blanks(q, ans, groups, roman, ph_count):
+    """把已抽好的选项分组与答案落成 ``type: blanks`` 结构；条件不齐则回 False（维持旧模型）。
+
+    触发条件：题干至少有 2 个 ``（①）`` 形式的空位，答案按空序字母数等于空位数，
+    且每组空都有选项（或所有空共用同一组选项 / 罗马选项）。
+    """
+    if ph_count < 2:
+        return False
     marked = ans.get("marked") or {}
     if groups:
         labels = [g["label"] for g in groups]
+        if len(labels) == 1 and ph_count > 1:
+            labels = list(CIRCLED[:ph_count])
+            groups = [{"label": labels[0], "options": groups[0]["options"]}] + [
+                {"label": lb, "options": groups[0]["options"]} for lb in labels[1:]
+            ]
+        elif len(labels) != ph_count:
+            return False
     elif marked:
         labels = list(marked.keys())
     else:
+        return False
+    if len(labels) != ph_count:
         return False
     blanks = []
     for label in labels:
         options = next((g["options"] for g in groups if g["label"] == label), None) or roman
         keys = marked.get(label, [])
+        if not options:
+            return False
         blanks.append({"label": label, "mode": "multi" if len(keys) > 1 else "single",
                        "options": options, "answer": keys})
     if not marked:
@@ -221,12 +253,19 @@ def finalize_blanks(q, ans, groups, roman):
         for b, key in zip(blanks, letters):
             b["answer"] = [key]
             b["mode"] = "single"
+    if not all(b["answer"] for b in blanks):
+        return False
     q["blanks"] = blanks
     q["type"] = "blanks"
     q["options"] = blanks[0]["options"]
     q["answer"] = [key for b in blanks for key in b["answer"]]
-    q["answerable"] = bool(q["answer"]) and all(b["options"] for b in blanks)
+    q["answerable"] = True
     return True
+
+
+def blank_placeholders(lines):
+    """数题干里的 ``（①）`` 空位；排除仅用于步骤编号的 ①②。"""
+    return len(re.findall(r"[（(]\s*([①②③④⑤])\s*[）)]", "\n".join(lines)))
 
 
 def parse_questions(lines):
@@ -336,12 +375,13 @@ def parse_section(sid, lines):
             q["answer"] = found
             if not found:
                 q["answerable"] = False
-    # 已核对的多空题：按空重组选项与答案；其余题维持旧单组模型。
+    # 所有“题干 ≥2 个（①）空位”的题：按空重组选项与答案；条件不齐自动回落旧模型。
     for q in qs:
-        if (sid, q["no"]) not in BLANKS_TARGETS:
+        if q["type"] == "subjective":
             continue
-        groups, roman, stem_lines = _group_options(q.pop("_raw", []))
-        if finalize_blanks(q, q.pop("_ans", {}), groups, roman):
+        groups, roman, stem_lines = _group_options(q.get("_raw", []))
+        ph_count = blank_placeholders(stem_lines)
+        if finalize_blanks(q, q.get("_ans", {}), groups, roman, ph_count):
             q["stem"] = _rebuild_stem(stem_lines)
     # OCR 偶发把整组选项吞进题干（如 '…分别是（。A.1500μs…B.1550μs…'）：先按 A. 把尾巴重新切出来
     for q in qs:

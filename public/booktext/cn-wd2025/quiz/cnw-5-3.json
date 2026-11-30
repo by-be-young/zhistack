@@ -507,16 +507,16 @@
   },
   {
    "no": "19",
-   "type": "single",
-   "stem": "TCP使用三次握手协议来建立连接，设 ① ②",
+   "type": "blanks",
+   "stem": "TCP使用三次握手协议来建立连接，设A、B双方发送报文的初始序列号分别为X和Y，A发送（①）的报文给B，B接收到报文后发送（②）的报文给A，然后A发送一个确认报文给B便建立了连接（注意，ACK的下标为携带的序号）。",
    "options": [
     {
      "key": "A",
-     "text": "B双方发送报文的初始序列号分别为X和Y，A发送（①）的报文给"
+     "text": "SYN=1，序号=X"
     },
     {
      "key": "B",
-     "text": "B接收到报文后发送（②）的报文给"
+     "text": "SYN=1，序号=X+1，ACK(x+1)=1"
     },
     {
      "key": "C",
@@ -532,6 +532,59 @@
     "A",
     "C"
    ],
+   "blanks": [
+    {
+     "label": "①",
+     "mode": "single",
+     "options": [
+      {
+       "key": "A",
+       "text": "SYN=1，序号=X"
+      },
+      {
+       "key": "B",
+       "text": "SYN=1，序号=X+1，ACK(x+1)=1"
+      },
+      {
+       "key": "C",
+       "text": "SYN=1，序号=Y"
+      },
+      {
+       "key": "D",
+       "text": "SYN=1，序号=Y，ACK(y+1)=1"
+      }
+     ],
+     "answer": [
+      "A"
+     ]
+    },
+    {
+     "label": "②",
+     "mode": "single",
+     "options": [
+      {
+       "key": "A",
+       "text": "SYN=1，序号=X+1"
+      },
+      {
+       "key": "B",
+       "text": "SYN=1，序号=X+1，ACK(x+1)=1"
+      },
+      {
+       "key": "C",
+       "text": "SYN=1，序号=Y，ACK(x+1)=1"
+      },
+      {
+       "key": "D",
+       "text": "SYN=1，序号=Y，ACK(y+1)=1"
+      }
+     ],
+     "answer": [
+      "C"
+     ]
+    }
+   ],
+   "answerable": true,
    "id": "s19"
   },
   {
