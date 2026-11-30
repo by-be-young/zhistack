@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import ModalDialog from './ModalDialog.vue'
+import AuthBrands from './AuthBrands.vue'
 import { useAuth } from '../composables/useAuth'
 
 const props = defineProps({ visible: { type: Boolean, default: false } })
@@ -23,11 +24,11 @@ const title = computed(() => {
   return mode.value === 'login' ? '登录' : mode.value === 'register' ? '注册账号' : '找回密码'
 })
 const subtitle = computed(() => {
-  if (auth.state.user) return '已与日语站共用同一个 Supabase 账号'
+  if (auth.state.user) return '白浪旗下各平台账号互通'
   return mode.value === 'login'
     ? '登录后可在多台设备间共享账号身份'
     : mode.value === 'register'
-      ? '创建一个与日语站通用的账号'
+      ? '创建一个与白浪各平台通用的账号'
       : '输入注册邮箱，我们会发送一封重置链接邮件'
 })
 const submitLabel = computed(() => {
@@ -143,7 +144,8 @@ async function doLogout() {
           <div class="account-email mono">{{ auth.state.user.email || '已登录' }}</div>
         </div>
       </div>
-      <p class="account-note">日语站与知栈共用这一个账号；两边登录状态各自保存，同一浏览器同一站点内刷新不会掉线。</p>
+      <AuthBrands />
+      <p class="account-note">两边登录状态各自保存，同一浏览器同一站点内刷新不会掉线。</p>
       <div class="account-actions">
         <button class="btn btn-primary" type="button" :disabled="busy" @click="doLogout">
           {{ busy ? '请稍候…' : '退出登录' }}
@@ -154,6 +156,11 @@ async function doLogout() {
     </template>
 
     <template v-else>
+      <div v-if="mode !== 'reset'" class="auth-brands-block">
+        <AuthBrands />
+        <p class="auth-oauth-note">白浪旗下各平台账号互通</p>
+      </div>
+
       <div v-if="mode !== 'reset' && showGitHub" class="auth-oauth">
         <button class="auth-github" type="button" :disabled="busy" :aria-busy="busy" @click="githubLogin">
           <span class="auth-github-mark" aria-hidden="true">
@@ -163,7 +170,6 @@ async function doLogout() {
           </span>
           <span>使用 GitHub 登录</span>
         </button>
-        <p class="auth-oauth-note">与日语站共用同一账号；首次 GitHub 登录会自动创建</p>
         <div class="auth-divider"><span>或使用邮箱</span></div>
       </div>
 
@@ -206,6 +212,7 @@ async function doLogout() {
 
 <style scoped>
 .auth-sub { margin: 0 0 16px; font-size: 12.5px; line-height: 1.6; color: var(--text-3); }
+.auth-brands-block { margin: 2px 0 14px; }
 .auth-oauth { margin-bottom: 4px; }
 .auth-github {
   width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 9px;

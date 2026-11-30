@@ -8,6 +8,7 @@ import { dayKey } from '../core/time.js'
 import { toast } from '../core/toast.js'
 import ModalDialog from '../components/ModalDialog.vue'
 import AuthModal from '../components/AuthModal.vue'
+import AuthBrands from '../components/AuthBrands.vue'
 import AppIcon from '../components/AppIcon.vue'
 
 const appVersion = '1.0.0'
@@ -175,16 +176,18 @@ onMounted(() => {
           <div class="account-meta">
             <div class="tiny" style="font-weight: 600">已登录</div>
             <div class="tiny dim mono">{{ auth.state.user.email || '已登录' }}</div>
+            <div class="tiny dim">白浪旗下各平台账号互通</div>
           </div>
           <button class="btn btn-ghost btn-sm" @click="authOpen = true">管理账号</button>
         </div>
         <div v-else class="account-row">
           <div class="account-meta">
             <div class="tiny" style="font-weight: 600">还没有登录</div>
-            <div class="tiny dim">与日语站共用同一个账号；支持 GitHub 或邮箱登录。</div>
+            <div class="tiny dim">白浪旗下各平台账号互通；支持 GitHub 或邮箱登录。</div>
           </div>
           <button class="btn btn-primary btn-sm" @click="authOpen = true">登录 / 注册</button>
         </div>
+        <AuthBrands />
       </section>
 
       <section class="card card-pad">
