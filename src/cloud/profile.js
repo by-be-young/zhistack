@@ -110,6 +110,9 @@ function friendlyError(error) {
   if (code === 'PGRST106' || /invalid schema|schema.*exposed/i.test(msg)) {
     return '云端数据库未暴露 kaoyan schema，请先执行 supabase/schema.sql'
   }
+  if (code === 'PGRST205' || code === '42P01' || /could not find the table|relation.*does not exist/i.test(msg)) {
+    return '云端资料表未创建，请先执行 supabase/schema.sql'
+  }
   if (code === '42501' || /permission denied|row-level security/i.test(msg)) {
     return '没有资料写入权限，请确认已登录且 RLS 已执行'
   }
@@ -153,6 +156,7 @@ async function refresh() {
   }
 
   if (!getSupabase()) {
+    state.loading = false
     state.ready = true
     return
   }
