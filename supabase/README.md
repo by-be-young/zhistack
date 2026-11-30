@@ -7,6 +7,7 @@
 | 文件 | 说明 |
 | --- | --- |
 | `schema.sql` | 在 **Sakura-JLPT 项目**（`qdsjpgkxgdzmialzssud`）创建独立 `kaoyan` schema：5 张表、RLS、RPC、触发器、视图。幂等，可重复执行。 |
+| `migrations/20261130_add_profile_signature.sql` | 给已部署实例的 `kaoyan.profiles` 补 `signature` 列（昵称/签名均为展示字段，可随时修改）。幂等。 |
 | `.env.example` | 前端与 CI 的环境变量模板；真实 `.env.local` 已被 `.gitignore` 忽略。 |
 | `README.md` | 本文件：执行顺序、验证、回滚。 |
 
@@ -26,8 +27,9 @@
    - 5 张表 `relrowsecurity = true`；
    - 策略、函数、触发器齐全；
    - `public` 下日语站表未被改动。
-4. 如需为存量 Auth 用户补建 `kaoyan.profiles`，执行 `schema.sql` 第 11 节（默认注释，取消注释后执行）。
-5. 在 **Project Settings → API** 确认 `kaoyan` 已出现在 Exposed schemas；否则前端会收到 `PGRST106`（schema not exposed）。
+4. 已部署过旧版 schema 的实例，再执行一次 `migrations/20261130_add_profile_signature.sql`（或直接重跑整份 `schema.sql`），给 `profiles` 补上 `signature` 列。
+5. 如需为存量 Auth 用户补建 `kaoyan.profiles`，执行 `schema.sql` 第 11 节（默认注释，取消注释后执行）。
+6. 在 **Project Settings → API** 确认 `kaoyan` 已出现在 Exposed schemas；否则前端会收到 `PGRST106`（schema not exposed）。
 
 ## 前端接入（下一步实现时）
 

@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 知栈 ZHI·STACK · Supabase 云端存储 schema（合并到 Sakura-JLPT 项目）
--- 版本：1.1（2026-11-29）
+-- 版本：1.2（2026-11-30，profiles 增加个性签名 signature）
 -- 目标项目：qdsjpgkxgdzmialzssud（sakura-JLPT）
 -- 隔离方式：独立 schema `kaoyan`，不碰 public 下的日语站表
 -- 账号：与日语站共用 auth.users（同一账号、同一登录态）
@@ -37,6 +37,7 @@ comment on schema kaoyan is '知栈（考研加油站）专属 schema；与日�
 create table if not exists kaoyan.profiles (
   id                  uuid primary key references auth.users (id) on delete cascade,
   nickname            text not null default '考生',
+  signature           text not null default '',
   avatar_seed         text not null default '',
   status              text not null default 'active',
   leaderboard_opt_in  boolean not null default false,
@@ -44,11 +45,25 @@ create table if not exists kaoyan.profiles (
   created_at          timestamptz not null default now(),
   updated_at          timestamptz not null default now(),
   constraint profiles_nickname_len   check (char_length(nickname) between 1 and 24),
+  constraint profiles_signature_len  check (char_length(signature) <= 60),
   constraint profiles_status_chk     check (status in ('active', 'pending', 'disabled')),
   constraint profiles_settings_size  check (octet_length(settings::text) <= 16384)
 );
 
-comment on table  kaoyan.profiles is '账号档案：昵称、状态、榜单开关与轻量设置；不含邮箱等 PII。';
+-- 1.1 已部署实例补列（幂等）：昵称/签名只是展示字段，主键始终是 id
+alter table kaoyan.profiles add column if not exists signature text not null default '';
+alter table kaoyan.profiles drop constraint if exists profiles_signature_len;
+alter table kaoyan.profiles add constraint profiles_signature_len check (char_length(signature) <= 60);
+
+-- 兼容早期把签名暂存在 settings.signature 的数据：迁移到独立列（幂等）
+update kaoyan.profiles
+   set signature = left(coalesce(settings ->> 'signature', ''), 60)
+ where signature = ''
+   and coalesce(settings ->> 'signature', '') <> '';
+
+comment on table  kaoyan.profiles is '账号档案：昵称、个性签名、状态、榜单开关与轻量设置；不含邮箱等 PII。';
+comment on column kaoyan.profiles.nickname is '展示昵称，非主键、非唯一键，登录用户可随时修改；1–24 字符。';
+comment on column kaoyan.profiles.signature is '个性签名，可选，最多 60 字符；仅用于个人资料展示。';
 comment on column kaoyan.profiles.status is 'active=正常；pending=待邀请码激活；disabled=管理员停用。v1 默认 active。';
 comment on column kaoyan.profiles.leaderboard_opt_in is '是否参加周榜；关闭时客户端删除 leaderboard_weekly 中本人行。';
 comment on column kaoyan.profiles.settings is '轻量设置（主题等由本机保存，不依赖云端）。';
