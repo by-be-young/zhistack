@@ -253,6 +253,14 @@
   color: inherit;
   font-style: normal;
 }
+/* 图片 + 图题合并成的图示块（reading.js 的 wrapFigures）：整块居中，图题紧跟图片 */
+.note-body figure.doc-fig {
+  margin: 1.3em 0;
+  text-align: center;
+}
+.note-body figure.doc-fig img { margin: 0 auto; }
+.note-body figure.doc-fig img + img { margin-top: 0.6em; }
+.note-body figure.doc-fig figcaption { margin-top: 0.6em; }
 
 /* ==================== 代码 ==================== */
 

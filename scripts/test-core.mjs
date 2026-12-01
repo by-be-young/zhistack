@@ -806,6 +806,22 @@ test('书内习题：正文原题与答案整段切除', () => {
   assert.equal(reading.stripExerciseSection('<h1>1.1 概述</h1><p>无习题</p>'), '<h1>1.1 概述</h1><p>无习题</p>')
 })
 
+test('书内阅读：图片与图题合并为图示块（图题居中）', () => {
+  // markdown-it 把「图片一行 + 斜体图题一行」并进同一段，wrapFigures 负责重排
+  const same = '<p><img src="a.png" alt="图1.2 电路交换示意图">\n<em>图1.2 电路交换示意图</em></p><p>正文</p>'
+  const out1 = reading.wrapFigures(same)
+  assert.match(out1, /^<figure class="doc-fig"><img src="a\.png" alt="图1\.2 电路交换示意图"><figcaption>图1\.2 电路交换示意图<\/figcaption><\/figure><p>正文<\/p>$/)
+  // 图题被空行隔开、自成一段
+  const apart = '<p><img src="b.png"></p>\n<p><em>图2.1 通信系统模型</em></p>'
+  assert.equal(reading.wrapFigures(apart), '<figure class="doc-fig"><img src="b.png"><figcaption>图2.1 通信系统模型</figcaption></figure>')
+  // 只有图片、没有图题的段落不动
+  const bare = '<p><img src="c.png"></p>'
+  assert.equal(reading.wrapFigures(bare), bare)
+  // 图文混排的普通段落不动
+  const mixed = '<p>见图<img src="d.png">所示</p>'
+  assert.equal(reading.wrapFigures(mixed), mixed)
+})
+
 test('书内阅读：本节目录标题锚点写入', () => {
   const html = '<h1>1.1 概述</h1><h2>1.1.1 概念</h2><h2>1.1.2 组成</h2><h2>其他</h2>'
   const subs = [{ id: 'a1', title: '1.1.1 概念' }, { id: 'a2', title: '1.1.2 组成' }]

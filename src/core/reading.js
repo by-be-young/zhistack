@@ -31,6 +31,21 @@ export function levelHeadings(html) {
   return { html: out, shift }
 }
 
+/**
+ * 插图 + 图题：markdown-it 会把「![图](img/…)」和紧跟的 `*图X.Y …*` 并进同一段，
+ * 图题于是落在图片下方却按正文左对齐（`p:has(> em:only-child)` 也命中不了）。
+ * 这里把这种段落重排成 <figure class="doc-fig"><img …><figcaption>图X.Y …</figcaption></figure>，
+ * 图题由 `.note-body figcaption` 统一居中；只有图片、没有图题的段落保持原样。
+ */
+export function wrapFigures(html) {
+  const cap = (imgs, text) => `<figure class="doc-fig">${String(imgs).trim()}<figcaption>${String(text).trim()}</figcaption></figure>`
+  return String(html || '')
+    // 图片与图题同段（书稿常见写法：图片一行、下一行斜体图题）
+    .replace(/<p[^>]*>\s*((?:<img\b[^>]*>\s*)+)<em[^>]*>([\s\S]*?)<\/em>\s*<\/p>/gi, (m, imgs, text) => cap(imgs, text))
+    // 图题被空行隔开、自成一段
+    .replace(/<p[^>]*>\s*((?:<img\b[^>]*>\s*)+)<\/p>\s*<p[^>]*>\s*<em[^>]*>([\s\S]*?)<\/em>\s*<\/p>/gi, (m, imgs, text) => cap(imgs, text))
+}
+
 /** 包一层滚动容器，让宽表能横向滚动且保留圆角。 */
 function wrapTables(html) {
   return html
@@ -58,7 +73,7 @@ export function stripFootnoteBodies(html) {
 export function prepareDocHtml(html) {
   if (!html) return { html: '', shift: 0 }
   const leveled = levelHeadings(html)
-  let out = wrapTables(stripFootnoteBodies(leveled.html))
+  let out = wrapTables(wrapFigures(stripFootnoteBodies(leveled.html)))
   if (isDarkTheme()) out = paintSyntax(out)
   return { html: out, shift: leveled.shift }
 }
