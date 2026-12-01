@@ -394,7 +394,7 @@ body:not(.ink-pen-lock) .book-star:hover { color: var(--amber); border-color: co
   .shelf-books { gap: 18px; padding: 18px 8px 0; }
   .shelf-slot { width: 96px; }
   .cover { padding: 10px 9px 9px 13px; }
-  .cover-title { margin-top: 10px; font-size: 15px; }
+  .cover-title { margin-top: 10px; font-size: 13.5px; }
   .cover-rule { margin-top: 9px; }
   .cover-author { font-size: 8.5px; }
   .shelf-plank { margin: 0 -16px; }
