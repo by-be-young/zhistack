@@ -3,6 +3,7 @@ import { questionsCo } from './co.js'
 import { questionsOs } from './os.js'
 import { questionsCn } from './cn.js'
 import { questionsMath } from './math.js'
+import { questionsMathExercise } from './mathExercise.js'
 import { questionsEn } from './en.js'
 import { questionsPol } from './pol.js'
 import { questionsPolExercise } from './politics.js'
@@ -11,10 +12,10 @@ import { withKnowledgeIds } from './normalize.js'
 import { bookQuizBooks, fetchBookQuiz } from './bookQuestions.js'
 export { bookQuizBooks }
 
-// 站内题：日常组卷与知识点专项使用，随首屏打包（1691 道：164 道自建 + 1071 道 408 经典练习 + 456 道政治模拟）。
+// 站内题：日常组卷与知识点专项使用，随首屏打包（2907 道：164 道自建 + 1071 道 408 经典练习 + 456 道政治模拟 + 1216 道数学章节题）。
 export const questions = [
   ...questionsDs, ...questionsCo, ...questionsOs, ...questionsCn,
-  ...questionsMath, ...questionsEn, ...questionsPol, ...questionsPolExercise, ...questionsExercise
+  ...questionsMath, ...questionsMathExercise, ...questionsEn, ...questionsPol, ...questionsPolExercise, ...questionsExercise
 ].map(withKnowledgeIds)
 
 // 真题原卷题：体积占绝大多数，改为按需加载；加载完成后合并到 questionById/allQuestions。
