@@ -33,6 +33,11 @@ const partial = computed({
   get: () => archive.settings.partialCredit !== false,
   set: v => { archive.settings.partialCredit = v; save(true) }
 })
+// 书库「本节习题」是否进入练习中心抽题池；默认关闭，只在阅读页作答
+const bookQuiz = computed({
+  get: () => archive.settings.includeBookQuiz === true,
+  set: v => { archive.settings.includeBookQuiz = v; save(true) }
+})
 const subjectsSel = computed(() => archive.settings.subjects)
 
 const bytes = computed(() => usage())
@@ -213,6 +218,13 @@ onMounted(() => {
             <div class="tiny dim">关闭后多选必须全部选对才得分</div>
           </div>
           <button class="switch" :class="{ on: partial }" role="switch" :aria-checked="partial" @click="partial = !partial"><i /></button>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="tiny" style="font-weight: 600">书库习题参与抽题</div>
+            <div class="tiny dim">打开后练习中心抽题会混入书库「本节习题」；关闭时只在阅读页作答，不影响错题重练</div>
+          </div>
+          <button class="switch" :class="{ on: bookQuiz }" role="switch" :aria-checked="bookQuiz" @click="bookQuiz = !bookQuiz"><i /></button>
         </div>
         <div class="set-row">
           <div>

@@ -8,6 +8,8 @@ import { questionsPol } from './pol.js'
 import { questionsPolExercise } from './politics.js'
 import { questionsExercise } from './exercise.js'
 import { withKnowledgeIds } from './normalize.js'
+import { bookQuizBooks, fetchBookQuiz } from './bookQuestions.js'
+export { bookQuizBooks }
 
 // 站内题：日常组卷与知识点专项使用，随首屏打包（1691 道：164 道自建 + 1071 道 408 经典练习 + 456 道政治模拟）。
 export const questions = [
@@ -63,4 +65,47 @@ export function loadPaperQuestions() {
     throw err
   })
   return paperLoadPromise
+}
+
+/* ---------------- 书库习题（可选入池） ----------------
+   书内「本节习题精选」正文在 public/booktext/<base>/quiz/，按读本、按需拉取。
+   加载后合并进 questionById/allQuestions，题目带 bookOnly 标记；
+   默认不进入组卷池，只有练习中心打开「书库题参与抽题」才会被抽取（见 core/paper.js）。 */
+export const bookQuestions = []
+
+const loadedBookIds = new Set()
+const bookPending = new Map()
+
+/** 指定科目的书库习题是否已装载完毕；不传科目视为全部读本。 */
+export function isBookQuestionsLoaded(subjects = []) {
+  const list = bookQuizBooks.filter(b => !subjects?.length || subjects.includes(b.subject))
+  return list.every(b => loadedBookIds.has(b.id))
+}
+
+export function loadBookQuestions(subjects = []) {
+  const todo = bookQuizBooks
+    .filter(b => !subjects?.length || subjects.includes(b.subject))
+    .filter(b => !loadedBookIds.has(b.id))
+  if (!todo.length) return Promise.resolve(bookQuestions)
+
+  const jobs = todo.map(book => {
+    if (bookPending.has(book.id)) return bookPending.get(book.id)
+    const job = fetchBookQuiz(book).then(list => {
+      for (const q of list) {
+        if (questionById[q.id]) continue
+        bookQuestions.push(q)
+        allQuestions.push(q)
+        questionById[q.id] = q
+      }
+      loadedBookIds.add(book.id)
+      bookPending.delete(book.id)
+      return list
+    }).catch(err => {
+      bookPending.delete(book.id)
+      throw err
+    })
+    bookPending.set(book.id, job)
+    return job
+  })
+  return Promise.all(jobs).then(() => bookQuestions)
 }

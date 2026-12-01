@@ -7,7 +7,7 @@ import { createSession } from '../stores/practice.js'
 import { diagnose, coldStartPath } from '../core/diagnose.js'
 import { buildReviewQueue } from '../core/review.js'
 import { ensurePeriods, claim } from '../core/tasks.js'
-import { questionById, subjectMap, paperById, loadPaperQuestions } from '../data/index.js'
+import { questionById, subjectMap, paperById, loadPaperQuestions, loadBookQuestions } from '../data/index.js'
 import { dayKey, relativeDay } from '../core/time.js'
 import { answeredCountOf } from '../core/answers.js'
 import { toast } from '../core/toast.js'
@@ -79,8 +79,11 @@ async function startReview() {
   const qids = reviewQueue.value.slice()
   if (!qids.length) { toast('还没有可复习的题目，先做一套练习', 'info'); return }
   if (qids.some(id => !questionById[id])) {
-    try { await loadPaperQuestions() } catch (e) {
-      toast('复习题中的原卷题加载失败，请稍后重试', 'warn')
+    try { await loadPaperQuestions() } catch (e) { /* 再试书库题 */ }
+  }
+  if (qids.some(id => !questionById[id])) {
+    try { await loadBookQuestions() } catch (e) {
+      toast('复习题中的题目加载失败，请稍后重试', 'warn')
       return
     }
   }

@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { archive, save } from '../storage/archive.js'
-import { subjects, subjectMap, knowledgeById, questions, papers, paperQuestions, questionById, loadPaperQuestions, isPaperQuestionsLoaded } from '../data/index.js'
+import { subjects, subjectMap, knowledgeById, questions, papers, paperQuestions, bookQuestions, bookQuizBooks, questionById, loadPaperQuestions, loadBookQuestions, isPaperQuestionsLoaded, isBookQuestionsLoaded } from '../data/index.js'
 import { diagnose } from '../core/diagnose.js'
 import { createSession, discardDraft } from '../stores/practice.js'
 import { relativeDay } from '../core/time.js'
@@ -18,7 +18,11 @@ const picked = ref([...archive.settings.subjects])
 const count = ref(10)
 const duration = ref(0)
 const includePaper = ref(Boolean(archive.settings.includePaper))
+const includeBook = ref(Boolean(archive.settings.includeBookQuiz))
 const paperLoading = ref(false)
+const bookLoading = ref(false)
+// 书库题数组是普通数组（数据层不依赖 Vue），装载完成后 +1 触发相关 computed 重算
+const bookTick = ref(0)
 const weak = ref(diagnose(archive))
 
 const modes = [
@@ -49,6 +53,15 @@ const paperCounts = computed(() => {
   return out
 })
 
+const bookCounts = computed(() => {
+  void bookTick.value
+  const out = {}
+  for (const s of subjects) {
+    out[s.id] = bookQuestions.filter(q => !q.retired && q.bookOnly && q.subject === s.id).length
+  }
+  return out
+})
+
 const mistakeCounts = computed(() => {
   const out = Object.fromEntries(subjects.map(s => [s.id, 0]))
   for (const m of openMistakes.value) {
@@ -67,18 +80,40 @@ const weakKids = computed(() => weak.value.coldStart ? [] : weak.value.items
   .map(w => w.knowledge.id))
 
 const weakPool = computed(() => {
+  void bookTick.value
   if (!weakKids.value.length) return 0
-  const source = includePaper.value ? [...questions, ...paperQuestions] : questions
-  return source.filter(q => !q.retired && (includePaper.value || !q.paperOnly) && weakKids.value.includes(q.knowledgeId)).length
+  const source = [
+    ...questions,
+    ...(includePaper.value ? paperQuestions : []),
+    ...(includeBook.value ? bookQuestions : [])
+  ]
+  return source.filter(q => !q.retired
+    && (includePaper.value || !q.paperOnly)
+    && (includeBook.value || !q.bookOnly)
+    && weakKids.value.includes(q.knowledgeId)).length
 })
 
-const pool = computed(() => picked.value.reduce((n, s) => n + (counts.value[s] || 0) + (includePaper.value ? (paperCounts.value[s] || 0) : 0), 0))
+const pool = computed(() => picked.value.reduce((n, s) => n
+  + (counts.value[s] || 0)
+  + (includePaper.value ? (paperCounts.value[s] || 0) : 0)
+  + (includeBook.value ? (bookCounts.value[s] || 0) : 0), 0))
 const paperPool = computed(() => picked.value.reduce((n, s) => n + (paperCounts.value[s] || 0), 0))
+const bookPool = computed(() => picked.value.reduce((n, s) => n + (bookCounts.value[s] || 0), 0))
+// 所选科目里有没有配书库读本（数学/英语/政治目前没有读本习题）
+const bookAvailable = computed(() => bookQuizBooks.some(b => picked.value.includes(b.subject)))
 const paperScopeLabel = computed(() => {
   if (paperLoading.value) return '正在加载原卷题库…'
   if (!includePaper.value) return '仅站内题'
   if (!paperQuestions.length) return '原卷题按需加载'
   return `原卷题 ${paperPool.value} 道入池`
+})
+const bookScopeLabel = computed(() => {
+  void bookTick.value
+  if (!bookAvailable.value) return '所选科目没有书库习题'
+  if (bookLoading.value) return '正在加载书库习题…'
+  if (!includeBook.value) return '只在书库阅读页作答'
+  if (!bookQuestions.length) return '书库习题按需加载'
+  return `书库题 ${bookPool.value} 道入池`
 })
 const paperQuestionCount = computed(() => papers.reduce((n, p) => n + (p.questionCount || 0), 0))
 
@@ -102,9 +137,11 @@ const startHint = computed(() => {
   }
   if (mode.value === 'weak') {
     if (!weakKids.value.length) return '所选科目暂无薄弱考点'
-    return `按 ${weakKids.value.length} 个薄弱考点定向抽题${includePaper.value ? '，含原卷题' : ''}`
+    const extra = [includePaper.value ? '原卷题' : '', includeBook.value ? '书库题' : ''].filter(Boolean)
+    return `按 ${weakKids.value.length} 个薄弱考点定向抽题${extra.length ? `，含${extra.join('+')}` : ''}`
   }
-  return includePaper.value ? '站内题 + 原卷题混合抽取，近期题后置' : '仅站内题，近期题后置'
+  const extra = [includePaper.value ? '原卷题' : '', includeBook.value ? '书库题' : ''].filter(Boolean)
+  return extra.length ? `站内题 + ${extra.join(' + ')}混合抽取，近期题后置` : '仅站内题，近期题后置'
 })
 
 async function ensurePaperLoaded() {
@@ -133,6 +170,34 @@ async function toggleIncludePaper() {
   save()
 }
 
+/** 书库习题按科目从 public/booktext/<base>/quiz/ 拉取；只装载当前勾选的科目，减少一次性请求量。 */
+async function ensureBookLoaded() {
+  if (isBookQuestionsLoaded(picked.value)) return true
+  bookLoading.value = true
+  try {
+    await loadBookQuestions(picked.value)
+    bookTick.value += 1
+    return true
+  } catch (e) {
+    toast('书库习题加载失败，请重试或关闭书库题抽题', 'warn')
+    return false
+  } finally {
+    bookLoading.value = false
+  }
+}
+
+async function toggleIncludeBook() {
+  if (bookLoading.value) return
+  if (!bookAvailable.value) { toast('所选科目没有书库习题，换到 408 科目再试', 'info'); return }
+  if (!includeBook.value) {
+    const ok = await ensureBookLoaded()
+    if (!ok) return
+  }
+  includeBook.value = !includeBook.value
+  archive.settings.includeBookQuiz = includeBook.value
+  save()
+}
+
 function toggleSubject(id) {
   const i = picked.value.indexOf(id)
   if (i >= 0) {
@@ -143,6 +208,7 @@ function toggleSubject(id) {
   }
   archive.settings.subjects = [...picked.value]
   save()
+  if (includeBook.value) ensureBookLoaded()
 }
 
 async function start() {
@@ -157,12 +223,18 @@ async function start() {
     const ok = await ensurePaperLoaded()
     if (!ok) return
   }
+  if (includeBook.value) {
+    const ok = await ensureBookLoaded()
+    if (!ok) return
+  }
   const n = Number(count.value)
+  const extra = [includePaper.value ? '原卷题' : '', includeBook.value ? '书库题' : ''].filter(Boolean)
   const s = createSession({
     mode: mode.value, subjects: picked.value, count: n,
     durationMin: Number(duration.value) || 0,
     includePaper: includePaper.value && mode.value === 'mock',
-    title: includePaper.value ? '模拟组卷 · 含原卷题' : ''
+    includeBook: includeBook.value && mode.value === 'mock',
+    title: extra.length ? `模拟组卷 · 含${extra.join('+')}` : ''
   })
   if (s) router.push(`/practice/session/${s.id}`)
 }
@@ -172,9 +244,14 @@ async function startWeak(kid) {
     const ok = await ensurePaperLoaded()
     if (!ok) return
   }
+  if (includeBook.value) {
+    const ok = await ensureBookLoaded()
+    if (!ok) return
+  }
   const s = createSession({
     mode: 'weak', subjects: [knowledgeById[kid].subject], count: 8,
-    knowledgeIds: [kid], title: '薄弱专项', includePaper: includePaper.value
+    knowledgeIds: [kid], title: '薄弱专项',
+    includePaper: includePaper.value, includeBook: includeBook.value
   })
   if (s) router.push(`/practice/session/${s.id}`)
 }
@@ -189,10 +266,14 @@ async function startWeakMode() {
     const ok = await ensurePaperLoaded()
     if (!ok) return
   }
+  if (includeBook.value) {
+    const ok = await ensureBookLoaded()
+    if (!ok) return
+  }
   const s = createSession({
     mode: 'weak', subjects: picked.value, count: Number(count.value),
     durationMin: 0, knowledgeIds: kids, title: '薄弱专项',
-    includePaper: includePaper.value
+    includePaper: includePaper.value, includeBook: includeBook.value
   })
   if (s) router.push(`/practice/session/${s.id}`)
 }
@@ -204,7 +285,10 @@ async function startMistake() {
     return
   }
   if (qids.some(id => !questionById[id])) {
-    try { await loadPaperQuestions() } catch (e) { toast('真题题目加载失败，请重试', 'warn'); return }
+    try { await loadPaperQuestions() } catch (e) { /* 原卷题加载失败再试书库题 */ }
+  }
+  if (qids.some(id => !questionById[id])) {
+    try { await loadBookQuestions() } catch (e) { toast('题库题目加载失败，请重试', 'warn'); return }
   }
   const valid = qids.filter(id => questionById[id])
   if (!valid.length) { toast('错题题目已失效，请刷新重试', 'warn'); return }
@@ -223,8 +307,9 @@ function discard() {
   discardDraft()
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (!picked.value.length) picked.value = subjects.map(s => s.id)
+  if (includeBook.value) await ensureBookLoaded()
 })
 </script>
 
@@ -237,6 +322,7 @@ onMounted(() => {
         <div class="head-stats">
           <span><b>{{ questions.length }}</b> 站内题</span>
           <span><b>{{ paperQuestionCount }}</b> 原卷题</span>
+          <span v-if="bookQuestions.length"><b>{{ bookQuestions.length }}</b> 书库题</span>
           <span><b>{{ subjects.length }}</b> 科</span>
           <span><b>{{ archive.sessions.length }}</b> 次练习</span>
         </div>
@@ -295,7 +381,7 @@ onMounted(() => {
               @click="toggleSubject(s.id)"
             >
               <span class="dot" />{{ s.name }}
-              <span class="mono tiny">{{ mode === 'mistake' ? mistakeCounts[s.id] : counts[s.id] }}</span>
+              <span class="mono tiny">{{ mode === 'mistake' ? mistakeCounts[s.id] : counts[s.id] + (includeBook ? (bookCounts[s.id] || 0) : 0) }}</span>
             </button>
           </div>
         </div>
@@ -327,6 +413,23 @@ onMounted(() => {
               <small>可选；关闭时只从站内题抽取，开启后按同一套组卷规则混合抽题</small>
             </span>
             <AppIcon v-if="includePaper" name="check" :size="14" />
+          </button>
+
+          <div class="spread" style="margin-top: 14px">
+            <label class="label">书库习题</label>
+            <span class="tiny dim">{{ bookScopeLabel }}</span>
+          </div>
+          <button
+            class="paper-toggle" :class="{ active: includeBook, loading: bookLoading }"
+            :aria-pressed="includeBook" :disabled="bookLoading || !bookAvailable"
+            @click="toggleIncludeBook"
+          >
+            <span class="switch"><i /></span>
+            <span class="paper-toggle-text">
+              书库「本节习题」一起参与抽题
+              <small>可选；关闭时书库习题只在阅读页作答，开启后按同一套组卷规则混入抽题池</small>
+            </span>
+            <AppIcon v-if="includeBook" name="check" :size="14" />
           </button>
         </div>
 

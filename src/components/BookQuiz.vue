@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
 import { clearItem, judge, judgeBlank, judgeBlanks, flattenBlanks, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
 import { stripFootnoteBodies } from '../core/reading.js'
+import { tidyTables } from '../core/mdtext.js'
 import { SELF_LEVELS, selfPctOfItem } from '../core/selfGrade.js'
 import { bookMap } from '../data/index.js'
 
@@ -51,30 +52,6 @@ const visible = computed(() => {
 })
 
 /** 题干/解析来自书稿抽取，行间可能被插了空行；表格块内部不能有空行，表前需要一行空行，否则会被当成普通文字 */
-function tidyTables(text) {
-  const out = []
-  let inRow = false
-  for (const raw of String(text || '').split('\n')) {
-    const t = raw.trim()
-    if (!t) {
-      if (!inRow) out.push('')
-      continue
-    }
-    if (t.startsWith('|')) {
-      if (!inRow && out.length && out[out.length - 1].trim()) out.push('')
-      out.push(t)
-      inRow = true
-    } else {
-      if (inRow) {
-        out.push('')
-        inRow = false
-      }
-      out.push(raw)
-    }
-  }
-  return out.join('\n')
-}
-
 function render(text) {
   return md.render(tidyTables(stripFootnoteBodies(String(text || ''))))
 }

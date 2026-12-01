@@ -1,7 +1,7 @@
 import { subjects, subjectMap } from './subjects.js'
 import { books, bookMap, chaptersByBook } from './books.js'
 import { knowledge, knowledgeById, knowledgeByChapter, knowledgeBySubject } from './knowledge/index.js'
-import { questions, allQuestions, questionById, questionsByKnowledge, questionsBySubject, paperQuestions, loadPaperQuestions, isPaperQuestionsLoaded } from './questions/index.js'
+import { questions, allQuestions, questionById, questionsByKnowledge, questionsBySubject, paperQuestions, loadPaperQuestions, isPaperQuestionsLoaded, bookQuestions, loadBookQuestions, isBookQuestionsLoaded, bookQuizBooks } from './questions/index.js'
 import { papers, paperById, papersByYear, papersBySubject } from './papers/index.js'
 import { cards, cardById, cardsBySubject, rarityMeta, rarityOrder } from './cards.js'
 import { dailyTasks, weeklyTasks, achievementDefs } from './tasks.js'
@@ -46,6 +46,7 @@ export {
   knowledge, knowledgeById, knowledgeByChapter, knowledgeBySubject, chapterKnowledge, chapterQuestions,
   questions, allQuestions, questionById, questionsByKnowledge, questionsBySubject, paperQuestions,
   loadPaperQuestions, isPaperQuestionsLoaded,
+  bookQuestions, loadBookQuestions, isBookQuestionsLoaded, bookQuizBooks,
   papers, paperById, papersByYear, papersBySubject,
   cards, cardById, cardsBySubject, rarityMeta, rarityOrder,
   dailyTasks, weeklyTasks, achievementDefs

@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { practice, resumeDraft, pickAnswer, setTextAnswer, clearAnswer, toggleMark, goTo, next, prev, tick, submitSession, discardDraft, persistDraft, setSelfGrades } from '../stores/practice.js'
 import { archive } from '../storage/archive.js'
-import { questionById, subjectMap, paperById, loadPaperQuestions } from '../data/index.js'
+import { questionById, subjectMap, paperById, loadPaperQuestions, loadBookQuestions } from '../data/index.js'
 import { toast } from '../core/toast.js'
 import { answeredCountOf } from '../core/answers.js'
 import { SELF_LEVELS } from '../core/selfGrade.js'
@@ -184,9 +184,17 @@ onMounted(async () => {
     }
   }
   try {
-    const missing = (practice.session?.qids || []).some(id => !questionById[id])
-    if (missing) await loadPaperQuestions()
-    if ((practice.session?.qids || []).some(id => !questionById[id])) {
+    const missing = () => (practice.session?.qids || []).some(id => !questionById[id])
+    if (missing()) {
+      try { await loadPaperQuestions() } catch (e) { /* 原卷题加载失败再试书库题 */ }
+    }
+    if (missing()) {
+      try { await loadBookQuestions(practice.session?.subjects || []) } catch (e) { /* 再退回全量书库 */ }
+    }
+    if (missing()) {
+      try { await loadBookQuestions() } catch (e) { /* 两处都失败则判为题目缺失 */ }
+    }
+    if (missing()) {
       throw new Error('missing questions')
     }
     dataReady.value = true

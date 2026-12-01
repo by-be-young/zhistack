@@ -19,7 +19,8 @@ export function createArchive() {
       subjects: ['ds', 'co', 'os', 'cn'],
       guideDone: false,
       pdfOffset: {},
-      partialCredit: true
+      partialCredit: true,
+      includeBookQuiz: false
     },
     profile: {
       points: 0,

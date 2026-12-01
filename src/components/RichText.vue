@@ -5,11 +5,24 @@ import katex from 'katex'
 const props = defineProps({
   text: { type: String, default: '' },
   query: { type: String, default: '' },
-  allowMath: { type: Boolean, default: true }
+  allowMath: { type: Boolean, default: true },
+  // 书库题目的图片来源：正文里写 img/xxx.png，按 <imgBase>/img/ 补全路径
+  imgBase: { type: String, default: '' }
 })
 
 const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\^\{[^}]+\}|_\{[^}]+\}|\[\[[^\]]+\]\]|~~[^~]+~~)/g
 const MATH = /(\$\$[\s\S]*?\$\$|\$[^\$\n]+?\$)/g
+// 题图：书稿里的 ![图6.x …](img/fig6-29.png)
+const IMAGE = /!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+["'][^"']*["'])?\s*\)/g
+
+function imageSrc(src) {
+  const s = String(src || '')
+  if (!s || /^(?:https?:)?\/\//.test(s) || /^(?:data|blob):/.test(s)) return s
+  const base = import.meta.env.BASE_URL || '/'
+  if (s.startsWith('img/') && props.imgBase) return `${base}${props.imgBase}/img/${s.slice(4)}`
+  if (base !== '/' && s.startsWith(base)) return s
+  return s.startsWith('/') ? `${base}${s.slice(1)}` : `${base}${s}`
+}
 
 function renderMath(src, display) {
   try {
@@ -26,6 +39,18 @@ function renderMath(src, display) {
 }
 
 function parseInline(line, nodes) {
+  let last = 0
+  let m
+  IMAGE.lastIndex = 0
+  while ((m = IMAGE.exec(line)) !== null) {
+    if (m.index > last) parseMarks(line.slice(last, m.index), nodes)
+    nodes.push({ type: 'image', src: m[2], alt: m[1] })
+    last = m.index + m[0].length
+  }
+  if (last < line.length) parseMarks(line.slice(last), nodes)
+}
+
+function parseMarks(line, nodes) {
   let last = 0
   let m
   INLINE.lastIndex = 0
@@ -146,6 +171,7 @@ const nodes = computed(() => parse(props.text || ''))
         </table>
       </span>
       <span v-else-if="n.type === 'math'" class="math" :class="{ display: n.display }" v-html="n.html" />
+      <img v-else-if="n.type === 'image'" class="rich-img" :src="imageSrc(n.src)" :alt="n.alt || '题图'" loading="lazy" />
       <span v-else>{{ n.text }}</span>
     </template>
   </span>
@@ -165,6 +191,10 @@ const nodes = computed(() => parse(props.text || ''))
 .inline-link { font-family: var(--font-mono); font-size: 11.5px; border-bottom: 1px dashed var(--doc-rule-mid); }
 .math { white-space: normal; }
 .math.display { display: block; margin: 10px 0; padding: 6px 0; overflow-x: auto; overflow-y: hidden; }
+.rich-img {
+  display: block; max-width: 100%; height: auto; margin: 10px 0;
+  border-radius: 8px; border: 1px solid var(--doc-rule-mid); background: var(--bg-2);
+}
 .md-table-wrap {
   display: block; margin: 10px 0; overflow-x: auto;
   border: 1px solid var(--doc-rule-mid); border-radius: 10px; background: var(--bg-1);

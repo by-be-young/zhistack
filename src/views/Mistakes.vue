@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { archive, save } from '../storage/archive.js'
-import { questionById, subjectMap, subjects, knowledgeById, loadPaperQuestions } from '../data/index.js'
+import { questionById, subjectMap, subjects, knowledgeById, loadPaperQuestions, loadBookQuestions } from '../data/index.js'
 import { createSession } from '../stores/practice.js'
 import { relativeDay, nowISO } from '../core/time.js'
 import { toast } from '../core/toast.js'
@@ -18,10 +18,24 @@ const ready = ref(false)
 
 onMounted(async () => {
   if (Object.keys(archive.mistakes).some(qid => !questionById[qid])) {
-    try { await loadPaperQuestions() } catch (e) { toast('部分真题题目加载失败', 'warn') }
+    try { await loadPaperQuestions() } catch (e) { /* 再试书库题 */ }
+  }
+  if (Object.keys(archive.mistakes).some(qid => !questionById[qid])) {
+    try { await loadBookQuestions() } catch (e) { toast('部分题目加载失败', 'warn') }
   }
   ready.value = true
 })
+
+/** 错题可能来自原卷或书库，加载失败就提示重试。 */
+async function ensureQuestion(qids) {
+  if (qids.some(id => !questionById[id])) {
+    try { await loadPaperQuestions() } catch (e) { /* 再试书库题 */ }
+  }
+  if (qids.some(id => !questionById[id])) {
+    try { await loadBookQuestions() } catch (e) { return false }
+  }
+  return qids.every(id => questionById[id])
+}
 
 const stageMeta = {
   new: { label: '待重做', color: 'rose' },
@@ -55,8 +69,9 @@ function toggle(qid) {
 }
 
 async function practiceOne(m) {
-  if (!questionById[m.qid]) {
-    try { await loadPaperQuestions() } catch (e) { toast('真题题目加载失败，请重试', 'warn'); return }
+  if (!questionById[m.qid] && !(await ensureQuestion([m.qid]))) {
+    toast('题目加载失败，请重试', 'warn')
+    return
   }
   const s = createSession({ mode: 'mistake', subjects: [m.q.subject], count: 1, questionIds: [m.qid], title: '单题重练' })
   if (s) router.push(`/practice/session/${s.id}`)
@@ -65,9 +80,7 @@ async function practiceOne(m) {
 async function practiceAll() {
   const qids = openList.value.map(m => m.qid)
   if (!qids.length) return
-  if (qids.some(id => !questionById[id])) {
-    try { await loadPaperQuestions() } catch (e) { toast('真题题目加载失败，请重试', 'warn'); return }
-  }
+  if (!(await ensureQuestion(qids))) { toast('题目加载失败，请重试', 'warn'); return }
   const s = createSession({
     mode: 'mistake', subjects: subject.value ? [subject.value] : archive.settings.subjects,
     count: qids.length, questionIds: qids, title: '错题重练'

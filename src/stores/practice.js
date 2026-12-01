@@ -21,7 +21,7 @@ function newId() {
 export function createSession({
   mode = 'mock', subjects = [], count = 10, durationMin = 0,
   year = null, knowledgeIds = [], chapter = null, title = '', paperId = null,
-  questionIds = [], includePaper = false
+  questionIds = [], includePaper = false, includeBook = false
 }) {
   const paper = paperId ? paperById[paperId] : null
   let qids = []
@@ -47,7 +47,7 @@ export function createSession({
     available = count
   } else {
     const recentQids = recentQuestionIds(archive.sessions)
-    const built = buildPaper({ subjects, count, year, knowledgeIds, chapter, recentQids, includePaper})
+    const built = buildPaper({ subjects, count, year, knowledgeIds, chapter, recentQids, includePaper, includeBook })
     qids = built.qids
     shortage = built.shortage
     available = built.available
@@ -68,6 +68,7 @@ export function createSession({
     paperTitle: paper?.title || '',
     title: title || modeLabel(mode),
     includePaper: Boolean(includePaper),
+    includeBook: Boolean(includeBook),
     subjects,
     qids,
     answers: {},

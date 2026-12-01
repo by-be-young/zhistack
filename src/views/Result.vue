@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { archive } from '../storage/archive.js'
 import { loadLastResult, createSession } from '../stores/practice.js'
-import { questionById, subjectMap, loadPaperQuestions } from '../data/index.js'
+import { questionById, subjectMap, loadPaperQuestions, loadBookQuestions } from '../data/index.js'
 import { subjectBreakdown } from '../core/grade.js'
 import { secondsToClock } from '../core/time.js'
 import { hasAnswer } from '../core/answers.js'
@@ -39,13 +39,23 @@ const duration = computed(() => {
 
 async function retry(medium, qids, title) {
   if (!qids.length) return
-  if (qids.some(id => !questionById[id])) await loadPaperQuestions()
+  await ensureLoaded(qids)
   const s = createSession({
     mode: medium,
     subjects: [...new Set(qids.map(id => questionById[id]?.subject).filter(Boolean))],
     count: qids.length, questionIds: qids, title
   })
   if (s) router.push(`/practice/session/${s.id}`)
+}
+
+/** 复盘重练可能同时含原卷题与书库题，两处题库都按需补载。 */
+async function ensureLoaded(qids) {
+  if (qids.some(id => !questionById[id])) {
+    try { await loadPaperQuestions() } catch (e) { /* 继续试书库题 */ }
+  }
+  if (qids.some(id => !questionById[id])) {
+    try { await loadBookQuestions() } catch (e) { /* 缺失的题目会显示为空卡 */ }
+  }
 }
 
 function retryWrong() {
@@ -66,9 +76,7 @@ function summaryText() {
 
 onMounted(async () => {
   const items = full.value?.graded?.items || []
-  if (items.some(i => !questionById[i.qid])) {
-    try { await loadPaperQuestions() } catch (e) { /* 由题目卡显示缺失状态 */ }
-  }
+  await ensureLoaded(items.map(i => i.qid))
   ready.value = true
 })
 </script>
