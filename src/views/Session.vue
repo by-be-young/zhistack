@@ -40,7 +40,9 @@ const titleShort = computed(() => {
   const cur = s.value
   if (!cur) return ''
   const raw = (cur.paperId && paperById[cur.paperId]?.short) || cur.title || '练习'
-  return raw.replace(' 原卷', '').replace('数学（一）', '数一').replace('英语（一）', '英一')
+  return raw.replace(' 原卷', '')
+    .replace(/数学（[一二三]）|数学[一二三]/g, '数学')
+    .replace(/英语（[一二]）|英语[一二]/g, '英语')
 })
 const qid = computed(() => s.value?.qids[s.value.index])
 const current = computed(() => (dataReady.value && qid.value) ? questionById[qid.value] : null)
