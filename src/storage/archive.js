@@ -34,6 +34,7 @@ export function createArchive() {
     },
     knowledge: {},
     mistakes: {},
+    library: { favorites: [] },
     cards: { owned: {}, shards: 0, pitySsr: 0, pityR: 0, history: [] },
     tasks: { daily: { date: null, items: {} }, weekly: { week: null, items: {} }, achievements: {} },
     sessions: [],
@@ -60,12 +61,16 @@ function repair(raw) {
   out.tasks = { ...base.tasks, ...(raw.tasks || {}) }
   out.knowledge = raw.knowledge || {}
   out.mistakes = raw.mistakes || {}
+  out.library = { ...base.library, ...(raw.library || {}) }
+  out.library.favorites = Array.isArray(raw.library?.favorites)
+    ? [...new Set(raw.library.favorites.filter(id => typeof id === 'string' && id))]
+    : []
   out.sessions = Array.isArray(raw.sessions) ? raw.sessions.slice(0, LIMITS.sessions) : []
   out.daily = raw.daily || {}
   out.draft = raw.draft || null
   out.lastResult = raw.lastResult || null
   out.repairLog = raw.repairLog || []
-  const missing = ['settings', 'profile', 'knowledge', 'mistakes', 'cards', 'tasks']
+  const missing = ['settings', 'profile', 'knowledge', 'mistakes', 'library', 'cards', 'tasks']
     .filter(k => !raw[k])
   if (missing.length) out.repairLog.push({ at: nowISO(), note: `补齐缺失字段：${missing.join(', ')}` })
   return { archive: out, repaired: missing.length > 0 }

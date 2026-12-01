@@ -43,6 +43,7 @@ const icons = {
   play: '<path d="M7 4.5 19 12 7 19.5z"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
   star: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2L7 8.7l6.2-.9z"/>',
+  'star-fill': '<path fill="currentColor" d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2L7 8.7l6.2-.9z"/>',
   bolt: '<path d="M13 2 5 13h6l-1 9 8-11h-6z"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>',
   user: '<circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>',

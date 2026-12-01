@@ -30,6 +30,7 @@ const record = await import('../src/core/record.js')
 const bookquiz = await import('../src/core/bookquiz.js')
 const selfGrade = await import('../src/core/selfGrade.js')
 const reading = await import('../src/core/reading.js')
+const libraryMod = await import('../src/core/library.js')
 const archiveMod = await import('../src/storage/archive.js')
 const practiceMod = await import('../src/stores/practice.js')
 const practiceStore = practiceMod.practice
@@ -814,6 +815,22 @@ test('书内阅读：本节目录标题锚点写入', () => {
   assert.equal((out.match(/id="a/g) || []).length, 2)
 })
 
+/* ============================== 书库收藏 ============================== */
+test('书库：收藏切换、最新置顶与不可收藏书目', () => {
+  archiveMod.resetArchive({ keepSettings: true })
+  const os = 'book-os-wd2025'
+  const ds = 'book-ds-wd2025'
+  assert.equal(libraryMod.isFavorite(os), false)
+  assert.equal(libraryMod.favoriteBooks().length, 0)
+  assert.equal(libraryMod.toggleFavorite(os), true)
+  assert.equal(libraryMod.toggleFavorite(ds), true)
+  assert.deepEqual(libraryMod.favoriteBooks().map(b => b.id), [ds, os])
+  assert.equal(libraryMod.toggleFavorite(os), false)
+  assert.deepEqual(libraryMod.favoriteBooks().map(b => b.id), [ds])
+  assert.equal(libraryMod.toggleFavorite('book-math-linear'), null)
+  archiveMod.resetArchive({ keepSettings: true })
+})
+
 /* ============================== 存档 ============================== */
 test('存档：导出导入校验和', () => {
   archiveMod.resetArchive({ keepSettings: true })
@@ -850,6 +867,7 @@ test('存档：v1 迁移与修复缺字段', () => {
   assert.equal(archiveMod.archive.schemaVersion, 2)
   assert.equal(archiveMod.archive.profile.points, 5)
   assert.equal(typeof archiveMod.archive.cards, 'object')
+  assert.ok(Array.isArray(archiveMod.archive.library.favorites))
   assert.ok(Array.isArray(archiveMod.archive.repairLog))
 })
 
