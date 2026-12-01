@@ -5,12 +5,13 @@ import { questionsCn } from './cn.js'
 import { questionsMath } from './math.js'
 import { questionsEn } from './en.js'
 import { questionsPol } from './pol.js'
+import { questionsExercise } from './exercise.js'
 import { withKnowledgeIds } from './normalize.js'
 
-// 站内题：日常组卷与知识点专项使用，随首屏打包（164 道，体积小）。
+// 站内题：日常组卷与知识点专项使用，随首屏打包（1235 道：164 道自建 + 1071 道 408 经典练习）。
 export const questions = [
   ...questionsDs, ...questionsCo, ...questionsOs, ...questionsCn,
-  ...questionsMath, ...questionsEn, ...questionsPol
+  ...questionsMath, ...questionsEn, ...questionsPol, ...questionsExercise
 ].map(withKnowledgeIds)
 
 // 真题原卷题：体积占绝大多数，改为按需加载；加载完成后合并到 questionById/allQuestions。
