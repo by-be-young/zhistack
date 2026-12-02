@@ -73,6 +73,8 @@ FIXES = [
 
 
 def fix_text(text):
+    # 正文里的小节标题也带选学星号（「*1.1.2 计算机软件的发展」），去掉后才能识别成标题
+    text = re.sub(r"^[*＊]\s*(?=\d)", "", text)
     for bad, good in FIXES:
         text = text.replace(bad, good)
     return textfix.fix_text(text, BOOK)
@@ -128,6 +130,8 @@ def split_entries(pdf_toc):
     chapters, sections, subs = [], [], []
     for lv, title, pg in pdf_toc:
         title = re.sub(r"\s+", " ", title).strip()
+        # 选学小节的书签写成「*1.1 …」，星号只作标记，切节时按正常编号处理
+        title = re.sub(r"^[*＊]\s*", "", title)
         if lv == 1 and title.startswith("第") and "章" in title:
             chapters.append({"no": re.match(r"第(\d+)章", title).group(1), "title": title, "page": pg})
         elif lv == 2 and chapters:

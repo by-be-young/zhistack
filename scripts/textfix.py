@@ -22,6 +22,13 @@ FIXES = [
 # I/O 的各种误读（只在 OS / 网络两本里做，避免误伤算式里的 1/0）
 IO_VARIANTS = re.compile(r"(?:1/O|I/0|1/0|l/O|I/O)")
 
+# 计算机组成原理的形近字（逐条在 OCR 全量文本里核对过上下文）
+CO_FIXES = [
+    ("面尚", "面向"), ("好环", "好坏"), ("儿方次", "几万次"), ("儿十万次", "几十万次"),
+    ("一且", "一旦"), ("维形", "雏形"), ("表乐", "表示"), ("足句多", "足够多"),
+    ("未尾", "末尾"), ("电足各", "电路"), ("PentiumIll", "Pentium III"),
+]
+
 BINARY = re.compile(r"^[01oOlI\s]{8,}$")
 
 EXP = r"(?:12|16|20|24|32|36|40|64)"
@@ -31,6 +38,8 @@ RULES = [
     (re.compile(r"2'°"), "2¹⁰"),
     # 2^20 / 2^10 / 2^30 被读成 22° / 21° / 23°
     (re.compile(r"(?<![\d。．.])2(\d)°"), lambda m: sup("2", int(m.group(1)) * 10)),
+    # 2^8 / 2^10 的等号前写法：「210=1024」
+    (re.compile(r"(?<![\dA-Za-z.．])2(8|10)\s*=(?=\s*\d)"), lambda m: sup("2", int(m.group(1))) + "="),
     # 10^9 读成 10°，10^3 读成 10’
     (re.compile(r"10°"), "10⁹"),
     (re.compile(r"10’"), "10³"),
@@ -50,6 +59,14 @@ def fix_text(text, book=""):
     if book in ("os2025", "cn2025"):
         text = IO_VARIANTS.sub("I/O", text)
         text = re.sub(r"(\d+)\s*mS\b", r"\1ms", text)
+    if book == "co2025":
+        for bad, good in CO_FIXES:
+            text = text.replace(bad, good)
+        # 机器编号 M1 被读成 MI / Ml；MIMD、MIPS 这类缩写后面跟字母，不受影响
+        text = re.sub(r"M[Il](?![A-Za-z])", "M1", text)
+        # 十六进制/容量里的数字 1 被读成 I：1B（Byte）、0xA1B6；IBM 这类缩写不动
+        text = re.sub(r"(?<![A-Za-z])IB(?![A-Za-z])", "1B", text)
+        text = re.sub(r"A[I]B(?=\d)", "A1B", text)
     for pat, rep in RULES:
         text = pat.sub(rep, text)
     if BINARY.match(text):

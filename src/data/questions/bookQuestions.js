@@ -5,7 +5,8 @@
 // - 两套作答记录互不影响：阅读页仍写 zhizhan.bookquiz.v1，题库练习写入主档案；
 // - 只有开启「书库题参与抽题」时才进入组卷池（bookOnly 标记，默认排除）。
 import { textBooks } from '../booktext.js'
-import { knowledgeByChapter, knowledgeBySubject } from '../knowledge/index.js'
+import { knowledgeById, knowledgeByChapter, knowledgeBySubject } from '../knowledge/index.js'
+import { coKnowledgeBySection, coKnowledgeByChapter, coSectionNo } from '../booktext/co-wd2025-knowledge.js'
 import { withKnowledgeIds } from './normalize.js'
 import { prepareQuizText } from '../../core/mdtext.js'
 
@@ -41,16 +42,23 @@ for (const book of bookQuizBooks) {
 
 const subjectKnowledge = subject => knowledgeBySubject[subject] || []
 
-/** 节 id（osw-1-1）→ 考点编号前缀（OS-1.1-）→ 本节知识点。 */
+/** 节 id（osw-1-1）→ 考点编号前缀（OS-1.1-）→ 本节知识点。王道计组按节号显式挂接。 */
 function sectionKnowledges(book, sectionId) {
+  if (book.id === 'book-co-wd2025') {
+    const no = coSectionNo(sectionId)
+    return (coKnowledgeBySection[no] || []).map(id => knowledgeById[id]).filter(Boolean)
+  }
   const m = /^[a-z]+w-(\d+)-(\d+)$/.exec(String(sectionId || ''))
   if (!m) return []
   const prefix = `${book.subject.toUpperCase()}-${Number(m[1])}.${Number(m[2])}-`
   return subjectKnowledge(book.subject).filter(k => String(k.gid || '').startsWith(prefix))
 }
 
-/** 章 id（osw-ch2）→ 原书章索引（os-ch2）→ 本章知识点。 */
+/** 章 id（osw-ch2）→ 原书章索引（os-ch2）→ 本章知识点。王道计组取本章各节的并集。 */
 function chapterKnowledges(book, chapterId) {
+  if (book.id === 'book-co-wd2025') {
+    return coKnowledgeByChapter(chapterId).map(id => knowledgeById[id]).filter(Boolean)
+  }
   const key = String(chapterId || '').replace(/^([a-z]+)w-/, '$1-')
   return knowledgeByChapter[key] || knowledgeByChapter[chapterId] || []
 }

@@ -222,7 +222,7 @@ v1.0 不区分管理员与普通用户。内容维护者通过修改仓库内 JS
 | 知识点 | 150–180 条，七科均衡（每科 ≥ 20） | `src/data/knowledge/*.js` | 构建期固定 |
 | 题目 | 120–160 道，含解析 | `src/data/questions.js` | 构建期固定 |
 | 书目与章节 | 3 本已上线全文读本，按书内章节生成 | `src/data/booktext.js` | 构建期固定 |
-| 全文正文 | 三书按节拆分，按需加载 | `public/booktext/*/md|quiz|img` | 构建期固定 |
+| 全文正文 | 四书按节拆分，按需加载 | `public/booktext/*/md|quiz|img` | 构建期固定 |
 | 卡池 | 48–64 张（每科 12–16） | `src/data/cards.js` | 构建期固定 |
 | 存档 | 单档 ≤ 200 KB（500 条记录上限） | `localStorage` | 运行期可变 |
 

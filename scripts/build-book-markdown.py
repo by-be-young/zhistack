@@ -194,6 +194,9 @@ def build_section_md(items, sub_by_y, out, sub_id=None):
                 out.append("")
                 used_subs.add(pos)
         t = B.fix_text(text.strip())
+        # 图题里的「32 位」常和图号粘成 图2.732；题注后跟页码也会粘成「图3.10 115」
+        t = re.sub(r"^(图\s*\d+\.\d)(32|64)(\s*)(?=位)", r"\1 \2\3", t)
+        t = re.sub(r"^(图\s*\d+\.\d+)\s+\d{1,3}$", r"\1", t)
         if not t or PAGE_NOISE.match(t):
             i += 1
             continue
@@ -238,14 +241,34 @@ def build_section_md(items, sub_by_y, out, sub_id=None):
             out.append("")
             i = j
             continue
-        if CAP_TABLE.match(t) and len(t) <= 34:
+        if CAP_TABLE.match(t) and len(t) <= 34 and not t.endswith(("。", "．", ".")):
             flush()
+            # 表题常被拆成「表3.1」+ 下一行标题两段，合成一条
+            if (re.match(r"^表\s*\d+(?:\.\d+)?$", t) and i + 1 < len(items)
+                    and 0 < len(items[i + 1][0]) <= 30
+                    and not re.match(r"^[\d.．]", items[i + 1][0])
+                    and not CAP_FIG.match(items[i + 1][0])):
+                out.append(f"**{t.strip()} {items[i + 1][0].strip()}**")
+                out.append("")
+                i += 2
+                continue
             out.append(f"**{t.strip()}**")
             out.append("")
             i += 1
             continue
-        if CAP_FIG.match(t):
+        fig_tail = re.sub(r"^图\s*\d+(?:\.\d+)?\s*", "", t)
+        if (CAP_FIG.match(t) and len(t) <= 40 and not t.endswith(("。", "．", "."))
+                and "所示" not in fig_tail[:20]):
             flush()
+            # 图题也常被拆成「图3.5」+ 下一行标题
+            if (re.match(r"^图\s*\d+(?:\.\d+)?$", t) and i + 1 < len(items)
+                    and 0 < len(items[i + 1][0]) <= 30
+                    and not re.match(r"^[\d.．]", items[i + 1][0])
+                    and not CAP_TABLE.match(items[i + 1][0])):
+                out.append(f"> {t.strip()} {items[i + 1][0].strip()}")
+                out.append("")
+                i += 2
+                continue
             out.append(f"> {t.strip()}")
             out.append("")
             i += 1
@@ -274,12 +297,15 @@ def build_section_md(items, sub_by_y, out, sub_id=None):
         elif B.is_heading(t) or CAP_FIG.match(t) or CAP_TABLE.match(t):
             outline[0] = False
         item_start = bool(re.match(r"^[（(]\s*[一二三四五六七八九十\d]+\s*[）)]|^[一二三四五六七八九十]+、", t))
+        # 习题区的题号（「06. 32 位微机…」）顶格起行，必须另起一段，否则相邻两题题干会粘在一起
+        q_start = bool(re.match(r"^\d{2}\s*[.．]\s*", t))
         p_label = bool(p is not None and len(p["text"].strip()) <= 18
                        and re.match(r"^[（(]\s*[一二三四五六七八九十\d]+\s*[）)]|^[一二三四五六七八九十]+、|^【", p["text"].strip()))
         new_para = (
             p is None
             or (ln["x0"] - left) >= charw * 1.9
             or item_start
+            or q_start
             or t.startswith("【")
             or t[:1] in "，·•"
             # 上一行是「（一）／一、／【…】」这类短条目，下一行必须另起
@@ -324,10 +350,26 @@ def main():
     ap.add_argument("--js-dir", default="src/data/booktext")
     ap.add_argument("--title", default="2025 操作系统考研复习指导")
     ap.add_argument("--prefix", default="osw")
+    ap.add_argument("--fig-map", default="", help="图题映射 json；缺省按 --book 取 scripts/figures-<book>.json，没有则空")
     ap.add_argument("--single", action="store_true")
     args = ap.parse_args()
 
+    # 各书图号重名（都有图 1.1），图题映射必须按书取，不能共用操作系统的 figures.json
+    HERE2 = os.path.dirname(os.path.abspath(__file__))
+    fig_file = args.fig_map or {
+        "os2025": "figures.json", "cn2025": "figures-cn.json",
+        "ds2025": "figures-ds.json", "co2025": "figures-co.json",
+    }.get(args.book, "")
+    fig_map = {}
+    if fig_file:
+        path = fig_file if os.path.isabs(fig_file) else os.path.join(HERE2, fig_file)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                fig_map = json.load(fh)
+    print(f"[md] 图题映射：{fig_file or '无'}（{len(fig_map)} 条）")
+
     src = args.src or os.path.join(os.path.dirname(HERE), "_ocr", args.book)
+    B.BOOK = args.book          # 各书的 OCR 校正规则按 book 生效
     pages = B.load_pages(src)
     with open(os.path.join(src, "toc.json"), encoding="utf-8") as fh:
         toc = json.load(fh)
@@ -411,7 +453,7 @@ def main():
             frag = [f"# {sec['no']} {fix_dup(sec['no'], sec['title'])}".replace("  ", " "), ""]
             sub_y.sort(key=lambda x: x[0])
             build_section_md(items, sub_y, frag, sub_id=sub_ids)
-            frag = P.polish_document(frag, sec=sid)
+            frag = P.polish_document(frag, sec=sid, fig_map=fig_map)
 
             chars = count_chars(frag[2:])
             total_chars += chars
@@ -467,7 +509,8 @@ def main():
             p = os.path.join(args.out, f"第{ch['no']}章-{re.sub(r'[\\\\/:*?\"<>| ]+', '', strip_no(ch['title']))}.md")
             with open(p, encoding="utf-8") as fh:
                 parts.append(fh.read().rstrip())
-        with open(os.path.join(args.out, "2025操作系统.md"), "w", encoding="utf-8") as fh:
+        single_name = os.path.basename(os.path.normpath(args.out)) + ".md"
+        with open(os.path.join(args.out, single_name), "w", encoding="utf-8") as fh:
             fh.write("\n\n".join(parts) + "\n")
 
 

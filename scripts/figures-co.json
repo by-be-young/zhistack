@@ -1,0 +1,584 @@
+{
+  "图1.1": {
+    "file": "fig1-1.png",
+    "caption": "图1.1 主存储器逻辑图",
+    "page": 17,
+    "score": 1.0
+  },
+  "图1.2": {
+    "file": "fig1-2.png",
+    "caption": "图1.2 冯·诺依曼结构的模型机",
+    "page": 18,
+    "score": 1.0
+  },
+  "图1.3": {
+    "file": "fig1-3.png",
+    "caption": "图1.3 计算机系统的多级层次结构",
+    "page": 20,
+    "score": 1.0
+  },
+  "图1.4": {
+    "file": "fig1-4.png",
+    "caption": "图1.4 程序执行过程",
+    "page": 21,
+    "score": 1.0
+  },
+  "图1.5": {
+    "file": "fig1-5.png",
+    "caption": "图1.5 源程序转换为可执行文件的过程",
+    "page": 21,
+    "score": 0.0
+  },
+  "图2.1": {
+    "file": "fig2-1.png",
+    "caption": "图2.1 定点小数表示",
+    "page": 43,
+    "score": 0.5
+  },
+  "图2.2": {
+    "file": "fig2-2.png",
+    "caption": "图2.2 定点整数表示",
+    "page": 43,
+    "score": 0.5
+  },
+  "图2.3": {
+    "file": "fig2-3.png",
+    "caption": "图2.3 用全加器实现n位带标志加法器的电路",
+    "page": 54,
+    "score": 1.0
+  },
+  "图2.4": {
+    "file": "fig2-4.png",
+    "caption": "图2.4 ALU的基本结构",
+    "page": 54,
+    "score": 1.0
+  },
+  "图2.5": {
+    "file": "fig2-5.png",
+    "caption": "图2.5 一位ALU的结构",
+    "page": 54,
+    "score": 1.0
+  },
+  "图2.6": {
+    "file": "fig2-6.png",
+    "caption": "图2.6 加减运算部件",
+    "page": 56,
+    "score": 1.0
+  },
+  "图2.7": {
+    "file": "fig2-7.png",
+    "caption": "图2.7 32位无符号数乘法运算的逻辑结构图",
+    "page": 59,
+    "score": 1.0
+  },
+  "图2.8": {
+    "file": "fig2-8.png",
+    "caption": "图2.8 32位除法运算的逻辑结构图",
+    "page": 60,
+    "score": 1.0
+  },
+  "图2.9": {
+    "file": "fig2-9.png",
+    "caption": "图2.9 浮点数格式的例子",
+    "page": 69,
+    "score": 1.0
+  },
+  "图2.10": {
+    "file": "fig2-10.png",
+    "caption": "图2.10 浮点数的表示范围",
+    "page": 70,
+    "score": 0.5
+  },
+  "图2.11": {
+    "file": "fig2-11.png",
+    "caption": "图2.11 IEEE754标准浮点数的格式",
+    "page": 70,
+    "score": 1.0
+  },
+  "图2.12": {
+    "file": "fig2-12.png",
+    "caption": "图2.12 采用大端方式和小端方式存储数据",
+    "page": 75,
+    "score": 1.0
+  },
+  "图2.13": {
+    "file": "fig2-13.png",
+    "caption": "图2.13 按边界对齐方式存储",
+    "page": 76,
+    "score": 1.0
+  },
+  "图2.14": {
+    "file": "fig2-14.png",
+    "caption": "图2.14 按边界不对齐方式存储",
+    "page": 76,
+    "score": 1.0
+  },
+  "图3.1": {
+    "file": "fig3-1.png",
+    "caption": "图3.1 存取时间与存取周期的关系",
+    "page": 96,
+    "score": 1.0
+  },
+  "图3.2": {
+    "file": "fig3-2.png",
+    "caption": "图3.2 多级存储器结构",
+    "page": 96,
+    "score": 1.0
+  },
+  "图3.3": {
+    "file": "fig3-3.png",
+    "caption": "图3.3 三级存储系统的层次结构及其构成",
+    "page": 96,
+    "score": 1.0
+  },
+  "图3.4": {
+    "file": "fig3-4.png",
+    "caption": "图3.4 DRAM芯片读/写周期时序图",
+    "page": 101,
+    "score": 1.0
+  },
+  "图3.5": {
+    "file": "fig3-5.png",
+    "caption": "图3.5 存储器芯片结构图",
+    "page": 101,
+    "score": 1.0
+  },
+  "图3.6": {
+    "file": "fig3-6.png",
+    "caption": "图3.6 主存储器的基本组成框图",
+    "page": 103,
+    "score": 1.0
+  },
+  "图3.7": {
+    "file": "fig3-7.png",
+    "caption": "图3.7 高位交叉编址的多体存储器",
+    "page": 104,
+    "score": 1.0
+  },
+  "图3.8": {
+    "file": "fig3-8.png",
+    "caption": "图3.8 低位交叉编址的多体存储器",
+    "page": 105,
+    "score": 1.0
+  },
+  "图3.9": {
+    "file": "fig3-9.png",
+    "caption": "图3.9 低位交叉轮流启动的存取时间示意图",
+    "page": 105,
+    "score": 1.0
+  },
+  "图3.10": {
+    "file": "fig3-10.png",
+    "caption": "图3.10 主存储器与CPU的连接",
+    "page": 115,
+    "score": 0.0
+  },
+  "图3.11": {
+    "file": "fig3-11.png",
+    "caption": "图3.11 位扩展连接示意图",
+    "page": 116,
+    "score": 1.0
+  },
+  "图3.12": {
+    "file": "fig3-12.png",
+    "caption": "图3.12 字扩展连接示意图",
+    "page": 116,
+    "score": 1.0
+  },
+  "图3.13": {
+    "file": "fig3-13.png",
+    "caption": "图3.13 字位同时扩展及CPU的连接图",
+    "page": 117,
+    "score": 1.0
+  },
+  "图3.14": {
+    "file": "fig3-14.png",
+    "caption": "图3.14 磁盘驱动器示意图",
+    "page": 123,
+    "score": 1.0
+  },
+  "图3.15": {
+    "file": "fig3-15.png",
+    "caption": "图3.15 固态硬盘（SSD）",
+    "page": 125,
+    "score": 1.0
+  },
+  "图3.16": {
+    "file": "fig3-16.png",
+    "caption": "图3.16 指令和数据在主存的存放",
+    "page": 130,
+    "score": 1.0
+  },
+  "图3.17": {
+    "file": "fig3-17.png",
+    "caption": "图3.17 高速缓冲存储器的工作原理",
+    "page": 131,
+    "score": 1.0
+  },
+  "图3.18": {
+    "file": "fig3-18.png",
+    "caption": "图3.18 Cache和主存之间的直接映射方式",
+    "page": 133,
+    "score": 1.0
+  },
+  "图3.19": {
+    "file": "fig3-19.png",
+    "caption": "图3.19 Cache和主存之间的全相联映射方式",
+    "page": 133,
+    "score": 1.0
+  },
+  "图3.20": {
+    "file": "fig3-20.png",
+    "caption": "图3.20 Cache和主存之间的二路组相联映射方式",
+    "page": 134,
+    "score": 1.0
+  },
+  "图3.21": {
+    "file": "fig3-21.png",
+    "caption": "图3.21 二路组相联的标记阵列示意图",
+    "page": 135,
+    "score": 1.0
+  },
+  "图3.22": {
+    "file": "fig3-22.png",
+    "caption": "图3.22 Cache行的存储容量示意图",
+    "page": 135,
+    "score": 1.0
+  },
+  "图3.23": {
+    "file": "fig3-23.png",
+    "caption": "图3.23 LRU算法的替换过程示意图",
+    "page": 137,
+    "score": 1.0
+  },
+  "图3.24": {
+    "file": "fig3-24.png",
+    "caption": "图3.24 虚拟存储器的三个地址空间",
+    "page": 151,
+    "score": 1.0
+  },
+  "图3.25": {
+    "file": "fig3-25.png",
+    "caption": "图3.25 主存中的页表示例",
+    "page": 152,
+    "score": 0.5
+  },
+  "图3.26": {
+    "file": "fig3-26.png",
+    "caption": "图3.26 页式虚拟存储器的地址变换过程",
+    "page": 153,
+    "score": 1.0
+  },
+  "图3.27": {
+    "file": "fig3-27.png",
+    "caption": "图3.27 TLB和Cache的访问过程",
+    "page": 154,
+    "score": 1.0
+  },
+  "图3.28": {
+    "file": "fig3-28.png",
+    "caption": "图3.28 带TLB虚拟存储器的CPU访存过程",
+    "page": 154,
+    "score": 1.0
+  },
+  "图3.29": {
+    "file": "fig3-29.png",
+    "caption": "图3.29 段式虚拟存储器的地址变换过程",
+    "page": 155,
+    "score": 1.0
+  },
+  "图3.30": {
+    "file": "fig3-30.png",
+    "caption": "图3.30 Cache容量与映射方式的关系",
+    "page": 168,
+    "score": 1.0
+  },
+  "图4.1": {
+    "file": "fig4-1.png",
+    "caption": "图4.1 扩展操作码技术",
+    "page": 172,
+    "score": 1.0
+  },
+  "图4.2": {
+    "file": "fig4-2.png",
+    "caption": "图4.2 隐含寻址",
+    "page": 179,
+    "score": 1.0
+  },
+  "图4.3": {
+    "file": "fig4-3.png",
+    "caption": "图4.3 立即寻址",
+    "page": 179,
+    "score": 1.0
+  },
+  "图4.4": {
+    "file": "fig4-4.png",
+    "caption": "图4.4 直接寻址",
+    "page": 179,
+    "score": 1.0
+  },
+  "图4.5": {
+    "file": "fig4-5.png",
+    "caption": "图4.5 间接寻址",
+    "page": 180,
+    "score": 1.0
+  },
+  "图4.6": {
+    "file": "fig4-6.png",
+    "caption": "图4.6 寄存器寻址",
+    "page": 180,
+    "score": 1.0
+  },
+  "图4.7": {
+    "file": "fig4-7.png",
+    "caption": "图4.7 寄存器间接寻址",
+    "page": 180,
+    "score": 1.0
+  },
+  "图4.8": {
+    "file": "fig4-8.png",
+    "caption": "图4.8 相对寻址",
+    "page": 181,
+    "score": 1.0
+  },
+  "图4.9": {
+    "file": "fig4-9.png",
+    "caption": "图4.9 基址寻址",
+    "page": 181,
+    "score": 1.0
+  },
+  "图4.10": {
+    "file": "fig4-10.png",
+    "caption": "图4.10 变址寻址",
+    "page": 182,
+    "score": 1.0
+  },
+  "图4.11": {
+    "file": "fig4-11.png",
+    "caption": "图4.11 x86处理器中的主要寄存器及说明",
+    "page": 198,
+    "score": 0.5
+  },
+  "图4.12": {
+    "file": "fig4-12.png",
+    "caption": "图4.12 caller和add的栈帧",
+    "page": 207,
+    "score": 1.0
+  },
+  "图5.1": {
+    "file": "fig5-1.png",
+    "caption": "图5.1 中央处理器的组成",
+    "page": 220,
+    "score": 1.0
+  },
+  "图5.2": {
+    "file": "fig5-2.png",
+    "caption": "图5.2 指令周期和机器周期的关系",
+    "page": 226,
+    "score": 1.0
+  },
+  "图5.3": {
+    "file": "fig5-3.png",
+    "caption": "图5.3 带有间址周期、中断周期的指令周期",
+    "page": 226,
+    "score": 1.0
+  },
+  "图5.4": {
+    "file": "fig5-4.png",
+    "caption": "图5.4 取指周期的数据流",
+    "page": 227,
+    "score": 1.0
+  },
+  "图5.5": {
+    "file": "fig5-5.png",
+    "caption": "图5.5 一次间址周期的数据流",
+    "page": 228,
+    "score": 1.0
+  },
+  "图5.6": {
+    "file": "fig5-6.png",
+    "caption": "图5.6 中断周期的数据流",
+    "page": 228,
+    "score": 1.0
+  },
+  "图5.7": {
+    "file": "fig5-7.png",
+    "caption": "图5.7 数据通路中的几种常用组合逻辑元件",
+    "page": 233,
+    "score": 1.0
+  },
+  "图5.8": {
+    "file": "fig5-8.png",
+    "caption": "图5.8 单总线的数据通路和控制信号",
+    "page": 233,
+    "score": 1.0
+  },
+  "图5.9": {
+    "file": "fig5-9.png",
+    "caption": "图5.9 计算机硬件系统和控制器部件的组成",
+    "page": 248,
+    "score": 1.0
+  },
+  "图5.10": {
+    "file": "fig5-10.png",
+    "caption": "图5.10 带指令译码器和节拍输入的控制单元框图",
+    "page": 249,
+    "score": 1.0
+  },
+  "图5.11": {
+    "file": "fig5-11.png",
+    "caption": "图5.11 微程序控制器的基本结构",
+    "page": 251,
+    "score": 1.0
+  },
+  "图5.12": {
+    "file": "fig5-12.png",
+    "caption": "图5.12 直接编码方式",
+    "page": 252,
+    "score": 1.0
+  },
+  "图5.13": {
+    "file": "fig5-13.png",
+    "caption": "图5.13 字段直接编码方式",
+    "page": 252,
+    "score": 1.0
+  },
+  "图5.14": {
+    "file": "fig5-14.png",
+    "caption": "图5.14 水平型微指令格式",
+    "page": 252,
+    "score": 1.0
+  },
+  "图5.15": {
+    "file": "fig5-15.png",
+    "caption": "图5.15 垂直型微指令格式",
+    "page": 253,
+    "score": 1.0
+  },
+  "图5.16": {
+    "file": "fig5-16.png",
+    "caption": "图5.16 一个5段指令流水线",
+    "page": 267,
+    "score": 1.0
+  },
+  "图5.17": {
+    "file": "fig5-17.png",
+    "caption": "图5.17 流水线的逻辑结构图",
+    "page": 268,
+    "score": 1.0
+  },
+  "图5.18": {
+    "file": "fig5-18.png",
+    "caption": "图5.18 一个5段指令流水线时空图",
+    "page": 268,
+    "score": 1.0
+  },
+  "图5.19": {
+    "file": "fig5-19.png",
+    "caption": "图5.19 超标量流水线技术",
+    "page": 273,
+    "score": 1.0
+  },
+  "图5.20": {
+    "file": "fig5-20.png",
+    "caption": "图5.20 超流水线技术",
+    "page": 273,
+    "score": 1.0
+  },
+  "图5.21": {
+    "file": "fig5-21.png",
+    "caption": "图5.21 三种硬件多线程方式的调度示例",
+    "page": 288,
+    "score": 1.0
+  },
+  "图5.22": {
+    "file": "fig5-22.png",
+    "caption": "图5.22 不共享Cache的双核CPU结构",
+    "page": 289,
+    "score": 1.0
+  },
+  "图6.1": {
+    "file": "fig6-1.png",
+    "caption": "图6.1 单总线结构",
+    "page": 296,
+    "score": 1.0
+  },
+  "图6.2": {
+    "file": "fig6-2.png",
+    "caption": "图6.2 双总线结构",
+    "page": 296,
+    "score": 1.0
+  },
+  "图6.3": {
+    "file": "fig6-3.png",
+    "caption": "图6.3 三总线结构",
+    "page": 296,
+    "score": 1.0
+  },
+  "图6.4": {
+    "file": "fig6-4.png",
+    "caption": "图6.4 请求和回答信号的互锁",
+    "page": 305,
+    "score": 1.0
+  },
+  "图7.1": {
+    "file": "fig7-1.png",
+    "caption": "图7.1 I/O接口的通用结构",
+    "page": 315,
+    "score": 1.0
+  },
+  "图7.2": {
+    "file": "fig7-2.png",
+    "caption": "图7.2 程序查询方式流程图",
+    "page": 320,
+    "score": 1.0
+  },
+  "图7.3": {
+    "file": "fig7-3.png",
+    "caption": "图7.3 程序中断方式示意图",
+    "page": 321,
+    "score": 1.0
+  },
+  "图7.4": {
+    "file": "fig7-4.png",
+    "caption": "图7.4 可嵌套中断的处理流程",
+    "page": 323,
+    "score": 1.0
+  },
+  "图7.5": {
+    "file": "fig7-5.png",
+    "caption": "图7.5 单重中断和多重中断示意图",
+    "page": 324,
+    "score": 1.0
+  },
+  "图7.6": {
+    "file": "fig7-6.png",
+    "caption": "图7.6 简单的DMA控制器",
+    "page": 326,
+    "score": 1.0
+  },
+  "图7.7": {
+    "file": "fig7-7.png",
+    "caption": "图7.7 停止CPU访存",
+    "page": 327,
+    "score": 1.0
+  },
+  "图7.8": {
+    "file": "fig7-8.png",
+    "caption": "图7.8 周期挪用",
+    "page": 327,
+    "score": 1.0
+  },
+  "图7.9": {
+    "file": "fig7-9.png",
+    "caption": "图7.9 DMA与CPU交替访存",
+    "page": 328,
+    "score": 1.0
+  },
+  "图7.10": {
+    "file": "fig7-10.png",
+    "caption": "图7.10 DMA的传送流程",
+    "page": 328,
+    "score": 1.0
+  }
+}

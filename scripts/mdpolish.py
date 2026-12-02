@@ -203,14 +203,18 @@ ROMAN_GLUE = re.compile(r"(?<=[\u4e00-\u9fff0-9）】”])\s*(?=(?:III|IV|II|I)[
 ROMAN_NODOT = re.compile(r"(?<=[\u4e00-\u9fff])\s*(?=(?:III|IV|II|I)(?=[\u4e00-\u9fff]))")
 
 
-ANS_GLUE = re.compile(r"^(\d{2})\.\s*([A-D])\s*(?=[\u4e00-\u9fff])")
+ANS_GLUE = re.compile(r"^(\d{2})\.\s*([A-D])\s*(?=[\u4e00-\u9fffA-Z])")
 
 
 def split_glued(text):
     """一行里粘上了下一道题的题号 / 下一个选项 / 答案字母后的解析时拆开。"""
     m = ANS_GLUE.match(text)
     if m:
-        return [f"{m.group(1)}. {m.group(2)}", text[m.end():].strip()]
+        out = [f"{m.group(1)}. {m.group(2)}"]
+        rest = text[m.end():].strip()
+        if rest:
+            out.append(rest)
+        return out
     pieces = [text]
     for pat in (Q_GLUE, OPT_GLUE, OPT_COL, ROMAN_GLUE, ROMAN_NODOT):
         nxt = []
@@ -221,7 +225,18 @@ def split_glued(text):
                 start = m.start()
             nxt.append(p[start:].strip())
         pieces = [p for p in nxt if p]
-    return pieces
+    # 「…。04. C机器字长…」这类答案行常被 Q_GLUE 切出来，仍需在每段内再拆一次答案字母
+    out = []
+    for p in pieces:
+        m = ANS_GLUE.match(p)
+        if m:
+            out.append(f"{m.group(1)}. {m.group(2)}")
+            rest = p[m.end():].strip()
+            if rest:
+                out.append(rest)
+        else:
+            out.append(p)
+    return out
 
 
 def _is_body(line):
@@ -662,16 +677,20 @@ def drop_leadin_heading(lines):
 FIG_MAP_PATH = pathlib.Path(__file__).resolve().parent / "figures.json"
 
 
-def _fig_map():
+def _fig_map(path=None):
     try:
-        return json.loads(FIG_MAP_PATH.read_text(encoding="utf-8"))
+        return json.loads(pathlib.Path(path or FIG_MAP_PATH).read_text(encoding="utf-8"))
     except Exception:
         return {}
 
 
-def figures_to_images(lines):
-    """把 OCR 拼出来的图碎片换回原书插图：图题及其上方的一串 > 碎片整体换成图片 + 图题。"""
-    fmap = _fig_map()
+def figures_to_images(lines, fmap=None):
+    """把 OCR 拼出来的图碎片换回原书插图：图题及其上方的一串 > 碎片整体换成图片 + 图题。
+
+    fmap 为「图x.y → {file, caption}」映射。各书图号会重名（都有图 1.1），
+    所以必须按书传入自己的映射，缺省才回落到操作系统的 figures.json。
+    """
+    fmap = fmap if fmap is not None else _fig_map()
     if not fmap:
         return lines
     cap_re = re.compile(r"^>\s*图\s*(\d+)\s*\.\s*(\d+)")
@@ -689,13 +708,22 @@ def figures_to_images(lines):
         if m:
             info = fmap.get(f"图{m.group(1)}.{m.group(2)}")
             if info:
-                while out:
+                popped = 0
+                while out and popped < 10:
                     prev = out[-1]
                     if prev.startswith(">"):
                         out.pop()
+                        popped += 1
                         continue
-                    if not prev.strip() and len(out) > 1 and out[-2].startswith(">"):
+                    if not prev.strip() and len(out) > 1:
                         out.pop()
+                        continue
+                    # 图内的器件/字段标签（「送结果」「WE WE Dout」）也是独立短行，一并清掉
+                    s = prev.strip()
+                    if (popped < 6 and s and len(s) <= 16 and not s.endswith(("。", "；", "："))
+                            and not s.startswith(("#", "!", "|", "*", "【"))):
+                        out.pop()
+                        popped += 1
                         continue
                     break
                 cap = re.sub(r"^(图\s*\d+\.\d+)\s*", r"\1 ", info["caption"])
@@ -878,7 +906,7 @@ def style_section(lines, sec=None):
     return out
 
 
-def polish_document(lines, sec=None):
+def polish_document(lines, sec=None, fig_map=None):
     out = []
     for l in lines:
         if HEAD_RE.match(l):
@@ -901,7 +929,7 @@ def polish_document(lines, sec=None):
     out = bold_terms(out)
     out = drop_leadin_heading(out)
     out = dedupe_headings(out)
-    out = figures_to_images(out)
+    out = figures_to_images(out, fig_map)
     out = bold_leads(out)
     out = style_section(out, sec)
     out = normalize_headings(out)

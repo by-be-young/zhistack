@@ -4,6 +4,7 @@
 import osWd2025 from './booktext/os-wd2025.js'
 import cnWd2025 from './booktext/cn-wd2025.js'
 import dsWd2025 from './booktext/ds-wd2025.js'
+import coWd2025 from './booktext/co-wd2025.js'
 
 export const textBooks = [
   {
@@ -29,5 +30,13 @@ export const textBooks = [
     note: '整本按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），插图暂未图形化，个别字符可能有识别误差。',
     text: { base: 'booktext/cn-wd2025', md: true, sections: cnWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: cnWd2025.chars },
     chapters: cnWd2025.chapters
+  },
+  {
+    id: 'book-co-wd2025', subject: 'co',
+    title: '2025 计算机组成原理考研复习指导', author: '王道论坛',
+    edition: '2025 版', publisher: '电子工业出版社', pages: 348,
+    note: '整本 348 页按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），插图按原页裁入，公式与位级表格保留 OCR 行文，个别字符可能有识别误差。',
+    text: { base: 'booktext/co-wd2025', md: true, sections: coWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: coWd2025.chars },
+    chapters: coWd2025.chapters
   },
 ]
