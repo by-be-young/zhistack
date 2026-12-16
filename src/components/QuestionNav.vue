@@ -42,13 +42,13 @@ function setFilter(f) {
       <span>{{ answeredCountOf(answers) }} / {{ qids.length }}</span>
     </div>
     <div class="qnav-filters" role="group" aria-label="答题卡筛选">
-      <button class="qnav-filter" :class="{ on: filter === 'all' }" @click="setFilter('all')">
+      <button class="qnav-filter" :class="{ on: filter === 'all' }" :aria-pressed="filter === 'all'" @click="setFilter('all')">
         全部 <b>{{ counts.all }}</b>
       </button>
-      <button class="qnav-filter" :class="{ on: filter === 'unanswered' }" @click="setFilter('unanswered')">
+      <button class="qnav-filter" :class="{ on: filter === 'unanswered' }" :aria-pressed="filter === 'unanswered'" @click="setFilter('unanswered')">
         未答 <b>{{ counts.unanswered }}</b>
       </button>
-      <button class="qnav-filter" :class="{ on: filter === 'marked' }" @click="setFilter('marked')">
+      <button class="qnav-filter" :class="{ on: filter === 'marked' }" :aria-pressed="filter === 'marked'" @click="setFilter('marked')">
         标记 <b>{{ counts.marked }}</b>
       </button>
     </div>
@@ -78,16 +78,20 @@ function setFilter(f) {
 }
 .qnav-filter b { font-family: var(--font-mono); font-weight: 600; color: var(--text-2); }
 .qnav-filter.on { border-color: var(--line-strong); color: var(--text); background: var(--bg-2); }
-.qnav-filter.on b { color: var(--mint); }
+.qnav-filter.on b { color: var(--mint-ink); }
 .qnav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .cell {
-  height: 34px; border-radius: 7px; border: 1px solid var(--line);
+  height: 34px; border-radius: 6px; border: 1px solid var(--line);
   background: transparent; color: var(--text-2); font-family: var(--font-mono); font-size: 12px;
   position: relative; cursor: pointer; transition: 0.15s var(--ease);
 }
 body:not(.ink-pen-lock) .cell:hover { border-color: var(--line-strong); color: var(--text); }
-.cell.answered { background: color-mix(in srgb, var(--mint) 16%, transparent); border-color: color-mix(in srgb, var(--mint) 35%, transparent); color: var(--mint); }
+.cell.answered { background: color-mix(in srgb, var(--mint) 16%, transparent); border-color: color-mix(in srgb, var(--mint) 35%, transparent); color: var(--mint-ink); }
 .cell.current { box-shadow: 0 0 0 2px var(--bg-1), 0 0 0 3px var(--mint); border-color: var(--mint); }
 .flag { position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 2px; background: var(--amber); }
 .qnav-empty { padding: 14px 0 6px; text-align: center; }
+@media (max-width: 900px) {
+  .cell { height: 42px; font-size: 13px; }
+  .qnav-filter { padding: 9px 4px; font-size: 12px; }
+}
 </style>

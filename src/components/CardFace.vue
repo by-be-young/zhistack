@@ -116,7 +116,7 @@ watch([artSrc, () => props.owned], async () => {
 <style scoped>
 .cardface {
   aspect-ratio: 3 / 4;
-  border-radius: 12px;
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: linear-gradient(160deg, var(--bg-2), var(--bg-1) 60%);
   position: relative;
@@ -205,7 +205,7 @@ watch([artSrc, () => props.owned], async () => {
   border-radius: 6px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, var(--bg-1) 84%, transparent);
-  color: var(--amber);
+  color: var(--amber-ink);
   backdrop-filter: blur(6px);
 }
 .cardface.small .has-art-count { right: 6px; bottom: 6px; font-size: 9px; padding: 1px 5px; }
@@ -233,10 +233,10 @@ watch([artSrc, () => props.owned], async () => {
 
 .cf-top { display: flex; justify-content: space-between; align-items: center; }
 .cf-id { font-size: 9.5px; letter-spacing: 0.08em; color: var(--text-3); }
-.rail { font-family: var(--font-mono); font-size: 9.5px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--text-2); }
-.rail.r { color: var(--sky); border-color: color-mix(in srgb, var(--sky) 45%, transparent); }
-.rail.sr { color: var(--lilac); border-color: color-mix(in srgb, var(--lilac) 45%, transparent); }
-.rail.ssr { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 55%, transparent); }
+.rail { font-family: var(--font-mono); font-size: 9.5px; padding: 1px 5px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--text-2); }
+.rail.r { color: var(--sky-ink); border-color: color-mix(in srgb, var(--sky) 45%, transparent); }
+.rail.sr { color: var(--lilac-ink); border-color: color-mix(in srgb, var(--lilac) 45%, transparent); }
+.rail.ssr { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 55%, transparent); }
 .cf-mid { margin-top: auto; margin-bottom: auto; }
 .cf-name { font-size: 19px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
 .cardface.small .cf-name { font-size: 14px; margin-bottom: 3px; }
@@ -245,7 +245,7 @@ watch([artSrc, () => props.owned], async () => {
 .cf-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; border-top: 1px solid var(--line); padding-top: 7px; }
 .cf-kn { font-size: 10px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cardface.locked .cf-kn { letter-spacing: .1em; }
-.cf-count { font-size: 10px; color: var(--amber); }
+.cf-count { font-size: 10px; color: var(--amber-ink); }
 </style>
 
 

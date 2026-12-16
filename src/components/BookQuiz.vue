@@ -336,17 +336,17 @@ const optClass = (q, key) => {
 .bq-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid var(--doc-rule); border-radius: 10px; background: var(--bg-2); }
 .bq-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92em; }
 .bq-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.bq-tabs { display: inline-flex; border: 1px solid var(--doc-rule); border-radius: 8px; overflow: hidden; }
+.bq-tabs { display: inline-flex; border: 1px solid var(--doc-rule); border-radius: 10px; overflow: hidden; }
 .bq-tabs button { border: 0; background: transparent; padding: 5px 10px; font-size: 0.78em; color: var(--text-dim); cursor: pointer; }
 .bq-tabs button.on { background: var(--mint); color: #fff; }
-.bq-q { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--doc-rule); border-radius: 12px; background: var(--bg-2); }
+.bq-q { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--doc-rule); border-radius: 14px; background: var(--bg-2); }
 .bq-q.done { border-color: color-mix(in srgb, var(--mint) 45%, var(--doc-rule)); }
 .bq-stem { display: flex; gap: 8px; font-size: 0.95em; line-height: 1.9; }
 .bq-no { color: var(--doc-ink-faint); font-size: 0.85em; padding-top: 2px; }
 .bq-text :deep(p) { margin: 0; }
 .bq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .bq-opts.single { grid-template-columns: 1fr; }
-.bq-opt { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 9px 12px; border: 1px solid var(--doc-rule); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 0.9em; line-height: 1.7; cursor: pointer; transition: border-color .15s, background .15s; }
+.bq-opt { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 9px 12px; border: 1px solid var(--doc-rule); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 0.9em; line-height: 1.7; cursor: pointer; transition: border-color .15s, background .15s; }
 .bq-opt:hover:not(:disabled) { border-color: var(--mint); }
 .bq-opt:disabled { cursor: default; opacity: 1; }
 .bq-key { font-weight: 700; color: var(--doc-ink-faint); }
@@ -370,7 +370,7 @@ const optClass = (q, key) => {
 .bq-flag.no { color: #d4687a; }
 .bq-sol { flex: 1 1 260px; }
 .bq-sol summary { cursor: pointer; font-size: 0.82em; color: var(--doc-ink-faint); }
-.bq-expl { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--bg); font-size: 0.88em; line-height: 1.85; color: var(--doc-ink-soft); }
+.bq-expl { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 0.88em; line-height: 1.85; color: var(--doc-ink-soft); }
 .bq-expl :deep(p) { margin: 0 0 0.5em; }
 /* 解析里的 ```c 围栏代码块：沿用正文同样的等宽衬底，避免裸 pre 挤成一段散文 */
 .bq-expl :deep(pre),
@@ -399,10 +399,10 @@ const optClass = (q, key) => {
   white-space: pre;
 }
 .bq-self { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-.bq-self .on { border-color: var(--mint); color: var(--mint); }
+.bq-self .on { border-color: var(--mint); color: var(--mint-ink); }
 .bq-self-hint { flex-basis: 100%; font-size: 0.75em; color: var(--doc-ink-faint); }
-.bq-confirm { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--doc-rule); border-radius: 9px; font-size: 0.85em; display: flex; gap: 10px; align-items: center; }
-.bq-toast { margin-top: 8px; font-size: 0.8em; color: var(--amber); }
+.bq-confirm { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--doc-rule); border-radius: 10px; font-size: 0.85em; display: flex; gap: 10px; align-items: center; }
+.bq-toast { margin-top: 8px; font-size: 0.8em; color: var(--amber-ink); }
 @media (max-width: 720px) {
   .bq-opts { grid-template-columns: 1fr; }
   .bq-opt { min-height: 44px; }

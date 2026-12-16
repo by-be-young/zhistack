@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import RichText from './RichText.vue'
 import AppIcon from './AppIcon.vue'
 import { knowledgeById } from '../data/index.js'
@@ -16,7 +16,25 @@ const props = defineProps({
 })
 const emit = defineEmits(['select', 'text'])
 const zoomSrc = ref('')
+const zoomScale = ref(1)
+const zoomClose = ref(null)
 const root = ref(null)
+
+function openZoom(src) {
+  zoomScale.value = 1
+  zoomSrc.value = src
+  nextTick(() => zoomClose.value?.focus())
+}
+function closeZoom() { zoomSrc.value = '' }
+function stepZoom(delta) { zoomScale.value = Math.min(3, Math.max(0.5, Math.round((zoomScale.value + delta) * 100) / 100)) }
+function onZoomKey(e) {
+  if (!zoomSrc.value) return
+  if (e.key === 'Escape') { e.stopPropagation(); closeZoom() }
+  else if (e.key === '+' || e.key === '=') stepZoom(0.25)
+  else if (e.key === '-') stepZoom(-0.25)
+}
+onMounted(() => window.addEventListener('keydown', onZoomKey, true))
+onUnmounted(() => window.removeEventListener('keydown', onZoomKey, true))
 const figError = ref({})
 const figRetry = ref({})
 
@@ -146,11 +164,22 @@ function onSelect(key) {
     <div v-if="qHtml?.stemHtml" class="stem katex-html-block" v-html="qHtml.stemHtml" />
     <div v-else class="stem"><RichText :text="q.stem" :allow-math="!isEn" :img-base="q.bookBase || ''" /></div>
 
-    <div v-if="zoomSrc" class="zoom-mask" @click="zoomSrc = ''">
-      <img :src="zoomSrc" alt="题图" />
+    <div v-if="zoomSrc" class="zoom-mask" role="dialog" aria-modal="true" aria-label="查看题图" @click="closeZoom">
+      <div class="zoom-bar" @click.stop>
+        <button class="zoom-btn" aria-label="缩小" :disabled="zoomScale <= 0.5" @click="stepZoom(-0.25)">−</button>
+        <span class="zoom-pct mono">{{ Math.round(zoomScale * 100) }}%</span>
+        <button class="zoom-btn" aria-label="放大" :disabled="zoomScale >= 3" @click="stepZoom(0.25)">+</button>
+        <button class="zoom-btn wide" aria-label="恢复默认大小" @click="zoomScale = 1">1:1</button>
+        <button ref="zoomClose" class="zoom-btn wide close" aria-label="关闭题图" @click="closeZoom">关闭</button>
+      </div>
+      <img
+        :src="zoomSrc" alt="题图"
+        :style="{ width: Math.round(zoomScale * 100) + '%' }"
+        @click.stop="zoomScale = zoomScale === 1 ? 1.75 : 1"
+      />
     </div>
     <div v-if="q.figures?.length" class="figures">
-      <figure v-for="(f, fi) in q.figures" :key="fi" @click="!figError[fi] && (zoomSrc = assetSrc(f.src))">
+      <figure v-for="(f, fi) in q.figures" :key="fi" @click="!figError[fi] && openZoom(assetSrc(f.src))">
         <div v-if="figError[fi]" class="figure-error">
           <span>题图加载失败</span>
           <button class="btn btn-ghost btn-sm" @click.stop="retryFigure(fi)">重试</button>
@@ -257,7 +286,7 @@ function onSelect(key) {
 </template>
 
 <style scoped>
-.qcard { border-radius: 16px; }
+.qcard { border-radius: 14px; }
 .qhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
 .stem { font-size: 15.5px; line-height: 1.85; margin-bottom: 18px; }
 .katex-html-block { line-height: 1.95; overflow-x: auto; overflow-y: hidden; }
@@ -276,8 +305,30 @@ function onSelect(key) {
   color: var(--text-3); font-size: 12.5px; background: var(--bg-1);
 }
 .figures img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); cursor: zoom-in; }
-.zoom-mask { position: fixed; inset: 0; z-index: 1200; background: rgba(8, 10, 9, 0.94); display: flex; align-items: flex-start; justify-content: flex-start; overflow: auto; padding: 8px; }
-.zoom-mask img { max-width: none; max-height: none; flex: 0 0 auto; border-radius: 4px; background: #fff; }
+.zoom-mask { position: fixed; inset: 0; z-index: 1200; background: rgba(8, 10, 9, 0.94); display: flex; align-items: flex-start; justify-content: flex-start; overflow: auto; padding: 56px 12px 24px; cursor: zoom-out; }
+.zoom-mask img { max-width: none; max-height: none; height: auto; flex: 0 0 auto; border-radius: 6px; background: #fff; margin: 0 auto; cursor: zoom-in; }
+.zoom-bar {
+  position: fixed; top: 12px; right: 14px; z-index: 1201;
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 6px; border-radius: 999px;
+  background: rgba(20, 24, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); cursor: default;
+}
+.zoom-btn {
+  min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px;
+  border: 0; background: rgba(255, 255, 255, 0.08); color: #F2F5F3;
+  font-size: 13px; cursor: pointer; display: grid; place-items: center;
+}
+.zoom-btn.wide { padding: 0 12px; }
+.zoom-btn.close { background: var(--mint); color: #0B0D10; font-weight: 600; }
+.zoom-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+.zoom-btn.close:hover { background: var(--mint-deep); color: #fff; }
+.zoom-btn:disabled { opacity: 0.4; cursor: default; }
+.zoom-pct { min-width: 46px; text-align: center; color: #F2F5F3; font-size: 12px; }
+@media (max-width: 640px) {
+  .zoom-btn { min-width: 40px; height: 40px; }
+  .zoom-mask { padding-top: 68px; }
+}
 .figures figcaption { font-size: 12px; color: var(--text-3); margin-top: 4px; }
 .subjective-box { margin-bottom: 4px; }
 .answer-input {
@@ -311,16 +362,16 @@ body:not(.ink-pen-lock) .option:hover:not(:disabled) { border-color: var(--line-
   border: 1px solid var(--line-strong); border-radius: 6px;
   font-family: var(--font-mono); font-size: 11px; color: var(--text-2);
 }
-.option.picked .key { border-color: var(--mint); color: var(--mint); }
+.option.picked .key { border-color: var(--mint); color: var(--mint-ink); }
 .otext { flex: 1; font-size: 14px; }
-.mark { color: var(--mint); display: grid; place-items: center; }
-.mark.wrong { color: var(--rose); }
+.mark { color: var(--mint-ink); display: grid; place-items: center; }
+.mark.wrong { color: var(--rose-ink); }
 .explain {
-  margin-top: 18px; padding: 16px; border-radius: 12px;
+  margin-top: 18px; padding: 16px; border-radius: 14px;
   background: var(--bg-0); border: 1px dashed var(--line);
 }
 .my-answer, .ref-answer {
-  padding: 10px 12px; border-radius: 8px; background: var(--bg-2);
+  padding: 10px 12px; border-radius: 10px; background: var(--bg-2);
   line-height: 1.75; white-space: pre-wrap;
 }
 .rubric { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }

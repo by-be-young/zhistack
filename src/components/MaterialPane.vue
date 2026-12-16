@@ -2,6 +2,7 @@
 import { computed, ref, watch, nextTick, onMounted } from 'vue'
 import RichText from './RichText.vue'
 import AppIcon from './AppIcon.vue'
+import { readerPrefs, setReaderPref } from '../core/readerPrefs.js'
 
 const props = defineProps({
   material: { type: Object, required: true },
@@ -13,7 +14,8 @@ const emit = defineEmits(['close'])
 
 const blocks = computed(() => props.material.blocks || [])
 const active = ref(0)
-const fontSize = ref(Math.min(19, Math.max(13, props.material.fontSize || 15)))
+const prefs = readerPrefs()
+const fontSize = computed(() => Math.min(19, Math.max(13, prefs.materialSize)))
 const scrollEl = ref(null)
 const tops = []
 
@@ -61,7 +63,7 @@ function setActive(i) {
 }
 
 function zoom(delta) {
-  fontSize.value = Math.max(13, Math.min(19, fontSize.value + delta))
+  setReaderPref('materialSize', prefs.materialSize + delta, { min: 13, max: 19 })
 }
 </script>
 
@@ -70,7 +72,7 @@ function zoom(delta) {
     <header class="mp-head">
       <div class="spread" style="gap: 8px">
         <div class="row" style="gap: 8px; min-width: 0">
-          <span class="mp-eyebrow">MATERIAL</span>
+          <span class="mp-eyebrow">材料</span>
           <span class="mp-title">{{ material.title || '阅读材料' }}</span>
         </div>
         <button class="icon-btn" aria-label="收起材料" @click="emit('close')">
@@ -117,11 +119,15 @@ function zoom(delta) {
   background: var(--bg-1);
 }
 .mp-head { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
-.mp-eyebrow { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; color: var(--text-3); }
+.mp-eyebrow { font-size: 10.5px; letter-spacing: .08em; color: var(--text-3); flex: 0 0 auto; }
 .mp-title { font-size: 13px; font-weight: 600; }
 .mp-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.mp-tool { border: 1px solid var(--line); background: var(--bg-2); color: var(--text-2); border-radius: 6px; height: 24px; min-width: 28px; font-size: 11px; cursor: pointer; }
+.mp-tool { border: 1px solid var(--line); background: var(--bg-2); color: var(--text-2); border-radius: var(--radius-xs); height: 28px; min-width: 32px; font-size: 11.5px; cursor: pointer; }
 .mp-tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+@media (max-width: 900px) {
+  .mp-tool { height: 38px; min-width: 40px; font-size: 12px; }
+  .mp-head .icon-btn { width: 38px; height: 38px; }
+}
 .mp-body {
   flex: 1; overflow-y: auto; padding: 16px;
   font-family: var(--font-read);
@@ -132,10 +138,5 @@ function zoom(delta) {
 }
 .mp-block { margin-bottom: 18px; }
 .mp-block:last-child { margin-bottom: 0; }
-.mp-label {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
-  color: var(--text-3); text-transform: uppercase;
-  margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--line);
-}
 .mp-body :deep(.rich) { white-space: pre-wrap; }
 </style>

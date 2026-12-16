@@ -9,6 +9,7 @@ import { toast } from '../core/toast.js'
 import QuestionCard from '../components/QuestionCard.vue'
 import EmptyState from '../components/EmptyState.vue'
 import AppIcon from '../components/AppIcon.vue'
+import SkeletonBlock from '../components/SkeletonBlock.vue'
 
 const router = useRouter()
 const stageTab = ref('open')
@@ -77,8 +78,10 @@ async function practiceOne(m) {
   if (s) router.push(`/practice/session/${s.id}`)
 }
 
+const openForPractice = computed(() => (subject.value ? openList.value.filter(m => m.q.subject === subject.value) : openList.value))
+
 async function practiceAll() {
-  const qids = openList.value.map(m => m.qid)
+  const qids = openForPractice.value.map(m => m.qid)
   if (!qids.length) return
   if (!(await ensureQuestion(qids))) { toast('题目加载失败，请重试', 'warn'); return }
   const s = createSession({
@@ -91,12 +94,22 @@ async function practiceAll() {
 function markMastered(m) {
   const rec = archive.mistakes[m.qid]
   if (!rec) return
+  const prev = { stage: rec.stage, releasedAt: rec.releasedAt, rightStreak: rec.rightStreak }
   rec.stage = 'mastered'
   rec.releasedAt = nowISO()
   rec.rightStreak = Math.max(2, rec.rightStreak || 0)
   archive.profile.clearedCount = (archive.profile.clearedCount || 0) + 1
   save(true)
-  toast('已移出练习队列，可在「已出本」里找回', 'info')
+  toast('已移出练习队列，可在「已出本」里找回', 'info', 6000, {
+    label: '撤销',
+    fn: () => {
+      const r = archive.mistakes[m.qid]
+      if (!r) return
+      Object.assign(r, prev)
+      archive.profile.clearedCount = Math.max(0, (archive.profile.clearedCount || 1) - 1)
+      save(true)
+    },
+  })
 }
 
 function restore(m) {
@@ -110,9 +123,17 @@ function restore(m) {
 }
 
 function clearAllMastered() {
-  for (const m of masteredList.value) delete archive.mistakes[m.qid]
+  const snapshot = masteredList.value.map(m => [m.qid, { ...archive.mistakes[m.qid] }]).filter(([, r]) => r)
+  if (!snapshot.length) return
+  for (const [qid] of snapshot) delete archive.mistakes[qid]
   save(true)
-  toast('已清理出本记录', 'info')
+  toast(`已清空 ${snapshot.length} 条出本记录`, 'info', 8000, {
+    label: '撤销',
+    fn: () => {
+      for (const [qid, rec] of snapshot) archive.mistakes[qid] = rec
+      save(true)
+    },
+  })
 }
 </script>
 
@@ -124,9 +145,9 @@ function clearAllMastered() {
         <h1 class="page-title">错题本</h1>
 
       </div>
-      <div style="flex: 1" />
-      <button class="btn btn-primary" :disabled="!openList.length" @click="practiceAll">
-        <AppIcon name="play" :size="14" /> 练全部未出本（{{ openList.length }}）
+      <div class="spacer" />
+      <button class="btn btn-primary" :disabled="!openForPractice.length" @click="practiceAll">
+        <AppIcon name="play" :size="14" /> {{ subject ? `练「${subjectMap[subject]?.short}」待清（${openForPractice.length}）` : `练全部待清（${openList.length}）` }}
       </button>
     </div>
 
@@ -138,20 +159,20 @@ function clearAllMastered() {
     </div>
 
     <div class="row filter-row" style="margin: 14px 0">
-      <button class="chip clickable" :class="{ active: stageTab === 'open' }" @click="stageTab = 'open'">未出本 {{ counts.open }}</button>
-      <button class="chip clickable" :class="{ active: stageTab === 'mastered' }" @click="stageTab = 'mastered'">已出本 {{ counts.mastered }}</button>
+      <button class="chip clickable" :class="{ active: stageTab === 'open' }" :aria-pressed="stageTab === 'open'" @click="stageTab = 'open'">待清 {{ counts.open }}</button>
+      <button class="chip clickable" :class="{ active: stageTab === 'mastered' }" :aria-pressed="stageTab === 'mastered'" @click="stageTab = 'mastered'">已出本 {{ counts.mastered }}</button>
       <span style="width: 1px; height: 18px; background: var(--line)" />
-      <button class="chip clickable" :class="{ active: !subject }" @click="subject = ''">全部科目</button>
+      <button class="chip clickable" :class="{ active: !subject }" :aria-pressed="!subject" @click="subject = ''">全部科目</button>
       <button
         v-for="s in subjects" :key="s.id"
-        class="chip clickable" :class="{ active: subject === s.id }"
+        class="chip clickable" :class="{ active: subject === s.id }" :aria-pressed="subject === s.id"
         @click="subject = subject === s.id ? '' : s.id"
       >{{ s.short }}</button>
-      <div style="flex: 1" />
+      <div class="spacer" />
       <button v-if="stageTab === 'mastered' && counts.mastered" class="btn btn-text btn-sm" @click="clearAllMastered">清空出本记录</button>
     </div>
 
-    <div v-if="!ready" class="card card-pad dim">正在加载真题错题…</div>
+    <div v-if="!ready" class="card card-pad"><SkeletonBlock :lines="5" tall /></div>
     <div v-else-if="list.length" class="m-list">
       <article v-for="m in list" :key="m.qid" class="card card-pad m-card">
         <div class="spread" style="gap: 10px">
@@ -163,12 +184,12 @@ function clearAllMastered() {
           <div class="tiny dim">错 {{ m.count }} 次 · {{ relativeDay(m.lastAt) }} <span v-if="m.rightStreak">· 连对 {{ m.rightStreak }}/2</span></div>
         </div>
 
-        <div class="m-stem" @click="toggle(m.qid)">
-          <router-link v-if="m.knowledge" :to="`/knowledge/${m.knowledge.id}`" class="tiny" style="color: var(--mint)" @click.stop>
-            {{ m.knowledge.title }}
-          </router-link>
-          <span class="sep tiny dim">/</span>
-          <span>{{ m.q.stem }}</span>
+        <div class="m-stem-row">
+          <router-link v-if="m.knowledge" :to="`/knowledge/${m.knowledge.id}`" class="tiny m-kn">{{ m.knowledge.title }}</router-link>
+          <button class="m-stem" :aria-expanded="expanded === m.qid" @click="toggle(m.qid)">
+            <span class="m-stem-text">{{ m.q.stem }}</span>
+            <AppIcon name="chevron-down" :size="14" class="m-chev" :class="{ open: expanded === m.qid }" />
+          </button>
         </div>
 
         <div v-if="expanded === m.qid" style="margin-top: 12px">
@@ -176,7 +197,7 @@ function clearAllMastered() {
         </div>
 
         <div class="m-actions">
-          <button class="btn btn-ghost btn-sm" @click="toggle(m.qid)">{{ expanded === m.qid ? '收起解析' : '展开解析' }}</button>
+          <button class="btn btn-ghost btn-sm" @click="toggle(m.qid)">{{ expanded === m.qid ? '收起复盘' : '展开复盘' }}</button>
           <button class="btn btn-primary btn-sm" @click="practiceOne(m)">再练一次</button>
           <button v-if="m.stage !== 'mastered'" class="btn btn-text btn-sm" @click="markMastered(m)">我记住了</button>
           <button v-else class="btn btn-text btn-sm" @click="restore(m)">放回队列</button>
@@ -197,9 +218,18 @@ function clearAllMastered() {
 .ss { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--bg-1); }
 .ss b { font-size: 24px; font-variant-numeric: tabular-nums; }
 .m-list { display: flex; flex-direction: column; gap: 10px; }
-.m-stem { margin-top: 12px; font-size: 14px; line-height: 1.7; color: var(--text-2); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-body:not(.ink-pen-lock) .m-stem:hover { color: var(--text); }
-.sep { margin: 0 6px; }
+.m-stem-row { margin-top: 12px; }
+.m-kn { display: inline-block; margin-bottom: 6px; color: var(--mint-ink); }
+.m-stem {
+  width: calc(100% + 16px); margin: 0 -8px; padding: 6px 8px; border: 0; border-radius: 10px;
+  display: flex; align-items: flex-start; gap: 8px;
+  background: transparent; color: var(--text-2); cursor: pointer; text-align: left;
+  font: inherit; font-size: 14px; line-height: 1.7;
+}
+.m-stem:hover { background: var(--bg-2); color: var(--text); }
+.m-stem-text { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m-chev { flex: 0 0 auto; margin-top: 4px; color: var(--text-3); transition: transform .2s var(--ease); }
+.m-chev.open { transform: rotate(180deg); }
 .m-actions { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 @media (max-width: 640px) {
   .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -208,7 +238,7 @@ body:not(.ink-pen-lock) .m-stem:hover { color: var(--text); }
   .filter-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .filter-row::-webkit-scrollbar { display: none; }
   .filter-row > * { flex: 0 0 auto; }
-  .filter-row > div[style*="flex: 1"] { display: none; }
+  .filter-row > .spacer { display: none; }
   .m-stem { font-size: 13px; }
   .m-actions .btn { flex: 1; justify-content: center; }
 }

@@ -243,17 +243,17 @@ async function doLogout() {
 .auth-label:first-child { margin-top: 0; }
 .auth-form .input { height: 42px; }
 .auth-submit { width: 100%; min-height: 44px; margin-top: 18px; border-radius: 999px; font-size: 15px; }
-.auth-msg { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 120, 120, .08); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.auth-msg { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 120, 120, .08); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
 .auth-msg.success { background: rgba(120, 255, 190, .08); }
 .auth-switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .auth-switch.is-single { justify-content: center; }
-.auth-link { display: inline-flex; align-items: center; min-height: 36px; padding: 0 2px; border: 0; background: none; border-radius: 8px; font-size: 13px; color: var(--text-3); cursor: pointer; }
-.auth-link b { margin-left: 2px; color: var(--mint); font-weight: 600; }
-.auth-link:hover { color: var(--mint); }
-.auth-notice { padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 8px; background: rgba(255, 190, 90, .06); }
+.auth-link { display: inline-flex; align-items: center; min-height: 36px; padding: 0 2px; border: 0; background: none; border-radius: 10px; font-size: 13px; color: var(--text-3); cursor: pointer; }
+.auth-link b { margin-left: 2px; color: var(--mint-ink); font-weight: 600; }
+.auth-link:hover { color: var(--mint-ink); }
+.auth-notice { padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 10px; background: rgba(255, 190, 90, .06); }
 .auth-notice b { font-size: 13px; }
 .auth-notice p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--text-3); }
-.auth-notice code { padding: 2px 6px; border-radius: 6px; background: var(--bg-3); color: var(--mint); font-size: 11.5px; word-break: break-all; }
+.auth-notice code { padding: 2px 6px; border-radius: 6px; background: var(--bg-3); color: var(--mint-ink); font-size: 11.5px; word-break: break-all; }
 .account-box { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); }
 .account-avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #0B0D10; font-family: var(--font-mono); font-weight: 700; font-size: 17px; overflow: hidden; }
 .account-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }

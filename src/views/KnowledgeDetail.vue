@@ -103,7 +103,7 @@ watch(() => route.params.kid, () => {
           </ul>
 
           <div v-if="k.pitfalls?.length" class="pitfall">
-            <div class="row" style="gap: 8px; color: var(--rose)">
+            <div class="row" style="gap: 8px; color: var(--rose-ink)">
               <AppIcon name="alert" :size="15" /><b class="tiny">易错点</b>
             </div>
             <ul>
@@ -113,7 +113,6 @@ watch(() => route.params.kid, () => {
         </section>
 
         <section v-if="noteLinks.length" class="card card-pad">
-          <div class="card-label">NOTES</div>
           <h2 style="font-size: 18px; margin-bottom: 10px">相关讲义</h2>
           <div class="rel-grid">
             <router-link v-for="n in noteLinks" :key="n.id" :to="`/notes/${n.id}`" class="rel-card">
@@ -126,7 +125,6 @@ watch(() => route.params.kid, () => {
         <section class="card card-pad">
           <div class="spread">
             <div>
-              <div class="card-label">PRACTICE</div>
               <h2 style="font-size: 18px">相关题目 · {{ qs.length }} 道</h2>
             </div>
             <button class="btn btn-primary btn-sm" @click="practice(Math.min(6, qs.length || 1))">练这一节</button>
@@ -145,7 +143,6 @@ watch(() => route.params.kid, () => {
         </section>
 
         <section v-if="related.length" class="card card-pad">
-          <div class="card-label">RELATED</div>
           <h2 style="font-size: 18px; margin-bottom: 10px">相邻考点</h2>
           <div class="rel-grid">
             <router-link v-for="r in related" :key="r.id" :to="`/knowledge/${r.id}`" class="rel-card">
@@ -158,7 +155,7 @@ watch(() => route.params.kid, () => {
 
       <div class="stack side">
         <section class="card card-pad">
-          <div class="card-label">MASTERY</div>
+          <div class="card-label">掌握度</div>
           <div class="row" style="gap: 16px; margin: 10px 0 14px">
             <ProgressRing
               :value="m.mastery" :size="86" :stroke="5"
@@ -196,7 +193,7 @@ watch(() => route.params.kid, () => {
 .sec-h { font-size: 13px; letter-spacing: .08em; color: var(--text-3); margin: 26px 0 10px; font-weight: 500; }
 .points { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .points li { display: flex; gap: 12px; font-family: var(--font-read); font-size: 14.5px; line-height: 1.9; letter-spacing: 0.01em; color: var(--doc-ink); }
-.idx { color: var(--mint); font-size: 11px; padding-top: 3px; flex: 0 0 auto; }
+.idx { color: var(--mint-ink); font-size: 11px; padding-top: 3px; flex: 0 0 auto; }
 .pitfall { margin-top: 22px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--rose) 26%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--rose) 5%, transparent); }
 .pitfall ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--text-2); }
 .q-list { margin-top: 12px; }
@@ -204,7 +201,7 @@ watch(() => route.params.kid, () => {
 .q-row:last-child { border-bottom: 0; }
 .q-stem { font-size: 13.5px; line-height: 1.7; color: var(--text-2); }
 .rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.rel-card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-2); }
+.rel-card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text-2); }
 body:not(.ink-pen-lock) .rel-card:hover { border-color: var(--line-strong); color: var(--text); }
 .parts { display: flex; flex-direction: column; gap: 9px; }
 .reasons-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 4px; }

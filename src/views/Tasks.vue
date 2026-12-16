@@ -51,7 +51,6 @@ onMounted(() => { ensurePeriods(archive); save() })
         <section class="card card-pad">
           <div class="spread" style="margin-bottom: 12px">
             <div>
-              <div class="card-label">DAILY</div>
               <h2 style="font-size: 18px">今日任务 {{ dailyDone }} / {{ tasks.daily.length }}</h2>
             </div>
             <span v-if="dailyDone === tasks.daily.length" class="chip active">
@@ -70,7 +69,7 @@ onMounted(() => { ensurePeriods(archive); save() })
               </div>
               <div class="bar thin" style="margin: 10px 0"><i :style="{ width: pct(t) + '%' }" /></div>
               <div class="spread">
-                <span class="tiny" style="color: var(--amber)">+{{ t.def.reward }} 积分</span>
+                <span class="tiny" style="color: var(--amber-ink)">+{{ t.def.reward }} 积分</span>
                 <button
                   class="btn btn-sm"
                   :class="t.state.claimed ? 'btn-text' : canClaim(t) ? 'btn-primary' : 'btn-ghost'"
@@ -82,14 +81,14 @@ onMounted(() => { ensurePeriods(archive); save() })
           </div>
           <div class="all-bonus">
             <AppIcon name="gift" :size="14" />
-            <span class="tiny">四个日任务全部领取后，额外奖励 <b class="mono" style="color: var(--amber)">+30</b> 积分</span>
+            <span class="tiny">四个日任务全部领取后，额外奖励 <b class="mono" style="color: var(--amber-ink)">+30</b> 积分</span>
           </div>
         </section>
 
         <section class="card card-pad">
           <div class="spread" style="margin-bottom: 12px">
             <div>
-              <div class="card-label">WEEKLY · {{ weekName }}</div>
+              <div class="card-label">{{ weekName }}</div>
               <h2 style="font-size: 18px">本周任务</h2>
             </div>
             <span class="tiny dim">{{ app.claimedCount('weekly') }} / {{ tasks.weekly.length }}</span>
@@ -120,7 +119,6 @@ onMounted(() => { ensurePeriods(archive); save() })
       <section class="card card-pad">
         <div class="spread">
           <div>
-            <div class="card-label">ACHIEVEMENTS</div>
             <h2 style="font-size: 18px">成就 {{ unlockedCount }} / {{ achievements.length }}</h2>
           </div>
           <ProgressRing :value="Math.round(unlockedCount / achievements.length * 100)" :size="44" :stroke="3" color="lilac" />
@@ -131,7 +129,7 @@ onMounted(() => { ensurePeriods(archive); save() })
             <div style="flex: 1; min-width: 0">
               <div class="tiny" style="font-weight: 600">{{ a.def.title }}</div>
               <div class="tiny dim">{{ a.def.desc }}</div>
-              <div v-if="a.at" class="mono tiny" style="color: var(--mint); margin-top: 3px">{{ a.at.slice(0, 10) }}</div>
+              <div v-if="a.at" class="mono tiny" style="color: var(--mint-ink); margin-top: 3px">{{ a.at.slice(0, 10) }}</div>
             </div>
             <span class="mono tiny dim">+{{ a.def.reward }}</span>
           </div>
@@ -142,12 +140,12 @@ onMounted(() => { ensurePeriods(archive); save() })
 </template>
 
 <style scoped>
-.streak-box { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 14px; color: var(--amber); }
+.streak-box { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; color: var(--amber-ink); }
 .streak-box b { font-size: 20px; font-variant-numeric: tabular-nums; }
 .task-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .t-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg-2); }
 .t-head { display: flex; align-items: center; gap: 10px; }
-.t-icon { width: 30px; height: 30px; border-radius: 7px; background: var(--bg-1); border: 1px solid var(--line); display: grid; place-items: center; color: var(--text-2); flex: 0 0 auto; }
+.t-icon { width: 30px; height: 30px; border-radius: 6px; background: var(--bg-1); border: 1px solid var(--line); display: grid; place-items: center; color: var(--text-2); flex: 0 0 auto; }
 .t-title { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .all-bonus { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--text-2); }
 .w-list { display: flex; flex-direction: column; gap: 10px; }
@@ -155,8 +153,8 @@ onMounted(() => { ensurePeriods(archive); save() })
 .ach-grid { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
 .ach { display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px dashed var(--line); }
 .ach:last-child { border-bottom: 0; }
-.ach-icon { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text-3); flex: 0 0 auto; }
-.ach.on .ach-icon { color: var(--lilac); border-color: color-mix(in srgb, var(--lilac) 40%, var(--line)); background: color-mix(in srgb, var(--lilac) 8%, transparent); }
+.ach-icon { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text-3); flex: 0 0 auto; }
+.ach.on .ach-icon { color: var(--lilac-ink); border-color: color-mix(in srgb, var(--lilac) 40%, var(--line)); background: color-mix(in srgb, var(--lilac) 8%, transparent); }
 .ach:not(.on) { opacity: .5; }
 @media (max-width: 900px) { .task-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

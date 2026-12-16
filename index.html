@@ -8,13 +8,28 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F4F3EE" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="知栈" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="description" content="知栈 · 考研知识库平台：公共课与 408 的书库、知识点检索、题库、错题、抽卡集章与薄弱点推荐" />
     <title>知栈 · 考研知识库</title>
+    <script>
+      /* 首帧之前先按存档主题上色，避免深色用户每次刷新都闪一屏浅色 */
+      (function () {
+        try {
+          var raw = localStorage.getItem('zhizhan.archive.v2')
+          var mode = raw ? ((JSON.parse(raw).settings || {}).theme || 'light') : 'light'
+          var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) {
+            document.documentElement.dataset.theme = 'dark'
+            var meta = document.querySelector('meta[name="theme-color"]')
+            if (meta) meta.setAttribute('content', '#0B0D10')
+          }
+        } catch (e) {}
+      })()
+    </script>
     <style>
       /* 首屏装载提示：脚本尚未执行时也能看到"正在加载"，而不是一片空白 */
       #boot {

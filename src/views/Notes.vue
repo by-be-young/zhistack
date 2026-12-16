@@ -1,11 +1,36 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { noteGroups, notes } from '../data/notes/index.js'
 import AppIcon from '../components/AppIcon.vue'
+import EmptyState from '../components/EmptyState.vue'
 
 const q = ref('')
 const group = ref('')
 const onlyHigh = ref(false)
+const searchInput = ref(null)
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')
+const kbdHint = isMac ? '⌘K / /' : 'Ctrl K / /'
+
+function onSearchKey(e) {
+  if (e.key === 'Escape') { q.value = ''; e.target.blur() }
+}
+function onGlobalKey(e) {
+  const tag = document.activeElement?.tagName
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
+  if ((e.key === '/' && !inField) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault()
+    searchInput.value?.focus()
+    searchInput.value?.select()
+  }
+}
+onMounted(() => window.addEventListener('keydown', onGlobalKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
+
+function clearFilters() {
+  q.value = ''
+  group.value = ''
+  onlyHigh.value = false
+}
 
 const total = notes.filter(n => !n.isSection).length
 const highCount = notes.filter(n => !n.isSection && n.priority === 'high').length
@@ -62,19 +87,26 @@ function prioText(p) {
 
     <div class="searchbar" style="margin-bottom: 14px">
       <AppIcon name="search" :size="18" />
-      <input v-model="q" type="search" placeholder="搜章节、考点，如 邻接矩阵、CSMA/CD、页表…" aria-label="搜索资料" />
-      <span v-if="q" class="btn btn-text btn-sm" style="cursor: pointer" @click="q = ''">清空</span>
+      <input
+        ref="searchInput" v-model="q" type="search"
+        placeholder="搜章节、考点，如 邻接矩阵、CSMA/CD、页表…" aria-label="搜索资料"
+        @keydown="onSearchKey"
+      />
+      <span v-if="!q" class="kbd">{{ kbdHint }}</span>
+      <button v-else type="button" class="icon-btn search-clear" aria-label="清空搜索" @click="q = ''; searchInput?.focus()">
+        <AppIcon name="x" :size="14" />
+      </button>
     </div>
 
     <div class="row filter-row" style="margin-bottom: 16px">
-      <button class="chip clickable" :class="{ active: !group }" @click="group = ''">全部 {{ total }}</button>
+      <button class="chip clickable" :class="{ active: !group }" :aria-pressed="!group" @click="group = ''">全部 {{ total }}</button>
       <button
         v-for="g in noteGroups" :key="g.id"
-        class="chip clickable" :class="{ active: group === g.id }"
+        class="chip clickable" :class="{ active: group === g.id }" :aria-pressed="group === g.id"
         @click="group = group === g.id ? '' : g.id"
       >{{ g.name }} {{ groupCount(g.id) }}</button>
       <span style="width: 1px; height: 18px; background: var(--line)" />
-      <button class="chip clickable" :class="{ active: onlyHigh }" @click="onlyHigh = !onlyHigh">只看高频 {{ highCount }}</button>
+      <button class="chip clickable" :class="{ active: onlyHigh }" :aria-pressed="onlyHigh" @click="onlyHigh = !onlyHigh">只看高频 {{ highCount }}</button>
       <div style="flex: 1" />
       <span class="tiny dim">{{ filtered.length }} 篇</span>
     </div>
@@ -99,8 +131,10 @@ function prioText(p) {
         </div>
       </section>
     </div>
-    <div v-else class="card card-pad" style="text-align: center">
-      <div class="dim" style="padding: 24px 0">没有匹配的资料，换个关键词。</div>
+    <div v-else class="card card-pad">
+      <EmptyState icon="search" title="没有匹配的资料" text="换个关键词，或清空筛选看看全部。">
+        <button class="btn btn-ghost btn-sm" @click="clearFilters">清空筛选</button>
+      </EmptyState>
     </div>
   </div>
 </template>
@@ -110,17 +144,18 @@ function prioText(p) {
 .sec-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 60%, transparent); }
 .sec-name { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
 .sec-ov { font-size: 11.5px; color: var(--text-2); }
-.sec-ov:hover { color: var(--mint); }
+.sec-ov:hover { color: var(--mint-ink); }
 .sec-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .note-row { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px dashed var(--line); color: var(--text-2); font-size: 13.5px; }
 .note-row:nth-child(odd) { border-right: 1px dashed var(--line); }
 .note-row:hover { background: color-mix(in srgb, var(--mint) 5%, transparent); color: var(--text); }
 .nr-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nr-flag { font-size: 10px; padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); }
-.nr-flag.high { color: var(--rose); border: 1px solid color-mix(in srgb, var(--rose) 45%, transparent); }
-.nr-flag.mid { color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent); }
+.nr-flag { font-size: 10px; padding: 1px 5px; border-radius: 6px; font-family: var(--font-mono); }
+.nr-flag.high { color: var(--rose-ink); border: 1px solid color-mix(in srgb, var(--rose) 45%, transparent); }
+.nr-flag.mid { color: var(--amber-ink); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent); }
 .nr-meta { font-size: 10.5px; color: var(--text-3); }
 .nr-arrow { color: var(--text-3); font-size: 12px; }
+.search-clear { width: 28px; height: 28px; flex: 0 0 auto; }
 @media (max-width: 900px) {
   .sec-rows { grid-template-columns: minmax(0, 1fr); }
   .note-row:nth-child(odd) { border-right: 0; }

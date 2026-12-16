@@ -1,5 +1,5 @@
 <script setup>
-import { toasts, dismissToast } from '../core/toast.js'
+import { toasts, dismissToast, runToastAction } from '../core/toast.js'
 </script>
 
 <template>
@@ -11,6 +11,7 @@ import { toasts, dismissToast } from '../core/toast.js'
     >
       <span class="t-dot" />
       <span>{{ t.text }}</span>
+      <button v-if="t.action" type="button" class="t-action" @click.stop="runToastAction(t)">{{ t.action.label }}</button>
     </div>
   </div>
 </template>

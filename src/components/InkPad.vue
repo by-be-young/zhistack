@@ -610,7 +610,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   max-width: min(94vw, 760px);
   padding: 7px 10px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, var(--bg-1) 92%, transparent);
   backdrop-filter: blur(14px);
@@ -661,7 +661,7 @@ body:not(.ink-pen-lock) .ink-bar.idle:hover { opacity: 0.9; }
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 6px;
   background: var(--bg-2);
   cursor: pointer;
 }
@@ -683,7 +683,7 @@ body:not(.ink-pen-lock) .ink-bar.idle:hover { opacity: 0.9; }
   font-size: 11px;
   cursor: pointer;
 }
-.ink-btn.on { border-color: var(--mint); color: var(--mint); }
+.ink-btn.on { border-color: var(--mint); color: var(--mint-ink); }
 .ink-btn:disabled { opacity: 0.35; cursor: default; }
 
 .ink-tip {

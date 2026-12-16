@@ -82,7 +82,7 @@ watch(() => route.params.bookId, initBook)
 
     <div class="grid split-book" style="margin-top: 16px">
       <aside class="card card-pad">
-        <div class="card-label" style="margin-bottom: 6px">CHAPTERS</div>
+        <div class="card-label" style="margin-bottom: 6px">章节目录</div>
         <div class="tree">
           <div v-for="ch in book.chapters" :key="ch.id" class="chapter">
             <button class="ch-row" :class="{ active: selected === ch.id }" @click="toggle(ch.id); pick(ch)">
@@ -105,7 +105,7 @@ watch(() => route.params.bookId, initBook)
       <section class="card card-pad" v-if="selected">
         <div class="spread">
           <div>
-            <div class="card-label">SECTION</div>
+            <div class="card-label">本节</div>
             <h2 style="font-size: 20px; margin-top: 4px">
               {{ (book.chapters.flatMap(c => [c, ...(c.children || [])]).find(c => c.id === selected)?.title) }}
             </h2>
@@ -147,7 +147,7 @@ watch(() => route.params.bookId, initBook)
 .chapter { }
 .ch-row {
   width: 100%; display: flex; align-items: center; gap: 8px;
-  padding: 9px 8px; border-radius: 8px; border: 1px solid transparent;
+  padding: 9px 8px; border-radius: 10px; border: 1px solid transparent;
   background: transparent; color: var(--text); cursor: pointer; text-align: left;
 }
 body:not(.ink-pen-lock) .ch-row:hover { background: var(--bg-2); }
@@ -160,13 +160,13 @@ body:not(.ink-pen-lock) .ch-row:hover { background: var(--bg-2); }
   color: var(--text-2); font-size: 12.5px; cursor: pointer; text-align: left;
 }
 body:not(.ink-pen-lock) .sub-row:hover { background: var(--bg-2); color: var(--text); }
-.sub-row.active { color: var(--mint); }
+.sub-row.active { color: var(--mint-ink); }
 .k-list { display: flex; flex-direction: column; gap: 4px; }
 .k-row { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px dashed var(--line); }
 .k-row:last-child { border-bottom: 0; }
 .k-main { flex: 1; min-width: 0; }
 .k-title { font-size: 14.5px; color: var(--text); }
-body:not(.ink-pen-lock) .k-title:hover { color: var(--mint); }
+body:not(.ink-pen-lock) .k-title:hover { color: var(--mint-ink); }
 @media (max-width: 900px) {
   .split-book { grid-template-columns: minmax(0, 1fr) !important; }
 }

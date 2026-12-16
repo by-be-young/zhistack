@@ -97,7 +97,6 @@ async function confirmAction() {
 
 <template>
   <section class="card card-pad">
-    <div class="card-label">CLOUD</div>
     <h2 class="set-h">云端同步</h2>
 
     <div v-if="!configured" class="cloud-empty tiny dim">
@@ -168,7 +167,7 @@ async function confirmAction() {
 .badge-bad { color: var(--rose, #d46b7a); border-color: color-mix(in srgb, var(--rose, #d46b7a) 40%, var(--line)); background: color-mix(in srgb, var(--rose, #d46b7a) 10%, transparent); }
 .cloud-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); font-size: 11.5px; color: var(--text-3); }
 .cloud-usage { margin-top: 8px; }
-.cloud-error { margin-top: 10px; padding: 8px 10px; border-radius: 9px; color: var(--rose, #d46b7a); background: color-mix(in srgb, var(--rose, #d46b7a) 8%, transparent); border: 1px solid color-mix(in srgb, var(--rose, #d46b7a) 25%, var(--line)); }
+.cloud-error { margin-top: 10px; padding: 8px 10px; border-radius: 10px; color: var(--rose, #d46b7a); background: color-mix(in srgb, var(--rose, #d46b7a) 8%, transparent); border: 1px solid color-mix(in srgb, var(--rose, #d46b7a) 25%, var(--line)); }
 .cloud-confirm { margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--amber, #d19a3d) 35%, var(--line)); background: color-mix(in srgb, var(--amber, #d19a3d) 8%, transparent); }
 .cloud-actions { margin-top: 14px; flex-wrap: wrap; }
 .cloud-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }

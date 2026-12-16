@@ -28,7 +28,7 @@
   margin: 1.55em 0 0.8em;
   padding: 0.62em 1.05em;
   border-left: 5px solid var(--doc-h1-bar);
-  border-radius: 12px;
+  border-radius: 14px;
   background: linear-gradient(100deg, var(--doc-h1-wash) 0%, transparent 72%);
   box-shadow: var(--doc-h1-shadow);
   scroll-margin-top: 88px;
@@ -80,7 +80,7 @@
   padding: 0.46em 0.9em;
   border: 1px solid color-mix(in srgb, var(--doc-h4-bar) 26%, transparent);
   border-left: 3px solid var(--doc-h4-bar);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--doc-h4-wash);
   scroll-margin-top: 84px;
 }
@@ -110,9 +110,9 @@
 }
 
 .note-body strong { color: var(--doc-strong); font-weight: 700; }
-.note-body em { color: var(--lilac); font-style: normal; }
+.note-body em { color: var(--lilac-ink); font-style: normal; }
 .note-body a {
-  color: var(--mint);
+  color: var(--mint-ink);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--mint) 38%, transparent);
   text-decoration-thickness: 1px;
@@ -157,7 +157,7 @@
 .note-body blockquote p { margin: 0.35em 0; color: inherit; }
 .note-body blockquote p:first-child { margin-top: 0; }
 .note-body blockquote p:last-child { margin-bottom: 0; }
-.note-body blockquote p:first-child strong:first-of-type { color: var(--amber); }
+.note-body blockquote p:first-child strong:first-of-type { color: var(--amber-ink); }
 /* 引用块里的清单（考纲内容这类卡片） */
 .note-body blockquote ul,
 .note-body blockquote ol { margin: 0.45em 0 0.1em; padding-left: 1.15em; }
@@ -173,7 +173,7 @@
   padding: 0 2px;
   font-size: 0.72em;
   line-height: 1;
-  color: var(--amber);
+  color: var(--amber-ink);
   font-weight: 700;
   cursor: help;
   border-radius: 3px;
@@ -218,7 +218,7 @@
   margin: 1.3em auto;
   padding: 6px;
   border: 1px solid var(--doc-rule-mid);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--bg-2);
   box-shadow: var(--doc-h1-shadow);
 }
@@ -227,7 +227,7 @@
   padding: 12px;
   text-align: center;
   border: 1px solid var(--doc-rule-mid);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--bg-2);
 }
 .note-body .figure img { margin: 0 auto; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
@@ -269,9 +269,9 @@
   font-size: 0.86em;
   padding: 0.08em 0.38em;
   border: 1px solid var(--doc-rule);
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--doc-mark);
-  color: var(--mint);
+  color: var(--mint-ink);
 }
 
 .note-body .highlight {
@@ -377,12 +377,12 @@
 .note-body .nav-link {
   font-family: var(--font-sans);
   font-size: 0.78em; line-height: 1; padding: 7px 10px;
-  border: 1px solid var(--doc-rule); border-radius: 7px; background: var(--bg-2);
+  border: 1px solid var(--doc-rule); border-radius: 6px; background: var(--bg-2);
   color: var(--doc-ink-soft); cursor: pointer;
 }
 .note-body .nav-link.active {
   border-color: color-mix(in srgb, var(--mint) 45%, transparent);
-  color: var(--mint);
+  color: var(--mint-ink);
   background: color-mix(in srgb, var(--mint) 9%, transparent);
 }
 .note-body .tab-content { padding-top: 4px; }
@@ -395,14 +395,14 @@
 .note-body .kp-fold {
   display: inline-block;
   border: 1px solid color-mix(in srgb, var(--amber) 32%, var(--doc-rule));
-  border-radius: 8px;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--amber) 5%, transparent);
   font-family: var(--font-sans);
   font-size: 0.78em;
   vertical-align: top;
 }
 .note-body .kp-fold summary {
-  cursor: pointer; padding: 6px 10px; color: var(--amber); list-style: none; user-select: none;
+  cursor: pointer; padding: 6px 10px; color: var(--amber-ink); list-style: none; user-select: none;
 }
 .note-body .kp-fold summary::-webkit-details-marker { display: none; }
 .note-body .kp-fold summary::before { content: "▸ "; }
@@ -412,12 +412,12 @@
 .note-body .kp-group-label, .note-body .kp-section-label { font-size: 0.74em; color: var(--doc-ink-faint); font-family: var(--font-sans); }
 .note-body .kp-links { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 .note-body .kp-link {
-  font-size: 0.74em; font-family: var(--font-mono); padding: 2px 6px; border-radius: 5px;
+  font-size: 0.74em; font-family: var(--font-mono); padding: 2px 6px; border-radius: 6px;
   border: 1px solid var(--doc-rule); color: var(--doc-ink-soft); background: var(--bg-2);
   text-decoration: none;
 }
-.note-body .kp-link:hover { border-color: color-mix(in srgb, var(--mint) 45%, transparent); color: var(--mint); }
-.note-body .kp-video-link { border-color: color-mix(in srgb, var(--sky) 40%, var(--doc-rule)); color: var(--sky); font-family: var(--font-sans); }
+.note-body .kp-link:hover { border-color: color-mix(in srgb, var(--mint) 45%, transparent); color: var(--mint-ink); }
+.note-body .kp-video-link { border-color: color-mix(in srgb, var(--sky) 40%, var(--doc-rule)); color: var(--sky-ink); font-family: var(--font-sans); }
 .note-body .kp-section-group { margin: 8px 0; }
 
 /* ==================== 注意 / 提示块 ==================== */
@@ -432,7 +432,7 @@
 .note-body .region-heading {
   display: flex; align-items: center; gap: 6px; padding: 8px 14px;
   font-family: var(--font-sans); font-size: 0.78em; font-weight: 600;
-  color: var(--amber); background: color-mix(in srgb, var(--amber) 10%, transparent);
+  color: var(--amber-ink); background: color-mix(in srgb, var(--amber) 10%, transparent);
 }
 .note-body .region-content { padding: 10px 14px; }
 .note-body .region-content p { margin: 0.4em 0; }
@@ -457,13 +457,13 @@
   padding: 0.7em 1em;
   border: 1px solid color-mix(in srgb, var(--amber) 24%, var(--doc-rule));
   border-left: 3px solid var(--amber);
-  border-radius: 8px;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--amber) 6%, transparent);
   font-size: 0.94em;
   color: var(--doc-ink-soft);
 }
 .note-body .tip b,
-.note-body .tip strong { color: var(--amber); font-weight: 600; }
+.note-body .tip strong { color: var(--amber-ink); font-weight: 600; }
 
 /* 考纲标签 / 条目 / 伪列表 / 公式块 */
 .note-body p.tag {
@@ -472,7 +472,7 @@
   font-size: 0.78em;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--amber);
+  color: var(--amber-ink);
 }
 .note-body p.item { margin: 1.1em 0 0.35em; font-weight: 700; color: var(--doc-ink); }
 .note-body p.li { padding-left: 1.15em; margin: 0.35em 0; }
@@ -489,7 +489,7 @@
   margin: 0.8em 0;
   padding: 0.6em 0.85em;
   border: 1px solid var(--doc-code-line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--doc-code-bg);
   color: var(--doc-ink-soft);
   overflow-x: auto;

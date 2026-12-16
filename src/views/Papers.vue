@@ -166,7 +166,6 @@ function subjectiveOf(p) {
 .paper-card { display: flex; flex-direction: column; position: relative; overflow: hidden; padding-left: 18px; }
 .paper-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
 .paper-card::after { content: ''; position: absolute; right: -30px; top: -50px; width: 130px; height: 130px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 7%, transparent); pointer-events: none; }
-.paper-stamp { position: absolute; right: 14px; top: 14px; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.06em; color: color-mix(in srgb, var(--accent) 78%, var(--text)); opacity: 0.9; z-index: 1; }
 .paper-title { font-size: 15px; line-height: 1.5; margin: 10px 0 8px; padding-right: 38px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .paper-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-2); }
 .paper-meta span { display: inline-flex; align-items: center; gap: 4px; }

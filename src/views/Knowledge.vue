@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { knowledge, knowledgeById, subjectMap, subjects, questionsByKnowledge, books } from '../data/index.js'
 import { searchKnowledge, highlightSegments } from '../core/search.js'
@@ -20,6 +20,8 @@ const searchInput = ref(null)
 const RECENT_KEY = 'zhizhan.search.recent'
 const recent = ref([])
 let recentTimer = null
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')
+const kbdHint = isMac ? '⌘K / /' : 'Ctrl K / /'
 
 function readRecent() {
   try {
@@ -145,10 +147,15 @@ function chapterLabel(k) {
   return ''
 }
 
-onMounted(() => {
+onMounted(async () => {
   readRecent()
   window.addEventListener('keydown', onGlobalKey)
   if (!q.value && !subject.value) subject.value = ''
+  if (route.query.focus) {
+    await nextTick()
+    searchInput.value?.focus()
+    searchInput.value?.select()
+  }
 })
 
 onBeforeUnmount(() => {
@@ -177,7 +184,10 @@ onBeforeUnmount(() => {
         placeholder="试试 TLB、KMP、拥塞控制、页表…" aria-label="搜索知识点"
         @keydown="onSearchKey" @blur="rememberSearch"
       />
-      <span class="kbd">⌘K / /</span>
+      <span v-if="!q" class="kbd">{{ kbdHint }}</span>
+      <button v-else type="button" class="icon-btn search-clear" aria-label="清空搜索" @click="q = ''; searchInput?.focus()">
+        <AppIcon name="x" :size="14" />
+      </button>
     </div>
 
     <div v-if="recent.length && !q" class="recent-row tiny dim">
@@ -187,17 +197,17 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="row filter-row" style="margin-bottom: 10px">
-      <button class="chip clickable" :class="{ active: !subject }" @click="subject = ''">全部 {{ counts.all }}</button>
+      <button class="chip clickable" :class="{ active: !subject }" :aria-pressed="!subject" @click="subject = ''">全部 {{ counts.all }}</button>
       <button
         v-for="s in subjects" :key="s.id"
         class="chip clickable"
-        :class="{ active: subject === s.id }"
+        :class="{ active: subject === s.id }" :aria-pressed="subject === s.id"
         @click="subject = subject === s.id ? '' : s.id"
       >{{ s.short }}</button>
       <span style="width: 1px; height: 18px; background: var(--line)" />
-      <button class="chip clickable" :class="{ active: masteryFilter === 'weak' }" @click="setMastery('weak')">薄弱 {{ counts.weak }}</button>
-      <button class="chip clickable" :class="{ active: masteryFilter === 'firm' }" @click="setMastery('firm')">稳固 {{ counts.firm }}</button>
-      <button class="chip clickable" :class="{ active: masteryFilter === 'untrained' }" @click="setMastery('untrained')">未练 {{ counts.untrained }}</button>
+      <button class="chip clickable" :class="{ active: masteryFilter === 'weak' }" :aria-pressed="masteryFilter === 'weak'" @click="setMastery('weak')">薄弱 {{ counts.weak }}</button>
+      <button class="chip clickable" :class="{ active: masteryFilter === 'firm' }" :aria-pressed="masteryFilter === 'firm'" @click="setMastery('firm')">稳固 {{ counts.firm }}</button>
+      <button class="chip clickable" :class="{ active: masteryFilter === 'untrained' }" :aria-pressed="masteryFilter === 'untrained'" @click="setMastery('untrained')">未练 {{ counts.untrained }}</button>
       <span style="width: 1px; height: 18px; background: var(--line)" />
       <select v-model="difficulty" class="chip" style="height: 26px; padding: 0 26px 0 10px" aria-label="难度">
         <option value="">难度不限</option>
@@ -210,7 +220,7 @@ onBeforeUnmount(() => {
         <option v-for="c in chapterOptions" :key="c.id" :value="c.id">{{ c.label }}</option>
       </select>
       <button v-if="q || subject || difficulty || masteryFilter || chapter" class="btn btn-text btn-sm" @click="clearAll">清空</button>
-      <div style="flex: 1" />
+      <div class="spacer" />
       <span class="tiny dim">{{ results.length }} 条</span>
     </div>
 
@@ -230,7 +240,7 @@ onBeforeUnmount(() => {
             <span class="mono tiny dim">{{ r.k.gid }}</span>
           </div>
           <span
-            class="mono tiny" :style="{ color: metaOf(r.k).mastery == null ? 'var(--text-3)' : metaOf(r.k).mastery < 45 ? 'var(--rose)' : metaOf(r.k).mastery < 75 ? 'var(--amber)' : 'var(--mint)' }"
+            class="mono tiny" :style="{ color: metaOf(r.k).mastery == null ? 'var(--text-3)' : metaOf(r.k).mastery < 45 ? 'var(--rose-ink)' : metaOf(r.k).mastery < 75 ? 'var(--amber-ink)' : 'var(--mint-ink)' }"
           >{{ metaOf(r.k).mastery == null ? '未练' : metaOf(r.k).mastery + '%' }}</span>
         </div>
         <h3 class="k-card-title">
@@ -263,8 +273,8 @@ onBeforeUnmount(() => {
 .head-stats b { font-family: var(--font-mono); font-size: 15px; color: var(--text); font-weight: 500; }
 .k-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .k-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; border-left: 3px solid var(--accent); }
-.k-card-title { font-size: 15px; line-height: 1.4; }
 .k-card-title { font-size: 16px; line-height: 1.4; }
+.search-clear { width: 28px; height: 28px; flex: 0 0 auto; }
 .k-card-sum { font-size: 12.5px; line-height: 1.7; }
 .k-card-foot { display: flex; justify-content: space-between; border-top: 1px dashed var(--line); padding-top: 9px; margin-top: 2px; }
 mark { background: color-mix(in srgb, var(--mint) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
@@ -277,7 +287,7 @@ mark { background: color-mix(in srgb, var(--mint) 26%, transparent); color: inhe
   .filter-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .filter-row::-webkit-scrollbar { display: none; }
   .filter-row > * { flex: 0 0 auto; }
-  .filter-row > div[style*="flex: 1"] { display: none; }
+  .filter-row > .spacer { display: none; }
   .head-stats { gap: 12px; }
   .head-stats b { font-size: 13px; }
 }

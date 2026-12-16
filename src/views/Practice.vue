@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { archive, save } from '../storage/archive.js'
 import { subjects, subjectMap, knowledgeById, questions, papers, paperQuestions, bookQuestions, bookQuizBooks, questionById, loadPaperQuestions, loadBookQuestions, isPaperQuestionsLoaded, isBookQuestionsLoaded } from '../data/index.js'
 import { diagnose } from '../core/diagnose.js'
-import { createSession, discardDraft } from '../stores/practice.js'
+import { createSession, discardDraft, practice } from '../stores/practice.js'
 import { relativeDay } from '../core/time.js'
 import { toast } from '../core/toast.js'
 import { answeredCountOf } from '../core/answers.js'
@@ -137,12 +137,12 @@ const startHint = computed(() => {
   }
   if (mode.value === 'weak') {
     if (!weakKids.value.length) return '所选科目暂无薄弱考点'
-    const extra = [includePaper.value ? '原卷题' : '', includeBook.value ? '书库题' : ''].filter(Boolean)
-    return `按 ${weakKids.value.length} 个薄弱考点定向抽题${extra.length ? `，含${extra.join('+')}` : ''}`
+    return `定向 ${weakKids.value.length} 个薄弱考点抽题`
   }
   const extra = [includePaper.value ? '原卷题' : '', includeBook.value ? '书库题' : ''].filter(Boolean)
-  return extra.length ? `站内题 + ${extra.join(' + ')}混合抽取，近期题后置` : '仅站内题，近期题后置'
+  return extra.length ? `站内题 + ${extra.join(' + ')}` : '仅站内题，近期题后置'
 })
+const sourceSummary = computed(() => `站内题${includePaper.value ? ' + 原卷题' : ''}${includeBook.value ? ' + 书库题' : ''}`)
 
 async function ensurePaperLoaded() {
   if (isPaperQuestionsLoaded()) return true
@@ -304,7 +304,18 @@ function resume() {
 }
 
 function discard() {
+  const draftSnap = archive.draft ? JSON.parse(JSON.stringify(archive.draft)) : null
+  const sessionSnap = archive.draft?.session ? JSON.parse(JSON.stringify(archive.draft.session)) : null
   discardDraft()
+  if (!draftSnap) return
+  toast('已丢弃未交卷草稿', 'info', 8000, {
+    label: '撤销',
+    fn: () => {
+      archive.draft = draftSnap
+      if (sessionSnap) { practice.session = sessionSnap; practice.result = null }
+      save(true)
+    },
+  })
 }
 
 onMounted(async () => {
@@ -347,6 +358,7 @@ onMounted(async () => {
       <button
         v-for="m in modes" :key="m.id"
         class="mode-card card card-hover" :class="{ active: mode === m.id }"
+        :aria-pressed="mode === m.id"
         @click="mode = m.id"
       >
         <div class="mode-icon"><AppIcon :name="m.icon" :size="18" /></div>
@@ -360,7 +372,7 @@ onMounted(async () => {
 
     <div class="grid g-main" style="align-items: start">
       <section class="card card-pad">
-        <div class="card-label">CONFIG</div>
+        <div class="card-label">练习配置</div>
         <h2 style="font-size: 20px; margin: 4px 0 16px">
           {{ modes.find(m => m.id === mode)?.name }}
         </h2>
@@ -376,7 +388,7 @@ onMounted(async () => {
           <div class="row" style="margin-top: 8px">
             <button
               v-for="s in subjects" :key="s.id"
-              class="sub-toggle" :class="{ active: picked.includes(s.id) }"
+              class="sub-toggle" :class="{ active: picked.includes(s.id) }" :aria-pressed="picked.includes(s.id)"
               :style="{ '--sub': `var(--sub-${s.id})` }"
               @click="toggleSubject(s.id)"
             >
@@ -391,55 +403,53 @@ onMounted(async () => {
           <div class="row" style="margin-top: 8px">
             <button
               v-for="n in [5, 10, 20, 30]" :key="n"
-              class="chip clickable" :class="{ active: count === n }"
+              class="chip clickable" :class="{ active: count === n }" :aria-pressed="count === n"
               @click="count = n"
             >{{ n }} 题</button>
           </div>
         </div>
 
-        <div v-if="mode === 'mock' || mode === 'weak'" class="field">
-          <div class="spread">
-            <label class="label">抽题范围</label>
-            <span class="tiny dim">{{ paperScopeLabel }}</span>
+        <details v-if="mode === 'mock' || mode === 'weak'" class="adv-sources field">
+          <summary>
+            <span class="label">更多题源</span>
+            <span class="tiny dim">{{ sourceSummary }}</span>
+            <AppIcon name="chevron-down" :size="14" class="adv-chev" />
+          </summary>
+          <div class="adv-body">
+            <div class="spread">
+              <span class="tiny dim">{{ paperScopeLabel }}</span>
+            </div>
+            <button
+              class="paper-toggle" :class="{ active: includePaper, loading: paperLoading }"
+              :aria-pressed="includePaper" :disabled="paperLoading"
+              @click="toggleIncludePaper"
+            >
+              <span class="switch"><i /></span>
+              <span class="paper-toggle-text">真题原卷题<small>与站内题按同一组卷规则混合抽取</small></span>
+              <AppIcon v-if="includePaper" name="check" :size="14" />
+            </button>
+            <div class="spread" style="margin-top: 10px">
+              <span class="tiny dim">{{ bookScopeLabel }}</span>
+            </div>
+            <button
+              class="paper-toggle" :class="{ active: includeBook, loading: bookLoading }"
+              :aria-pressed="includeBook" :disabled="bookLoading || !bookAvailable"
+              @click="toggleIncludeBook"
+            >
+              <span class="switch"><i /></span>
+              <span class="paper-toggle-text">书库「本节习题」<small>关闭时只在阅读页作答，开启后混入抽题池</small></span>
+              <AppIcon v-if="includeBook" name="check" :size="14" />
+            </button>
           </div>
-          <button
-            class="paper-toggle" :class="{ active: includePaper, loading: paperLoading }"
-            :aria-pressed="includePaper" :disabled="paperLoading"
-            @click="toggleIncludePaper"
-          >
-            <span class="switch"><i /></span>
-            <span class="paper-toggle-text">
-              真题原卷题一起参与抽题
-              <small>可选；关闭时只从站内题抽取，开启后按同一套组卷规则混合抽题</small>
-            </span>
-            <AppIcon v-if="includePaper" name="check" :size="14" />
-          </button>
-
-          <div class="spread" style="margin-top: 14px">
-            <label class="label">书库习题</label>
-            <span class="tiny dim">{{ bookScopeLabel }}</span>
-          </div>
-          <button
-            class="paper-toggle" :class="{ active: includeBook, loading: bookLoading }"
-            :aria-pressed="includeBook" :disabled="bookLoading || !bookAvailable"
-            @click="toggleIncludeBook"
-          >
-            <span class="switch"><i /></span>
-            <span class="paper-toggle-text">
-              书库「本节习题」一起参与抽题
-              <small>可选；关闭时书库习题只在阅读页作答，开启后按同一套组卷规则混入抽题池</small>
-            </span>
-            <AppIcon v-if="includeBook" name="check" :size="14" />
-          </button>
-        </div>
+        </details>
 
         <div v-if="mode === 'mock'" class="field">
           <div class="label">限时</div>
           <div class="row" style="margin-top: 8px">
-            <button class="chip clickable" :class="{ active: duration === 0 }" @click="duration = 0">不限时</button>
-            <button class="chip clickable" :class="{ active: duration === 45 }" @click="duration = 45">45 分钟</button>
-            <button class="chip clickable" :class="{ active: duration === 90 }" @click="duration = 90">90 分钟</button>
-            <button class="chip clickable" :class="{ active: duration === 180 }" @click="duration = 180">3 小时</button>
+            <button class="chip clickable" :class="{ active: duration === 0 }" :aria-pressed="duration === 0" @click="duration = 0">不限时</button>
+            <button class="chip clickable" :class="{ active: duration === 45 }" :aria-pressed="duration === 45" @click="duration = 45">45 分钟</button>
+            <button class="chip clickable" :class="{ active: duration === 90 }" :aria-pressed="duration === 90" @click="duration = 90">90 分钟</button>
+            <button class="chip clickable" :class="{ active: duration === 180 }" :aria-pressed="duration === 180" @click="duration = 180">3 小时</button>
           </div>
         </div>
 
@@ -461,7 +471,6 @@ onMounted(async () => {
       <div class="stack">
         <section class="card card-pad">
           <div class="spread">
-            <div class="card-label">RECOMMEND</div>
             <router-link to="/stats" class="btn btn-text btn-sm">诊断 →</router-link>
           </div>
           <h2 style="font-size: 18px; margin: 4px 0 8px">薄弱推荐</h2>
@@ -472,7 +481,7 @@ onMounted(async () => {
                 <div class="tiny dim">{{ w.reasons[0] }}</div>
               </div>
               <ProgressRing :value="w.mastery.mastery" :size="40" :stroke="3" :color="w.mastery.mastery < 45 ? 'rose' : 'amber'" />
-              <button class="btn btn-ghost btn-sm" @click="startWeak(w.knowledge.id)">练</button>
+              <button class="btn btn-ghost btn-sm" @click="startWeak(w.knowledge.id)">练 8 题</button>
             </div>
           </div>
           <EmptyState v-else icon="target" title="暂无诊断" text="先练一轮。" />
@@ -480,7 +489,7 @@ onMounted(async () => {
 
         <section class="card card-pad">
           <div class="spread">
-            <div class="card-label">HISTORY</div>
+            <div class="card-label">练习记录</div>
             <span class="tiny dim">{{ archive.sessions.length }} 次</span>
           </div>
           <div v-if="archive.sessions.length" class="hist-list">
@@ -492,7 +501,7 @@ onMounted(async () => {
                 <div class="tiny">{{ s.count }} 题 · {{ s.subjects.map(x => subjectMap[x]?.short).join('/') }}</div>
                 <div class="mono tiny dim">{{ relativeDay(s.endedAt) }}</div>
               </div>
-              <div class="mono" :style="{ color: s.accuracy >= 70 ? 'var(--mint)' : s.accuracy >= 45 ? 'var(--amber)' : 'var(--rose)' }">{{ s.accuracy }}%</div>
+              <div class="mono" :style="{ color: s.accuracy >= 70 ? 'var(--mint-ink)' : s.accuracy >= 45 ? 'var(--amber-ink)' : 'var(--rose-ink)' }">{{ s.accuracy }}%</div>
             </router-link>
           </div>
           <div v-else class="tiny dim" style="padding: 14px 0">暂无记录</div>
@@ -510,13 +519,13 @@ onMounted(async () => {
 .draft-info { min-width: 0; }
 .draft-title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .draft-actions { display: flex; gap: 4px; flex: 0 0 auto; }
-.draft-icon { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: var(--bg-2); color: var(--amber); }
+.draft-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-2); color: var(--amber-ink); }
 .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 .mode-card { display: flex; align-items: center; gap: 9px; padding: 12px 12px; text-align: left; position: relative; min-width: 0; }
 .mode-card.active { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 6%, var(--bg-1)); }
-.mode-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--bg-2); display: grid; place-items: center; color: var(--text-2); flex: 0 0 auto; }
+.mode-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-2); display: grid; place-items: center; color: var(--text-2); flex: 0 0 auto; }
 .mode-name { font-size: 14px; font-weight: 600; }
-.mode-check { position: absolute; top: 10px; right: 10px; color: var(--mint); }
+.mode-check { position: absolute; top: 10px; right: 10px; color: var(--mint-ink); }
 .field { margin-bottom: 18px; }
 .paper-toggle {
   display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px;
@@ -527,12 +536,25 @@ onMounted(async () => {
 .paper-toggle:disabled { opacity: .65; cursor: wait; }
 .paper-toggle-text { flex: 1; min-width: 0; font-size: 13px; }
 .paper-toggle-text small { display: block; margin-top: 2px; color: var(--text-3); font-size: 11.5px; line-height: 1.5; }
-.switch { width: 30px; height: 17px; padding: 2px; border-radius: 999px; background: var(--line-strong); flex: 0 0 auto; transition: background .15s; }
-.switch i { display: block; width: 13px; height: 13px; border-radius: 50%; background: var(--bg-1); transition: transform .15s; }
+.adv-sources { margin-top: 2px; }
+.adv-sources > summary {
+  display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+  border: 1px dashed var(--line); border-radius: 10px; background: var(--bg-1);
+  cursor: pointer; list-style: none; user-select: none;
+}
+.adv-sources > summary::-webkit-details-marker { display: none; }
+.adv-sources > summary:hover { border-color: var(--line-strong); }
+.adv-sources > summary .tiny { flex: 1; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adv-chev { color: var(--text-3); transition: transform .2s var(--ease); flex: 0 0 auto; }
+.adv-sources[open] .adv-chev { transform: rotate(180deg); }
+.adv-body { padding: 10px 4px 0; }
+.adv-body .paper-toggle { margin-top: 6px; }
+.switch { width: 42px; height: 24px; padding: 3px; border-radius: 999px; background: var(--line-strong); flex: 0 0 auto; transition: background .18s var(--ease); box-sizing: border-box; display: block; }
+.switch i { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--bg-1); transition: transform .18s var(--ease); }
 .paper-toggle.active .switch { background: var(--mint); }
-.paper-toggle.active .switch i { transform: translateX(13px); }
+.paper-toggle.active .switch i { transform: translateX(18px); }
 .label { font-size: 12px; color: var(--text-2); }
-.sub-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; font-size: 13px; }
+.sub-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; font-size: 13px; }
 .sub-toggle.active { border-color: var(--sub); color: var(--text); background: color-mix(in srgb, var(--sub) 8%, transparent); }
 .sub-toggle .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sub); }
 .paper-mini { display: flex; gap: 18px; padding: 10px 0 0; color: var(--text-3); font-size: 12px; }
@@ -547,7 +569,7 @@ body:not(.ink-pen-lock) .hist-row:hover { color: var(--text); }
 @media (max-width: 700px) {
   .mode-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .mode-card { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 8px; }
-  .mode-icon { width: 30px; height: 30px; border-radius: 8px; }
+  .mode-icon { width: 30px; height: 30px; border-radius: 10px; }
   .mode-name { font-size: 12px; white-space: nowrap; }
   .mode-desc { display: none; }
   .mode-check { top: 6px; right: 6px; }

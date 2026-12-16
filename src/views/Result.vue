@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { archive } from '../storage/archive.js'
 import { loadLastResult, createSession } from '../stores/practice.js'
@@ -10,6 +10,7 @@ import { hasAnswer } from '../core/answers.js'
 import QuestionCard from '../components/QuestionCard.vue'
 import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
+import SkeletonBlock from '../components/SkeletonBlock.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -36,6 +37,56 @@ const duration = computed(() => {
   const sec = full.value?.durationSecUsed ?? summary.value?.durationSec ?? 0
   return secondsToClock(sec)
 })
+
+const reviewFilter = ref('all')
+const openMap = ref({})
+
+const reviewTabs = computed(() => {
+  const list = []
+  if (answeredWrongItems.value.length) list.push({ id: 'wrong', label: '错题', n: answeredWrongItems.value.length })
+  if (unansweredItems.value.length) list.push({ id: 'unanswered', label: '未答', n: unansweredItems.value.length })
+  list.push({ id: 'all', label: '全部', n: graded.value?.items?.length || 0 })
+  return list
+})
+
+const filteredReview = computed(() => {
+  const list = (graded.value?.items || []).map((it, idx) => ({ it, idx }))
+  if (reviewFilter.value === 'wrong') return list.filter(({ it }) => itemAnswered(it) && it.type !== 'subjective' && !it.correct)
+  if (reviewFilter.value === 'unanswered') return list.filter(({ it }) => !itemAnswered(it))
+  return list
+})
+
+function resetOpen() {
+  const m = {}
+  // 错题 / 未答题少且必须看，默认展开；「全部」默认折叠成摘要行，避免长页面
+  if (reviewFilter.value !== 'all') filteredReview.value.forEach(({ it }) => { m[it.qid] = true })
+  openMap.value = m
+}
+watch(reviewFilter, resetOpen)
+
+function toggleOpen(qid) {
+  openMap.value = { ...openMap.value, [qid]: !openMap.value[qid] }
+}
+
+const allOpen = computed(() => filteredReview.value.length > 0 && filteredReview.value.every(({ it }) => openMap.value[it.qid]))
+function toggleAll() {
+  const m = {}
+  if (!allOpen.value) filteredReview.value.forEach(({ it }) => { m[it.qid] = true })
+  openMap.value = m
+}
+
+function itemStatus(it) {
+  if (!itemAnswered(it)) return { text: '未答', cls: 'amber' }
+  if (it.type === 'subjective') {
+    const pct = Math.round((it.selfRatio ?? 0) * 100)
+    return { text: `自评 ${pct}%`, cls: pct >= 60 ? 'mint' : 'rose' }
+  }
+  return it.correct ? { text: '答对', cls: 'mint' } : { text: '答错', cls: 'rose' }
+}
+function stemBrief(it) {
+  const stem = String(questionById[it.qid]?.stem || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '[图]').replace(/\s+/g, ' ').trim()
+  return stem.length > 60 ? stem.slice(0, 60) + '…' : stem
+}
 
 async function retry(medium, qids, title) {
   if (!qids.length) return
@@ -78,6 +129,10 @@ onMounted(async () => {
   const items = full.value?.graded?.items || []
   await ensureLoaded(items.map(i => i.qid))
   ready.value = true
+  const w = answeredWrongItems.value.length
+  const u = unansweredItems.value.length
+  reviewFilter.value = w ? 'wrong' : u ? 'unanswered' : 'all'
+  resetOpen()
 })
 </script>
 
@@ -127,11 +182,11 @@ onMounted(async () => {
         </div>
         <div class="hs" v-if="full?.summary">
           <span class="mono tiny dim">本次积分</span>
-          <b style="color: var(--amber)">+{{ totalGained }}</b>
+          <b style="color: var(--amber-ink)">+{{ totalGained }}</b>
         </div>
         <div class="hs" v-if="full?.summary?.streak?.isNew">
           <span class="mono tiny dim">连续</span>
-          <b style="color: var(--mint)">{{ full.summary.streak.current }} 天</b>
+          <b style="color: var(--mint-ink)">{{ full.summary.streak.current }} 天</b>
         </div>
       </div>
     </section>
@@ -140,7 +195,7 @@ onMounted(async () => {
 
     <div v-if="graded" class="grid g-2" style="margin-bottom: 16px">
       <section class="card card-pad">
-        <div class="card-label">BY SUBJECT</div>
+        <div class="card-label">按科目</div>
         <div class="subject-bars">
           <div v-for="(v, sid) in breakdown" :key="sid" class="sb">
             <div class="spread tiny">
@@ -152,14 +207,14 @@ onMounted(async () => {
         </div>
       </section>
       <section class="card card-pad">
-        <div class="card-label">REWARD</div>
+        <div class="card-label">本次奖励</div>
         <div v-if="full?.summary" class="reward-list">
           <div class="tiny dim">答题 +{{ full.summary.gained }} 积分（含题目、会话、错题出本与打卡里程碑）<span v-if="full.summary.bonus"> · 成就 +{{ full.summary.bonus }}</span></div>
           <div v-for="a in full.summary.unlocked?.slice(0, 3)" :key="a.id || a" class="chip lilac">{{ a.title || a }}</div>
-          <div v-if="full.summary.newMistakes?.length" class="tiny" style="color: var(--rose)">
+          <div v-if="full.summary.newMistakes?.length" class="tiny" style="color: var(--rose-ink)">
             新增 {{ full.summary.newMistakes.length }} 道错题，已进入错题本
           </div>
-          <div v-if="full.summary.cleared?.length" class="tiny" style="color: var(--mint)">
+          <div v-if="full.summary.cleared?.length" class="tiny" style="color: var(--mint-ink)">
             {{ full.summary.cleared.length }} 道错题连续答对两次，已出本
           </div>
         </div>
@@ -170,29 +225,49 @@ onMounted(async () => {
     <section v-if="graded" class="card card-pad">
       <div class="spread" style="margin-bottom: 10px">
         <div>
-          <div class="card-label">REVIEW</div>
-          <h2 style="font-size: 18px">逐题解析</h2>
+          <h2 style="font-size: 18px">逐题复盘</h2>
         </div>
-        <span class="tiny dim">展开即可看答案与解析</span>
+        <span class="tiny dim">共 {{ graded.items.length }} 题 · 含答案与解析</span>
       </div>
-      <div v-if="unansweredItems.length" class="review-unanswered tiny dim">
+      <div class="review-tabs" role="tablist" aria-label="复盘筛选">
+        <button
+          v-for="t in reviewTabs" :key="t.id" role="tab"
+          class="chip clickable" :class="{ active: reviewFilter === t.id }"
+          :aria-selected="reviewFilter === t.id"
+          @click="reviewFilter = t.id"
+        >{{ t.label }} {{ t.n }}</button>
+        <div style="flex: 1" />
+        <button v-if="reviewFilter !== 'all' && filteredReview.length > 1" class="btn btn-text btn-sm" @click="toggleAll">
+          {{ allOpen ? '全部收起' : '全部展开' }}
+        </button>
+      </div>
+      <div v-if="unansweredItems.length && reviewFilter !== 'unanswered'" class="review-unanswered tiny dim">
         本次有 {{ unansweredItems.length }} 道未答，按 0 分计，不进入错题本。
         <button class="btn btn-text btn-sm" @click="retryUnanswered">重练未答</button>
       </div>
       <div class="review-list">
-        <QuestionCard
-          v-for="(it, i) in graded.items" :key="it.qid"
-          :q="questionById[it.qid]" :selected="it.type === 'subjective' ? it.text : it.keys" show-result :result="it" :index="i" :total="graded.total"
-        />
+        <div v-for="{ it, idx } in filteredReview" :key="it.qid" class="review-item">
+          <button class="review-head" :aria-expanded="!!openMap[it.qid]" @click="toggleOpen(it.qid)">
+            <span class="mono tiny dim">#{{ idx + 1 }}</span>
+            <span class="chip" :class="itemStatus(it).cls">{{ itemStatus(it).text }}</span>
+            <span class="rh-stem">{{ stemBrief(it) }}</span>
+            <AppIcon name="chevron-down" :size="15" class="rh-chev" :class="{ open: openMap[it.qid] }" />
+          </button>
+          <QuestionCard
+            v-if="openMap[it.qid]"
+            :q="questionById[it.qid]" :selected="it.type === 'subjective' ? it.text : it.keys" show-result :result="it" :index="idx" :total="graded.total"
+          />
+        </div>
+        <div v-if="!filteredReview.length" class="tiny dim" style="padding: 18px 4px; text-align: center">这一类没有题目。</div>
       </div>
     </section>
 
     <section v-else class="card card-pad">
-      <EmptyState icon="info" title="仅保留本次摘要" text="逐题解析随下一次交卷覆盖。若需长期复盘，可在错题本中查看。" />
+      <EmptyState icon="info" title="仅保留本次摘要" text="逐题复盘随下一次交卷覆盖。若需长期复盘，可在错题本中查看。" />
     </section>
   </div>
   <div v-else-if="!ready" class="page">
-    <div class="card card-pad dim">正在加载真题题目…</div>
+    <div class="card card-pad"><SkeletonBlock :lines="6" tall /></div>
   </div>
   <div v-else class="page">
     <EmptyState icon="alert" title="找不到这次练习" text="可能已被清理，或链接不完整。">
@@ -212,8 +287,25 @@ onMounted(async () => {
 .verdict { font-size: 14px; color: var(--text-2); margin: 16px 2px 18px; }
 .subject-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .reward-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; align-items: flex-start; }
-.review-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-.review-unanswered { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 8px; background: var(--bg-1); }
+.review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.review-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.review-item { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-1); overflow: hidden; }
+.review-head {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border: 0; background: transparent; color: var(--text);
+  cursor: pointer; text-align: left; font: inherit;
+}
+.review-head:hover { background: var(--bg-2); }
+.rh-stem { flex: 1; min-width: 0; font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rh-chev { color: var(--text-3); transition: transform .2s var(--ease); flex: 0 0 auto; }
+.rh-chev.open { transform: rotate(180deg); }
+.review-item :deep(.qcard) { border: 0; border-radius: 0; background: transparent; box-shadow: none; border-top: 1px dashed var(--line); }
+.review-item :deep(.qcard:focus-visible) { outline-offset: -2px; }
+@media (max-width: 640px) {
+  .review-head { padding: 12px; gap: 8px; }
+  .rh-stem { font-size: 12.5px; }
+}
+.review-unanswered { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px; background: var(--bg-1); }
 @media (max-width: 900px) {
   .hero { flex-direction: column; }
   .hero-score { border-right: 0; border-bottom: 1px dashed var(--line); padding: 20px; }

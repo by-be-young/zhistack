@@ -3,6 +3,10 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { noteById, noteGroups, notes } from '../data/notes/index.js'
 import AppIcon from '../components/AppIcon.vue'
+import EmptyState from '../components/EmptyState.vue'
+import SkeletonBlock from '../components/SkeletonBlock.vue'
+import ReaderControls from '../components/ReaderControls.vue'
+import { readerPrefs } from '../core/readerPrefs.js'
 import { prepareDocHtml, watchTheme } from '../core/reading.js'
 
 const route = useRoute()
@@ -20,6 +24,8 @@ const loading = ref(false)
 const failed = ref(false)
 const bodyRef = ref(null)
 const activeId = ref('')
+const prefs = readerPrefs()
+const tocOpen = ref(false)
 
 const cache = new Map()
 
@@ -207,11 +213,14 @@ onBeforeUnmount(() => {
         </section>
 
         <section class="card card-pad note-sheet">
-          <div v-if="loading" class="dim" style="padding: 40px 0; text-align: center">正在载入正文…</div>
-          <div v-else-if="failed" class="dim" style="padding: 40px 0; text-align: center">
-            正文暂不可用。
+          <div class="note-tools">
+            <ReaderControls v-if="!loading && !failed && html" size-key="fontSize" :min="15" :max="23" show-line />
           </div>
-          <div v-else class="note-body" ref="bodyRef" v-html="html" @click="onClick" />
+          <div v-if="loading" class="note-loading"><SkeletonBlock :lines="7" tall /></div>
+          <EmptyState v-else-if="failed" icon="alert" title="正文暂不可用" text="可能是网络波动或资料尚未同步。">
+            <button class="btn btn-primary btn-sm" @click="load(route.params.nid)">重试</button>
+          </EmptyState>
+          <div v-else class="note-body" ref="bodyRef" :style="{ fontSize: prefs.fontSize + 'px', lineHeight: prefs.lineHeight }" v-html="html" @click="onClick" />
         </section>
 
         <section class="card card-pad note-foot">
@@ -231,14 +240,21 @@ onBeforeUnmount(() => {
 
       <aside class="note-side">
         <div class="card card-pad toc">
-          <div class="card-label">ON THIS PAGE</div>
-          <div class="toc-list">
+          <div class="spread">
+            <div class="card-label">本页目录</div>
+            <button
+              v-if="tocList().length" type="button"
+              class="btn btn-text btn-sm toc-toggle" :aria-expanded="tocOpen"
+              @click="tocOpen = !tocOpen"
+            >{{ tocOpen ? '收起' : '展开目录' }}</button>
+          </div>
+          <div class="toc-list" :class="{ open: tocOpen }">
             <a
               v-for="t in tocList()" :key="t.id"
               class="toc-item" :class="{ active: activeId === t.id }"
               :style="{ paddingLeft: (14 + tocIndent(t)) + 'px' }"
               href="javascript:void(0)"
-              @click="scrollToId(t.id)"
+              @click="scrollToId(t.id); tocOpen = false"
             >{{ t.text }}</a>
           </div>
           <div v-if="!tocList().length" class="tiny dim">本文没有小节标题。</div>
@@ -246,7 +262,13 @@ onBeforeUnmount(() => {
       </aside>
     </div>
   </div>
-  <div v-else class="page"><div class="card card-pad dim">没有这篇资料。</div></div>
+  <div v-else class="page">
+    <div class="card card-pad">
+      <EmptyState icon="info" title="没有这篇资料" text="可能链接不完整，或资料已调整。">
+        <router-link to="/notes" class="btn btn-primary btn-sm">返回资料库</router-link>
+      </EmptyState>
+    </div>
+  </div>
 </template>
 
 <style scoped>
@@ -254,22 +276,27 @@ onBeforeUnmount(() => {
 .note-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .note-side { position: sticky; top: 72px; }
 .note-sheet { padding: 26px 30px; }
-.note-intro { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--mint); background: color-mix(in srgb, var(--mint) 6%, transparent); border-radius: 0 8px 8px 0; font-family: var(--font-read); font-size: 14px; line-height: 1.85; color: var(--text-2); }
+.note-tools { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.note-loading { padding: 12px 0; }
+.toc-toggle { display: none; }
+.note-intro { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--mint); background: color-mix(in srgb, var(--mint) 6%, transparent); border-radius: 0 10px 10px 0; font-family: var(--font-read); font-size: 14px; line-height: 1.85; color: var(--text-2); }
 .toc { max-height: calc(100vh - 96px); overflow: auto; }
 .toc-list { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; }
 .toc-item { font-size: 12px; line-height: 1.5; color: var(--text-2); padding: 5px 0; border-left: 2px solid transparent; }
 .toc-item:hover { color: var(--text); }
-.toc-item.active { color: var(--mint); border-left-color: var(--mint); background: color-mix(in srgb, var(--mint) 6%, transparent); }
+.toc-item.active { color: var(--mint-ink); border-left-color: var(--mint); background: color-mix(in srgb, var(--mint) 6%, transparent); }
 .note-foot { display: flex; flex-direction: column; gap: 12px; }
 .pn { display: flex; flex-direction: column; gap: 3px; max-width: 46%; color: var(--text-2); }
 .pn.right { text-align: right; margin-left: auto; }
 .pn-title { font-size: 13.5px; color: var(--text); }
-.pn:hover .pn-title { color: var(--mint); }
+.pn:hover .pn-title { color: var(--mint-ink); }
 @media (max-width: 980px) {
   .note-layout { grid-template-columns: minmax(0, 1fr); }
   .note-side { position: static; order: -1; }
-  .toc { max-height: none; }
-  .toc-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .toc { max-height: none; padding: 12px 14px; }
+  .toc-toggle { display: inline-flex; }
+  .toc-list { display: none; flex-direction: row; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .toc-list.open { display: flex; }
   .toc-item { border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px !important; }
   .note-sheet { padding: 20px 18px; }
 }

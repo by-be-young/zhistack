@@ -20,7 +20,8 @@ export function createArchive() {
       guideDone: false,
       pdfOffset: {},
       partialCredit: true,
-      includeBookQuiz: false
+      includeBookQuiz: false,
+      reader: { fontSize: 17, lineHeight: 2, materialSize: 15 }
     },
     profile: {
       points: 0,

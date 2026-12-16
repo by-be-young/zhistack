@@ -180,8 +180,8 @@ const nodes = computed(() => parse(props.text || ''))
 <style scoped>
 .rich { white-space: pre-wrap; }
 .inline-code {
-  font-family: var(--font-code); font-size: 0.88em; padding: 0.08em 0.36em; border-radius: 5px;
-  border: 1px solid var(--doc-rule); background: var(--doc-mark); color: var(--mint);
+  font-family: var(--font-code); font-size: 0.88em; padding: 0.08em 0.36em; border-radius: 6px;
+  border: 1px solid var(--doc-rule); background: var(--doc-mark); color: var(--mint-ink);
 }
 .codeblock {
   margin: 8px 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto;
@@ -193,7 +193,7 @@ const nodes = computed(() => parse(props.text || ''))
 .math.display { display: block; margin: 10px 0; padding: 6px 0; overflow-x: auto; overflow-y: hidden; }
 .rich-img {
   display: block; max-width: 100%; height: auto; margin: 10px 0;
-  border-radius: 8px; border: 1px solid var(--doc-rule-mid); background: var(--bg-2);
+  border-radius: 10px; border: 1px solid var(--doc-rule-mid); background: var(--bg-2);
 }
 .md-table-wrap {
   display: block; margin: 10px 0; overflow-x: auto;

@@ -73,7 +73,6 @@ function toggle(book) {
     <section class="shelf card" aria-labelledby="shelf-title">
       <div class="shelf-head">
         <div class="shelf-intro">
-          <div class="eyebrow">FAVORITES</div>
           <h2 id="shelf-title" class="shelf-title">收藏书架</h2>
           <p class="shelf-note">常读的书留在手边；点亮书卡右上角的星标即可上架，收藏的书籍自动置顶。</p>
         </div>
@@ -82,7 +81,7 @@ function toggle(book) {
             <AppIcon :name="favorites.length ? 'star-fill' : 'star'" :size="12" />
             {{ favorites.length }} 本
           </span>
-          <span class="shelf-plate">EX LIBRIS</span>
+          <span class="shelf-plate">收藏架</span>
         </div>
       </div>
 
@@ -135,7 +134,6 @@ function toggle(book) {
 
     <div class="list-head">
       <div>
-        <div class="eyebrow">ALL BOOKS</div>
         <h2 class="list-title">{{ listTitle }}</h2>
       </div>
       <span class="list-note tiny dim">
@@ -198,12 +196,12 @@ function toggle(book) {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--amber) 38%, var(--line));
   background: color-mix(in srgb, var(--amber) 8%, transparent);
-  color: var(--amber);
+  color: var(--amber-ink);
   font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums;
 }
 .shelf-badge.hollow { border-color: var(--line); background: transparent; color: var(--text-3); }
 .shelf-plate {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em;
+  font-size: 10.5px; letter-spacing: 0.14em;
   color: var(--text-3); border-bottom: 1px solid var(--line); padding-bottom: 2px;
 }
 
@@ -245,7 +243,7 @@ body:not(.ink-pen-lock) .shelf-book:hover { transform: translateY(-7px) rotate(c
   display: flex; flex-direction: column;
   aspect-ratio: 1 / 1.414;
   padding: 11px 11px 10px 15px;
-  border-radius: 3px 8px 8px 3px;
+  border-radius: 3px 10px 10px 3px;
   border: 1px solid var(--line-strong);
   background: linear-gradient(165deg, color-mix(in srgb, var(--bg-1) 92%, #fff 8%) 0%, var(--bg-2) 74%, color-mix(in srgb, var(--bg-2) 88%, #000 12%) 100%);
   box-shadow:
@@ -304,7 +302,7 @@ body:not(.ink-pen-lock) .shelf-book:hover { transform: translateY(-7px) rotate(c
   display: grid; place-items: center;
   border: 1px solid color-mix(in srgb, var(--rose) 55%, transparent);
   border-radius: 3px;
-  color: var(--rose);
+  color: var(--rose-ink);
   font-family: var(--font-display); font-size: 7.5px; line-height: 1;
   transform: rotate(-4deg); opacity: 0.85;
 }
@@ -313,10 +311,10 @@ body:not(.ink-pen-lock) .shelf-book:hover { transform: translateY(-7px) rotate(c
   position: absolute; top: 7px; right: 5px; z-index: 2;
   width: 26px; height: 26px;
   display: grid; place-items: center;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--amber) 34%, var(--line));
   background: color-mix(in srgb, var(--bg-1) 74%, transparent);
-  color: var(--amber);
+  color: var(--amber-ink);
   cursor: pointer;
   transition: 0.16s var(--ease);
 }
@@ -350,7 +348,7 @@ body:not(.ink-pen-lock) .shelf-star:hover {
 .ghost-book {
   width: 54px; aspect-ratio: 1 / 1.414;
   border: 1px dashed color-mix(in srgb, var(--text-3) 62%, transparent);
-  border-radius: 3px 7px 7px 3px;
+  border-radius: 3px 6px 6px 3px;
   background: repeating-linear-gradient(135deg,
     color-mix(in srgb, var(--text-3) 5%, transparent) 0 6px,
     transparent 6px 12px);
@@ -378,7 +376,7 @@ body:not(.ink-pen-lock) .shelf-star:hover {
   position: absolute; top: 11px; right: 11px;
   width: 30px; height: 30px;
   display: grid; place-items: center;
-  border-radius: 9px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg-1) 72%, transparent);
   color: var(--text-3);
@@ -386,8 +384,8 @@ body:not(.ink-pen-lock) .shelf-star:hover {
   transition: 0.16s var(--ease);
   backdrop-filter: blur(4px);
 }
-body:not(.ink-pen-lock) .book-star:hover { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 48%, transparent); background: color-mix(in srgb, var(--amber) 10%, var(--bg-1)); }
-.book-star.on { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 42%, transparent); background: color-mix(in srgb, var(--amber) 11%, var(--bg-1)); }
+body:not(.ink-pen-lock) .book-star:hover { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 48%, transparent); background: color-mix(in srgb, var(--amber) 10%, var(--bg-1)); }
+.book-star.on { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 42%, transparent); background: color-mix(in srgb, var(--amber) 11%, var(--bg-1)); }
 
 @media (max-width: 900px) {
   .shelf { padding: 18px 16px 8px; }

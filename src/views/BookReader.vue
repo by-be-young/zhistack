@@ -6,6 +6,9 @@ import { bookMap, subjectMap } from '../data/index.js'
 import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
 import BookQuiz from '../components/BookQuiz.vue'
+import SkeletonBlock from '../components/SkeletonBlock.vue'
+import ReaderControls from '../components/ReaderControls.vue'
+import { readerPrefs } from '../core/readerPrefs.js'
 import { prepareDocHtml, stripExerciseSection, decorateHeadingIds, watchTheme } from '../core/reading.js'
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
@@ -49,8 +52,7 @@ const quizTailHtml = ref('')
 const quizIndex = ref([])
 const fnTip = ref(null)
 const cache = new Map()
-const zoom = ref(17)
-const lineHeight = ref(2)
+const prefs = readerPrefs()
 const tocOpen = ref(false)
 
 const sections = computed(() => {
@@ -264,16 +266,7 @@ onBeforeUnmount(() => {
           <AppIcon name="grid" :size="13" /> 目录
         </button>
         <span class="rt-progress mono">{{ percent }}%</span>
-        <div class="rt-control" title="行距">
-          <button class="icon-btn rt-btn" aria-label="减小行距" @click="lineHeight = Math.max(1.7, lineHeight - 0.15)">−</button>
-          <span class="tiny dim mono">行距</span>
-          <button class="icon-btn rt-btn" aria-label="增大行距" @click="lineHeight = Math.min(2.4, lineHeight + 0.15)">+</button>
-        </div>
-        <div class="rt-control" title="字号">
-          <button class="icon-btn rt-btn" aria-label="缩小字号" @click="zoom = Math.max(15, zoom - 1)">A−</button>
-          <span class="tiny dim mono">{{ zoom }}</span>
-          <button class="icon-btn rt-btn" aria-label="放大字号" @click="zoom = Math.min(23, zoom + 1)">A+</button>
-        </div>
+        <ReaderControls size-key="fontSize" :min="15" :max="23" show-line />
         <button class="btn btn-ghost btn-sm" :disabled="!prev" @click="open(prev)">
           <AppIcon name="chevron-left" :size="14" /> 上一节
         </button>
@@ -286,7 +279,7 @@ onBeforeUnmount(() => {
 
     <div class="grid reader-grid">
       <aside class="card card-pad reader-toc" :class="{ 'toc-open': tocOpen }">
-        <div class="card-label" style="margin-bottom: 8px">CONTENTS</div>
+        <div class="card-label" style="margin-bottom: 8px">目录</div>
         <div v-for="ch in toc?.chapters || []" :key="ch.id" class="toc-chapter">
           <div class="toc-ch-title">{{ ch.title }}</div>
           <button
@@ -301,8 +294,13 @@ onBeforeUnmount(() => {
       </aside>
 
       <section class="card card-pad reader-main">
-        <div v-if="loading" class="tiny dim" style="padding: 40px 0; text-align: center">正在载入正文…</div>
-        <EmptyState v-else-if="failed" icon="book" title="正文载入失败" text="请稍后重试，或回到书目页。" />
+        <div v-if="loading" class="reader-loading"><SkeletonBlock :lines="7" tall /></div>
+        <EmptyState v-else-if="failed" icon="book" title="正文载入失败" text="请稍后重试，或回到书目页。">
+          <div class="row" style="justify-content: center; gap: 8px">
+            <button class="btn btn-primary btn-sm" @click="loadToc(route.params.sectionId)">重试</button>
+            <button class="btn btn-ghost btn-sm" @click="router.push(`/library/${book.id}`)">回到书目</button>
+          </div>
+        </EmptyState>
         <template v-else-if="current">
           <div class="reader-meta">
             <span class="mono">{{ current.no }}</span>
@@ -310,7 +308,7 @@ onBeforeUnmount(() => {
           <div
             ref="bodyRef"
             class="note-body reader-body"
-            :style="{ fontSize: zoom + 'px', lineHeight: lineHeight }"
+            :style="{ fontSize: prefs.fontSize + 'px', lineHeight: prefs.lineHeight }"
             v-html="bodyHtml"
             @mouseover="onBodyOver"
             @mouseout="onBodyOut"
@@ -329,7 +327,7 @@ onBeforeUnmount(() => {
             v-if="quizTailHtml"
             ref="tailRef"
             class="note-body reader-body"
-            :style="{ fontSize: zoom + 'px', lineHeight: lineHeight }"
+            :style="{ fontSize: prefs.fontSize + 'px', lineHeight: prefs.lineHeight }"
             v-html="quizTailHtml"
             @mouseover="onBodyOver"
             @mouseout="onBodyOut"
@@ -365,7 +363,7 @@ onBeforeUnmount(() => {
 .fn-tip {
   position: fixed; z-index: 60; transform: translateX(-50%);
   max-width: min(420px, 86vw); padding: 9px 13px;
-  border: 1px solid var(--line); border-radius: 9px;
+  border: 1px solid var(--line); border-radius: 10px;
   background: var(--bg); color: var(--text-2); box-shadow: 0 10px 30px rgba(0,0,0,.14);
   font-size: 12.5px; line-height: 1.7; pointer-events: none;
 }
@@ -381,9 +379,8 @@ onBeforeUnmount(() => {
 .rt-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .rt-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rt-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-.rt-control { display: inline-flex; align-items: center; gap: 2px; padding: 0 3px; border-left: 1px dashed var(--line); }
-.rt-btn { width: 25px; height: 25px; font-size: 11px; border-radius: 5px; }
-.rt-progress { font-size: 11px; color: var(--mint); min-width: 34px; text-align: right; }
+.reader-loading { padding: 18px 4px; }
+.rt-progress { font-size: 11px; color: var(--mint-ink); min-width: 34px; text-align: right; }
 .toc-toggle { display: none; }
 .reader-progress { height: 2px; margin-bottom: 10px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .reader-progress i { display: block; height: 2px; background: var(--mint); transition: width .3s var(--ease); }
@@ -400,7 +397,7 @@ onBeforeUnmount(() => {
 }
 body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--text); }
 .toc-sec.active { background: color-mix(in srgb, var(--mint) 12%, transparent); color: var(--text); }
-.toc-sec.active .toc-sec-no { color: var(--mint); }
+.toc-sec.active .toc-sec-no { color: var(--mint-ink); }
 .toc-sec-no { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
 .toc-sec-title { min-width: 0; }
 .reader-main { min-height: 60vh; min-width: 0; }
@@ -411,14 +408,13 @@ body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--t
 .reader-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; padding-top: 16px; border-top: 1px dashed var(--line); }
 .reader-subs { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .sub-link { background: none; border: 0; padding: 2px 0; color: var(--text-2); font-size: 12.5px; cursor: pointer; text-align: left; }
-body:not(.ink-pen-lock) .sub-link:hover { color: var(--mint); }
+body:not(.ink-pen-lock) .sub-link:hover { color: var(--mint-ink); }
 @media (max-width: 900px) {
   .reader-head { margin-bottom: 8px; }
   .reader-toolbar { top: 52px; padding: 7px 8px; gap: 6px; }
   .rt-main { display: none; }
   .rt-actions { justify-content: flex-start; gap: 3px; width: 100%; }
   .toc-toggle { display: inline-flex; }
-  .rt-control { padding: 0 2px; }
   .reader-grid { grid-template-columns: minmax(0, 1fr); }
   .reader-toc {
     position: fixed; z-index: 40; left: 12px; right: 12px; top: 104px;

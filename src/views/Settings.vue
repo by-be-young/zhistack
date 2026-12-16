@@ -179,15 +179,14 @@ onMounted(() => {
 
     <div class="stack" style="max-width: 880px">
       <section class="card card-pad">
-        <div class="card-label">APPEARANCE</div>
         <h2 class="set-h">外观</h2>
-        <div class="theme-grid">
+        <div class="theme-grid" role="group" aria-label="主题">
           <button
             v-for="t in themes" :key="t.id"
-            class="theme-card" :class="{ active: theme === t.id }"
+            class="theme-card" :class="{ active: theme === t.id }" :aria-pressed="theme === t.id"
             @click="setTheme(t.id)"
           >
-            <div class="preview" :data-theme="t.id === 'system' ? undefined : t.id">
+            <div class="preview" :data-theme="t.id">
               <span class="pv-1" /><span class="pv-2" /><span class="pv-3" />
             </div>
             <div class="tiny" style="font-weight: 600">{{ t.name }}</div>
@@ -197,7 +196,6 @@ onMounted(() => {
       </section>
 
       <section class="card card-pad">
-        <div class="card-label">PRACTICE</div>
         <h2 class="set-h">练习偏好</h2>
         <div class="set-row">
           <div>
@@ -207,7 +205,7 @@ onMounted(() => {
           <div class="row">
             <button
               v-for="s in subjects" :key="s.id"
-              class="chip clickable" :class="{ active: subjectsSel.includes(s.id) }"
+              class="chip clickable" :class="{ active: subjectsSel.includes(s.id) }" :aria-pressed="subjectsSel.includes(s.id)"
               @click="app.toggleSubject(s.id)"
             >{{ s.short }}</button>
           </div>
@@ -226,17 +224,9 @@ onMounted(() => {
           </div>
           <button class="switch" :class="{ on: bookQuiz }" role="switch" :aria-checked="bookQuiz" @click="bookQuiz = !bookQuiz"><i /></button>
         </div>
-        <div class="set-row">
-          <div>
-            <div class="tiny" style="font-weight: 600">重置引导</div>
-            <div class="tiny dim">下次回到总览时再次显示三步提示</div>
-          </div>
-          <button class="btn btn-ghost btn-sm" @click="archive.settings.guideDone = false; save(true); toast('已重置引导', 'info')">重置</button>
-        </div>
       </section>
 
       <section class="card card-pad">
-        <div class="card-label">ACCOUNT</div>
         <h2 class="set-h">账号</h2>
         <div v-if="auth.state.user" class="account-row">
           <div class="account-avatar" aria-hidden="true">
@@ -271,7 +261,6 @@ onMounted(() => {
       <CloudPanel @login="authOpen = true" />
 
       <section class="card card-pad">
-        <div class="card-label">DATA</div>
         <h2 class="set-h">数据与备份</h2>
         <div class="usage">
           <div class="spread tiny"><span>存档占用</span><span class="mono">{{ fmtBytes(bytes.bytes) }} / {{ fmtBytes(bytes.quota) }}</span></div>
@@ -280,7 +269,7 @@ onMounted(() => {
         <div class="row" style="margin: 14px 0; flex-wrap: wrap">
           <button class="btn btn-ghost btn-sm" @click="download"><AppIcon name="download" :size="14" /> 导出 JSON</button>
           <button class="btn btn-ghost btn-sm" @click="fileInput?.click()"><AppIcon name="upload" :size="14" /> 导入备份</button>
-          <button class="btn btn-text btn-sm" style="color: var(--rose)" @click="showReset = true">清空学习数据</button>
+          <button class="btn btn-text btn-sm" style="color: var(--rose-ink)" @click="showReset = true">清空学习数据</button>
         </div>
 
         <div class="backup-list">
@@ -295,7 +284,6 @@ onMounted(() => {
       </section>
 
       <section class="card card-pad">
-        <div class="card-label">ABOUT</div>
         <h2 class="set-h">关于</h2>
         <div class="about">
           <div><span class="dim tiny">应用版本</span><span class="mono tiny">{{ appVersion }}</span></div>
@@ -383,14 +371,15 @@ onMounted(() => {
 .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .theme-card { text-align: left; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
 .theme-card.active { border-color: var(--mint); }
-.preview { height: 54px; border-radius: 7px; border: 1px solid var(--line); margin-bottom: 8px; background: #12141a; display: flex; gap: 4px; padding: 8px; }
+.preview { height: 54px; border-radius: 6px; border: 1px solid var(--line); margin-bottom: 8px; background: #12141a; display: flex; gap: 4px; padding: 8px; }
 .preview[data-theme="light"] { background: #f4f1ea; }
-.pv-1 { width: 30%; border-radius: 4px; background: rgba(127,127,127,.25); }
-.pv-2 { flex: 1; border-radius: 4px; background: rgba(127,127,127,.12); }
-.pv-3 { width: 10px; border-radius: 4px; background: rgba(127,127,127,.2); }
+.preview[data-theme="system"] { background: linear-gradient(100deg, #f4f1ea 0 50%, #12141a 50% 100%); }
+.pv-1 { width: 30%; border-radius: 6px; background: rgba(127,127,127,.25); }
+.pv-2 { flex: 1; border-radius: 6px; background: rgba(127,127,127,.12); }
+.pv-3 { width: 10px; border-radius: 6px; background: rgba(127,127,127,.2); }
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px dashed var(--line); }
 .set-row:first-of-type { border-top: 0; }
-.switch { width: 42px; height: 24px; border-radius: 12px; background: var(--bg-3); border: 1px solid var(--line-strong); position: relative; cursor: pointer; }
+.switch { width: 42px; height: 24px; border-radius: 14px; background: var(--bg-3); border: 1px solid var(--line-strong); position: relative; cursor: pointer; }
 .switch i { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--text-2); transition: .2s var(--ease); }
 .switch.on { background: color-mix(in srgb, var(--mint) 22%, transparent); border-color: var(--mint); }
 .switch.on i { left: 20px; background: var(--mint); }
@@ -402,14 +391,14 @@ onMounted(() => {
 .account-meta .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .account-name { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.account-badge { flex: 0 0 auto; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--mint) 35%, var(--line)); color: var(--mint); font-size: 10.5px; font-weight: 700; }
+.account-badge { flex: 0 0 auto; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--mint) 35%, var(--line)); color: var(--mint-ink); font-size: 10.5px; font-weight: 700; }
 .account-sign { margin-top: 2px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-email { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 .profile-note { margin-top: 8px; }
-.profile-error { margin-top: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--rose) 30%, var(--line)); background: color-mix(in srgb, var(--rose) 8%, transparent); color: var(--rose); }
+.profile-error { margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--rose) 30%, var(--line)); background: color-mix(in srgb, var(--rose) 8%, transparent); color: var(--rose-ink); }
 .profile-form { display: flex; flex-direction: column; }
-.profile-preview { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+.profile-preview { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
 .profile-preview-meta { min-width: 0; }
 .profile-preview-name { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-preview-sign { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

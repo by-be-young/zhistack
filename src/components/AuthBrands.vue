@@ -38,7 +38,7 @@ const zhizhanIcon = computed(() => `${base}icon-192.png`)
 .auth-brand img {
   width: 26px;
   height: 26px;
-  border-radius: 7px;
+  border-radius: 6px;
   object-fit: cover;
   border: 1px solid var(--line);
   background: var(--bg-2);

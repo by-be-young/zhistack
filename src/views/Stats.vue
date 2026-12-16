@@ -63,22 +63,22 @@ function startAllWeak() {
 
     <div class="grid g-4" style="margin-bottom: 16px">
       <div class="card card-pad">
-        <div class="card-label">TOTAL</div>
+        <div class="card-label">累计答题</div>
         <div class="big-num">{{ totals.answered }}<span class="tiny dim">题</span></div>
         <div class="tiny dim">累计 {{ totals.sessions }} 套 · {{ hours }} 小时</div>
       </div>
       <div class="card card-pad">
-        <div class="card-label">ACCURACY</div>
+        <div class="card-label">累计正确率</div>
         <div class="big-num">{{ overallAcc }}<span class="tiny dim">%</span></div>
         <div class="tiny dim">全对口径 · 含多选漏选按错</div>
       </div>
       <div class="card card-pad">
-        <div class="card-label">THIS WEEK</div>
+        <div class="card-label">本周做题</div>
         <div class="big-num">{{ week.answered }}<span class="tiny dim">题</span></div>
         <div class="tiny dim">活跃 {{ week.activeDays }} 天 · 正确率 {{ week.accuracy }}%</div>
       </div>
       <div class="card card-pad">
-        <div class="card-label">FIRM POINTS</div>
+        <div class="card-label">扎实考点</div>
         <div class="big-num">{{ firmCount }}<span class="tiny dim">/ {{ knowledge.length }}</span></div>
         <div class="tiny dim">3 题以上且正确率 ≥ 75%</div>
       </div>
@@ -88,7 +88,6 @@ function startAllWeak() {
       <section class="card card-pad">
         <div class="spread">
           <div>
-            <div class="card-label">TREND · 21 DAYS</div>
             <h2 style="font-size: 18px">每日题量</h2>
           </div>
           <span class="tiny dim">峰值 {{ maxAnswered }}</span>
@@ -108,7 +107,7 @@ function startAllWeak() {
       </section>
 
       <section class="card card-pad radar-card">
-        <div class="card-label">RADAR</div>
+        <div class="card-label">科目雷达</div>
         <h2 style="font-size: 18px; margin-bottom: 4px">各科掌握度</h2>
         <RadarChart :data="radarData" :size="280" />
         <div class="radar-legend">
@@ -122,7 +121,6 @@ function startAllWeak() {
     </div>
 
     <section class="card card-pad" style="margin-bottom: 16px">
-      <div class="card-label">BY SUBJECT</div>
       <h2 style="font-size: 18px; margin-bottom: 12px">科目面板</h2>
       <div class="table-scroll"><table class="table">
         <thead>
@@ -131,7 +129,7 @@ function startAllWeak() {
             <th>掌握度</th>
             <th class="num">答题</th>
             <th class="num">正确率</th>
-            <th class="num">未出本</th>
+            <th class="num">待清</th>
             <th class="num">会话</th>
           </tr>
         </thead>
@@ -148,7 +146,7 @@ function startAllWeak() {
             </td>
             <td class="num mono">{{ agg[s.id]?.attempts || 0 }}</td>
             <td class="num mono">{{ agg[s.id]?.accuracy == null ? '—' : agg[s.id].accuracy + '%' }}</td>
-            <td class="num mono" :style="{ color: agg[s.id]?.open ? 'var(--rose)' : '' }">{{ agg[s.id]?.open || 0 }}</td>
+            <td class="num mono" :style="{ color: agg[s.id]?.open ? 'var(--rose-ink)' : '' }">{{ agg[s.id]?.open || 0 }}</td>
             <td class="num mono">{{ archive.profile.subjectStats[s.id]?.sessions || 0 }}</td>
           </tr>
         </tbody>
@@ -159,7 +157,6 @@ function startAllWeak() {
       <section class="card card-pad">
         <div class="spread" style="margin-bottom: 8px">
           <div>
-            <div class="card-label">WEAKNESS</div>
             <h2 style="font-size: 18px">薄弱排行</h2>
           </div>
 
@@ -177,7 +174,7 @@ function startAllWeak() {
               </div>
             </div>
             <ProgressRing :value="w.mastery.mastery" :size="40" :stroke="3" :color="w.mastery.mastery < 45 ? 'rose' : 'amber'" />
-            <button class="btn btn-ghost btn-sm" @click="practiceWeak(w.knowledge.id)">练</button>
+            <button class="btn btn-ghost btn-sm" @click="practiceWeak(w.knowledge.id)">练 8 题</button>
           </div>
         </div>
         <EmptyState v-else icon="target" title="还没有诊断数据" text="先练一套。" />
@@ -185,20 +182,19 @@ function startAllWeak() {
 
       <div class="stack">
         <section class="card card-pad">
-          <div class="card-label">MISTAKE TOP</div>
           <h2 style="font-size: 18px; margin-bottom: 10px">错题集中区</h2>
           <div v-if="mistakeTop.length" class="mt-list">
             <div v-for="m in mistakeTop" :key="m.knowledgeId" class="mt-row">
               <router-link :to="`/knowledge/${m.knowledgeId}`" class="tiny" style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.title }}</router-link>
               <div class="bar thin" style="width: 80px"><i :style="{ width: Math.min(100, m.count * 12) + '%', background: 'var(--rose)' }" /></div>
-              <span class="mono tiny" style="color: var(--rose)">{{ m.count }}</span>
+              <span class="mono tiny" style="color: var(--rose-ink)">{{ m.count }}</span>
             </div>
           </div>
-          <div v-else class="tiny dim" style="padding: 10px 0">暂无未出本错题。</div>
+          <div v-else class="tiny dim" style="padding: 10px 0">暂无待清错题。</div>
         </section>
 
         <section class="card card-pad">
-          <div class="card-label">HEATMAP · 16 WEEKS</div>
+          <div class="card-label" style="margin-bottom: 10px">近 16 周学习热力</div>
           <Heatmap :columns="app.heatmap(16).columns" />
         </section>
       </div>
@@ -228,7 +224,7 @@ function startAllWeak() {
 .wk-row:last-child { border-bottom: 0; }
 .rank { color: var(--text-3); font-size: 11px; }
 .wk-title { font-size: 13.5px; color: var(--text); }
-body:not(.ink-pen-lock) .wk-title:hover { color: var(--mint); }
+body:not(.ink-pen-lock) .wk-title:hover { color: var(--mint-ink); }
 @media (max-width: 640px) {
   .big-num { font-size: 28px; }
   .radar-card :deep(svg) { max-width: 100%; height: auto; }

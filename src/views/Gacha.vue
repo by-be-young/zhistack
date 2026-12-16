@@ -1,9 +1,12 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { archive, save } from '../storage/archive.js'
 import { cards, cardsBySubject, cardById, rarityMeta, rarityOrder } from '../data/cards.js'
-import { subjects, subjectMap } from '../data/index.js'
+import { subjects, subjectMap, knowledgeById } from '../data/index.js'
 import { GACHA } from '../core/config.js'
+import { masteryOf } from '../core/diagnose.js'
+import { createSession } from '../stores/practice.js'
 import { pull, exchangeCard, stampStates } from '../core/gacha.js'
 import { relativeDay } from '../core/time.js'
 import { toast } from '../core/toast.js'
@@ -14,11 +17,13 @@ import AppIcon from '../components/AppIcon.vue'
 import { cardArtFor } from '../data/cardArt.js'
 import { cardTheme } from '../core/theme.js'
 
+const router = useRouter()
 const tab = ref('ds')
 const cardFilter = ref('all')
 const reveal = ref(null)
 const revealKey = ref(0)
 const confirmCard = ref(null)
+const detailCard = ref(null)
 const showHistory = ref(false)
 const busy = ref(false)
 
@@ -66,10 +71,41 @@ function closeReveal() {
   reveal.value = null
 }
 
+function openCard(card) {
+  detailCard.value = card
+}
+
+function knowledgeOf(card) {
+  return card?.knowledgeId ? knowledgeById[card.knowledgeId] : null
+}
+
+function masteryText(card) {
+  const k = knowledgeOf(card)
+  if (!k) return ''
+  const m = masteryOf(archive, k.id)
+  return m.mastery == null ? '尚未练习' : `掌握度 ${m.mastery}%`
+}
+
+function practicePoint(card) {
+  const k = knowledgeOf(card)
+  if (!k) return
+  detailCard.value = null
+  const s = createSession({ mode: 'weak', subjects: [k.subject], count: 8, knowledgeIds: [k.id], title: '薄弱专项' })
+  if (s) router.push(`/practice/session/${s.id}`)
+}
+
 function tryExchange(card) {
+  if (!card) return
   if (owned.value[card.id]) return
   if (card.rarity !== 'N' && card.rarity !== 'R') { toast('SR / SSR 只能靠抽取获得', 'info'); return }
   confirmCard.value = card
+}
+
+function exchangeFromDetail() {
+  const c = detailCard.value
+  if (!c) return
+  detailCard.value = null
+  tryExchange(c)
 }
 
 function doExchange() {
@@ -101,7 +137,7 @@ function costOf(card) {
           <span><b>{{ shards }}</b> 碎片</span>
         </div>
       </div>
-      <div style="flex: 1" />
+      <div class="spacer" />
       <button class="btn btn-ghost btn-sm" @click="showHistory = true">抽卡记录</button>
     </div>
 
@@ -161,38 +197,39 @@ function costOf(card) {
       <div class="pill-tabs">
         <button
           v-for="s in subjects" :key="s.id"
-          class="chip clickable" :class="{ active: tab === s.id }"
+          class="chip clickable" :class="{ active: tab === s.id }" :aria-pressed="tab === s.id"
           @click="tab = s.id"
         >{{ s.short }} <span class="mono tiny">{{ (cardsBySubject[s.id] || []).filter(c => owned[c.id]).length }}/{{ (cardsBySubject[s.id] || []).length }}</span></button>
       </div>
-      <div style="flex: 1" />
+      <div class="spacer" />
       <div class="row" style="gap: 5px">
-        <button class="chip clickable" :class="{ active: cardFilter === 'all' }" @click="cardFilter = 'all'">全部</button>
-        <button class="chip clickable" :class="{ active: cardFilter === 'missing' }" @click="cardFilter = 'missing'">未收集 {{ tabMissing }}</button>
-        <button class="chip clickable" :class="{ active: cardFilter === 'owned' }" @click="cardFilter = 'owned'">已收集</button>
+        <button class="chip clickable" :class="{ active: cardFilter === 'all' }" :aria-pressed="cardFilter === 'all'" @click="cardFilter = 'all'">全部</button>
+        <button class="chip clickable" :class="{ active: cardFilter === 'missing' }" :aria-pressed="cardFilter === 'missing'" @click="cardFilter = 'missing'">未收集 {{ tabMissing }}</button>
+        <button class="chip clickable" :class="{ active: cardFilter === 'owned' }" :aria-pressed="cardFilter === 'owned'" @click="cardFilter = 'owned'">已收集</button>
       </div>
     </div>
 
     <div class="card-grid">
-      <div v-for="c in pool" :key="c.id" class="cell-wrap" @click="tryExchange(c)">
+      <button v-for="c in pool" :key="c.id" type="button" class="cell-wrap" :aria-label="`查看「${c.name}」`" @click="openCard(c)">
         <CardFace :card="c" :owned="!!owned[c.id]" :count="owned[c.id]?.count || 0" small />
         <div v-if="!owned[c.id] && (c.rarity === 'N' || c.rarity === 'R')" class="ex-tag mono tiny">
           碎片 {{ costOf(c) }}
         </div>
-      </div>
+        <div v-else-if="!owned[c.id]" class="ex-tag lock-tag mono tiny">抽取获得</div>
+      </button>
     </div>
 
     <ModalDialog :open="!!reveal" title="抽取结果" :width="720" @close="closeReveal">
       <div :key="revealKey" class="reveal-grid" :class="{ ten: revealCards.length > 1 }">
         <div
           v-for="(r, i) in revealCards" :key="i"
-          class="reveal-item" :style="{ animationDelay: (i * 60) + 'ms' }"
+          class="reveal-item" :class="{ ssr: r.rarity === 'SSR', sr: r.rarity === 'SR' }" :style="{ animationDelay: (i * 70) + 'ms' }"
         >
           <CardFace :card="r.card" owned :priority="true" :count="archive.cards.owned[r.card.id]?.count || 0" :small="revealCards.length > 1" />
           <div class="tiny" style="margin-top: 6px; text-align: center">
             <span class="rail" :class="r.rarity.toLowerCase()">{{ r.rarity }}</span>
             <span v-if="r.dup" class="dim"> ×{{ archive.cards.owned[r.card.id]?.count }} · +{{ r.shards }} 碎片</span>
-            <span v-else style="color: var(--mint)"> 新</span>
+            <span v-else style="color: var(--mint-ink)"> 新</span>
           </div>
         </div>
       </div>
@@ -200,6 +237,36 @@ function costOf(card) {
       <template #footer>
         <button class="btn btn-ghost" @click="closeReveal(); doPull(10)">再来十连</button>
         <button class="btn btn-primary" @click="closeReveal">收下</button>
+      </template>
+    </ModalDialog>
+
+    <ModalDialog :open="!!detailCard" :title="detailCard?.name || '卡片详情'" :width="420" @close="detailCard = null">
+      <div v-if="detailCard" class="cd">
+        <div class="cd-face">
+          <CardFace :card="detailCard" :owned="!!owned[detailCard.id]" :count="owned[detailCard.id]?.count || 0" />
+        </div>
+        <div class="row" style="gap: 8px; flex-wrap: wrap; margin-top: 14px">
+          <span class="rail" :class="detailCard.rarity.toLowerCase()">{{ detailCard.rarity }} · {{ rarityMeta[detailCard.rarity]?.name }}</span>
+          <span class="chip">{{ subjectMap[detailCard.subject]?.name }}</span>
+          <span v-if="owned[detailCard.id]" class="chip mint">已拥有 ×{{ owned[detailCard.id].count || 1 }}</span>
+          <span v-else class="chip amber">未拥有</span>
+        </div>
+        <p class="small muted" style="margin-top: 10px">{{ detailCard.line }}</p>
+        <div v-if="knowledgeOf(detailCard)" class="cd-kp">
+          <div class="tiny dim">对应考点</div>
+          <router-link :to="`/knowledge/${knowledgeOf(detailCard).id}`" class="cd-kp-title" @click="detailCard = null">{{ knowledgeOf(detailCard).title }}</router-link>
+          <div class="tiny dim">{{ masteryText(detailCard) }}</div>
+        </div>
+      </div>
+      <template #footer>
+        <template v-if="detailCard">
+          <span v-if="!owned[detailCard.id] && (detailCard.rarity === 'N' || detailCard.rarity === 'R')" class="cd-foot-btn">
+            <button class="btn btn-primary" :disabled="shards < costOf(detailCard)" @click="exchangeFromDetail">碎片兑换 · {{ costOf(detailCard) }}</button>
+          </span>
+          <span v-else-if="!owned[detailCard.id]" class="tiny dim" style="margin-right: auto">SR / SSR 只能通过抽卡或保底获得</span>
+          <button v-if="knowledgeOf(detailCard)" class="btn btn-ghost" @click="practicePoint(detailCard)">练这个考点</button>
+          <button class="btn btn-text" @click="detailCard = null">关闭</button>
+        </template>
       </template>
     </ModalDialog>
 
@@ -239,16 +306,16 @@ function costOf(card) {
 .gh-left { min-width: 0; }
 .gh-balance { display: flex; align-items: baseline; gap: 7px; }
 .gh-balance b { font-family: var(--font-display); font-size: 36px; line-height: 1; letter-spacing: 0.01em; }
-.coin-orb { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, var(--bg-2)); align-self: center; }
+.coin-orb { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--amber-ink); background: color-mix(in srgb, var(--amber) 12%, var(--bg-2)); align-self: center; }
 .gh-chips { display: flex; gap: 6px; margin-top: 10px; }
-.chip.lilac { color: var(--lilac); border-color: color-mix(in srgb, var(--lilac) 30%, var(--line)); }
+.chip.lilac { color: var(--lilac-ink); border-color: color-mix(in srgb, var(--lilac) 30%, var(--line)); }
 .pity-mini { display: flex; align-items: center; gap: 8px; margin-top: 12px; max-width: 240px; }
 .pity-mini .bar { flex: 1; }
 .gh-visual { display: grid; place-items: center; }
 .deck { position: relative; width: 108px; height: 100px; }
-.deck-card { position: absolute; width: 54px; height: 72px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: 0 8px 16px rgba(0,0,0,.18); overflow: hidden; }
+.deck-card { position: absolute; width: 54px; height: 72px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: 0 8px 16px rgba(0,0,0,.18); overflow: hidden; }
 .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.deck-card::before { content: ''; position: absolute; inset: 7px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--lilac) 26%, transparent); z-index: 2; pointer-events: none; }
+.deck-card::before { content: ''; position: absolute; inset: 7px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--lilac) 26%, transparent); z-index: 2; pointer-events: none; }
 .d1 { left: 2px; top: 16px; transform: rotate(-12deg); }
 .d2 { left: 27px; top: 8px; transform: rotate(1deg); }
 .d3 { left: 52px; top: 14px; transform: rotate(12deg); border-color: color-mix(in srgb, var(--amber) 50%, var(--line)); }
@@ -267,8 +334,25 @@ function costOf(card) {
 .stamp-ring { width: 52px; height: 52px; border-radius: 50%; border: 1px dashed var(--line-strong); display: grid; place-items: center; color: var(--text-3); font-size: 11px; }
 .stamp.done .stamp-ring { border: 1px solid var(--sub); color: var(--sub); background: color-mix(in srgb, var(--sub) 8%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sub) 10%, transparent); font-family: var(--font-display); font-size: 18px; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
-.cell-wrap { position: relative; cursor: pointer; }
-.ex-tag { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, var(--lilac) 20%, var(--bg-1)); border: 1px solid var(--line); color: var(--text-2); }
+.cell-wrap { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: transform .18s var(--ease); }
+.cell-wrap:hover { transform: translateY(-2px); }
+.ex-tag { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--lilac) 20%, var(--bg-1)); border: 1px solid var(--line); color: var(--text-2); }
+.lock-tag { background: color-mix(in srgb, var(--amber) 14%, var(--bg-1)); color: var(--amber-ink); }
+.cd { display: flex; flex-direction: column; align-items: stretch; }
+.cd-face { display: flex; justify-content: center; }
+.cd-face :deep(.cardface) { max-width: 220px; }
+.cd-kp { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: var(--bg-0); display: flex; flex-direction: column; gap: 4px; }
+.cd-kp-title { font-size: 14px; font-weight: 600; color: var(--mint-ink); }
+.rail { display: inline-block; padding: 1px 7px; border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; border: 1px solid var(--line-strong); }
+.rail.ssr { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 50%, transparent); background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.rail.sr { color: var(--lilac-ink); border-color: color-mix(in srgb, var(--lilac) 45%, transparent); background: color-mix(in srgb, var(--lilac) 10%, transparent); }
+.rail.r { color: var(--sky-ink); border-color: color-mix(in srgb, var(--sky) 45%, transparent); }
+.reveal-item.ssr :deep(.cardface) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--amber) 65%, transparent), 0 0 32px color-mix(in srgb, var(--amber) 48%, transparent); animation: flip .3s var(--ease) both, ssr-glow 1.8s ease-in-out .5s infinite alternate; }
+.reveal-item.sr :deep(.cardface) { box-shadow: 0 0 22px color-mix(in srgb, var(--lilac) 36%, transparent); }
+@keyframes ssr-glow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.12); }
+}
 .reveal-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .reveal-grid:not(.ten) { grid-template-columns: minmax(0, 280px); justify-content: center; }
 .reveal-item { animation: pop .42s var(--ease) both; }
@@ -293,7 +377,7 @@ function costOf(card) {
   .stamp { flex: 0 0 auto; }
   .gacha-filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .gacha-filter::-webkit-scrollbar { display: none; }
-  .gacha-filter > div[style*="flex: 1"], .gacha-filter label { display: none; }
+  .gacha-filter > .spacer, .gacha-filter label { display: none; }
   .gacha-filter .pill-tabs { flex-wrap: nowrap; }
 }
 @media (max-width: 480px) {

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '../stores/app.js'
 import { useAuth } from '../composables/useAuth'
 import { useProfile } from '../cloud/profile.js'
@@ -10,6 +10,7 @@ import AppIcon from './AppIcon.vue'
 import AuthModal from './AuthModal.vue'
 
 const route = useRoute()
+const router = useRouter()
 const app = useApp()
 const auth = useAuth()
 const profile = useProfile()
@@ -36,35 +37,60 @@ const systemDark = ref(mq.matches)
 const isDark = computed(() => theme.value === 'dark' || (theme.value === 'system' && systemDark.value))
 const isSession = computed(() => route.path.startsWith('/practice/session'))
 
-const navs = [
-  { to: '/', name: '总览', icon: 'home', exact: true },
-  { to: '/library', name: '书库', icon: 'book' },
-  { to: '/knowledge', name: '知识点', icon: 'search' },
-  { to: '/notes', name: '资料', icon: 'bookopen' },
-  { to: '/practice', name: '练习', icon: 'pencil' },
-  { to: '/papers', name: '真题', icon: 'trophy' },
-  { to: '/mistakes', name: '错题', icon: 'alert' },
-  { to: '/gacha', name: '卡册', icon: 'cards' },
-  { to: '/tasks', name: '任务', icon: 'tasks' },
-  { to: '/stats', name: '统计', icon: 'chart' }
+// 桌面 rail 分四组：总览 / 学习 / 刷题 / 成长，组间用细分割线隔开
+const navGroups = [
+  { key: 'top', items: [
+    { to: '/', name: '总览', icon: 'home' },
+  ] },
+  { key: 'learn', items: [
+    { to: '/library', name: '书库', icon: 'book' },
+    { to: '/knowledge', name: '知识点', icon: 'search' },
+    { to: '/notes', name: '资料', icon: 'bookopen' },
+  ] },
+  { key: 'drill', items: [
+    { to: '/practice', name: '练习', icon: 'pencil' },
+    { to: '/papers', name: '真题', icon: 'trophy' },
+    { to: '/mistakes', name: '错题', icon: 'alert' },
+  ] },
+  { key: 'grow', items: [
+    { to: '/gacha', name: '卡册', icon: 'cards' },
+    { to: '/tasks', name: '任务', icon: 'tasks' },
+    { to: '/stats', name: '统计', icon: 'chart' },
+  ] },
 ]
 
 const mobileNavs = [
   { to: '/', name: '总览', icon: 'home' },
-  { to: '/knowledge', name: '知识点', icon: 'search' },
-  { to: '/notes', name: '资料', icon: 'bookopen' },
   { to: '/practice', name: '练习', icon: 'pencil' },
-  { to: '/papers', name: '真题', icon: 'trophy' }
+  { to: '/mistakes', name: '错题', icon: 'alert' },
+  { to: '/gacha', name: '卡册', icon: 'cards' },
 ]
 
-const moreNavs = [
-  { to: '/library', name: '书库', icon: 'book', desc: '已上线教材全文' },
-  { to: '/mistakes', name: '错题', icon: 'alert', desc: '错题本与重练' },
-  { to: '/gacha', name: '卡册', icon: 'cards', desc: '知识卡与集章' },
-  { to: '/tasks', name: '任务', icon: 'tasks', desc: '每日每周任务' },
-  { to: '/stats', name: '统计', icon: 'chart', desc: '学习数据与诊断' },
-  { to: '/settings', name: '设置', icon: 'gear', desc: '主题与存档' }
+const moreGroups = [
+  { title: '学习', items: [
+    { to: '/library', name: '书库', icon: 'book', desc: '已上线教材全文' },
+    { to: '/knowledge', name: '知识点', icon: 'search', desc: '考点检索与掌握度' },
+    { to: '/notes', name: '资料', icon: 'bookopen', desc: '整理好的复习资料' },
+    { to: '/papers', name: '真题', icon: 'trophy', desc: '历年真题原卷' },
+  ] },
+  { title: '成长', items: [
+    { to: '/tasks', name: '任务', icon: 'tasks', desc: '每日每周任务' },
+    { to: '/stats', name: '统计', icon: 'chart', desc: '学习数据与诊断' },
+  ] },
+  { title: '其他', items: [
+    { to: '/settings', name: '设置', icon: 'gear', desc: '主题、阅读偏好与存档' },
+  ] },
 ]
+
+const levelTitle = computed(() => {
+  const lv = level.value
+  const next = lv.next ? ` · 距 Lv.${lv.next.level} 还差 ${lv.toNext} 积分` : ' · 已达最高等级'
+  return `Lv.${lv.level} ${lv.name} · 累计 ${archive.profile.points} 积分${next}`
+})
+
+function goSearch() {
+  router.push({ path: '/knowledge', query: { focus: '1' } })
+}
 
 const moreOpen = ref(false)
 
@@ -120,17 +146,20 @@ onBeforeUnmount(() => {
         to="/" class="nav-brand" aria-label="知栈首页"
         @pointerenter="warmRoute('/')" @focus="warmRoute('/')"
       >知栈</router-link>
-      <router-link
-        v-for="n in navs" :key="n.to" :to="n.to"
-        class="nav-item"
-        :class="{ 'router-link-active': isCurrent(n.to), 'is-pending': isPending(n.to) }"
-        :aria-busy="isPending(n.to) ? 'true' : 'false'"
-        @click="onNavClick(n.to)"
-        @pointerenter="warmRoute(n.to)" @focus="warmRoute(n.to)"
-      >
-        <AppIcon :name="n.icon" :size="19" />
-        <span>{{ n.name }}</span>
-      </router-link>
+      <template v-for="(g, gi) in navGroups" :key="g.key">
+        <div v-if="gi > 0" class="nav-divider" role="separator" aria-hidden="true" />
+        <router-link
+          v-for="n in g.items" :key="n.to" :to="n.to"
+          class="nav-item"
+          :class="{ 'router-link-active': isCurrent(n.to), 'is-pending': isPending(n.to) }"
+          :aria-busy="isPending(n.to) ? 'true' : 'false'"
+          @click="onNavClick(n.to)"
+          @pointerenter="warmRoute(n.to)" @focus="warmRoute(n.to)"
+        >
+          <AppIcon :name="n.icon" :size="19" />
+          <span>{{ n.name }}</span>
+        </router-link>
+      </template>
       <div style="flex: 1" />
       <router-link
         to="/settings" class="nav-item"
@@ -151,13 +180,11 @@ onBeforeUnmount(() => {
         <button class="btn btn-text btn-sm" @click="reloadPage">重试</button>
       </div>
       <header v-if="!route.meta.bare" class="topbar">
-        <div class="crumb">
-          <span>ZHI·STACK</span>
-          <span style="color: var(--text-3)">/</span>
+        <div class="crumb hide-sm">
           <b>{{ route.meta.crumb }}</b>
         </div>
         <div class="topbar-spacer" />
-        <div class="top-stat hide-sm" :title="`Lv.${level.level} ${level.name}`">
+        <div class="top-stat hide-sm" :title="levelTitle">
           <span class="dot" />
           <span>Lv.{{ level.level }}</span>
           <span style="color: var(--text-3)">{{ level.name }}</span>
@@ -181,9 +208,9 @@ onBeforeUnmount(() => {
         <button class="icon-btn" :aria-label="isDark ? '切换到浅色' : '切换到深色'" @click="toggleTheme">
           <AppIcon :name="isDark ? 'sun' : 'moon'" :size="16" />
         </button>
-        <router-link to="/settings" class="icon-btn" aria-label="设置">
-          <AppIcon name="gear" :size="16" />
-        </router-link>
+        <button class="icon-btn hide-sm" aria-label="搜索知识点" title="搜索知识点（/）" @click="goSearch">
+          <AppIcon name="search" :size="16" />
+        </button>
       </header>
 
       <main>
@@ -211,15 +238,19 @@ onBeforeUnmount(() => {
     <div v-if="moreOpen" class="more-sheet">
       <div class="more-handle" />
       <div class="more-title">全部功能</div>
-      <div class="more-grid">
-        <router-link
-          v-for="n in moreNavs" :key="n.to" :to="n.to" class="more-item"
-          @click="moreOpen = false"
-        >
-          <AppIcon :name="n.icon" :size="17" />
-          <span class="more-name">{{ n.name }}</span>
-          <span class="more-desc">{{ n.desc }}</span>
-        </router-link>
+      <div v-for="g in moreGroups" :key="g.title" class="more-group">
+        <div class="more-section-title">{{ g.title }}</div>
+        <div class="more-grid">
+          <router-link
+            v-for="n in g.items" :key="n.to" :to="n.to" class="more-item"
+            :class="{ 'router-link-active': isCurrent(n.to) }"
+            @click="moreOpen = false"
+          >
+            <AppIcon :name="n.icon" :size="17" />
+            <span class="more-name">{{ n.name }}</span>
+            <span class="more-desc">{{ n.desc }}</span>
+          </router-link>
+        </div>
       </div>
     </div>
 
@@ -234,10 +265,10 @@ onBeforeUnmount(() => {
   font-family: var(--font-sans);
 }
 .auth-stat span { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }
-.auth-stat:hover { border-color: var(--mint); color: var(--mint); }
+.auth-stat:hover { border-color: var(--mint); color: var(--mint-ink); }
 .offline-bar {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 9px 16px; font-size: 12.5px; color: var(--amber);
+  padding: 9px 16px; font-size: 12.5px; color: var(--amber-ink);
   background: color-mix(in srgb, var(--amber) 10%, var(--bg-1));
   border-bottom: 1px solid color-mix(in srgb, var(--amber) 26%, var(--line));
 }

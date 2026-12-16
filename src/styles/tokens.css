@@ -7,13 +7,19 @@
   --line-strong: rgba(232, 237, 233, 0.18);
   --text: #E8EDE9;
   --text-2: #A7B0AC;
-  --text-3: #6B7472;
+  --text-3: #828C89;
   --mint: #9FE8C7;
   --mint-deep: #5FBF97;
   --amber: #F3C97C;
   --rose: #F2A3A3;
   --lilac: #C9B8F5;
   --sky: #A6CDF2;
+  /* 文字专用词色：与填充色同值（深色下均达标），浅色主题另给深一档的值 */
+  --mint-ink: #9FE8C7;
+  --amber-ink: #F3C97C;
+  --rose-ink: #F2A3A3;
+  --lilac-ink: #C9B8F5;
+  --sky-ink: #A6CDF2;
   --sub-ds: #9FE8C7;
   --sub-co: #F3C97C;
   --sub-os: #A6CDF2;
@@ -25,6 +31,8 @@
   --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.06);
   --radius: 14px;
   --radius-sm: 10px;
+  --radius-xs: 6px;
+  --topbar-h: 56px;
   --font-sans: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
   --font-display: 'CangErJinKai', 'TsangerJinKai01 W04', 'Source Han Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -76,13 +84,19 @@
   --line-strong: rgba(20, 22, 26, 0.22);
   --text: #15181C;
   --text-2: #4E5652;
-  --text-3: #8A928E;
+  --text-3: #666E6A;
   --mint: #2E9C74;
   --mint-deep: #1C7A59;
-  --amber: #A9701A;
+  --amber: #C98A2A;
   --rose: #B85151;
   --lilac: #6F5BC0;
   --sky: #3B77B0;
+  /* 文字色：浅底上 ≥ 4.5:1（bg-0 / bg-1 / bg-2 实测 4.5–6.3），填充与图形仍用上面的原色 */
+  --mint-ink: #1C7A59;
+  --amber-ink: #8F5E14;
+  --rose-ink: #A84444;
+  --lilac-ink: #604DB0;
+  --sky-ink: #2F6799;
   --sub-ds: #2E9C74;
   --sub-co: #B07C1E;
   --sub-os: #3B77B0;
@@ -98,7 +112,7 @@
   /* ---------- 正文阅读层 ---------- */
   --doc-ink: #232F38;
   --doc-ink-soft: #55636D;
-  --doc-ink-faint: #8B959C;
+  --doc-ink-faint: #5F6B71;
   --doc-rule: rgba(58, 82, 93, 0.12);
   --doc-rule-mid: rgba(58, 82, 93, 0.18);
   --doc-strong: #1B2A34;

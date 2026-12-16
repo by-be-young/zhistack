@@ -18,7 +18,8 @@ import ProgressRing from '../components/ProgressRing.vue'
 
 const router = useRouter()
 const app = useApp()
-const { level, today, weak, tasks } = app
+const { today, weak, tasks } = app
+const isNewbie = computed(() => !archive.sessions.length && !draftInfo.value)
 
 const greeting = computed(() => {
   const h = new Date().getHours()
@@ -111,10 +112,6 @@ function claimTask(id) {
   save(true)
 }
 
-function levelGain() {
-  return level.value.toNext
-}
-
 function shortTitle(s) {
   if (!s) return ''
   return (s.paperId && paperById[s.paperId]?.short) || s.title || '练习'
@@ -135,17 +132,16 @@ onMounted(() => {
         <div class="head-meta">
           <span class="chip flame"><AppIcon name="flame" :size="12" /> {{ archive.profile.streak.current }} 天</span>
           <span class="chip">{{ archive.profile.totals.answered }} 题</span>
-          <span class="chip amber">Lv.{{ level.level }} {{ level.name }}</span>
         </div>
       </div>
       <div style="flex: 1" />
       <div class="row">
-        <router-link to="/practice" class="btn btn-primary"><AppIcon name="play" :size="15" /> 开始练习</router-link>
+        <router-link v-if="!isNewbie" to="/practice" class="btn btn-ghost"><AppIcon name="play" :size="15" /> 开始练习</router-link>
         <router-link to="/knowledge" class="btn btn-ghost"><AppIcon name="search" :size="15" /> 查知识点</router-link>
       </div>
     </div>
 
-    <div class="grid g-4 home-stats" style="margin-bottom: 16px">
+    <div class="grid g-3 home-stats" style="margin-bottom: 16px">
       <div class="card card-pad">
         <div class="card-label">今日题量</div>
         <div class="stat-row"><b class="display">{{ today.answered }}</b><span class="dim tiny">题</span></div>
@@ -163,41 +159,37 @@ onMounted(() => {
         <div class="stat-row"><b class="display">{{ todayPoints }}</b><span class="dim tiny">/ {{ POINTS.dailyCap }}</span></div>
         <div class="bar thin amber mt-8"><i :style="{ width: Math.min(100, todayPoints / POINTS.dailyCap * 100) + '%' }" /></div>
       </div>
-      <div class="card card-pad">
-        <div class="card-label">错题待清</div>
-        <div class="stat-row">
-          <b class="display">{{ Object.values(archive.mistakes).filter(m => m.stage !== 'mastered').length }}</b>
-          <span class="dim tiny">道</span>
-        </div>
-        <router-link to="/mistakes" class="tiny" style="display: inline-block; margin-top: 8px">去错题本 →</router-link>
-      </div>
     </div>
+
+    <section v-if="isNewbie" class="card card-pad onboard">
+      <div class="card-label">新手上路</div>
+      <div class="onboard-steps">
+        <div class="ob-step">
+          <span class="ob-no mono">01</span>
+          <div><b>选科目</b><p class="tiny dim">默认 408 四科，可在练习中心按目标院校增减。</p></div>
+        </div>
+        <div class="ob-step">
+          <span class="ob-no mono">02</span>
+          <div><b>练 10 题摸底</b><p class="tiny dim">不限时，交卷即出分，错题自动进错题本。</p></div>
+        </div>
+        <div class="ob-step">
+          <span class="ob-no mono">03</span>
+          <div><b>复盘与定向补弱</b><p class="tiny dim">逐题复盘，再按薄弱考点练专项。</p></div>
+        </div>
+      </div>
+    </section>
 
     <div class="grid g-main">
       <div class="stack">
-        <section class="card card-pad review-card">
+        <section class="card card-pad focus-card">
           <div class="spread">
-            <div class="card-label">DAILY REVIEW</div>
-            <span class="chip mint">{{ reviewQueue.length }} 道</span>
-          </div>
-          <h2 style="font-size: 20px; margin: 4px 0 6px">今日复习</h2>
-          <div class="tiny dim" style="line-height: 1.8">错题优先，再按薄弱考点补齐，先把该还的账还掉。</div>
-          <div class="row" style="margin-top: 14px">
-            <button class="btn btn-primary btn-sm" :disabled="!reviewQueue.length" @click="startReview">
-              <AppIcon name="repeat" :size="14" /> 开始今日复习
-            </button>
-            <router-link to="/mistakes" class="btn btn-text btn-sm">错题本 →</router-link>
-          </div>
-        </section>
-
-        <section class="card card-pad continue-card">
-          <div class="spread">
-            <div class="card-label">CONTINUE</div>
+            <div class="card-label">今日主线</div>
             <span v-if="draftInfo" class="chip amber">草稿未交卷</span>
+            <span v-else-if="reviewQueue.length" class="chip mint">{{ reviewQueue.length }} 道待复习</span>
             <span v-else-if="lastSession" class="chip">最近一次 · {{ relativeDay(lastSession.endedAt) }}</span>
           </div>
           <template v-if="draftInfo">
-            <h2 class="continue-title">{{ shortTitle(draftInfo) }}</h2>
+            <h2 class="focus-title">{{ shortTitle(draftInfo) }}</h2>
             <div class="row tiny dim" style="margin: 8px 0 14px">
               <span>{{ draftInfo.answered }} / {{ draftInfo.qids.length }} 题已答</span>
               <span>·</span>
@@ -205,13 +197,23 @@ onMounted(() => {
               <span v-if="draftInfo.durationMin">· 限时 {{ draftInfo.durationMin }} 分钟</span>
             </div>
             <div class="bar" style="margin-bottom: 16px"><i :style="{ width: (draftInfo.answered / draftInfo.qids.length * 100) + '%' }" /></div>
-            <div class="row">
+            <div class="row focus-actions">
               <button class="btn btn-primary" @click="resume">继续上次 →</button>
-              <router-link to="/practice" class="btn btn-text">另起一套</router-link>
+              <button v-if="reviewQueue.length" class="btn btn-text" @click="startReview">或做今日复习</button>
+            </div>
+          </template>
+          <template v-else-if="reviewQueue.length">
+            <h2 class="focus-title">今日复习</h2>
+            <div class="tiny dim" style="line-height: 1.8">错题优先，再按薄弱考点补齐，先把该还的账还掉。</div>
+            <div class="row focus-actions">
+              <button class="btn btn-primary" @click="startReview">
+                <AppIcon name="repeat" :size="14" /> 开始今日复习
+              </button>
+              <router-link to="/mistakes" class="btn btn-text">错题本 →</router-link>
             </div>
           </template>
           <template v-else-if="lastSession">
-            <h2 class="continue-title">{{ lastSession.count }} 题 · 正确率 {{ lastSession.accuracy }}%</h2>
+            <h2 class="focus-title">{{ lastSession.count }} 题 · 正确率 {{ lastSession.accuracy }}%</h2>
             <div class="row tiny dim" style="margin: 8px 0 14px">
               <span>{{ lastSession.correct }} / {{ lastSession.count }} 正确</span>
               <span>·</span>
@@ -219,62 +221,25 @@ onMounted(() => {
               <span>·</span>
               <span>{{ lastSession.subjects.map(s => subjectMap[s]?.short).join(' / ') }}</span>
             </div>
-            <div class="row">
-              <router-link :to="`/practice/result/${lastSession.id}`" class="btn btn-ghost">看复盘</router-link>
+            <div class="row focus-actions">
               <button class="btn btn-primary" @click="start(archive.settings.subjects, 10)">再练 10 题</button>
+              <router-link :to="`/practice/result/${lastSession.id}`" class="btn btn-text">看复盘 →</router-link>
             </div>
           </template>
           <template v-else>
-            <h2 class="continue-title">还没有练习记录</h2>
-
-            <button class="btn btn-primary" @click="start(archive.settings.subjects, 10)">开始摸底 10 题</button>
+            <h2 class="focus-title">从一套摸底开始</h2>
+            <div class="tiny dim" style="line-height: 1.8">先做 10 题看看底子，后面会按薄弱点帮你排复习。</div>
+            <div class="row focus-actions">
+              <button class="btn btn-primary" @click="start(archive.settings.subjects, 10)">开始摸底 10 题</button>
+            </div>
           </template>
-        </section>
-
-        <section class="card card-pad">
-          <div class="spread" style="margin-bottom: 4px">
-            <div>
-              <div class="card-label">WEAK POINTS</div>
-              <h2 style="font-size: 18px">今日优先四块</h2>
-            </div>
-            <router-link to="/stats" class="btn btn-text btn-sm">完整诊断 →</router-link>
-          </div>
-
-          <div v-if="weakItems.length" class="weak-list">
-            <div v-for="w in weakItems" :key="w.knowledge.id" class="weak-row">
-              <div class="weak-main">
-                <div class="row" style="gap: 8px">
-                  <span class="chip sub-chip" :style="{ '--sub': `var(--sub-${w.knowledge.subject})` }">
-                    <span class="dot" />{{ subjectMap[w.knowledge.subject]?.short }}
-                  </span>
-                  <router-link :to="`/knowledge/${w.knowledge.id}`" class="weak-title">{{ w.knowledge.title }}</router-link>
-                </div>
-                <div class="row reasons">
-                  <span v-for="(r, i) in w.reasons.slice(0, 2)" :key="i" class="tiny dim">{{ r }}</span>
-                </div>
-              </div>
-              <div class="weak-side">
-                <ProgressRing
-                  :value="w.mastery.mastery" :size="52" :stroke="3"
-                  :color="w.mastery.mastery == null ? 'sky' : w.mastery.mastery < 45 ? 'rose' : w.mastery.mastery < 75 ? 'amber' : 'mint'"
-                />
-                <button class="btn btn-ghost btn-sm" @click="startWeak([w.knowledge.id])">练 8 题</button>
-              </div>
-            </div>
-          </div>
-          <div v-else-if="weakEmpty" class="empty" style="padding: 24px 0">
-            <h4>暂无薄弱点</h4>
-
-            <button class="btn btn-ghost btn-sm" @click="start(archive.settings.subjects, 10)">挑战 10 题</button>
-          </div>
-          <div v-else class="tiny dim" style="padding: 20px 0">正在计算诊断结果…</div>
         </section>
       </div>
 
       <div class="stack">
         <section class="card card-pad">
           <div class="spread">
-            <div class="card-label">TODAY TASKS</div>
+            <div class="card-label">今日任务</div>
             <span class="tiny dim">{{ app.claimedCount('daily') }} / 4</span>
           </div>
           <div class="task-list">
@@ -290,7 +255,7 @@ onMounted(() => {
                 </div>
               </div>
               <button
-                class="btn btn-sm" :class="t.state.claimed ? 'btn-text' : t.state.progress >= t.def.target ? 'btn-primary' : 'btn-ghost'"
+                class="btn btn-sm" :class="t.state.claimed ? 'btn-text' : t.state.progress >= t.def.target ? 'btn-claim' : 'btn-ghost'"
                 :disabled="t.state.claimed || t.state.progress < t.def.target"
                 @click="claimTask(t.def.id)"
               >
@@ -300,30 +265,50 @@ onMounted(() => {
           </div>
           <router-link to="/tasks" class="btn btn-text btn-sm" style="margin-top: 10px">全部任务与成就 →</router-link>
         </section>
-
-        <section class="card card-pad">
-          <div class="card-label">LEVEL</div>
-          <div class="row" style="margin: 6px 0 12px">
-            <div class="level-badge">Lv.{{ level.level }}</div>
-            <div>
-              <div style="font-weight: 600">{{ level.name }}</div>
-              <div class="tiny dim">{{ archive.profile.points }} 积分</div>
-            </div>
-          </div>
-          <div class="bar"><i :style="{ width: level.progress + '%' }" /></div>
-          <div class="tiny dim mt-8" v-if="level.next">距 Lv.{{ level.next.level }} {{ level.next.name }} 还需 {{ level.toNext }}</div>
-          <div class="tiny dim mt-8" v-else>已达最高等级</div>
-          <router-link to="/gacha" class="btn btn-ghost btn-block btn-sm" style="margin-top: 14px">
-            <AppIcon name="cards" :size="14" /> 去抽一张知识卡
-          </router-link>
-        </section>
       </div>
     </div>
+
+    <section v-if="!isNewbie" class="card card-pad" style="margin-top: 16px">
+      <div class="spread" style="margin-bottom: 4px">
+        <div>
+          <div class="card-label">薄弱考点</div>
+          <h2 style="font-size: 18px">今日优先四块</h2>
+        </div>
+        <router-link to="/stats" class="btn btn-text btn-sm">完整诊断 →</router-link>
+      </div>
+
+      <div v-if="weakItems.length" class="weak-list">
+        <div v-for="w in weakItems" :key="w.knowledge.id" class="weak-row">
+          <div class="weak-main">
+            <div class="row" style="gap: 8px">
+              <span class="chip sub-chip" :style="{ '--sub': `var(--sub-${w.knowledge.subject})` }">
+                <span class="dot" />{{ subjectMap[w.knowledge.subject]?.short }}
+              </span>
+              <router-link :to="`/knowledge/${w.knowledge.id}`" class="weak-title">{{ w.knowledge.title }}</router-link>
+            </div>
+            <div class="row reasons">
+              <span v-for="(r, i) in w.reasons.slice(0, 2)" :key="i" class="tiny dim">{{ r }}</span>
+            </div>
+          </div>
+          <div class="weak-side">
+            <ProgressRing
+              :value="w.mastery.mastery" :size="52" :stroke="3"
+              :color="w.mastery.mastery == null ? 'sky' : w.mastery.mastery < 45 ? 'rose' : w.mastery.mastery < 75 ? 'amber' : 'mint'"
+            />
+            <button class="btn btn-ghost btn-sm" @click="startWeak([w.knowledge.id])">练 8 题</button>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="weakEmpty" class="empty" style="padding: 24px 0">
+        <h4>暂无薄弱点</h4>
+        <button class="btn btn-ghost btn-sm" @click="start(archive.settings.subjects, 10)">挑战 10 题</button>
+      </div>
+      <div v-else class="tiny dim" style="padding: 20px 0">正在计算诊断结果…</div>
+    </section>
 
     <section class="card card-pad" style="margin-top: 16px">
       <div class="spread" style="margin-bottom: 14px">
         <div>
-          <div class="card-label">ACTIVITY</div>
           <h2 style="font-size: 18px">近 12 周学习热力</h2>
         </div>
         <router-link to="/stats" class="btn btn-text btn-sm">统计详情 →</router-link>
@@ -336,27 +321,42 @@ onMounted(() => {
 
 <style scoped>
 .head-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.chip.flame { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 30%, var(--line)); }
+.chip.flame { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 30%, var(--line)); }
 .stat-row { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
 .display { font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.continue-card { background: linear-gradient(150deg, var(--bg-1), color-mix(in srgb, var(--mint) 5%, var(--bg-1))); }
-.continue-title { font-size: 20px; margin-top: 8px; }
+.focus-card { background: linear-gradient(150deg, var(--bg-1), color-mix(in srgb, var(--mint) 5%, var(--bg-1))); }
+.focus-title { font-size: 20px; margin-top: 8px; }
+.focus-actions { margin-top: 14px; flex-wrap: wrap; gap: 8px; }
+.btn-claim {
+  color: var(--amber-ink); border: 1px solid color-mix(in srgb, var(--amber) 52%, transparent);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+}
+.btn-claim:hover { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber-ink); }
 .weak-list { display: flex; flex-direction: column; }
 .weak-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
 .weak-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .weak-row:first-child { padding-top: 10px; }
 .weak-main { flex: 1; min-width: 0; }
 .weak-title { font-size: 15px; color: var(--text); font-weight: 500; }
-body:not(.ink-pen-lock) .weak-title:hover { color: var(--mint); }
+body:not(.ink-pen-lock) .weak-title:hover { color: var(--mint-ink); }
 .reasons { margin-top: 5px; gap: 10px; }
 .reasons span::before { content: '·'; margin-right: 6px; color: var(--text-3); }
 .weak-side { display: flex; align-items: center; gap: 10px; }
 .task-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .task-item { display: flex; align-items: center; gap: 10px; }
-.task-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--bg-2); display: grid; place-items: center; color: var(--text-2); flex: 0 0 auto; }
+.task-icon { width: 30px; height: 30px; border-radius: 10px; background: var(--bg-2); display: grid; place-items: center; color: var(--text-2); flex: 0 0 auto; }
 .task-body { flex: 1; min-width: 0; }
 .task-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.level-badge { width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--mint); background: var(--bg-2); }
+.level-badge { width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--mint-ink); background: var(--bg-2); }
+.onboard { margin-bottom: 16px; }
+.onboard-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.ob-step { display: flex; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--bg-0); }
+.ob-no { font-size: 16px; color: var(--mint-ink); line-height: 1.2; }
+.ob-step b { font-size: 14px; }
+.ob-step p { margin: 4px 0 0; line-height: 1.65; }
+@media (max-width: 900px) {
+  .onboard-steps { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
   .home-stats .card { padding: 12px 13px; }
   .home-stats .display { font-size: 26px; }
@@ -364,10 +364,10 @@ body:not(.ink-pen-lock) .weak-title:hover { color: var(--mint); }
   .home-stats .stat-row { margin-top: 2px; }
   .home-stats .bar, .home-stats .stat-detail { display: none; }
   .home-stats .card { min-height: 86px; }
-  .continue-card { padding: 14px; }
-  .continue-title { font-size: 17px; margin-top: 6px; line-height: 1.35; }
-  .continue-card .bar { margin-bottom: 12px !important; }
-  .continue-card .btn { padding: 7px 12px; }
+  .focus-card { padding: 14px; }
+  .focus-title { font-size: 17px; margin-top: 6px; line-height: 1.35; }
+  .focus-card .bar { margin-bottom: 12px !important; }
+  .focus-card .btn { padding: 7px 12px; }
 }
 </style>
 
