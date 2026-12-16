@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { knowledge, subjectMap, books } from '../data/index.js'
-import { notes } from '../data/notes/index.js'
+import { notes, noteGroups } from '../data/notes/index.js'
 import { useApp } from '../stores/app.js'
 import AppIcon from './AppIcon.vue'
 
@@ -73,9 +73,10 @@ const items = computed(() => {
     to: `/library/${b.id}`
   }))
   push('书库', bs)
+  const groupName = Object.fromEntries(noteGroups.map(g => [g.id, g.name]))
   const ns = notes.filter(n => !n.isSection && hit(n.title, kw)).slice(0, 6).map(n => ({
     label: n.title,
-    sub: n.section || n.group || '',
+    sub: n.section || groupName[n.group] || n.group || '',
     icon: 'bookopen',
     hint: '资料',
     to: `/notes/${n.id}`

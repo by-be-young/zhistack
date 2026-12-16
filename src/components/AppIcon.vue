@@ -50,7 +50,13 @@ const icons = {
   filter: '<path d="M4 5h16l-6 7v7l-4 2v-9z"/>',
   bookopen: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
   trophy: '<path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v1a3 3 0 0 0 3 3"/><path d="M16 5h3v1a3 3 0 0 0-3 3"/><path d="M12 12v4"/><path d="M8 20h8"/><path d="M9 20c0-2 1-3 3-3s3 1 3 3"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8C10 4 5 4 5 6.5S9 8 12 8zM12 8c2-4 7-4 7-1.5S15 8 12 8z"/>',
+  spark: '<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5.5 5.5l3 3M15.5 15.5l3 3M18.5 5.5l-3 3M8.5 15.5l-3 3"/>',
+  stack: '<rect x="4" y="4" width="16" height="4.5" rx="1"/><rect x="4" y="9.8" width="16" height="4.5" rx="1"/><rect x="4" y="15.6" width="16" height="4.5" rx="1"/>',
+  mountain: '<path d="m2 19 6.5-11 4 6.5 2.5-3.5L21 19z"/><path d="m7 10.5 1.5 2 1.5-1.5"/>',
+  broom: '<path d="M14 3 21 10"/><path d="m12 5 7 7"/><path d="M10 7 4 15l5 5 8-6z"/><path d="m8 13 4 4"/>',
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'
 }
 </script>
 

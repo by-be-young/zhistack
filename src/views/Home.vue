@@ -20,7 +20,6 @@ import AnimatedNumber from '../components/AnimatedNumber.vue'
 const router = useRouter()
 const app = useApp()
 const { today, weak, tasks } = app
-const isNewbie = computed(() => !archive.sessions.length && !draftInfo.value)
 
 const greeting = computed(() => {
   const h = new Date().getHours()
@@ -37,6 +36,8 @@ const draftInfo = computed(() => {
   if (!d) return null
   return { ...d, answered: answeredCountOf(d.answers), at: draft.value.at }
 })
+
+const isNewbie = computed(() => !archive.sessions.length && !draftInfo.value)
 
 const reviewQueue = computed(() => buildReviewQueue(archive, 10))
 
