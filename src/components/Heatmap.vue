@@ -12,7 +12,13 @@ const tip = ref(null)
 
 function showTip(e, cell) {
   const r = e.target.getBoundingClientRect()
-  tip.value = { x: r.left + r.width / 2, y: r.top - 6, text: `${cell.key} · ${cell.count} 题` }
+  const vw = window.innerWidth || 1024
+  // 首尾列靠近屏幕边缘时把气泡收回视口内，避免被裁切
+  tip.value = {
+    x: Math.min(vw - 68, Math.max(68, r.left + r.width / 2)),
+    y: Math.max(44, r.top - 6),
+    text: `${cell.key} · ${cell.count} 题`
+  }
 }
 function hideTip() { tip.value = null }
 </script>
@@ -65,5 +71,14 @@ function hideTip() { tip.value = null }
   background: var(--bg-3); border: 1px solid var(--line-strong);
   color: var(--text); font-size: 11px; white-space: nowrap;
   box-shadow: var(--elev-1); font-variant-numeric: tabular-nums;
+}
+/* 320–360px 窄屏缩小方块，16 周热力也能一屏放下 */
+@media (max-width: 380px) {
+  .heat-body { gap: 4px; }
+  .wk, .col { grid-template-rows: repeat(7, 12px); gap: 2px; }
+  .wk span { font-size: 8px; line-height: 12px; }
+  .cols { gap: 2px; }
+  .cell { width: 12px; height: 12px; border-radius: 2.5px; }
+  .scale .cell { width: 10px; height: 10px; }
 }
 </style>

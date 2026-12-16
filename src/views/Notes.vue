@@ -140,7 +140,7 @@ function prioText(p) {
 
 <style scoped>
 .sec-card { padding: 0; overflow: hidden; }
-.sec-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 60%, transparent); }
+.sec-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 60%, transparent); }
 .sec-name { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
 .sec-ov { font-size: 11.5px; color: var(--text-2); }
 .sec-ov:hover { color: var(--mint-ink); }

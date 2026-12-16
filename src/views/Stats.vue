@@ -233,7 +233,7 @@ function startAllWeak() {
 .trend-bars { display: flex; align-items: flex-end; gap: 3px; height: 124px; }
 .tbar-wrap { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; }
 .t-tip {
-  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%) translateY(4px);
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%) translateY(-2px);
   display: flex; flex-direction: column; gap: 2px; white-space: nowrap;
   padding: 6px 9px; border-radius: 6px; background: var(--bg-3); border: 1px solid var(--line-strong);
   color: var(--text); font-size: 11px; box-shadow: var(--elev-1); z-index: 5;
@@ -242,6 +242,11 @@ function startAllWeak() {
 .t-tip b { font-weight: 600; }
 .t-tip span { color: var(--text-2); }
 .tbar-wrap:hover .t-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* 卡片 overflow:hidden 会裁掉两端气泡，首尾柱改为内收对齐 */
+.tbar-wrap:first-child .t-tip { left: 0; transform: translateY(-2px); }
+.tbar-wrap:first-child:hover .t-tip { transform: translateY(0); }
+.tbar-wrap:last-child .t-tip { left: auto; right: 0; transform: translateY(-2px); }
+.tbar-wrap:last-child:hover .t-tip { transform: translateY(0); }
 .tbar { width: 100%; background: color-mix(in srgb, var(--sky) 30%, transparent); border-radius: 3px 3px 0 0; min-height: 2px; transition: background .14s var(--ease); }
 .tbar-wrap:hover .tbar { background: color-mix(in srgb, var(--sky) 52%, transparent); }
 .tbar.zero { background: var(--line); }
@@ -270,7 +275,15 @@ body:not(.ink-pen-lock) .wk-title:hover { color: var(--mint-ink); }
 @media (max-width: 640px) {
   .big-num { font-size: 28px; }
   .radar-card :deep(svg) { max-width: 100%; height: auto; }
-  .wk-row { gap: 8px; }
+  .wk-row { gap: 6px; }
+  .wk-row .btn-sm { padding: 8px 10px; font-size: 12px; }
+  .trend-bars, .trend-axis { gap: 2px; }
+  .trend-axis span { font-size: 8px; }
+  .mt-row { gap: 6px; }
+  .mt-row .bar { width: 56px !important; }
+}
+@media (max-width: 380px) {
+  .rank { display: none; }
 }
 .mt-list { display: flex; flex-direction: column; gap: 9px; }
 .mt-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }

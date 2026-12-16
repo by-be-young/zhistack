@@ -208,13 +208,13 @@ onBeforeUnmount(() => {
       <button class="chip clickable" :class="{ active: masteryFilter === 'firm' }" :aria-pressed="masteryFilter === 'firm'" @click="setMastery('firm')">稳固 {{ counts.firm }}</button>
       <button class="chip clickable" :class="{ active: masteryFilter === 'untrained' }" :aria-pressed="masteryFilter === 'untrained'" @click="setMastery('untrained')">未练 {{ counts.untrained }}</button>
       <span style="width: 1px; height: 18px; background: var(--line)" />
-      <select v-model="difficulty" class="chip" style="height: 26px; padding: 0 26px 0 10px" aria-label="难度">
+      <select v-model="difficulty" class="chip filter-select" aria-label="难度">
         <option value="">难度不限</option>
         <option value="1">基础</option>
         <option value="2">进阶</option>
         <option value="3">综合</option>
       </select>
-      <select v-model="chapter" class="chip" style="height: 26px; max-width: 220px" aria-label="章节">
+      <select v-model="chapter" class="chip filter-select filter-chapter" aria-label="章节">
         <option value="">全部章节</option>
         <option v-for="c in chapterOptions" :key="c.id" :value="c.id">{{ c.label }}</option>
       </select>
@@ -277,9 +277,12 @@ onBeforeUnmount(() => {
 .k-card-sum { font-size: 12.5px; line-height: 1.7; }
 .k-card-foot { display: flex; justify-content: space-between; border-top: 1px dashed var(--line); padding-top: 9px; margin-top: 2px; }
 mark { background: color-mix(in srgb, var(--mint) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.filter-select { height: 26px; padding: 0 26px 0 10px; }
+.filter-chapter { max-width: 220px; }
 .recent-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .recent-row > span { margin-right: 2px; }
 @media (max-width: 900px) {
+  .filter-select { height: 34px; }
   .k-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .k-card { padding: 12px 13px; gap: 6px; }
   .k-card-title { font-size: 14px; }

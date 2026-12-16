@@ -152,6 +152,16 @@ function anchor(id) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+// 移动端目录浮层：点外部或按 Esc 也能收起，避免只能靠选中章节关闭
+function onDocClick(e) {
+  if (!tocOpen.value) return
+  if (tocRef.value?.contains(e.target) || e.target.closest?.('.toc-toggle')) return
+  tocOpen.value = false
+}
+function onDocKey(e) {
+  if (e.key === 'Escape') tocOpen.value = false
+}
+
 /* 脚注气泡：桌面悬停、移动端点按、键盘回车都能看注文 */
 let fnTimer = null
 function showFnTip(el) {
@@ -249,6 +259,8 @@ onMounted(async () => {
   unwatchTheme = watchTheme(() => {
     if (current.value) showSection(current.value)
   })
+  document.addEventListener('click', onDocClick)
+  document.addEventListener('keydown', onDocKey)
   if (!book.value?.text) return
   await loadToc()
 })
@@ -268,6 +280,8 @@ watch(
 onBeforeUnmount(() => {
   if (unwatchTheme) unwatchTheme()
   if (subObserver) subObserver.disconnect()
+  document.removeEventListener('click', onDocClick)
+  document.removeEventListener('keydown', onDocKey)
 })
 </script>
 
@@ -303,10 +317,10 @@ onBeforeUnmount(() => {
           </button>
           <span class="rt-progress mono">{{ percent }}%</span>
           <ReaderControls size-key="fontSize" :min="15" :max="23" show-line />
-          <button class="btn btn-ghost btn-sm" :disabled="!prev" @click="open(prev)">
+          <button class="btn btn-ghost btn-sm rt-nav" :disabled="!prev" @click="open(prev)">
             <AppIcon name="chevron-left" :size="14" /> 上一节
           </button>
-          <button class="btn btn-ghost btn-sm" :disabled="!next" @click="open(next)">
+          <button class="btn btn-ghost btn-sm rt-nav" :disabled="!next" @click="open(next)">
             下一节 <AppIcon name="chevron-right" :size="14" />
           </button>
         </div>
@@ -316,7 +330,10 @@ onBeforeUnmount(() => {
 
     <div class="grid reader-grid">
       <aside ref="tocRef" class="card card-pad reader-toc" :class="{ 'toc-open': tocOpen }">
-        <div class="card-label" style="margin-bottom: 8px">目录</div>
+        <div class="toc-head">
+          <div class="card-label">目录</div>
+          <button class="btn btn-ghost btn-sm toc-close" @click="tocOpen = false">关闭</button>
+        </div>
         <div v-for="ch in toc?.chapters || []" :key="ch.id" class="toc-chapter">
           <div class="toc-ch-title">{{ ch.title }}</div>
           <button
@@ -437,6 +454,8 @@ onBeforeUnmount(() => {
 /* 网格子项默认 min-width:auto，宽表会把右栏撑出视口，这里显式收住 */
 .reader-grid > * { min-width: 0; }
 .reader-toc { position: sticky; top: 112px; max-height: calc(100vh - 124px); overflow: auto; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.toc-close { display: none; height: 32px; min-height: 32px; padding: 0 8px; font-size: 12px; }
 .toc-chapter { margin-bottom: 14px; }
 .toc-ch-title { font-size: 12.5px; font-weight: 600; color: var(--text); padding: 4px 2px 6px; border-bottom: 1px dashed var(--line); margin-bottom: 4px; }
 .toc-sec {
@@ -468,12 +487,19 @@ body:not(.ink-pen-lock) .sub-link:hover { color: var(--mint-ink); }
   .reader-head { margin-bottom: 8px; }
   .reader-toolbar { padding: 7px 8px; gap: 6px; }
   .rt-main { display: none; }
-  .rt-actions { justify-content: flex-start; gap: 3px; width: 100%; }
-  .toc-toggle { display: inline-flex; }
+  .rt-actions { justify-content: flex-start; gap: 3px; width: 100%; flex-wrap: nowrap; }
+  .rt-progress, .rt-nav { display: none; }
+  .toc-toggle { display: inline-flex; height: 40px; min-height: 40px; padding: 0 9px; }
+  .toc-close { display: inline-flex; }
   .reader-grid { grid-template-columns: minmax(0, 1fr); }
   .reader-toc {
-    position: fixed; z-index: 40; left: 12px; right: 12px; top: 104px;
-    display: none; max-height: 58vh; box-shadow: 0 18px 50px rgba(0, 0, 0, .22);
+    position: fixed; z-index: 40; left: 12px; right: 12px;
+    top: calc(var(--topbar-h, 56px) + 64px);
+    /* 浮层停在底部导航上方，不再盖住 Tab 栏 */
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    display: none;
+    max-height: none;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .22);
   }
   .reader-toc.toc-open { display: block; }
 }

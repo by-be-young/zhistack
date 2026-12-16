@@ -44,6 +44,9 @@ function bumpSize(d) {
 .rc-btn:disabled { opacity: .4; cursor: default; }
 .rc-val { min-width: 24px; text-align: center; }
 @media (max-width: 900px) {
-  .rc-btn { width: 38px; height: 38px; font-size: 12px; }
+  .rc { gap: 2px; flex-wrap: nowrap; }
+  .rc-group { gap: 1px; padding: 0 2px; }
+  .rc-btn { width: 36px; height: 36px; font-size: 11.5px; }
+  .rc-val { min-width: 22px; }
 }
 </style>

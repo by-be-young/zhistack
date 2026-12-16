@@ -367,7 +367,6 @@ body:not(.ink-pen-lock) .weak-title:hover { color: var(--mint-ink); }
 .task-icon { width: 30px; height: 30px; border-radius: 10px; background: var(--bg-2); display: grid; place-items: center; color: var(--text-2); flex: 0 0 auto; }
 .task-body { flex: 1; min-width: 0; }
 .task-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.level-badge { width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--mint-ink); background: var(--bg-2); }
 .onboard { margin-bottom: 16px; }
 .onboard-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .ob-step { display: flex; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--bg-0); }
@@ -394,6 +393,10 @@ body:not(.ink-pen-lock) .weak-title:hover { color: var(--mint-ink); }
   .focus-title { font-size: 17px; margin-top: 6px; line-height: 1.35; }
   .focus-card .bar { margin-bottom: 12px !important; }
   .focus-card .btn { padding: 7px 12px; }
+  /* 窄屏把薄弱卡拆成两行：标题独占一行，进度环与按钮靠右，避免标题被挤成竖条 */
+  .weak-row { flex-wrap: wrap; gap: 8px 10px; padding: 12px 0; }
+  .weak-main { flex: 1 1 100%; }
+  .weak-side { margin-left: auto; }
 }
 </style>
 

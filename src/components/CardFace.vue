@@ -116,7 +116,7 @@ watch([artSrc, () => props.owned], async () => {
 <style scoped>
 .cardface {
   aspect-ratio: 3 / 4;
-  border-radius: 999px;
+  border-radius: 14px;
   border: 1px solid var(--line-strong);
   background: linear-gradient(160deg, var(--bg-2), var(--bg-1) 60%);
   position: relative;

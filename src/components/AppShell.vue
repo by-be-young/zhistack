@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '../stores/app.js'
 import { useAuth } from '../composables/useAuth'
@@ -105,6 +105,15 @@ function onSpotMove(e) {
 
 const moreOpen = ref(false)
 
+// 更多面板：锁住底页滚动，支持 Esc 与路由切换时自动收起
+function onMoreKey(e) {
+  if (e.key === 'Escape' && moreOpen.value) moreOpen.value = false
+}
+watch(moreOpen, (open) => {
+  document.body.classList.toggle('more-open', open)
+})
+watch(() => route.path, () => { moreOpen.value = false })
+
 // 正在加载中的目标路径：点击后立刻高亮，不等 chunk 落地
 const pendingPath = computed(() => (navState.pending ? navState.path : ''))
 
@@ -139,6 +148,7 @@ onMounted(() => {
   if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSchemeChange)
   window.addEventListener('online', syncOnline)
   window.addEventListener('offline', syncOnline)
+  window.addEventListener('keydown', onMoreKey)
   window.addEventListener('pointermove', onSpotMove, { passive: true })
 })
 
@@ -146,7 +156,9 @@ onBeforeUnmount(() => {
   if (typeof mq.removeEventListener === 'function') mq.removeEventListener('change', onSchemeChange)
   window.removeEventListener('online', syncOnline)
   window.removeEventListener('offline', syncOnline)
+  window.removeEventListener('keydown', onMoreKey)
   window.removeEventListener('pointermove', onSpotMove)
+  document.body.classList.remove('more-open')
 })
 </script>
 
@@ -241,7 +253,7 @@ onBeforeUnmount(() => {
         <AppIcon :name="n.icon" :size="18" />
         <span>{{ n.name }}</span>
       </router-link>
-      <button class="mobile-more-btn" :class="{ 'is-open': moreOpen }" @click="moreOpen = !moreOpen">
+      <button class="mobile-more-btn" :class="{ 'is-open': moreOpen }" :aria-expanded="moreOpen" @click="moreOpen = !moreOpen">
         <AppIcon name="grid" :size="18" />
         <span>更多</span>
       </button>
@@ -298,5 +310,8 @@ onBeforeUnmount(() => {
     border: 1px solid var(--line); border-radius: var(--radius-sm);
     background: var(--bg-2); color: var(--text-3); font-size: 13px; text-align: left;
   }
+}
+@media (max-width: 640px) {
+  .auth-stat span { max-width: 72px; }
 }
 </style>

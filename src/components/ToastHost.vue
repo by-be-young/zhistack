@@ -15,7 +15,7 @@ const ICONS = { success: 'check', error: 'alert', warn: 'alert', info: 'info' }
       @mouseleave="resumeToast(t)"
     >
       <AppIcon :name="ICONS[t.type] || 'info'" :size="14" class="t-ico" />
-      <span>{{ t.text }}</span>
+      <span class="t-text">{{ t.text }}</span>
       <button v-if="t.action" type="button" class="t-action" @click.stop="runToastAction(t)">{{ t.action.label }}</button>
       <span class="t-progress" :style="{ animationDuration: t.ttl + 'ms', animationPlayState: t.paused ? 'paused' : 'running' }" aria-hidden="true" />
     </div>

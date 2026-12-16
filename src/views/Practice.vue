@@ -459,8 +459,8 @@ onMounted(async () => {
           <span><b>{{ papers.reduce((n, p) => n + p.durationMin, 0) }}</b> 分钟</span>
         </div>
 
-        <div class="row" style="margin-top: 22px">
-          <button class="btn btn-primary" :disabled="!canStart && mode !== 'paper'" @click="start">
+        <div class="row start-row" style="margin-top: 22px">
+          <button class="btn btn-primary start-btn" :disabled="!canStart && mode !== 'paper'" @click="start">
             <AppIcon :name="mode === 'paper' ? 'trophy' : 'play'" :size="15" />
             {{ startLabel }}
           </button>
@@ -519,7 +519,7 @@ onMounted(async () => {
 .draft-info { min-width: 0; }
 .draft-title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .draft-actions { display: flex; gap: 4px; flex: 0 0 auto; }
-.draft-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-2); color: var(--amber-ink); }
+.draft-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-2); color: var(--amber-ink); flex: 0 0 auto; }
 .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 .mode-card { display: flex; align-items: center; gap: 9px; padding: 12px 12px; text-align: left; position: relative; min-width: 0; }
 .mode-card.active { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 6%, var(--bg-1)); }
@@ -574,8 +574,9 @@ body:not(.ink-pen-lock) .hist-row:hover { color: var(--text); }
   .mode-desc { display: none; }
   .mode-check { top: 6px; right: 6px; }
   .draft-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .draft-banner { align-items: flex-start; }
-  .draft-actions { flex-direction: column; gap: 2px; }
+  .draft-banner { align-items: center; gap: 8px; padding: 12px 12px; }
+  .draft-actions { flex-direction: row; gap: 2px; }
+  .draft-actions .btn { padding-left: 10px; padding-right: 10px; }
   .head-stats { gap: 12px; }
   .head-stats b { font-size: 13px; }
   .sub-toggle { flex: 1 1 46%; justify-content: center; }
@@ -585,5 +586,11 @@ body:not(.ink-pen-lock) .hist-row:hover { color: var(--text); }
   .mode-card { flex-direction: row; align-items: center; padding: 11px 10px; }
   .mode-name { font-size: 13px; }
   .head-stats { flex-wrap: wrap; gap: 8px 12px; }
+  .start-row .start-btn { width: 100%; }
+  .start-row .tiny { width: 100%; text-align: center; }
+  .sub-toggle { padding: 7px 8px; gap: 5px; font-size: 12.5px; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .sub-toggle { flex-basis: 100%; }
 }
 </style>

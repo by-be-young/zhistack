@@ -23,6 +23,8 @@ const colorVar = computed(() => ({
   mint: 'var(--mint)', amber: 'var(--amber)', rose: 'var(--rose)',
   lilac: 'var(--lilac)', sky: 'var(--sky)'
 }[props.color] || 'var(--mint)'))
+// 环内字号随环径缩放：40px 小环约 11px，100px 以上大环约 24–35px
+const innerFont = computed(() => Math.max(11, Math.round(props.size * 0.24)) + 'px')
 </script>
 
 <template>
@@ -44,7 +46,7 @@ const colorVar = computed(() => ({
         :transform="`rotate(-90 ${size / 2} ${size / 2})`"
       />
     </svg>
-    <div class="ring-inner">
+    <div class="ring-inner" :style="{ fontSize: innerFont }">
       <slot>
         <b v-if="!hideValue && value !== null">{{ value }}<small>%</small></b>
         <b v-else-if="!hideValue" class="dim">—</b>
@@ -59,7 +61,7 @@ const colorVar = computed(() => ({
 .ring svg { position: absolute; inset: 0; }
 .ring-fg { transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ring-inner { text-align: center; line-height: 1.1; }
-.ring-inner b { font-size: 17px; font-variant-numeric: tabular-nums; display: block; }
-.ring-inner b small { font-size: 9px; font-weight: 400; opacity: 0.6; }
+.ring-inner b { font-size: 1em; font-variant-numeric: tabular-nums; display: block; }
+.ring-inner b small { font-size: 0.55em; font-weight: 400; opacity: 0.6; }
 .ring-inner span { font-size: 10px; color: var(--text-3); }
 </style>

@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
             <span class="chip">约 {{ n.minutes }} 分钟</span>
             <span v-if="n.headings" class="chip">{{ n.headings }} 小节</span>
           </div>
-          <h1 class="page-title" style="font-size: 30px">{{ n.title }}</h1>
+          <h1 class="page-title detail-title">{{ n.title }}</h1>
           <div v-if="n.intro" class="note-intro">{{ n.intro }}</div>
         </section>
 
@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
         </section>
       </div>
 
-      <aside class="note-side">
+      <aside v-if="tocList().length" class="note-side">
         <div class="card card-pad toc">
           <div class="spread">
             <div class="card-label">本页目录</div>
@@ -317,4 +317,5 @@ onBeforeUnmount(() => {
   .pn-row { flex-direction: column; }
   .pn, .pn.right { max-width: none; margin-left: 0; }
 }
+.detail-title { font-size: clamp(22px, 4vw, 30px); line-height: 1.3; }
 </style>

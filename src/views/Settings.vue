@@ -417,5 +417,7 @@ onMounted(() => {
   .about { grid-template-columns: minmax(0, 1fr); }
   .account-row { flex-wrap: wrap; }
   .account-actions { width: 100%; justify-content: flex-start; padding-left: 50px; }
+  .bk-row { flex-wrap: wrap; gap: 4px 8px; }
+  .bk-row .btn { margin-left: auto; }
 }
 </style>

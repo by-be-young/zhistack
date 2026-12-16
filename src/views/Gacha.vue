@@ -376,7 +376,7 @@ function onHeroLeave(e) {
 .lock-tag { background: color-mix(in srgb, var(--amber) 14%, var(--bg-1)); color: var(--amber-ink); }
 .cd { display: flex; flex-direction: column; align-items: stretch; }
 .cd-face { display: flex; justify-content: center; }
-.cd-face :deep(.cardface) { max-width: 220px; }
+.cd-face :deep(.cardface) { width: 220px; max-width: 100%; }
 .cd-kp { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: var(--bg-0); display: flex; flex-direction: column; gap: 4px; }
 .cd-kp-title { font-size: 14px; font-weight: 600; color: var(--mint-ink); }
 .rail { display: inline-block; padding: 1px 7px; border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; border: 1px solid var(--line-strong); }
@@ -433,14 +433,21 @@ function onHeroLeave(e) {
   .gacha-filter .pill-tabs { flex-wrap: nowrap; }
 }
 @media (max-width: 480px) {
+  /* 窄屏改为单列并收起源卡堆装饰，避免左侧余额与按钮被挤窄 */
+  .gacha-hero { grid-template-columns: minmax(0, 1fr); }
+  .gh-visual { display: none; }
+  .gh-actions .pull-btn { padding: 0 12px; }
   .gh-balance b { font-size: 30px; }
   .gh-chips { margin-top: 7px; }
-  .pity-mini { margin-top: 8px; }
+  .pity-mini { margin-top: 8px; max-width: none; }
   .deck { width: 88px; height: 86px; transform: scale(.9); }
   .stamps-row { gap: 10px; }
   .stamp-ring { width: 46px; height: 46px; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .head-stats { gap: 12px; }
+  /* 十连结果两列展示，卡面保持 3:4 不再挤成小缩略图 */
+  .reveal-grid.ten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .reveal-grid:not(.ten) { grid-template-columns: minmax(0, 240px); }
 }
 </style>
 

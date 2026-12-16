@@ -9,7 +9,7 @@ const props = defineProps({
 
 const count = computed(() => Math.max(4, props.data.length))
 const center = computed(() => props.size / 2)
-const radius = computed(() => props.size / 2 - 42)
+const radius = computed(() => props.size / 2 - 60)
 const gid = `radar-${Math.random().toString(36).slice(2, 9)}`
 
 function point(index, value) {
@@ -30,8 +30,8 @@ const axes = computed(() => props.data.map((d, i) => {
     dx, dy,
     px: center.value + radius.value * Math.cos(angle),
     py: center.value + radius.value * Math.sin(angle),
-    lx: center.value + (radius.value + 21) * Math.cos(angle),
-    ly: center.value + (radius.value + 21) * Math.sin(angle)
+    lx: center.value + (radius.value + 19) * Math.cos(angle),
+    ly: center.value + (radius.value + 19) * Math.sin(angle)
   }
 }))
 

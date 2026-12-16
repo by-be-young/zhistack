@@ -87,7 +87,7 @@ watch(() => route.params.kid, () => {
             <span class="chip">约 {{ k.estMin }} 分钟</span>
             <span v-for="t in k.tags" :key="t" class="chip">{{ t }}</span>
           </div>
-          <h1 class="page-title" style="font-size: 30px">{{ k.title }}</h1>
+          <h1 class="page-title detail-title">{{ k.title }}</h1>
           <p class="k-summary">{{ k.summary }}</p>
 
           <div class="chapter-path tiny dim">
@@ -206,4 +206,12 @@ body:not(.ink-pen-lock) .rel-card:hover { border-color: var(--line-strong); colo
 .parts { display: flex; flex-direction: column; gap: 9px; }
 .reasons-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 4px; }
 .side { position: sticky; top: 72px; }
+.detail-title { font-size: clamp(22px, 4vw, 30px); line-height: 1.3; }
+.points li { overflow-wrap: anywhere; }
+@media (max-width: 1200px) {
+  .side { position: static; }
+}
+@media (max-width: 640px) {
+  .rel-grid { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
