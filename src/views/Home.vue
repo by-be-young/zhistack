@@ -15,6 +15,7 @@ import { POINTS } from '../core/config.js'
 import AppIcon from '../components/AppIcon.vue'
 import Heatmap from '../components/Heatmap.vue'
 import ProgressRing from '../components/ProgressRing.vue'
+import AnimatedNumber from '../components/AnimatedNumber.vue'
 
 const router = useRouter()
 const app = useApp()
@@ -40,6 +41,7 @@ const draftInfo = computed(() => {
 const reviewQueue = computed(() => buildReviewQueue(archive, 10))
 
 const lastSession = computed(() => archive.sessions[0] || null)
+const todayPct = computed(() => Math.min(100, Math.round((today.value.answered / 20) * 100)))
 const todayPoints = computed(() => {
   const dp = archive.profile.dailyPoints
   return dp?.date === dayKey() ? dp.value || 0 : 0
@@ -125,38 +127,41 @@ onMounted(() => {
 
 <template>
   <div class="page">
-    <div class="page-head">
-      <div>
+    <section class="home-hero card">
+      <div class="hh-main">
         <div class="eyebrow">TODAY · {{ dayKey() }}</div>
-        <h1 class="page-title">{{ greeting }}，今天补哪一块</h1>
+        <h1 class="hh-title">{{ greeting }}，今天补哪一块</h1>
         <div class="head-meta">
           <span class="chip flame"><AppIcon name="flame" :size="12" /> {{ archive.profile.streak.current }} 天</span>
           <span class="chip">{{ archive.profile.totals.answered }} 题</span>
         </div>
+        <div class="row hh-actions">
+          <router-link v-if="!isNewbie" to="/practice" class="btn btn-ghost"><AppIcon name="play" :size="15" /> 开始练习</router-link>
+          <router-link to="/knowledge" class="btn btn-ghost"><AppIcon name="search" :size="15" /> 查知识点</router-link>
+        </div>
       </div>
-      <div style="flex: 1" />
-      <div class="row">
-        <router-link v-if="!isNewbie" to="/practice" class="btn btn-ghost"><AppIcon name="play" :size="15" /> 开始练习</router-link>
-        <router-link to="/knowledge" class="btn btn-ghost"><AppIcon name="search" :size="15" /> 查知识点</router-link>
+      <div class="hh-ring">
+        <ProgressRing :value="todayPct" :size="104" :stroke="5" gradient />
+        <span class="tiny dim">今日目标 20 题</span>
       </div>
-    </div>
+    </section>
 
-    <div class="grid g-3 home-stats" style="margin-bottom: 16px">
-      <div class="card card-pad">
+    <div class="home-stats">
+      <div class="card card-pad stat-main">
         <div class="card-label">今日题量</div>
-        <div class="stat-row"><b class="display">{{ today.answered }}</b><span class="dim tiny">题</span></div>
-        <div class="bar thin mt-8"><i :style="{ width: Math.min(100, today.answered / 20 * 100) + '%' }" /></div>
+        <div class="stat-row"><b class="display display-lg"><AnimatedNumber :value="today.answered" /></b><span class="dim tiny">题</span></div>
+        <div class="bar thin mt-8"><i :style="{ width: todayPct + '%' }" /></div>
       </div>
-      <div class="card card-pad">
+      <div class="card card-pad stat-side">
         <div class="card-label">今日正确率</div>
         <div class="stat-row">
           <b class="display">{{ today.answered ? today.accuracy : '—' }}</b><span v-if="today.answered" class="dim tiny">%</span>
         </div>
         <div class="tiny dim mt-8 stat-detail">{{ today.correct }} / {{ today.answered }}</div>
       </div>
-      <div class="card card-pad">
+      <div class="card card-pad stat-side">
         <div class="card-label">本日积分</div>
-        <div class="stat-row"><b class="display">{{ todayPoints }}</b><span class="dim tiny">/ {{ POINTS.dailyCap }}</span></div>
+        <div class="stat-row"><b class="display"><AnimatedNumber :value="todayPoints" /></b><span class="dim tiny">/ {{ POINTS.dailyCap }}</span></div>
         <div class="bar thin amber mt-8"><i :style="{ width: Math.min(100, todayPoints / POINTS.dailyCap * 100) + '%' }" /></div>
       </div>
     </div>
@@ -320,12 +325,26 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.head-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.home-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 24px 26px; margin-bottom: 16px;
+  background: var(--grad-hero), var(--bg-1);
+  box-shadow: var(--elev-1);
+}
+.hh-main { min-width: 0; }
+.hh-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.25; letter-spacing: 0; }
+.hh-actions { margin-top: 14px; }
+.hh-ring { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+.home-stats { display: grid; grid-template-columns: 1.45fr 1fr; grid-template-rows: auto auto; gap: 12px; margin-bottom: 16px; }
+.stat-main { grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; }
+.stat-side { display: flex; flex-direction: column; justify-content: center; }
+.display-lg { font-size: 46px; line-height: 1; }
+.head-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .chip.flame { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 30%, var(--line)); }
 .stat-row { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
-.display { font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.display { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .focus-card { background: linear-gradient(150deg, var(--bg-1), color-mix(in srgb, var(--mint) 5%, var(--bg-1))); }
-.focus-title { font-size: 20px; margin-top: 8px; }
+.focus-title { font-size: 20px; margin-top: 8px; font-family: var(--font-display); font-weight: 400; }
 .focus-actions { margin-top: 14px; flex-wrap: wrap; gap: 8px; }
 .btn-claim {
   color: var(--amber-ink); border: 1px solid color-mix(in srgb, var(--amber) 52%, transparent);
@@ -358,8 +377,14 @@ body:not(.ink-pen-lock) .weak-title:hover { color: var(--mint-ink); }
   .onboard-steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .home-hero { padding: 16px 16px; gap: 12px; }
+  .hh-ring { display: none; }
+  .hh-title { font-size: 23px; }
+  .home-stats { grid-template-columns: minmax(0, 1fr); }
+  .stat-main { grid-row: auto; }
   .home-stats .card { padding: 12px 13px; }
   .home-stats .display { font-size: 26px; }
+  .home-stats .display-lg { font-size: 34px; }
   .home-stats .card-label { font-size: 10px; letter-spacing: .1em; }
   .home-stats .stat-row { margin-top: 2px; }
   .home-stats .bar, .home-stats .stat-detail { display: none; }

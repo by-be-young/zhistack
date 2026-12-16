@@ -26,6 +26,16 @@ body::before {
     repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 32px);
   z-index: 0;
 }
+/* 细噪点：压平纯色底的“塑料感”，浅色主题下尤其需要 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
 a { color: var(--mint-ink); text-decoration: none; }
 body:not(.ink-pen-lock) a:hover { color: var(--mint-deep); }
@@ -183,7 +193,7 @@ body:not(.ink-pen-lock) .icon-btn:hover { color: var(--text); border-color: var(
 }
 
 .page-head { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
-.page-title { font-size: clamp(26px, 3vw, 34px); line-height: 1.2; }
+.page-title { font-size: clamp(26px, 3vw, 34px); line-height: 1.2; font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
 .head-stats { display: flex; gap: 16px; margin-top: 4px; color: var(--text-3); font-size: 12px; flex-wrap: wrap; }
 .head-stats b { font-family: var(--font-mono); font-size: 15px; color: var(--text); font-weight: 500; }
 .page-sub { color: var(--text-2); font-size: 13px; max-width: 620px; }
@@ -207,8 +217,15 @@ body:not(.ink-pen-lock) .icon-btn:hover { color: var(--text); border-color: var(
   overflow: hidden;
 }
 .card-pad { padding: 20px; }
-.card-hover { transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease); }
+.card-hover { transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease); }
 body:not(.ink-pen-lock) .card-hover:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--bg-2); }
+/* 跟随光标的柔光：AppShell 委托 pointermove 写入 --x/--y */
+.card-hover::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--mint) 12%, transparent), transparent 62%);
+  opacity: 0; transition: opacity 0.2s var(--ease);
+}
+body:not(.ink-pen-lock) .card-hover:hover::after { opacity: 1; }
 
 .card-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -218,6 +235,7 @@ body:not(.ink-pen-lock) .card-hover:hover { transform: translateY(-2px); border-
   font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--text-3);
 }
+.card .spread h2, .card > h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
 .card-title { font-size: 17px; font-weight: 600; }
 
 .grid { display: grid; gap: 16px; }
@@ -267,6 +285,9 @@ body:not(.ink-pen-lock) .btn-text:hover { color: var(--mint-ink); background: tr
 .btn:disabled, .btn[disabled] { opacity: 0.42; cursor: not-allowed; }
 body:not(.ink-pen-lock) .btn:disabled:hover { background: var(--bg-2); }
 body:not(.ink-pen-lock) .btn-primary:disabled:hover { background: var(--mint); }
+/* 按压反馈：所有可点元素统一轻微下沉 */
+.btn:not(:disabled):active, .chip.clickable:active, .icon-btn:active { transform: translateY(1px) scale(0.99); }
+.card-hover:active { transform: translateY(1px) scale(0.995); }
 
 /* ---------- 标签 ---------- */
 .chip {
@@ -345,6 +366,8 @@ body:not(.ink-pen-lock) .table tr:hover td { background: var(--bg-2); }
 .toast-host { position: fixed; top: calc(var(--topbar-h, 56px) + 16px); left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
 .toast {
   pointer-events: auto;
+  position: relative;
+  overflow: hidden;
   background: var(--bg-3);
   border: 1px solid var(--line-strong);
   border-radius: 999px;
@@ -354,9 +377,18 @@ body:not(.ink-pen-lock) .table tr:hover td { background: var(--bg-2); }
   display: flex; align-items: center; gap: 8px;
   animation: toastIn 0.18s var(--ease);
 }
-.toast .t-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
-.toast.error .t-dot { background: var(--rose); }
-.toast.warn .t-dot { background: var(--amber); }
+.toast .t-ico { color: var(--mint-ink); flex: 0 0 auto; }
+.toast.error .t-ico { color: var(--rose-ink); }
+.toast.warn .t-ico { color: var(--amber-ink); }
+.toast .t-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: color-mix(in srgb, var(--mint) 70%, transparent);
+  transform-origin: left center;
+  animation: toastBar linear forwards;
+}
+.toast.error .t-progress { background: color-mix(in srgb, var(--rose) 70%, transparent); }
+.toast.warn .t-progress { background: color-mix(in srgb, var(--amber) 70%, transparent); }
+@keyframes toastBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .toast .t-action {
   margin-left: 4px; padding: 2px 10px; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--mint) 45%, transparent);
@@ -364,7 +396,7 @@ body:not(.ink-pen-lock) .table tr:hover td { background: var(--bg-2); }
   color: var(--mint-ink); font-size: 12px; font-weight: 600; cursor: pointer;
 }
 .toast .t-action:hover { background: color-mix(in srgb, var(--mint) 20%, transparent); }
-body.modal-open { overflow: hidden; }
+body.modal-open, body.cp-open { overflow: hidden; }
 .modal:focus { outline: none; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } }
 
@@ -522,6 +554,11 @@ img.img-broken { display: none !important; }
   color: var(--text-3); font-size: 12.5px; line-height: 1.6;
   background: var(--bg-1);
 }
+
+/* 路由转场：160ms 淡入上移 */
+.page-enter-active, .page-leave-active { transition: opacity 0.16s var(--ease), transform 0.16s var(--ease); }
+.page-enter-from { opacity: 0; transform: translateY(6px); }
+.page-leave-to { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

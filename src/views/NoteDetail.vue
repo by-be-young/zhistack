@@ -223,16 +223,18 @@ onBeforeUnmount(() => {
           <div v-else class="note-body" ref="bodyRef" :style="{ fontSize: prefs.fontSize + 'px', lineHeight: prefs.lineHeight }" v-html="html" @click="onClick" />
         </section>
 
-        <section class="card card-pad note-foot">
-          <div class="spread" style="gap: 12px">
+        <section v-if="prev || next" class="card card-pad note-foot">
+          <div class="pn-row">
             <router-link v-if="prev" :to="`/notes/${prev.id}`" class="pn">
-              <span class="tiny dim">上一篇</span>
+              <span class="pn-dir"><AppIcon name="arrow-left" :size="12" /> 上一篇</span>
               <span class="pn-title">{{ prev.title }}</span>
+              <span class="pn-meta tiny dim">{{ prev.minutes }} 分钟{{ prev.priority === 'high' ? ' · 高频' : prev.priority === 'mid' ? ' · 中频' : '' }}</span>
             </router-link>
             <span v-else />
             <router-link v-if="next" :to="`/notes/${next.id}`" class="pn right">
-              <span class="tiny dim">下一篇</span>
+              <span class="pn-dir">下一篇 <AppIcon name="arrow-right" :size="12" /></span>
               <span class="pn-title">{{ next.title }}</span>
+              <span class="pn-meta tiny dim">{{ next.minutes }} 分钟{{ next.priority === 'high' ? ' · 高频' : next.priority === 'mid' ? ' · 中频' : '' }}</span>
             </router-link>
           </div>
         </section>
@@ -285,10 +287,20 @@ onBeforeUnmount(() => {
 .toc-item { font-size: 12px; line-height: 1.5; color: var(--text-2); padding: 5px 0; border-left: 2px solid transparent; }
 .toc-item:hover { color: var(--text); }
 .toc-item.active { color: var(--mint-ink); border-left-color: var(--mint); background: color-mix(in srgb, var(--mint) 6%, transparent); }
-.note-foot { display: flex; flex-direction: column; gap: 12px; }
-.pn { display: flex; flex-direction: column; gap: 3px; max-width: 46%; color: var(--text-2); }
+.note-foot { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+.pn-row { display: flex; gap: 10px; align-items: stretch; justify-content: space-between; }
+.pn {
+  display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; max-width: 48%;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg-0); color: var(--text-2);
+  transition: border-color .16s var(--ease), background .16s var(--ease), transform .16s var(--ease);
+}
 .pn.right { text-align: right; margin-left: auto; }
-.pn-title { font-size: 13.5px; color: var(--text); }
+.pn-dir { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-3); }
+.pn.right .pn-dir { justify-content: flex-end; }
+.pn-title { font-size: 13.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-meta { margin-top: 1px; }
+.pn:hover { border-color: color-mix(in srgb, var(--mint) 45%, var(--line)); background: color-mix(in srgb, var(--mint) 5%, var(--bg-0)); transform: translateY(-1px); }
 .pn:hover .pn-title { color: var(--mint-ink); }
 @media (max-width: 980px) {
   .note-layout { grid-template-columns: minmax(0, 1fr); }
@@ -302,5 +314,7 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 640px) {
   .note-sheet { padding: 16px 14px; }
+  .pn-row { flex-direction: column; }
+  .pn, .pn.right { max-width: none; margin-left: 0; }
 }
 </style>

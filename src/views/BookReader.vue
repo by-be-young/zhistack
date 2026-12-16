@@ -54,6 +54,9 @@ const fnTip = ref(null)
 const cache = new Map()
 const prefs = readerPrefs()
 const tocOpen = ref(false)
+const tocRef = ref(null)
+const activeSub = ref('')
+let subObserver = null
 
 const sections = computed(() => {
   if (!toc.value) return []
@@ -183,6 +186,37 @@ function onBodyClick(e) {
 let unwatchTheme = null
 let loadSeq = 0
 
+function scrollTocActive() {
+  nextTick(() => {
+    const box = tocRef.value
+    const el = box?.querySelector('.toc-sec.active')
+    if (!box || !el) return
+    const top = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2
+    box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+  })
+}
+
+// 当前小节内的标题随滚动高亮本节目录
+function setupSubObserver() {
+  if (subObserver) { subObserver.disconnect(); subObserver = null }
+  const subs = current.value?.subs || []
+  if (!subs.length || typeof IntersectionObserver === 'undefined') return
+  const ids = new Set(subs.map(s => s.id))
+  const els = [...(bodyRef.value?.querySelectorAll('[id]') || [])].filter(el => ids.has(el.id))
+  if (!els.length) return
+  subObserver = new IntersectionObserver((entries) => {
+    const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+    if (vis.length) activeSub.value = vis[0].target.id
+  }, { rootMargin: '-80px 0px -62% 0px', threshold: 0 })
+  els.forEach(el => subObserver.observe(el))
+}
+
+watch(current, () => {
+  activeSub.value = ''
+  scrollTocActive()
+  nextTick(setupSubObserver)
+})
+
 async function loadToc(preferredId) {
   loadSeq += 1
   toc.value = null
@@ -233,6 +267,7 @@ watch(
 
 onBeforeUnmount(() => {
   if (unwatchTheme) unwatchTheme()
+  if (subObserver) subObserver.disconnect()
 })
 </script>
 
@@ -256,29 +291,31 @@ onBeforeUnmount(() => {
       <div style="flex: 1" />
     </div>
 
-    <div class="reader-toolbar">
-      <div class="rt-main">
-        <span class="mono tiny dim">{{ current?.no || '' }}</span>
-        <span class="rt-title">{{ current?.title || book.title }}</span>
+    <div class="reader-sticky">
+      <div class="reader-toolbar">
+        <div class="rt-main">
+          <span class="mono tiny dim">{{ current?.no || '' }}</span>
+          <span class="rt-title">{{ current?.title || book.title }}</span>
+        </div>
+        <div class="rt-actions">
+          <button class="btn btn-text btn-sm toc-toggle" @click="tocOpen = !tocOpen">
+            <AppIcon name="grid" :size="13" /> 目录
+          </button>
+          <span class="rt-progress mono">{{ percent }}%</span>
+          <ReaderControls size-key="fontSize" :min="15" :max="23" show-line />
+          <button class="btn btn-ghost btn-sm" :disabled="!prev" @click="open(prev)">
+            <AppIcon name="chevron-left" :size="14" /> 上一节
+          </button>
+          <button class="btn btn-ghost btn-sm" :disabled="!next" @click="open(next)">
+            下一节 <AppIcon name="chevron-right" :size="14" />
+          </button>
+        </div>
       </div>
-      <div class="rt-actions">
-        <button class="btn btn-text btn-sm toc-toggle" @click="tocOpen = !tocOpen">
-          <AppIcon name="grid" :size="13" /> 目录
-        </button>
-        <span class="rt-progress mono">{{ percent }}%</span>
-        <ReaderControls size-key="fontSize" :min="15" :max="23" show-line />
-        <button class="btn btn-ghost btn-sm" :disabled="!prev" @click="open(prev)">
-          <AppIcon name="chevron-left" :size="14" /> 上一节
-        </button>
-        <button class="btn btn-ghost btn-sm" :disabled="!next" @click="open(next)">
-          下一节 <AppIcon name="chevron-right" :size="14" />
-        </button>
-      </div>
+      <div class="reader-progress"><i :style="{ width: percent + '%' }" /></div>
     </div>
-    <div class="reader-progress"><i :style="{ width: percent + '%' }" /></div>
 
     <div class="grid reader-grid">
-      <aside class="card card-pad reader-toc" :class="{ 'toc-open': tocOpen }">
+      <aside ref="tocRef" class="card card-pad reader-toc" :class="{ 'toc-open': tocOpen }">
         <div class="card-label" style="margin-bottom: 8px">目录</div>
         <div v-for="ch in toc?.chapters || []" :key="ch.id" class="toc-chapter">
           <div class="toc-ch-title">{{ ch.title }}</div>
@@ -334,16 +371,28 @@ onBeforeUnmount(() => {
             @click="onBodyClick"
           />
           <div class="reader-pager">
-            <button class="btn btn-ghost btn-sm" :disabled="!prev" @click="open(prev)">
-              <AppIcon name="arrow-left" :size="14" /> {{ prev ? prev.no : '已是第一节' }}
+            <button v-if="prev" class="btn btn-ghost btn-sm pager-btn" @click="open(prev)">
+              <AppIcon name="arrow-left" :size="14" />
+              <span class="pg-txt"><span class="tiny dim">上一节 · {{ prev.no }}</span><b>{{ prev.title }}</b></span>
             </button>
-            <button class="btn btn-ghost btn-sm" :disabled="!next" @click="open(next)">
-              {{ next ? next.no : '已是最后一节' }} <AppIcon name="arrow-right" :size="14" />
+            <button v-else class="btn btn-ghost btn-sm pager-btn" disabled>
+              <span class="pg-txt"><span class="tiny dim">已是第一节</span></span>
+            </button>
+            <button v-if="next" class="btn btn-ghost btn-sm pager-btn right" @click="open(next)">
+              <span class="pg-txt"><span class="tiny dim">下一节 · {{ next.no }}</span><b>{{ next.title }}</b></span>
+              <AppIcon name="arrow-right" :size="14" />
+            </button>
+            <button v-else class="btn btn-ghost btn-sm pager-btn right" disabled>
+              <span class="pg-txt"><span class="tiny dim">已是最后一节</span></span>
             </button>
           </div>
           <div v-if="current.subs?.length" class="reader-subs">
             <div class="card-label">本节目录</div>
-            <button v-for="s in current.subs" :key="s.id" class="sub-link" @click="anchor(s.id)">
+            <button
+              v-for="s in current.subs" :key="s.id"
+              class="sub-link" :class="{ active: activeSub === s.id }"
+              @click="activeSub = s.id; anchor(s.id)"
+            >
               {{ s.title }}
             </button>
           </div>
@@ -368,8 +417,8 @@ onBeforeUnmount(() => {
   font-size: 12.5px; line-height: 1.7; pointer-events: none;
 }
 .reader-head { margin-bottom: 10px; flex-wrap: wrap; row-gap: 10px; }
+.reader-sticky { position: sticky; top: var(--topbar-h, 56px); z-index: 12; margin-bottom: 10px; }
 .reader-toolbar {
-  position: sticky; top: 56px; z-index: 12;
   display: flex; align-items: center; gap: 10px; justify-content: space-between;
   margin-bottom: 4px; padding: 8px 12px;
   border: 1px solid var(--line); border-radius: 10px;
@@ -382,8 +431,8 @@ onBeforeUnmount(() => {
 .reader-loading { padding: 18px 4px; }
 .rt-progress { font-size: 11px; color: var(--mint-ink); min-width: 34px; text-align: right; }
 .toc-toggle { display: none; }
-.reader-progress { height: 2px; margin-bottom: 10px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.reader-progress i { display: block; height: 2px; background: var(--mint); transition: width .3s var(--ease); }
+.reader-progress { height: 3px; margin-top: -2px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.reader-progress i { display: block; height: 3px; background: linear-gradient(90deg, var(--mint), var(--lilac)); transition: width .3s var(--ease); }
 .reader-grid { grid-template-columns: 262px minmax(0, 1fr); gap: 16px; align-items: start; }
 /* 网格子项默认 min-width:auto，宽表会把右栏撑出视口，这里显式收住 */
 .reader-grid > * { min-width: 0; }
@@ -406,12 +455,18 @@ body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--t
    此处只保留阅读页页框：目录、元信息、翻页器、字号控件。
    不要再加 h1–h6 / p / blockquote / hr / table 的覆写，否则书库会退回旧样式。 */
 .reader-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.pager-btn { height: auto; min-height: 48px; padding: 8px 12px; align-items: center; gap: 8px; max-width: 48%; text-align: left; }
+.pager-btn.right { text-align: right; margin-left: auto; }
+.pg-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pg-txt b { font-size: 12.5px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.pager-btn:disabled .pg-txt b { color: var(--text-3); }
 .reader-subs { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.sub-link { background: none; border: 0; padding: 2px 0; color: var(--text-2); font-size: 12.5px; cursor: pointer; text-align: left; }
+.sub-link { background: none; border: 0; padding: 2px 0; color: var(--text-2); font-size: 12.5px; cursor: pointer; text-align: left; border-left: 2px solid transparent; padding-left: 0; transition: color .15s var(--ease), padding-left .15s var(--ease); }
 body:not(.ink-pen-lock) .sub-link:hover { color: var(--mint-ink); }
+.sub-link.active { color: var(--mint-ink); padding-left: 8px; border-left-color: var(--mint); }
 @media (max-width: 900px) {
   .reader-head { margin-bottom: 8px; }
-  .reader-toolbar { top: 52px; padding: 7px 8px; gap: 6px; }
+  .reader-toolbar { padding: 7px 8px; gap: 6px; }
   .rt-main { display: none; }
   .rt-actions { justify-content: flex-start; gap: 3px; width: 100%; }
   .toc-toggle { display: inline-flex; }

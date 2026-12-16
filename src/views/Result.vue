@@ -11,6 +11,8 @@ import QuestionCard from '../components/QuestionCard.vue'
 import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
 import SkeletonBlock from '../components/SkeletonBlock.vue'
+import ProgressRing from '../components/ProgressRing.vue'
+import AnimatedNumber from '../components/AnimatedNumber.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -33,6 +35,8 @@ const rawPoints = computed(() => full.value?.graded?.rawPoints ?? summary.value?
 const totalPoints = computed(() => full.value?.graded?.totalPoints ?? summary.value?.totalPoints ?? null)
 const isPaper = computed(() => !!(full.value?.paperId || summary.value?.paperId))
 const accuracy = computed(() => graded.value?.accuracy ?? summary.value?.accuracy ?? 0)
+const accTone = computed(() => (accuracy.value >= 85 ? 'mint' : accuracy.value >= 60 ? 'amber' : 'rose'))
+const verdictIcon = computed(() => (accuracy.value >= 85 ? 'sparkle' : accuracy.value >= 60 ? 'target' : 'alert'))
 const duration = computed(() => {
   const sec = full.value?.durationSecUsed ?? summary.value?.durationSec ?? 0
   return secondsToClock(sec)
@@ -161,11 +165,18 @@ onMounted(async () => {
       </div>
     </div>
 
-    <section class="hero card">
+    <section class="hero card" :style="{ '--hero-tone': `var(--${accTone})` }">
       <div class="hero-score">
-        <div class="mono tiny dim">{{ isPaper ? '卷面得分' : '得分' }}</div>
-        <div class="score-num">{{ isPaper ? rawPoints : scored }}</div>
-        <div class="tiny dim">{{ isPaper ? `/ ${totalPoints} 分 · 折合 ${scored}%` : '满分 100' }}</div>
+        <div class="hero-ring">
+          <ProgressRing :value="accuracy" :size="146" :stroke="5" :color="accTone" gradient hide-value>
+            <div class="mono tiny dim">{{ isPaper ? '卷面得分' : '得分' }}</div>
+            <div class="score-num">{{ isPaper ? rawPoints : scored }}</div>
+            <div class="tiny dim">{{ isPaper ? `/ ${totalPoints} 分 · 折合 ${scored}%` : '满分 100' }}</div>
+          </ProgressRing>
+          <div v-if="accuracy >= 85" class="sparks" aria-hidden="true">
+            <i v-for="n in 10" :key="n" :style="{ '--a': (n * 36) + 'deg', '--d': (58 + (n % 3) * 12) + 'px' }" />
+          </div>
+        </div>
       </div>
       <div class="hero-stats">
         <div class="hs">
@@ -182,7 +193,7 @@ onMounted(async () => {
         </div>
         <div class="hs" v-if="full?.summary">
           <span class="mono tiny dim">本次积分</span>
-          <b style="color: var(--amber-ink)">+{{ totalGained }}</b>
+          <b style="color: var(--amber-ink)">+<AnimatedNumber :value="totalGained" /></b>
         </div>
         <div class="hs" v-if="full?.summary?.streak?.isNew">
           <span class="mono tiny dim">连续</span>
@@ -191,7 +202,10 @@ onMounted(async () => {
       </div>
     </section>
 
-    <p class="verdict">{{ summaryText() }}</p>
+    <div class="verdict-card card" :class="accTone">
+      <span class="vc-ico"><AppIcon :name="verdictIcon" :size="16" /></span>
+      <p>{{ summaryText() }}</p>
+    </div>
 
     <div v-if="graded" class="grid g-2" style="margin-bottom: 16px">
       <section class="card card-pad">
@@ -277,14 +291,33 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.hero { display: flex; align-items: stretch; padding: 0; overflow: hidden; }
-.hero-score { padding: 26px 32px; border-right: 1px dashed var(--line); text-align: center; min-width: 160px; display: flex; flex-direction: column; justify-content: center; }
-.score-num { font-family: var(--font-display); font-size: 56px; line-height: 1; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.hero {
+  display: flex; align-items: stretch; padding: 0; overflow: hidden;
+  background: linear-gradient(125deg, color-mix(in srgb, var(--hero-tone, var(--mint)) 11%, var(--bg-1)), var(--bg-1) 62%);
+}
+.hero-score { padding: 22px 28px; border-right: 1px dashed var(--line); text-align: center; min-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hero-ring { position: relative; display: inline-grid; place-items: center; }
+.score-num { font-family: var(--font-display); font-size: 42px; line-height: 1.05; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.sparks { position: absolute; inset: 0; pointer-events: none; }
+.sparks i {
+  position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--amber); opacity: 0; transform: translate(-50%, -50%);
+  animation: spark 1.1s ease-out 0.15s forwards;
+}
+@keyframes spark {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(0.4); }
+}
 .hero-stats { display: flex; flex-wrap: wrap; gap: 34px; align-items: center; padding: 24px 32px; flex: 1; }
 .hs { display: flex; flex-direction: column; gap: 4px; }
 .hs b { font-size: 22px; font-variant-numeric: tabular-nums; }
 .hs small { font-size: 12px; color: var(--text-3); font-weight: 400; }
-.verdict { font-size: 14px; color: var(--text-2); margin: 16px 2px 18px; }
+.verdict-card { display: flex; align-items: center; gap: 10px; padding: 12px 16px; margin: 16px 0 18px; background: var(--surface-1); }
+.verdict-card p { margin: 0; font-size: 14px; color: var(--text-2); line-height: 1.7; }
+.vc-ico { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; background: color-mix(in srgb, var(--tone) 14%, transparent); color: var(--tone); }
+.verdict-card.mint { --tone: var(--mint-ink); }
+.verdict-card.amber { --tone: var(--amber-ink); }
+.verdict-card.rose { --tone: var(--rose-ink); }
 .subject-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .reward-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; align-items: flex-start; }
 .review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }

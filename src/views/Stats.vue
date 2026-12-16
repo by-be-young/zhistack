@@ -18,6 +18,11 @@ const app = useApp()
 
 const days = computed(() => app.trend(21))
 const maxAnswered = computed(() => Math.max(1, ...days.value.map(d => d.answered)))
+const trendPts = computed(() => days.value.map((d, i) => {
+  const x = ((i + 0.5) / days.value.length) * 100
+  const y = 100 - Math.max(0, Math.min(100, d.accuracy || 0))
+  return `${x.toFixed(1)},${y.toFixed(1)}`
+}).join(' '))
 const radarData = computed(() => app.radar())
 const weakItems = computed(() => {
   const w = app.weak.value
@@ -93,16 +98,33 @@ function startAllWeak() {
           <span class="tiny dim">峰值 {{ maxAnswered }}</span>
         </div>
         <div class="trend">
-          <div v-for="d in days" :key="d.key" class="tbar-wrap" :title="`${d.label} · ${d.answered} 题 · ${d.accuracy}%`">
-            <div class="tbar" :style="{ height: (d.answered / maxAnswered * 100) + '%' }" :class="{ zero: !d.answered }">
-              <i v-if="d.answered" :style="{ height: (d.accuracy ? d.accuracy : 0) + '%' }" />
+          <div class="trend-plot">
+            <div class="trend-bars">
+              <div v-for="d in days" :key="d.key" class="tbar-wrap">
+                <div class="t-tip"><b>{{ d.label }}</b><span>题量 {{ d.answered }} · 正确率 {{ d.accuracy }}%</span></div>
+                <div class="tbar" :style="{ height: (d.answered / maxAnswered * 100) + '%' }" :class="{ zero: !d.answered }" />
+              </div>
             </div>
-            <span class="tiny dim tl">{{ d.label.split('/')[1] }}</span>
+            <div class="trend-overlay" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline :points="trendPts" fill="none" stroke="var(--mint)" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" />
+              </svg>
+              <template v-for="(d, i) in days" :key="d.key">
+                <i
+                  v-if="d.answered && d.accuracy != null"
+                  class="t-dot"
+                  :style="{ left: ((i + 0.5) / days.length * 100) + '%', bottom: Math.max(0, Math.min(100, d.accuracy)) + '%' }"
+                />
+              </template>
+            </div>
+          </div>
+          <div class="trend-axis">
+            <span v-for="d in days" :key="d.key" class="tiny dim">{{ d.label.split('/')[1] }}</span>
           </div>
         </div>
         <div class="row tiny dim" style="gap: 14px; margin-top: 10px">
-          <span><i class="lg bar" />题量</span>
-          <span><i class="lg acc" />正确率高度</span>
+          <span><i class="lg bar" />题量（柱）</span>
+          <span><i class="lg dot" />正确率（折线 0–100%）</span>
         </div>
       </section>
 
@@ -204,17 +226,37 @@ function startAllWeak() {
 
 <style scoped>
 .table-scroll { overflow-x: auto; }
-.big-num { font-size: 34px; line-height: 1.15; font-variant-numeric: tabular-nums; margin: 4px 0 6px; }
+.big-num { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.15; font-variant-numeric: tabular-nums; margin: 4px 0 6px; }
 .big-num span { margin-left: 4px; }
-.trend { display: flex; align-items: flex-end; gap: 3px; height: 150px; margin-top: 18px; }
-.tbar-wrap { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
-.tbar { background: color-mix(in srgb, var(--sky) 22%, transparent); border-radius: 3px 3px 0 0; position: relative; min-height: 2px; overflow: hidden; }
-.tbar i { position: absolute; bottom: 0; left: 0; right: 0; background: color-mix(in srgb, var(--mint) 32%, transparent); }
+.trend { margin-top: 18px; }
+.trend-plot { position: relative; }
+.trend-bars { display: flex; align-items: flex-end; gap: 3px; height: 124px; }
+.tbar-wrap { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; }
+.t-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%) translateY(4px);
+  display: flex; flex-direction: column; gap: 2px; white-space: nowrap;
+  padding: 6px 9px; border-radius: 6px; background: var(--bg-3); border: 1px solid var(--line-strong);
+  color: var(--text); font-size: 11px; box-shadow: var(--elev-1); z-index: 5;
+  opacity: 0; pointer-events: none; transition: opacity .14s var(--ease), transform .14s var(--ease);
+}
+.t-tip b { font-weight: 600; }
+.t-tip span { color: var(--text-2); }
+.tbar-wrap:hover .t-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+.tbar { width: 100%; background: color-mix(in srgb, var(--sky) 30%, transparent); border-radius: 3px 3px 0 0; min-height: 2px; transition: background .14s var(--ease); }
+.tbar-wrap:hover .tbar { background: color-mix(in srgb, var(--sky) 52%, transparent); }
 .tbar.zero { background: var(--line); }
-.tl { text-align: center; margin-top: 4px; font-size: 9px; }
+.trend-overlay { position: absolute; inset: 0; pointer-events: none; }
+.trend-overlay svg { width: 100%; height: 100%; display: block; }
+.t-dot {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--mint); border: 1.5px solid var(--bg-1);
+  transform: translate(-50%, 50%);
+}
+.trend-axis { display: flex; gap: 3px; margin-top: 4px; }
+.trend-axis span { flex: 1; text-align: center; font-size: 9px; }
 .lg { width: 8px; height: 8px; display: inline-block; border-radius: 2px; margin-right: 4px; }
-.lg.bar { background: color-mix(in srgb, var(--sky) 30%, transparent); }
-.lg.acc { background: color-mix(in srgb, var(--mint) 40%, transparent); }
+.lg.bar { background: color-mix(in srgb, var(--sky) 36%, transparent); }
+.lg.dot { border-radius: 50%; background: var(--mint); }
 .radar-card { display: flex; flex-direction: column; align-items: center; }
 .radar-card > .card-label, .radar-card > h2 { align-self: flex-start; }
 .radar-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; width: 100%; margin-top: 10px; }

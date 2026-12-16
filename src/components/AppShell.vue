@@ -8,6 +8,7 @@ import { navState } from '../core/routeProgress.js'
 import { warmRoute } from '../router/index.js'
 import AppIcon from './AppIcon.vue'
 import AuthModal from './AuthModal.vue'
+import CommandPalette from './CommandPalette.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -88,8 +89,18 @@ const levelTitle = computed(() => {
   return `Lv.${lv.level} ${lv.name} · 累计 ${archive.profile.points} 积分${next}`
 })
 
-function goSearch() {
-  router.push({ path: '/knowledge', query: { focus: '1' } })
+const paletteRef = ref(null)
+function openPalette() {
+  paletteRef.value?.open()
+}
+
+// 可点卡片跟随光标的柔光（写入 --x/--y，由 base.css .card-hover::after 使用）
+function onSpotMove(e) {
+  const el = e.target?.closest?.('.card-hover')
+  if (!el) return
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`)
+  el.style.setProperty('--y', `${((e.clientY - r.top) / r.height) * 100}%`)
 }
 
 const moreOpen = ref(false)
@@ -128,12 +139,14 @@ onMounted(() => {
   if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSchemeChange)
   window.addEventListener('online', syncOnline)
   window.addEventListener('offline', syncOnline)
+  window.addEventListener('pointermove', onSpotMove, { passive: true })
 })
 
 onBeforeUnmount(() => {
   if (typeof mq.removeEventListener === 'function') mq.removeEventListener('change', onSchemeChange)
   window.removeEventListener('online', syncOnline)
   window.removeEventListener('offline', syncOnline)
+  window.removeEventListener('pointermove', onSpotMove)
 })
 </script>
 
@@ -208,7 +221,7 @@ onBeforeUnmount(() => {
         <button class="icon-btn" :aria-label="isDark ? '切换到浅色' : '切换到深色'" @click="toggleTheme">
           <AppIcon :name="isDark ? 'sun' : 'moon'" :size="16" />
         </button>
-        <button class="icon-btn hide-sm" aria-label="搜索知识点" title="搜索知识点（/）" @click="goSearch">
+        <button class="icon-btn hide-sm" aria-label="全局搜索与跳转" title="搜索与跳转（Ctrl / ⌘ K）" @click="openPalette">
           <AppIcon name="search" :size="16" />
         </button>
       </header>
@@ -238,6 +251,10 @@ onBeforeUnmount(() => {
     <div v-if="moreOpen" class="more-sheet">
       <div class="more-handle" />
       <div class="more-title">全部功能</div>
+      <button type="button" class="more-search" @click="moreOpen = false; openPalette()">
+        <AppIcon name="search" :size="15" />
+        <span>搜索知识点、资料或跳转页面</span>
+      </button>
       <div v-for="g in moreGroups" :key="g.title" class="more-group">
         <div class="more-section-title">{{ g.title }}</div>
         <div class="more-grid">
@@ -255,6 +272,7 @@ onBeforeUnmount(() => {
     </div>
 
     <AuthModal v-model:visible="authOpen" />
+    <CommandPalette ref="paletteRef" />
   </div>
 </template>
 
@@ -273,4 +291,12 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid color-mix(in srgb, var(--amber) 26%, var(--line));
 }
 .offline-bar span { flex: 1; min-width: 180px; }
+@media (max-width: 900px) {
+  .more-search {
+    width: 100%; display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; margin-bottom: 10px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--bg-2); color: var(--text-3); font-size: 13px; text-align: left;
+  }
+}
 </style>

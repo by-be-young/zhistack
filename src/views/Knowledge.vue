@@ -20,8 +20,7 @@ const searchInput = ref(null)
 const RECENT_KEY = 'zhizhan.search.recent'
 const recent = ref([])
 let recentTimer = null
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')
-const kbdHint = isMac ? '⌘K / /' : 'Ctrl K / /'
+const kbdHint = '/'
 
 function readRecent() {
   try {
@@ -55,7 +54,7 @@ function onSearchKey(e) {
 function onGlobalKey(e) {
   const tag = document.activeElement?.tagName
   const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
-  if ((e.key === '/' && !inField) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+  if (e.key === '/' && !inField) {
     e.preventDefault()
     searchInput.value?.focus()
     searchInput.value?.select()

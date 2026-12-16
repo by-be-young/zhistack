@@ -124,6 +124,20 @@ function doExchange() {
 function costOf(card) {
   return GACHA.exchange[card.rarity] || 0
 }
+
+// hero 卡堆随鼠标轻微倾斜（最大 ±3°）
+function onHeroMove(e) {
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  const px = (e.clientX - r.left) / r.width - 0.5
+  const py = (e.clientY - r.top) / r.height - 0.5
+  el.style.setProperty('--ty', (-py * 3).toFixed(2) + 'deg')
+  el.style.setProperty('--tx', (px * 3).toFixed(2) + 'deg')
+}
+function onHeroLeave(e) {
+  e.currentTarget.style.setProperty('--ty', '0deg')
+  e.currentTarget.style.setProperty('--tx', '0deg')
+}
 </script>
 
 <template>
@@ -141,7 +155,7 @@ function costOf(card) {
       <button class="btn btn-ghost btn-sm" @click="showHistory = true">抽卡记录</button>
     </div>
 
-    <section class="gacha-hero card">
+    <section class="gacha-hero card" @pointermove="onHeroMove" @pointerleave="onHeroLeave">
       <div class="gh-left">
         <div class="gh-balance">
           <span class="coin-orb"><AppIcon name="coin" :size="15" /></span>
@@ -184,12 +198,21 @@ function costOf(card) {
     </section>
 
     <section class="stamps">
-      <div v-for="s in stamps" :key="s.subject.id" class="stamp" :class="{ done: s.done }">
-        <div class="stamp-ring" :style="{ '--sub': `var(--sub-${s.subject.id})` }">
-          <span v-if="s.done">章</span>
-          <span v-else class="mono">{{ s.got }}/{{ s.total }}</span>
+      <div class="stamps-row">
+        <div v-for="s in stamps" :key="s.subject.id" class="stamp" :class="{ done: s.done }">
+          <div class="stamp-ring" :style="{ '--sub': `var(--sub-${s.subject.id})` }">
+            <span v-if="s.done">章</span>
+            <span v-else class="mono">{{ s.got }}/{{ s.total }}</span>
+          </div>
+          <div class="tiny">{{ s.subject.short }}章</div>
         </div>
-        <div class="tiny">{{ s.subject.short }}章</div>
+      </div>
+      <div class="stamp-bars" aria-label="各科收集进度">
+        <span
+          v-for="s in stamps" :key="s.subject.id"
+          class="sb-seg" :style="{ flex: s.total, '--sub': `var(--sub-${s.subject.id})` }"
+          :title="`${s.subject.name} ${s.got}/${s.total}`"
+        ><i :style="{ width: (s.got / s.total * 100) + '%' }" /></span>
       </div>
     </section>
 
@@ -210,7 +233,7 @@ function costOf(card) {
     </div>
 
     <div class="card-grid">
-      <button v-for="c in pool" :key="c.id" type="button" class="cell-wrap" :aria-label="`查看「${c.name}」`" @click="openCard(c)">
+      <button v-for="c in pool" :key="c.id" type="button" class="cell-wrap" :class="'r-' + c.rarity.toLowerCase()" :aria-label="`查看「${c.name}」`" @click="openCard(c)">
         <CardFace :card="c" :owned="!!owned[c.id]" :count="owned[c.id]?.count || 0" small />
         <div v-if="!owned[c.id] && (c.rarity === 'N' || c.rarity === 'R')" class="ex-tag mono tiny">
           碎片 {{ costOf(c) }}
@@ -302,6 +325,7 @@ function costOf(card) {
   display: grid; grid-template-columns: minmax(0, 1fr) 128px 210px; gap: 20px;
   padding: 20px 22px; align-items: center;
   background: radial-gradient(90% 140% at 80% 0%, color-mix(in srgb, var(--lilac) 10%, transparent), transparent 60%), var(--bg-1);
+  overflow: hidden;
 }
 .gh-left { min-width: 0; }
 .gh-balance { display: flex; align-items: baseline; gap: 7px; }
@@ -312,7 +336,12 @@ function costOf(card) {
 .pity-mini { display: flex; align-items: center; gap: 8px; margin-top: 12px; max-width: 240px; }
 .pity-mini .bar { flex: 1; }
 .gh-visual { display: grid; place-items: center; }
-.deck { position: relative; width: 108px; height: 100px; }
+.deck {
+  position: relative; width: 108px; height: 100px;
+  transform: perspective(500px) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease);
+}
 .deck-card { position: absolute; width: 54px; height: 72px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: 0 8px 16px rgba(0,0,0,.18); overflow: hidden; }
 .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .deck-card::before { content: ''; position: absolute; inset: 7px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--lilac) 26%, transparent); z-index: 2; pointer-events: none; }
@@ -329,13 +358,20 @@ function costOf(card) {
 .rate-line .dot-ssr { background: var(--amber); }
 .rate-line .dot-sr { background: var(--lilac); }
 .rate-line .dot-r { background: var(--sky); }
-.stamps { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+.stamps { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.stamps-row { display: flex; gap: 14px; flex-wrap: wrap; }
 .stamp { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.stamp-bars { display: flex; gap: 4px; max-width: 520px; }
+.sb-seg { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--sub) 16%, var(--bg-2)); overflow: hidden; position: relative; min-width: 24px; }
+.sb-seg i { position: absolute; inset: 0 auto 0 0; background: var(--sub); border-radius: inherit; transition: width 0.5s var(--ease); }
 .stamp-ring { width: 52px; height: 52px; border-radius: 50%; border: 1px dashed var(--line-strong); display: grid; place-items: center; color: var(--text-3); font-size: 11px; }
 .stamp.done .stamp-ring { border: 1px solid var(--sub); color: var(--sub); background: color-mix(in srgb, var(--sub) 8%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sub) 10%, transparent); font-family: var(--font-display); font-size: 18px; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
 .cell-wrap { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: transform .18s var(--ease); }
 .cell-wrap:hover { transform: translateY(-2px); }
+.cell-wrap.r-ssr:hover :deep(.cardface) { box-shadow: 0 12px 30px color-mix(in srgb, var(--amber) 28%, transparent), 0 0 0 1px color-mix(in srgb, var(--amber) 46%, transparent); }
+.cell-wrap.r-sr:hover :deep(.cardface) { box-shadow: 0 10px 26px color-mix(in srgb, var(--lilac) 26%, transparent), 0 0 0 1px color-mix(in srgb, var(--lilac) 42%, transparent); }
+.cell-wrap.r-r:hover :deep(.cardface) { box-shadow: 0 8px 22px color-mix(in srgb, var(--sky) 22%, transparent); }
 .ex-tag { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--lilac) 20%, var(--bg-1)); border: 1px solid var(--line); color: var(--text-2); }
 .lock-tag { background: color-mix(in srgb, var(--amber) 14%, var(--bg-1)); color: var(--amber-ink); }
 .cd { display: flex; flex-direction: column; align-items: stretch; }
@@ -347,6 +383,22 @@ function costOf(card) {
 .rail.ssr { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 50%, transparent); background: color-mix(in srgb, var(--amber) 10%, transparent); }
 .rail.sr { color: var(--lilac-ink); border-color: color-mix(in srgb, var(--lilac) 45%, transparent); background: color-mix(in srgb, var(--lilac) 10%, transparent); }
 .rail.r { color: var(--sky-ink); border-color: color-mix(in srgb, var(--sky) 45%, transparent); }
+.reveal-item.ssr { position: relative; }
+.reveal-item.ssr::before {
+  content: ''; position: absolute; inset: -18px -14px; border-radius: 24px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--amber) 34%, transparent), transparent 70%);
+  animation: ssrBurst 0.9s ease-out both;
+}
+.reveal-item.ssr::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 26px; border-radius: 14px; z-index: 3; pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.5) 48%, transparent 62%);
+  transform: translateX(-130%);
+  animation: cardSheen 1s ease-out 0.45s 1 both;
+  mix-blend-mode: screen;
+}
+.reveal-item > * { position: relative; z-index: 1; }
+@keyframes ssrBurst { from { opacity: 0; transform: scale(0.85); } 55% { opacity: 1; } to { opacity: 0.85; transform: scale(1); } }
+@keyframes cardSheen { to { transform: translateX(130%); } }
 .reveal-item.ssr :deep(.cardface) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--amber) 65%, transparent), 0 0 32px color-mix(in srgb, var(--amber) 48%, transparent); animation: flip .3s var(--ease) both, ssr-glow 1.8s ease-in-out .5s infinite alternate; }
 .reveal-item.sr :deep(.cardface) { box-shadow: 0 0 22px color-mix(in srgb, var(--lilac) 36%, transparent); }
 @keyframes ssr-glow {
@@ -372,8 +424,8 @@ function costOf(card) {
   .reveal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .stamps { flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
-  .stamps::-webkit-scrollbar { display: none; }
+  .stamps-row { flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  .stamps-row::-webkit-scrollbar { display: none; }
   .stamp { flex: 0 0 auto; }
   .gacha-filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .gacha-filter::-webkit-scrollbar { display: none; }
@@ -385,7 +437,7 @@ function costOf(card) {
   .gh-chips { margin-top: 7px; }
   .pity-mini { margin-top: 8px; }
   .deck { width: 88px; height: 86px; transform: scale(.9); }
-  .stamps { gap: 10px; }
+  .stamps-row { gap: 10px; }
   .stamp-ring { width: 46px; height: 46px; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .head-stats { gap: 12px; }

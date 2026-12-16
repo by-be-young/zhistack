@@ -29,7 +29,9 @@ watch(
 <template>
   <AppShell v-if="!crashed">
     <router-view v-slot="{ Component }">
-      <component :is="Component" />
+      <transition name="page" mode="out-in">
+        <component :is="Component" :key="route.path" />
+      </transition>
     </router-view>
   </AppShell>
   <div v-else class="page">
