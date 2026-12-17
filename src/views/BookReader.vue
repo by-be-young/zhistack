@@ -10,6 +10,7 @@ import SkeletonBlock from '../components/SkeletonBlock.vue'
 import ReaderControls from '../components/ReaderControls.vue'
 import { readerPrefs } from '../core/readerPrefs.js'
 import { prepareDocHtml, stripExerciseSection, decorateHeadingIds, watchTheme } from '../core/reading.js'
+import { archive, save } from '../storage/archive.js'
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
 // 行内只允许 <sup>/<sub>/<b>/<i> 这类排版标签，其余原始 HTML 直接转义
@@ -225,6 +226,26 @@ watch(current, () => {
   activeSub.value = ''
   scrollTocActive()
   nextTick(setupSubObserver)
+})
+
+// 记住最近读到的小节，书库首页据此给出「继续阅读」；同一节重复渲染（如切主题）不重写
+watch(current, (cur) => {
+  if (!cur?.id || !book.value?.text) return
+  const prev = archive.library?.reading
+  if (prev && prev.bookId === book.value.id && prev.sectionId === cur.id) return
+  const list = sections.value
+  const i = list.findIndex(s => s.id === cur.id)
+  const sec = i >= 0 ? list[i] : null
+  archive.library.reading = {
+    bookId: book.value.id,
+    sectionId: cur.id,
+    title: cur.title || sec?.title || '',
+    chapterTitle: sec?.chapterTitle || '',
+    index: Math.max(0, i),
+    total: list.length || book.value.text.sections || 0,
+    at: new Date().toISOString()
+  }
+  save()
 })
 
 async function loadToc(preferredId) {
