@@ -22,12 +22,10 @@ const availableSubjects = computed(() => subjects.filter(s => mountedBooks.value
 const favorites = computed(() => favoriteBooks())
 const favoriteSet = computed(() => new Set(favorites.value.map(b => b.id)))
 
-// 收藏置顶，其余按 408 科目顺序（数据结构 → 计组 → 操作系统 → 计网）
+// 列表固定按 408 科目顺序（数据结构 → 计组 → 操作系统 → 计网），收藏由上方书架单独承载
 const visible = computed(() => {
   const list = filter.value ? mountedBooks.value.filter(b => b.subject === filter.value) : mountedBooks.value
-  return [...list].sort((a, b) =>
-    Number(favoriteSet.value.has(b.id)) - Number(favoriteSet.value.has(a.id))
-    || (subjectMap[a.subject]?.order || 0) - (subjectMap[b.subject]?.order || 0))
+  return [...list].sort((a, b) => (subjectMap[a.subject]?.order || 0) - (subjectMap[b.subject]?.order || 0))
 })
 
 const listTitle = computed(() => (filter.value ? `${subjectMap[filter.value]?.name || ''}读本` : '全部读本'))
@@ -267,7 +265,30 @@ function toggle(book) {
       </aside>
     </section>
 
-    <!-- ② 读本列表：标题与科目筛选同一行，卡片带封面与掌握进度（首屏直接看到全部读本） -->
+    <!-- ② 收藏书架：有收藏才出现，常读的书放在最前面手边 -->
+    <section v-if="favorites.length && !filter" class="shelf card" aria-labelledby="shelf-title">
+      <div class="shelf-head">
+        <h2 id="shelf-title" class="shelf-title">收藏书架<span class="shelf-count">{{ favorites.length }} 本</span></h2>
+      </div>
+      <div class="shelf-stage">
+        <div class="shelf-books" :class="{ centered: favorites.length <= 4 }">
+          <div v-for="(b, i) in favorites" :key="b.id" class="shelf-slot" :style="shelfStyle(b, i)">
+            <router-link :to="`/library/${b.id}`" class="shelf-book" :title="`${b.title} · ${b.author}`">
+              <BookCover :book="b" />
+            </router-link>
+            <button
+              class="shelf-star"
+              :aria-label="`将《${b.title}》移出收藏书架`"
+              title="移出收藏书架"
+              @click="toggle(b)"
+            ><AppIcon name="star-fill" :size="12" /></button>
+          </div>
+        </div>
+        <div class="shelf-plank" aria-hidden="true" />
+      </div>
+    </section>
+
+    <!-- ③ 读本列表：标题与科目筛选同一行，卡片带封面与掌握进度 -->
     <div class="list-head">
       <div class="list-title-wrap">
         <h2 class="list-title">{{ listTitle }}</h2>
@@ -287,7 +308,7 @@ function toggle(book) {
     </div>
 
     <div class="grid g-2 books-grid">
-      <div v-for="c in visibleCards" :key="c.book.id" class="book-shell card card-hover" :class="{ 'is-fav': favoriteSet.has(c.book.id) }">
+      <div v-for="c in visibleCards" :key="c.book.id" class="book-shell card card-hover">
         <router-link :to="`/library/${c.book.id}`" class="book-card">
           <div class="book-cover"><BookCover :book="c.book" /></div>
           <div class="book-body">
@@ -321,29 +342,6 @@ function toggle(book) {
         ><AppIcon :name="favoriteSet.has(c.book.id) ? 'star-fill' : 'star'" :size="15" /></button>
       </div>
     </div>
-
-    <!-- ③ 收藏书架：有收藏才出现，空书架不再占半屏；收藏书同时置顶在列表最前 -->
-    <section v-if="favorites.length" class="shelf card" aria-labelledby="shelf-title">
-      <div class="shelf-head">
-        <h2 id="shelf-title" class="shelf-title">收藏书架<span class="shelf-count">{{ favorites.length }} 本</span></h2>
-      </div>
-      <div class="shelf-stage">
-        <div class="shelf-books" :class="{ centered: favorites.length <= 4 }">
-          <div v-for="(b, i) in favorites" :key="b.id" class="shelf-slot" :style="shelfStyle(b, i)">
-            <router-link :to="`/library/${b.id}`" class="shelf-book" :title="`${b.title} · ${b.author}`">
-              <BookCover :book="b" />
-            </router-link>
-            <button
-              class="shelf-star"
-              :aria-label="`将《${b.title}》移出收藏书架`"
-              title="移出收藏书架"
-              @click="toggle(b)"
-            ><AppIcon name="star-fill" :size="12" /></button>
-          </div>
-        </div>
-        <div class="shelf-plank" aria-hidden="true" />
-      </div>
-    </section>
   </div>
 </template>
 
@@ -390,22 +388,22 @@ function toggle(book) {
 .ring-copy b small { margin-left: 3px; font-size: 0.52em; font-weight: 400; color: var(--text-3); letter-spacing: 0; }
 .ring-copy span { display: block; margin-top: 3px; font-size: 10px; color: var(--text-3); line-height: 1.2; }
 
-/* ---------- 收藏书架（紧凑版） ---------- */
+/* ---------- 收藏书架（紧凑版，置于列表之前） ---------- */
 .shelf {
-  padding: 16px 22px 8px;
+  padding: 12px 22px 6px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 4%, var(--bg-1)) 0%, var(--bg-1) 60%);
 }
 .shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.shelf-title { font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+.shelf-title { font-family: var(--font-display); font-weight: 400; font-size: 16px; line-height: 1.3; letter-spacing: 0; }
 .shelf-count { margin-left: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--text-3); letter-spacing: 0.02em; }
 .shelf-stage {
   position: relative;
-  margin-top: 2px;
+  margin-top: 0;
   background: radial-gradient(62% 96% at 50% 0%, color-mix(in srgb, var(--amber) 5%, transparent), transparent 68%);
 }
 .shelf-books {
-  display: flex; align-items: flex-end; gap: 22px;
-  padding: 12px 24px 0;
+  display: flex; align-items: flex-end; gap: 20px;
+  padding: 8px 24px 0;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
@@ -415,7 +413,7 @@ function toggle(book) {
 .shelf-slot {
   position: relative;
   flex: 0 0 auto;
-  width: 108px;
+  width: 88px;
   scroll-snap-align: start;
   animation: shelfIn 0.42s var(--ease) both;
   animation-delay: calc(var(--i) * 45ms);
@@ -473,7 +471,6 @@ body:not(.ink-pen-lock) .shelf-star:hover {
 
 .books-grid { align-items: stretch; }
 .book-shell { position: relative; display: flex; }
-.book-shell.is-fav { border-color: color-mix(in srgb, var(--amber) 26%, var(--line)); }
 .book-card { display: flex; flex: 1; min-width: 0; padding: 18px; gap: 16px; align-items: flex-start; }
 .book-cover {
   flex: 0 0 96px; width: 96px;
@@ -532,9 +529,9 @@ body:not(.ink-pen-lock) .book-star:hover { color: var(--amber-ink); border-color
   .hero-side { border-left: 0; border-top: 1px solid var(--line); padding: 18px 20px 20px; }
   .hero-side::before { right: -46px; top: -128px; }
   .hero-progress-row { margin-top: 8px; }
-  .shelf { padding: 14px 16px 8px; }
-  .shelf-books { gap: 18px; padding: 12px 8px 0; }
-  .shelf-slot { width: 92px; }
+  .shelf { padding: 10px 16px 6px; }
+  .shelf-books { gap: 16px; padding: 8px 8px 0; }
+  .shelf-slot { width: 78px; }
   .shelf-plank { margin: 0 -16px; }
   .shelf-plank::before, .shelf-plank::after { left: 0; right: 0; }
 }
@@ -548,10 +545,10 @@ body:not(.ink-pen-lock) .book-star:hover { color: var(--amber-ink); border-color
   .hero-progress-row { gap: 16px; }
   .hero-kpis { gap: 8px; }
   .hero-kpis dd { font-size: 17px; }
-  .shelf-title { font-size: 17px; }
-  .shelf-books { gap: 14px; padding: 12px 2px 0; }
-  .shelf-slot { width: 84px; }
-  .shelf-star { width: 22px; height: 22px; top: 5px; right: 0; }
+  .shelf-title { font-size: 15px; }
+  .shelf-books { gap: 12px; padding: 8px 2px 0; }
+  .shelf-slot { width: 72px; }
+  .shelf-star { width: 20px; height: 20px; top: 4px; right: 0; }
   .list-head { gap: 8px; }
   .pill-tabs { flex-wrap: wrap; gap: 6px; }
   .book-card { padding: 14px; gap: 12px; }
