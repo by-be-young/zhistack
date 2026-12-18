@@ -75,7 +75,9 @@ const stickyRef = ref(null)
 const settingsRef = ref(null)
 const settingsOpen = ref(false)
 const activeSub = ref('')
-let subObserver = null
+let spyRaf = 0
+let jumpLock = ''
+let jumpTimer = 0
 
 const sections = computed(() => {
   if (!toc.value) return []
@@ -201,8 +203,17 @@ function anchor(id) {
   const y = window.scrollY + el.getBoundingClientRect().top - scrollOffset()
   window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
 }
+function releaseJumpLock() {
+  jumpTimer = 0
+  if (!jumpLock) return
+  jumpLock = ''
+  updateSubActive()
+}
 function jumpSub(id) {
   activeSub.value = id
+  jumpLock = id
+  clearTimeout(jumpTimer)
+  jumpTimer = setTimeout(releaseJumpLock, 180)
   anchor(id)
   if (isMobileWidth()) tocOpen.value = false
 }
@@ -335,28 +346,51 @@ watch(activeSub, (id) => {
   scrollOutlineActive()
 })
 
-// 当前小节内的标题随滚动高亮本节目录
-function setupSubObserver() {
-  if (subObserver) { subObserver.disconnect(); subObserver = null }
-  const subs = current.value?.subs || []
-  if (!subs.length || typeof IntersectionObserver === 'undefined') return
-  const ids = new Set(subs.map(s => s.id))
-  const els = [...(bodyRef.value?.querySelectorAll('[id]') || [])].filter(el => ids.has(el.id))
-  if (!els.length) return
-  subObserver = new IntersectionObserver((entries) => {
-    const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-    if (vis.length) activeSub.value = vis[0].target.id
-  }, { rootMargin: '-118px 0px -62% 0px', threshold: 0 })
-  els.forEach(el => subObserver.observe(el))
+// 当前小节标题随滚动实时高亮本节目录：以吸顶栏下方的基准线为准，取最后一个越线的小节
+function updateSubActive() {
+  spyRaf = 0
+  if (jumpLock) return
+  const list = subs.value
+  if (!list.length || !bodyRef.value) {
+    if (activeSub.value) activeSub.value = ''
+    return
+  }
+  const line = scrollOffset() + 8
+  let act = ''
+  for (const s of list) {
+    const el = bodyRef.value.querySelector('#' + CSS.escape(s.id))
+    if (!el) continue
+    if (el.getBoundingClientRect().top <= line) act = s.id
+    else break
+  }
+  // 页面滑到底时末尾小节可能还没越线，直接高亮最后一节
+  const doc = document.documentElement
+  if (act && window.innerHeight + window.scrollY >= doc.scrollHeight - 4) act = list[list.length - 1].id
+  if (act !== activeSub.value) activeSub.value = act
+}
+function onScrollSpy() {
+  if (jumpLock) {
+    clearTimeout(jumpTimer)
+    jumpTimer = setTimeout(releaseJumpLock, 140)
+    return
+  }
+  if (spyRaf) return
+  spyRaf = requestAnimationFrame(updateSubActive)
 }
 
 watch(current, () => {
   activeSub.value = ''
+  jumpLock = ''
+  clearTimeout(jumpTimer)
+  jumpTimer = 0
   expandCurrentChapter()
   scrollTocActive()
-  if (tocTab.value === 'outline') scrollOutlineActive()
-  nextTick(setupSubObserver)
+  nextTick(() => {
+    updateSubActive()
+    if (tocTab.value === 'outline') scrollOutlineActive()
+  })
 })
+watch(() => [prefs.fontSize, prefs.lineHeight], () => nextTick(updateSubActive))
 
 // 记住最近读到的小节，书库首页据此给出「继续阅读」；同一节重复渲染（如切主题）不重写
 watch(current, (cur) => {
@@ -413,6 +447,8 @@ onMounted(async () => {
   })
   document.addEventListener('click', onDocClick)
   document.addEventListener('keydown', onDocKey)
+  window.addEventListener('scroll', onScrollSpy, { passive: true })
+  window.addEventListener('resize', onScrollSpy)
   if (!book.value?.text) return
   await loadToc()
 })
@@ -431,9 +467,12 @@ watch(
 
 onBeforeUnmount(() => {
   if (unwatchTheme) unwatchTheme()
-  if (subObserver) subObserver.disconnect()
+  if (spyRaf) cancelAnimationFrame(spyRaf)
+  clearTimeout(jumpTimer)
   document.removeEventListener('click', onDocClick)
   document.removeEventListener('keydown', onDocKey)
+  window.removeEventListener('scroll', onScrollSpy)
+  window.removeEventListener('resize', onScrollSpy)
 })
 </script>
 
