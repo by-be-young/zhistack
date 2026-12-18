@@ -7,8 +7,7 @@ import AppIcon from '../components/AppIcon.vue'
 import EmptyState from '../components/EmptyState.vue'
 import BookQuiz from '../components/BookQuiz.vue'
 import SkeletonBlock from '../components/SkeletonBlock.vue'
-import ReaderControls from '../components/ReaderControls.vue'
-import { readerPrefs } from '../core/readerPrefs.js'
+import { readerPrefs, setReaderPref } from '../core/readerPrefs.js'
 import { prepareDocHtml, stripExerciseSection, decorateHeadingIds, watchTheme } from '../core/reading.js'
 import { archive, save } from '../storage/archive.js'
 
@@ -39,6 +38,12 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
 const route = useRoute()
 const router = useRouter()
 
+const FS_MIN = 15
+const FS_MAX = 23
+const LH_MIN = 1.7
+const LH_MAX = 2.4
+const TOC_COLLAPSE_KEY = 'zhizhan.reader.tocCollapsed'
+
 const book = computed(() => bookMap[route.params.bookId])
 const base = computed(() => book.value?.text?.base || '')
 const toc = ref(null)
@@ -56,7 +61,15 @@ const cache = new Map()
 const prefs = readerPrefs()
 const tocOpen = ref(false)
 const tocRef = ref(null)
+const tocListRef = ref(null)
+const tocCollapsed = ref(false)
+try { tocCollapsed.value = localStorage.getItem(TOC_COLLAPSE_KEY) === '1' } catch (e) { /* 隐私模式下忽略 */ }
+const expandedChapters = ref(new Set())
+const stickyRef = ref(null)
+const settingsRef = ref(null)
+const settingsOpen = ref(false)
 const activeSub = ref('')
+const outlineOpen = ref(typeof window === 'undefined' ? true : window.innerWidth > 760)
 let subObserver = null
 
 const sections = computed(() => {
@@ -71,6 +84,20 @@ const prev = computed(() => (index.value > 0 ? sections.value[index.value - 1] :
 const next = computed(() => (index.value >= 0 && index.value < sections.value.length - 1 ? sections.value[index.value + 1] : null))
 const percent = computed(() => (sections.value.length && index.value >= 0
   ? Math.round(((index.value + 1) / sections.value.length) * 100) : 0))
+const activeSubTitle = computed(() => (current.value?.subs || []).find(s => s.id === activeSub.value)?.title || '')
+const isMobileWidth = () => typeof window !== 'undefined' && window.innerWidth <= 900
+const tocActive = computed(() => (isMobileWidth() ? tocOpen.value : !tocCollapsed.value))
+
+function secShort(sec) {
+  if (!sec) return ''
+  const title = sec.title || ''
+  const short = sec.no ? title.replace(sec.no, '').trim() : title
+  return short || title
+}
+
+function chapterHasCurrent(ch) {
+  return ch.sections.some(s => s.id === current.value?.id)
+}
 
 async function readGzip(res) {
   const enc = res.headers.get('content-encoding') || ''
@@ -147,20 +174,80 @@ function open(sec) {
   router.push({ name: 'book-read', params: { bookId: route.params.bookId, sectionId: sec.id } })
 }
 
+function scrollOffset() {
+  const topbar = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h'), 10) || 56
+  return topbar + (stickyRef.value?.offsetHeight || 52) + 16
+}
+
 function anchor(id) {
   const el = bodyRef.value?.querySelector('#' + CSS.escape(id))
     || tailRef.value?.querySelector('#' + CSS.escape(id))
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (!el) return
+  const y = window.scrollY + el.getBoundingClientRect().top - scrollOffset()
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+}
+function jumpSub(id) {
+  activeSub.value = id
+  anchor(id)
 }
 
-// 移动端目录浮层：点外部或按 Esc 也能收起，避免只能靠选中章节关闭
+function toggleToc() {
+  if (isMobileWidth()) {
+    tocOpen.value = !tocOpen.value
+    return
+  }
+  tocCollapsed.value = !tocCollapsed.value
+  try { localStorage.setItem(TOC_COLLAPSE_KEY, tocCollapsed.value ? '1' : '0') } catch (e) { /* ignore */ }
+}
+
+function expandCurrentChapter() {
+  const ch = (toc.value?.chapters || []).find(c => c.sections.some(s => s.id === current.value?.id))
+  if (!ch) return
+  expandedChapters.value = new Set([ch.id])
+}
+function toggleChapter(id) {
+  if (expandedChapters.value.has(id)) {
+    const nextSet = new Set(expandedChapters.value)
+    nextSet.delete(id)
+    expandedChapters.value = nextSet
+  } else {
+    expandedChapters.value = new Set([id])
+  }
+}
+
+function bumpSize(delta) {
+  const v = Math.min(FS_MAX, Math.max(FS_MIN, prefs.fontSize + delta))
+  setReaderPref('fontSize', v, { min: FS_MIN, max: FS_MAX })
+}
+function bumpLine(delta) {
+  const v = Math.round(Math.min(LH_MAX, Math.max(LH_MIN, prefs.lineHeight + delta)) * 100) / 100
+  setReaderPref('lineHeight', v, { min: LH_MIN, max: LH_MAX })
+}
+
+// 目录抽屉与设置浮层：点外部或按 Esc 都能收起
 function onDocClick(e) {
+  if (settingsOpen.value && !settingsRef.value?.contains(e.target)) settingsOpen.value = false
   if (!tocOpen.value) return
   if (tocRef.value?.contains(e.target) || e.target.closest?.('.toc-toggle')) return
   tocOpen.value = false
 }
 function onDocKey(e) {
-  if (e.key === 'Escape') tocOpen.value = false
+  if (e.key === 'Escape') {
+    tocOpen.value = false
+    settingsOpen.value = false
+    return
+  }
+  const t = e.target
+  const tag = t?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t?.isContentEditable) return
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.key === 'ArrowLeft' && prev.value) {
+    e.preventDefault()
+    open(prev.value)
+  } else if (e.key === 'ArrowRight' && next.value) {
+    e.preventDefault()
+    open(next.value)
+  }
 }
 
 /* 脚注气泡：桌面悬停、移动端点按、键盘回车都能看注文 */
@@ -199,10 +286,12 @@ let loadSeq = 0
 
 function scrollTocActive() {
   nextTick(() => {
-    const box = tocRef.value
+    const box = tocListRef.value
     const el = box?.querySelector('.toc-sec.active')
     if (!box || !el) return
-    const top = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2
+    const br = box.getBoundingClientRect()
+    const er = el.getBoundingClientRect()
+    const top = box.scrollTop + (er.top - br.top) - box.clientHeight / 2 + er.height / 2
     box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
   })
 }
@@ -218,12 +307,13 @@ function setupSubObserver() {
   subObserver = new IntersectionObserver((entries) => {
     const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
     if (vis.length) activeSub.value = vis[0].target.id
-  }, { rootMargin: '-80px 0px -62% 0px', threshold: 0 })
+  }, { rootMargin: '-118px 0px -62% 0px', threshold: 0 })
   els.forEach(el => subObserver.observe(el))
 }
 
 watch(current, () => {
   activeSub.value = ''
+  expandCurrentChapter()
   scrollTocActive()
   nextTick(setupSubObserver)
 })
@@ -231,8 +321,8 @@ watch(current, () => {
 // 记住最近读到的小节，书库首页据此给出「继续阅读」；同一节重复渲染（如切主题）不重写
 watch(current, (cur) => {
   if (!cur?.id || !book.value?.text) return
-  const prev = archive.library?.reading
-  if (prev && prev.bookId === book.value.id && prev.sectionId === cur.id) return
+  const last = archive.library?.reading
+  if (last && last.bookId === book.value.id && last.sectionId === cur.id) return
   const list = sections.value
   const i = list.findIndex(s => s.id === cur.id)
   const sec = i >= 0 ? list[i] : null
@@ -257,6 +347,7 @@ async function loadToc(preferredId) {
   quiz.value = null
   quizTailHtml.value = ''
   cache.clear()
+  expandedChapters.value = new Set()
   loading.value = true
   failed.value = false
   try {
@@ -307,79 +398,149 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page" v-if="book && book.text">
-    <div class="row" style="margin-bottom: 14px; gap: 6px">
-      <button class="btn btn-text btn-sm" @click="router.push('/library')"><AppIcon name="arrow-left" :size="14" /> 书库</button>
-      <span class="tiny dim">/</span>
-      <button class="btn btn-text btn-sm" @click="router.push(`/library/${book.id}`)">{{ book.title }}</button>
+  <div class="page reader-page" v-if="book && book.text">
+    <div class="reader-crumb">
+      <button class="crumb-btn" @click="router.push('/library')"><AppIcon name="arrow-left" :size="13" /> 书库</button>
+      <span class="crumb-sep">/</span>
+      <button class="crumb-btn" :title="book.title" @click="router.push(`/library/${book.id}`)">{{ book.title }}</button>
+      <span class="crumb-tag">{{ subjectMap[book.subject]?.name }}</span>
     </div>
 
-    <div class="page-head reader-head">
-      <div>
-        <div class="eyebrow">{{ subjectMap[book.subject]?.name }} · 全文阅读</div>
-        <h1 class="page-title">{{ book.title }}</h1>
-        <div class="head-stats">
-          <span v-if="current">第 {{ index + 1 }} / {{ sections.length }} 节</span>
-          <span class="chip">{{ percent }}%</span>
-        </div>
-      </div>
-      <div style="flex: 1" />
-    </div>
-
-    <div class="reader-sticky">
-      <div class="reader-toolbar">
-        <div class="rt-main">
-          <span class="mono tiny dim">{{ current?.no || '' }}</span>
-          <span class="rt-title">{{ current?.title || book.title }}</span>
-        </div>
-        <div class="rt-actions">
-          <button class="btn btn-text btn-sm toc-toggle" @click="tocOpen = !tocOpen">
-            <AppIcon name="grid" :size="13" /> 目录
+    <div ref="stickyRef" class="reader-sticky">
+      <div class="reader-bar">
+        <div class="rb-left">
+          <button
+            type="button" class="icon-btn rb-toc-btn toc-toggle" :class="{ on: tocActive }"
+            aria-label="切换目录" :aria-expanded="tocActive" @click="toggleToc"
+          >
+            <AppIcon name="menu" :size="16" />
           </button>
-          <span class="rt-progress mono">{{ percent }}%</span>
-          <ReaderControls size-key="fontSize" :min="15" :max="23" show-line />
-          <button class="btn btn-ghost btn-sm rt-nav" :disabled="!prev" @click="open(prev)">
-            <AppIcon name="chevron-left" :size="14" /> 上一节
+          <div class="rb-title">
+            <span class="rb-sec">{{ current?.title || book.title }}</span>
+            <span class="rb-sub">{{ book.title }} · 第 {{ Math.max(1, index + 1) }} / {{ sections.length }} 节</span>
+          </div>
+        </div>
+        <div class="rb-right">
+          <div class="rb-progress" :title="`阅读进度 ${percent}%`">
+            <span class="rb-pct mono">{{ percent }}%</span>
+            <span class="rb-track"><i :style="{ width: percent + '%' }" /></span>
+          </div>
+          <div ref="settingsRef" class="rb-settings">
+            <button
+              type="button" class="btn btn-ghost btn-sm rb-aa" :class="{ on: settingsOpen }"
+              :aria-expanded="settingsOpen" aria-label="阅读设置" @click="settingsOpen = !settingsOpen"
+            >
+              <span class="aa-glyph">Aa</span>
+              <span class="rb-aa-txt">阅读设置</span>
+            </button>
+            <Transition name="pop">
+              <div v-if="settingsOpen" class="rs-pop card" role="dialog" aria-label="阅读设置">
+                <div class="rs-row">
+                  <span class="rs-label">字号</span>
+                  <div class="rs-ctrl">
+                    <button type="button" class="rs-step" :disabled="prefs.fontSize <= FS_MIN" aria-label="减小字号" @click="bumpSize(-1)">A−</button>
+                    <span class="rs-val mono">{{ prefs.fontSize }}</span>
+                    <button type="button" class="rs-step" :disabled="prefs.fontSize >= FS_MAX" aria-label="增大字号" @click="bumpSize(1)">A+</button>
+                  </div>
+                </div>
+                <div class="rs-row">
+                  <span class="rs-label">行距</span>
+                  <div class="rs-ctrl">
+                    <button type="button" class="rs-step" :disabled="prefs.lineHeight <= LH_MIN" aria-label="收紧行距" @click="bumpLine(-0.15)">−</button>
+                    <span class="rs-val mono">{{ prefs.lineHeight.toFixed(2) }}</span>
+                    <button type="button" class="rs-step" :disabled="prefs.lineHeight >= LH_MAX" aria-label="加宽行距" @click="bumpLine(0.15)">+</button>
+                  </div>
+                </div>
+                <div class="rs-preview" :style="{ fontSize: Math.min(Math.max(prefs.fontSize, 13), 17) + 'px', lineHeight: Math.min(prefs.lineHeight, 1.85) }">
+                  正文预览：字号与行距会即时生效。
+                </div>
+              </div>
+            </Transition>
+          </div>
+          <span class="rb-divider" />
+          <button type="button" class="icon-btn rb-nav" :disabled="!prev" aria-label="上一节" title="上一节（←）" @click="open(prev)">
+            <AppIcon name="chevron-left" :size="16" />
           </button>
-          <button class="btn btn-ghost btn-sm rt-nav" :disabled="!next" @click="open(next)">
-            下一节 <AppIcon name="chevron-right" :size="14" />
+          <button type="button" class="btn btn-ghost btn-sm rb-nav rb-next" :disabled="!next" :title="next ? `下一节：${next.title}（→）` : '已是最后一节'" @click="open(next)">
+            <span class="rb-next-txt">下一节</span>
+            <AppIcon name="chevron-right" :size="15" />
           </button>
         </div>
       </div>
       <div class="reader-progress"><i :style="{ width: percent + '%' }" /></div>
     </div>
 
-    <div class="grid reader-grid">
-      <aside ref="tocRef" class="card card-pad reader-toc" :class="{ 'toc-open': tocOpen }">
+    <div class="reader-grid" :class="{ 'toc-collapsed': tocCollapsed }">
+      <transition name="mask">
+        <button v-if="tocOpen" type="button" class="toc-mask" aria-label="关闭目录" @click="tocOpen = false" />
+      </transition>
+      <aside ref="tocRef" class="card reader-toc" :class="{ open: tocOpen }" aria-label="章节目录">
         <div class="toc-head">
-          <div class="card-label">目录</div>
-          <button class="btn btn-ghost btn-sm toc-close" @click="tocOpen = false">关闭</button>
-        </div>
-        <div v-for="ch in toc?.chapters || []" :key="ch.id" class="toc-chapter">
-          <div class="toc-ch-title">{{ ch.title }}</div>
-          <button
-            v-for="sec in ch.sections" :key="sec.id"
-            class="toc-sec" :class="{ active: sec.id === current?.id }"
-            @click="open(sec)"
-          >
-            <span class="toc-sec-no">{{ sec.no }}</span>
-            <span class="toc-sec-title">{{ sec.title.replace(sec.no, '').trim() }}</span>
+          <div class="toc-head-main">
+            <span class="card-label">目录</span>
+            <span class="toc-cur">第 {{ Math.max(1, index + 1) }} / {{ sections.length }} 节</span>
+          </div>
+          <button type="button" class="icon-btn toc-close" aria-label="关闭目录" @click="tocOpen = false">
+            <AppIcon name="x" :size="15" />
           </button>
+        </div>
+        <div ref="tocListRef" class="toc-list">
+          <div
+            v-for="(ch, ci) in toc?.chapters || []" :key="ch.id"
+            class="toc-chapter" :class="{ open: expandedChapters.has(ch.id), 'has-current': chapterHasCurrent(ch) }"
+          >
+            <button
+              type="button" class="toc-ch-btn" :aria-expanded="expandedChapters.has(ch.id)"
+              :title="ch.title" @click="toggleChapter(ch.id)"
+            >
+              <span class="toc-ch-idx mono">{{ String(ci + 1).padStart(2, '0') }}</span>
+              <span class="toc-ch-title">{{ ch.title.replace(/^第\s*\d+\s*章\s*/, '') }}</span>
+              <span class="toc-ch-meta mono">{{ ch.sections.length }}</span>
+              <AppIcon name="chevron-down" :size="14" class="toc-ch-chev" />
+            </button>
+            <div class="toc-ch-body">
+              <div class="toc-ch-inner">
+                <button
+                  v-for="sec in ch.sections" :key="sec.id"
+                  type="button" class="toc-sec" :class="{ active: sec.id === current?.id }"
+                  @click="open(sec)"
+                >
+                  <span class="toc-sec-no">{{ sec.no }}</span>
+                  <span class="toc-sec-title">{{ secShort(sec) }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </aside>
 
-      <section class="card card-pad reader-main">
-        <div v-if="loading" class="reader-loading"><SkeletonBlock :lines="7" tall /></div>
+      <section class="card reader-main">
+        <div v-if="loading" class="reader-inner reader-loading"><SkeletonBlock :lines="9" tall /></div>
         <EmptyState v-else-if="failed" icon="book" title="正文载入失败" text="请稍后重试，或回到书目页。">
           <div class="row" style="justify-content: center; gap: 8px">
             <button class="btn btn-primary btn-sm" @click="loadToc(route.params.sectionId)">重试</button>
             <button class="btn btn-ghost btn-sm" @click="router.push(`/library/${book.id}`)">回到书目</button>
           </div>
         </EmptyState>
-        <template v-else-if="current">
-          <div class="reader-meta">
-            <span class="mono">{{ current.no }}</span>
-          </div>
+        <div v-else-if="current" class="reader-inner">
+          <section v-if="current.subs?.length" class="sec-outline" :class="{ collapsed: !outlineOpen }">
+            <button type="button" class="so-head" :aria-expanded="outlineOpen" @click="outlineOpen = !outlineOpen">
+              <span class="so-label"><AppIcon name="layers" :size="13" /> 本节目录</span>
+              <span class="so-count mono">{{ current.subs.length }} 小节</span>
+              <span v-if="!outlineOpen && activeSubTitle" class="so-now">{{ activeSubTitle }}</span>
+              <AppIcon name="chevron-down" :size="14" class="so-chev" :class="{ flip: outlineOpen }" />
+            </button>
+            <div v-show="outlineOpen" class="so-list">
+              <button
+                v-for="s in current.subs" :key="s.id" type="button"
+                class="so-link" :class="{ active: activeSub === s.id }"
+                @click="jumpSub(s.id)"
+              >
+                {{ s.title }}
+              </button>
+            </div>
+          </section>
+
           <div
             ref="bodyRef"
             class="note-body reader-body"
@@ -389,15 +550,16 @@ onBeforeUnmount(() => {
             @mouseout="onBodyOut"
             @click="onBodyClick"
           />
-          <BookQuiz
-            v-if="quiz"
-            :quiz="quiz"
-            :section-id="current.id"
-            :book-key="route.params.bookId"
-            @mouseover="onBodyOver"
-            @mouseout="onBodyOut"
-            @click="onBodyClick"
-          />
+          <div v-if="quiz" class="reader-quiz">
+            <BookQuiz
+              :quiz="quiz"
+              :section-id="current.id"
+              :book-key="route.params.bookId"
+              @mouseover="onBodyOver"
+              @mouseout="onBodyOut"
+              @click="onBodyClick"
+            />
+          </div>
           <div
             v-if="quizTailHtml"
             ref="tailRef"
@@ -408,33 +570,36 @@ onBeforeUnmount(() => {
             @mouseout="onBodyOut"
             @click="onBodyClick"
           />
-          <div class="reader-pager">
-            <button v-if="prev" class="btn btn-ghost btn-sm pager-btn" @click="open(prev)">
-              <AppIcon name="arrow-left" :size="14" />
-              <span class="pg-txt"><span class="tiny dim">上一节 · {{ prev.no }}</span><b>{{ prev.title }}</b></span>
+
+          <nav class="reader-pager" aria-label="章节翻页">
+            <button v-if="prev" type="button" class="pager-card" @click="open(prev)">
+              <span class="pg-ico"><AppIcon name="arrow-left" :size="15" /></span>
+              <span class="pg-txt">
+                <span class="pg-dir">上一节 · {{ prev.no }}</span>
+                <span class="pg-title">{{ secShort(prev) }}</span>
+              </span>
             </button>
-            <button v-else class="btn btn-ghost btn-sm pager-btn" disabled>
-              <span class="pg-txt"><span class="tiny dim">已是第一节</span></span>
+            <div v-else class="pager-card disabled">
+              <span class="pg-txt">
+                <span class="pg-dir">已是第一节</span>
+                <span class="pg-title">可从目录挑一节开始</span>
+              </span>
+            </div>
+            <button v-if="next" type="button" class="pager-card right" @click="open(next)">
+              <span class="pg-txt">
+                <span class="pg-dir">下一节 · {{ next.no }}</span>
+                <span class="pg-title">{{ secShort(next) }}</span>
+              </span>
+              <span class="pg-ico"><AppIcon name="arrow-right" :size="15" /></span>
             </button>
-            <button v-if="next" class="btn btn-ghost btn-sm pager-btn right" @click="open(next)">
-              <span class="pg-txt"><span class="tiny dim">下一节 · {{ next.no }}</span><b>{{ next.title }}</b></span>
-              <AppIcon name="arrow-right" :size="14" />
-            </button>
-            <button v-else class="btn btn-ghost btn-sm pager-btn right" disabled>
-              <span class="pg-txt"><span class="tiny dim">已是最后一节</span></span>
-            </button>
-          </div>
-          <div v-if="current.subs?.length" class="reader-subs">
-            <div class="card-label">本节目录</div>
-            <button
-              v-for="s in current.subs" :key="s.id"
-              class="sub-link" :class="{ active: activeSub === s.id }"
-              @click="activeSub = s.id; anchor(s.id)"
-            >
-              {{ s.title }}
-            </button>
-          </div>
-        </template>
+            <div v-else class="pager-card right disabled">
+              <span class="pg-txt">
+                <span class="pg-dir">已是最后一节</span>
+                <span class="pg-title">全书读完啦</span>
+              </span>
+            </div>
+          </nav>
+        </div>
       </section>
     </div>
     <div v-if="fnTip" class="fn-tip" role="tooltip" :style="{ left: fnTip.x + 'px', top: fnTip.y + 'px' }">
@@ -454,74 +619,279 @@ onBeforeUnmount(() => {
   background: var(--bg); color: var(--text-2); box-shadow: 0 10px 30px rgba(0,0,0,.14);
   font-size: 12.5px; line-height: 1.7; pointer-events: none;
 }
-.reader-head { margin-bottom: 10px; flex-wrap: wrap; row-gap: 10px; }
-.reader-sticky { position: sticky; top: var(--topbar-h, 56px); z-index: 12; margin-bottom: 10px; }
-.reader-toolbar {
-  display: flex; align-items: center; gap: 10px; justify-content: space-between;
-  margin-bottom: 4px; padding: 8px 12px;
-  border: 1px solid var(--line); border-radius: 10px;
-  background: color-mix(in srgb, var(--bg-1) 94%, transparent);
-  backdrop-filter: blur(12px);
+
+/* ---------- 面包屑 ---------- */
+.reader-page { padding-top: 16px; }
+.reader-crumb { display: flex; align-items: center; gap: 2px; margin-bottom: 10px; flex-wrap: wrap; }
+.crumb-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 5px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--text-2); font-size: 12px; cursor: pointer;
+  max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color .15s var(--ease), background .15s var(--ease);
 }
-.rt-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.rt-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rt-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-.reader-loading { padding: 18px 4px; }
-.rt-progress { font-size: 11px; color: var(--mint-ink); min-width: 34px; text-align: right; }
-.toc-toggle { display: none; }
-.reader-progress { height: 3px; margin-top: -2px; background: var(--line); border-radius: 999px; overflow: hidden; }
+body:not(.ink-pen-lock) .crumb-btn:hover { color: var(--mint-ink); background: var(--bg-2); }
+.crumb-sep { color: var(--text-3); opacity: .6; font-size: 12px; }
+.crumb-tag {
+  margin-left: 8px; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-2);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--text-3);
+}
+
+/* ---------- 吸顶阅读栏 ---------- */
+.reader-sticky { position: sticky; top: var(--topbar-h, 56px); z-index: 12; margin-bottom: 12px; }
+.reader-bar {
+  display: flex; align-items: center; gap: 10px;
+  height: 50px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-1) 92%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .05);
+}
+.rb-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.rb-toc-btn { flex: none; width: 34px; height: 34px; border-radius: 9px; }
+.rb-toc-btn.on {
+  color: var(--mint-ink);
+  border-color: color-mix(in srgb, var(--mint) 42%, var(--line));
+  background: color-mix(in srgb, var(--mint) 10%, transparent);
+}
+.rb-title { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.25; }
+.rb-sec { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-sub { font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-right { display: flex; align-items: center; gap: 6px; flex: none; }
+.rb-progress { display: flex; align-items: center; gap: 8px; padding: 0 6px; }
+.rb-pct { font-size: 11.5px; color: var(--mint-ink); min-width: 34px; text-align: right; }
+.rb-track { display: inline-block; width: 64px; height: 5px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
+.rb-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--mint), var(--lilac)); transition: width .3s var(--ease); }
+.rb-settings { position: relative; }
+.rb-aa { height: 34px; min-height: 34px; padding: 0 10px; gap: 5px; border: 1px solid var(--line); border-radius: 9px; font-size: 12px; }
+.rb-aa.on {
+  color: var(--mint-ink);
+  border-color: color-mix(in srgb, var(--mint) 45%, var(--line));
+  background: color-mix(in srgb, var(--mint) 10%, transparent);
+}
+.aa-glyph { font-family: var(--font-display); font-size: 14px; line-height: 1; letter-spacing: -0.02em; }
+.rb-aa-txt { font-size: 12px; }
+.rs-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20;
+  width: 252px; padding: 14px;
+  border-radius: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, .16);
+}
+.rs-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.rs-label { font-size: 12.5px; color: var(--text-2); }
+.rs-ctrl { display: inline-flex; align-items: center; gap: 4px; padding: 2px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); }
+.rs-step {
+  width: 42px; height: 30px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text); font-family: var(--font-mono); font-size: 12px; cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+body:not(.ink-pen-lock) .rs-step:hover:not(:disabled) { background: var(--bg-1); color: var(--mint-ink); }
+.rs-step:disabled { opacity: .38; cursor: not-allowed; }
+.rs-val { min-width: 36px; text-align: center; font-size: 12px; color: var(--text); }
+.rs-preview {
+  margin-top: 4px; padding: 8px 10px; border-radius: 9px;
+  background: var(--bg-2); border: 1px dashed var(--line);
+  color: var(--text-2); font-family: var(--font-read); overflow: hidden;
+}
+.rb-divider { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+.rb-nav { height: 34px; min-height: 34px; padding: 0 8px; border-radius: 9px; }
+.icon-btn.rb-nav { width: 34px; padding: 0; border: 1px solid transparent; }
+.icon-btn.rb-nav:disabled { opacity: .35; cursor: not-allowed; }
+.rb-next { gap: 2px; padding: 0 8px 0 10px; border: 1px solid var(--line); }
+.rb-next:disabled { opacity: .4; cursor: not-allowed; }
+.reader-progress { height: 3px; margin: -1px 14px 0; background: var(--line); border-radius: 999px; overflow: hidden; }
 .reader-progress i { display: block; height: 3px; background: linear-gradient(90deg, var(--mint), var(--lilac)); transition: width .3s var(--ease); }
-.reader-grid { grid-template-columns: 262px minmax(0, 1fr); gap: 16px; align-items: start; }
+
+.pop-enter-active, .pop-leave-active { transition: opacity .16s var(--ease), transform .16s var(--ease); }
+.pop-enter-from, .pop-leave-to { opacity: 0; transform: translateY(-6px) scale(.98); }
+
+/* ---------- 目录与正文网格 ---------- */
+.reader-grid {
+  display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 16px; align-items: start;
+  transition: grid-template-columns .24s var(--ease), gap .24s var(--ease);
+}
 /* 网格子项默认 min-width:auto，宽表会把右栏撑出视口，这里显式收住 */
 .reader-grid > * { min-width: 0; }
-.reader-toc { position: sticky; top: 112px; max-height: calc(100vh - 124px); overflow: auto; }
-.toc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.toc-close { display: none; height: 32px; min-height: 32px; padding: 0 8px; font-size: 12px; }
-.toc-chapter { margin-bottom: 14px; }
-.toc-ch-title { font-size: 12.5px; font-weight: 600; color: var(--text); padding: 4px 2px 6px; border-bottom: 1px dashed var(--line); margin-bottom: 4px; }
+@media (min-width: 901px) {
+  .reader-grid.toc-collapsed { grid-template-columns: 0px minmax(0, 1fr); gap: 0; }
+  .reader-grid.toc-collapsed .reader-toc {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    border-width: 0; padding: 0;
+  }
+}
+.toc-mask { display: none; }
+.reader-toc {
+  position: sticky; top: calc(var(--topbar-h, 56px) + 68px);
+  max-height: calc(100vh - var(--topbar-h, 56px) - 84px);
+  display: flex; flex-direction: column;
+  padding: 12px 6px 10px 10px;
+  overflow: hidden; background: var(--bg-1);
+  transition: opacity .16s var(--ease);
+}
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 10px 4px; margin-bottom: 4px; border-bottom: 1px solid var(--line); flex: none; }
+.toc-head-main { display: flex; align-items: baseline; gap: 8px; }
+.toc-cur { font-size: 11px; color: var(--text-3); }
+.toc-close { display: none; width: 30px; height: 30px; border-radius: 8px; }
+.toc-list { flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+.toc-chapter { margin-bottom: 2px; }
+.toc-ch-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 8px 6px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text); cursor: pointer; text-align: left; font-size: 12.5px; font-weight: 600;
+  transition: background .15s var(--ease);
+}
+body:not(.ink-pen-lock) .toc-ch-btn:hover { background: var(--bg-2); }
+.toc-chapter.has-current > .toc-ch-btn { color: var(--mint-ink); }
+.toc-ch-idx { flex: none; width: 16px; font-size: 10.5px; color: var(--text-3); }
+.toc-chapter.has-current .toc-ch-idx { color: var(--mint-ink); }
+.toc-ch-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-ch-meta { flex: none; font-size: 10.5px; font-weight: 400; color: var(--text-3); }
+.toc-ch-chev { flex: none; color: var(--text-3); transition: transform .22s var(--ease); }
+.toc-chapter.open .toc-ch-chev { transform: rotate(180deg); }
+.toc-ch-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s var(--ease); }
+.toc-chapter.open .toc-ch-body { grid-template-rows: 1fr; }
+.toc-ch-inner { overflow: hidden; padding-left: 14px; }
 .toc-sec {
-  display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: baseline; gap: 6px;
-  width: 100%; padding: 6px 4px; border: 0; border-radius: 6px; background: transparent;
-  text-align: left; color: var(--text-2); cursor: pointer; font-size: 12.5px; line-height: 1.5;
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; gap: 6px;
+  width: 100%; padding: 6px 8px; margin: 1px 0;
+  border: 0; border-radius: 7px; background: transparent;
+  color: var(--text-2); cursor: pointer; text-align: left; font-size: 12px; line-height: 1.45;
+  transition: background .15s var(--ease), color .15s var(--ease);
 }
 body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--text); }
-.toc-sec.active { background: color-mix(in srgb, var(--mint) 12%, transparent); color: var(--text); }
+.toc-sec.active { background: color-mix(in srgb, var(--mint) 13%, transparent); color: var(--text); font-weight: 600; }
 .toc-sec.active .toc-sec-no { color: var(--mint-ink); }
-.toc-sec-no { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+.toc-sec-no { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); }
 .toc-sec-title { min-width: 0; }
+
 .reader-main { min-height: 60vh; min-width: 0; }
-.reader-meta { display: flex; gap: 12px; align-items: center; font-size: 12px; color: var(--text-3); padding-bottom: 12px; border-bottom: 1px dashed var(--line); margin-bottom: 18px; }
+.reader-inner { max-width: 860px; margin: 0 auto; padding: 30px 44px 38px; }
+.reader-loading { padding: 10px 0; }
+
+/* ---------- 本节目录 ---------- */
+.sec-outline {
+  margin-bottom: 20px; border: 1px solid var(--line); border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-2) 68%, transparent);
+}
+.so-head {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 9px 12px; border: 0; border-radius: 12px; background: transparent;
+  color: var(--text); cursor: pointer; text-align: left;
+}
+.so-label {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3);
+}
+.so-count { font-size: 10.5px; color: var(--text-3); flex: none; }
+.so-now { flex: 1; min-width: 0; font-size: 12px; color: var(--mint-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.so-chev { margin-left: auto; flex: none; color: var(--text-3); transition: transform .2s var(--ease); }
+.so-chev.flip { transform: rotate(180deg); }
+.so-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 11px; }
+.so-link {
+  max-width: 100%; padding: 4px 10px; border-radius: 10px; text-align: left;
+  border: 1px solid var(--line); background: var(--bg-1); color: var(--text-2);
+  font-size: 12px; line-height: 1.5; cursor: pointer;
+  transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease);
+}
+body:not(.ink-pen-lock) .so-link:hover { border-color: var(--line-strong); color: var(--text); }
+.so-link.active {
+  border-color: color-mix(in srgb, var(--mint) 55%, var(--line));
+  background: color-mix(in srgb, var(--mint) 12%, transparent);
+  color: var(--mint-ink);
+}
+
 /* 正文排版全部由 styles/notes.css 的 .note-body 规则负责（见 docs/04 §3.1）。
-   此处只保留阅读页页框：目录、元信息、翻页器、字号控件。
+   此处只保留阅读页页框：目录、本节导航、习题容器、翻页器。
    不要再加 h1–h6 / p / blockquote / hr / table 的覆写，否则书库会退回旧样式。 */
-.reader-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; padding-top: 16px; border-top: 1px dashed var(--line); }
-.pager-btn { height: auto; min-height: 48px; padding: 8px 12px; align-items: center; gap: 8px; max-width: 48%; text-align: left; }
-.pager-btn.right { text-align: right; margin-left: auto; }
+.reader-quiz { margin-top: 34px; padding-top: 26px; border-top: 1px dashed var(--line); }
+.reader-pager { display: flex; gap: 12px; margin-top: 36px; padding-top: 22px; border-top: 1px dashed var(--line); }
+.pager-card {
+  flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--bg-2); color: var(--text); cursor: pointer; text-align: left;
+  transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+}
+body:not(.ink-pen-lock) .pager-card:hover:not(.disabled) {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--mint) 45%, var(--line));
+  background: var(--bg-1);
+}
+.pager-card.right { justify-content: flex-end; text-align: right; }
+.pager-card.disabled { opacity: .62; cursor: default; }
+.pg-ico {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bg-1); border: 1px solid var(--line); color: var(--text-2);
+  transition: color .18s var(--ease), border-color .18s var(--ease);
+}
+body:not(.ink-pen-lock) .pager-card:hover:not(.disabled) .pg-ico {
+  color: var(--mint-ink);
+  border-color: color-mix(in srgb, var(--mint) 45%, var(--line));
+}
 .pg-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.pg-txt b { font-size: 12.5px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
-.pager-btn:disabled .pg-txt b { color: var(--text-3); }
-.reader-subs { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.sub-link { background: none; border: 0; padding: 2px 0; color: var(--text-2); font-size: 12.5px; cursor: pointer; text-align: left; border-left: 2px solid transparent; padding-left: 0; transition: color .15s var(--ease), padding-left .15s var(--ease); }
-body:not(.ink-pen-lock) .sub-link:hover { color: var(--mint-ink); }
-.sub-link.active { color: var(--mint-ink); padding-left: 8px; border-left-color: var(--mint); }
+.pg-dir { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); }
+.pg-title { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pager-card.disabled .pg-title { font-weight: 400; color: var(--text-3); }
+
 @media (max-width: 900px) {
-  .reader-head { margin-bottom: 8px; }
-  .reader-toolbar { padding: 7px 8px; gap: 6px; }
-  .rt-main { display: none; }
-  .rt-actions { justify-content: flex-start; gap: 3px; width: 100%; flex-wrap: nowrap; }
-  .rt-progress, .rt-nav { display: none; }
-  .toc-toggle { display: inline-flex; height: 40px; min-height: 40px; padding: 0 9px; }
-  .toc-close { display: inline-flex; }
-  .reader-grid { grid-template-columns: minmax(0, 1fr); }
-  .reader-toc {
-    position: fixed; z-index: 40; left: 12px; right: 12px;
-    top: calc(var(--topbar-h, 56px) + 64px);
-    /* 浮层停在底部导航上方，不再盖住 Tab 栏 */
-    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-    display: none;
-    max-height: none;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, .22);
+  .reader-page { padding-top: 10px; }
+  .reader-crumb { margin-bottom: 8px; }
+  .crumb-btn { font-size: 11.5px; max-width: 200px; }
+  .crumb-tag { display: none; }
+  .reader-sticky { margin-bottom: 8px; }
+  .reader-bar { height: 46px; padding: 0 6px; gap: 4px; border-radius: 11px; }
+  .rb-left { gap: 4px; }
+  .rb-sec { font-size: 13px; }
+  .rb-sub { display: none; }
+  .rb-pct { display: none; }
+  .rb-track { width: 40px; height: 4px; }
+  .rb-progress { padding: 0 2px; }
+  .rb-aa { width: 34px; padding: 0; justify-content: center; }
+  .rb-aa-txt { display: none; }
+  .rb-divider { display: none; }
+  .rb-next-txt { display: none; }
+  .rb-next { padding: 0 6px; }
+  .rb-settings { position: static; }
+  .rs-pop { position: absolute; right: 6px; top: calc(100% + 6px); width: min(260px, calc(100vw - 24px)); }
+
+  .reader-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc-mask {
+    display: block; position: fixed; inset: 0; z-index: 45;
+    padding: 0; border: 0; background: rgba(8, 12, 18, .42);
+    backdrop-filter: blur(2px);
   }
-  .reader-toc.toc-open { display: block; }
+  .mask-enter-active, .mask-leave-active { transition: opacity .2s var(--ease); }
+  .mask-enter-from, .mask-leave-to { opacity: 0; }
+  .reader-toc {
+    position: fixed; z-index: 46; top: 0; bottom: 0; left: 0;
+    width: min(316px, 86vw); max-height: none;
+    border-radius: 0 16px 16px 0; border-left: 0;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 10px calc(16px + env(safe-area-inset-bottom, 0px)) 14px;
+    transform: translateX(-104%); visibility: hidden;
+    transition: transform .26s var(--ease), visibility .26s;
+    box-shadow: 14px 0 40px rgba(0, 0, 0, .18);
+  }
+  .reader-toc.open { transform: translateX(0); visibility: visible; }
+  .toc-close { display: inline-flex; }
+
+  .reader-inner { padding: 18px 16px 24px; }
+  .sec-outline { margin-bottom: 14px; }
+  .so-list { gap: 5px; padding: 0 10px 10px; }
+  .reader-quiz { margin-top: 26px; padding-top: 20px; }
+  .reader-pager { gap: 8px; margin-top: 26px; padding-top: 16px; }
+  .pager-card { padding: 10px 12px; gap: 0; border-radius: 12px; }
+  .pg-ico { display: none; }
+  .pg-title {
+    font-size: 12.5px; white-space: normal;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-grid, .reader-toc, .toc-ch-body, .toc-ch-chev, .so-chev, .rb-track i,
+  .reader-progress i, .pager-card, .pg-ico, .rs-step, .toc-sec, .toc-ch-btn, .so-link {
+    transition: none !important;
+  }
+  .pop-enter-active, .pop-leave-active, .mask-enter-active, .mask-leave-active { transition: none !important; }
 }
 </style>

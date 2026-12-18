@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
 import { clearItem, judge, judgeBlank, judgeBlanks, flattenBlanks, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
@@ -28,6 +28,13 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
   return defaultImage(tokens, idx, options, env, self)
 }
 const items = reactive({ ...sectionItems(props.bookKey, props.sectionId) })
+const PAGE_SIZE = 6
+const open = ref(false)
+const page = ref(1)
+const quizEl = ref(null)
+const filter = ref('all')
+const confirmReset = ref(false)
+const toast = ref('')
 
 // 缓存命中或组件复用时不会重新 setup；切小节必须同步换成本节的作答记录。
 watch(
@@ -36,12 +43,11 @@ watch(
     for (const key of Object.keys(items)) delete items[key]
     Object.assign(items, bookKey && sectionId ? sectionItems(bookKey, sectionId) : {})
     filter.value = 'all'
+    open.value = false
+    page.value = 1
     confirmReset.value = false
   }
 )
-const filter = ref('all')
-const confirmReset = ref(false)
-const toast = ref('')
 
 const questions = computed(() => props.quiz.questions || [])
 const stat = computed(() => stats(questions.value, items))
@@ -50,6 +56,28 @@ const visible = computed(() => {
   if (filter.value === 'wrong') return questions.value.filter(q => items[q.id] && items[q.id].correct === false)
   return questions.value
 })
+const pageCount = computed(() => Math.max(1, Math.ceil(visible.value.length / PAGE_SIZE)))
+const paged = computed(() => visible.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+const pageStart = computed(() => (visible.value.length ? (page.value - 1) * PAGE_SIZE + 1 : 0))
+const pageEnd = computed(() => Math.min(visible.value.length, page.value * PAGE_SIZE))
+const answeredPct = computed(() => (stat.value.total ? Math.round((stat.value.answered / stat.value.total) * 100) : 0))
+
+watch(filter, () => { page.value = 1 })
+watch(pageCount, (n) => { if (page.value > n) page.value = Math.max(1, n) })
+
+function gotoPage(p) {
+  const target = Math.min(pageCount.value, Math.max(1, p))
+  if (target === page.value) return
+  page.value = target
+  nextTick(() => {
+    const el = quizEl.value
+    if (!el) return
+    const topbar = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h'), 10) || 56
+    const y = window.scrollY + el.getBoundingClientRect().top - topbar - 78
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' })
+  })
+}
 
 /** 题干/解析来自书稿抽取，行间可能被插了空行；表格块内部不能有空行，表前需要一行空行，否则会被当成普通文字 */
 function render(text) {
@@ -215,30 +243,47 @@ const optClass = (q, key) => {
 </script>
 
 <template>
-  <section class="bookquiz">
-    <header class="bq-head">
-      <div class="bq-title">
-        <AppIcon name="check" :size="16" />
-        <span>本节习题</span>
-        <span class="mono dim">{{ stat.answered }}/{{ stat.total }} 已答 · 正确 {{ stat.correct }} · {{ stat.rate }}%</span>
+  <section ref="quizEl" class="bookquiz">
+    <header class="bq-head" :class="{ open }">
+      <div class="bq-summary">
+        <div class="bq-title">
+          <span class="bq-badge"><AppIcon name="check" :size="14" /></span>
+          <span>本节习题</span>
+          <span class="bq-total mono">{{ stat.total }} 题</span>
+        </div>
+        <div class="bq-meta">
+          <span>已答 <b class="mono">{{ stat.answered }}</b> / {{ stat.total }}</span>
+          <span class="bq-dot">·</span>
+          <span>正确 <b class="mono">{{ stat.correct }}</b></span>
+          <span class="bq-dot">·</span>
+          <span>正确率 <b class="mono">{{ stat.rate }}%</b></span>
+        </div>
       </div>
+      <div class="bq-progress" aria-hidden="true"><i :style="{ width: answeredPct + '%' }" /></div>
+      <button type="button" class="btn btn-ghost btn-sm bq-toggle" :aria-expanded="open" @click="open = !open">
+        {{ open ? '收起' : (stat.answered ? '继续做题' : '展开做题') }}
+        <AppIcon name="chevron-down" :size="14" class="bq-chev" :class="{ flip: open }" />
+      </button>
+    </header>
+
+    <div v-if="open" class="bq-body">
       <div class="bq-actions">
         <div class="bq-tabs">
           <button :class="{ on: filter === 'all' }" @click="filter = 'all'">全部</button>
           <button :class="{ on: filter === 'todo' }" @click="filter = 'todo'">未答 {{ stat.total - stat.answered }}</button>
           <button :class="{ on: filter === 'wrong' }" @click="filter = 'wrong'">错题 {{ stat.wrong }}</button>
         </div>
-        <button class="btn btn-ghost btn-sm" @click="confirmReset = true">重置本节</button>
+        <span class="spacer" />
+        <button class="btn btn-text btn-sm bq-reset" @click="confirmReset = true">重置本节</button>
       </div>
-    </header>
 
-    <div v-if="confirmReset" class="bq-confirm">
-      清空本节全部作答记录？<button class="btn btn-sm" @click="doReset">确认清空</button>
-      <button class="btn btn-ghost btn-sm" @click="confirmReset = false">取消</button>
-    </div>
-    <div v-if="toast" class="bq-toast">{{ toast }}</div>
+      <div v-if="confirmReset" class="bq-confirm">
+        清空本节全部作答记录？<button class="btn btn-sm" @click="doReset">确认清空</button>
+        <button class="btn btn-ghost btn-sm" @click="confirmReset = false">取消</button>
+      </div>
+      <div v-if="toast" class="bq-toast">{{ toast }}</div>
 
-    <article v-for="q in visible" :key="q.id" class="bq-q" :class="{ done: !!items[q.id] && items[q.id].pick != null }">
+      <article v-for="q in paged" :key="q.id" class="bq-q" :class="{ done: !!items[q.id] && items[q.id].pick != null }">
       <div class="bq-stem">
         <span class="bq-no mono">{{ q.no }}</span>
         <span class="bq-text" v-html="render(q.stem)" />
@@ -327,16 +372,51 @@ const optClass = (q, key) => {
       </div>
     </article>
 
-    <p v-if="!visible.length" class="dim" style="padding: 8px 0">没有符合条件的题目。</p>
+      <p v-if="!visible.length" class="bq-empty">没有符合条件的题目。</p>
+
+      <div v-if="pageCount > 1" class="bq-pager">
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="page <= 1" @click="gotoPage(page - 1)">
+          <AppIcon name="chevron-left" :size="14" /> 上一页
+        </button>
+        <span class="bq-pageinfo">
+          第 <b>{{ page }}</b> / {{ pageCount }} 页<span class="bq-range"> · {{ pageStart }}–{{ pageEnd }} / {{ visible.length }} 题</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="page >= pageCount" @click="gotoPage(page + 1)">
+          下一页 <AppIcon name="chevron-right" :size="14" />
+        </button>
+      </div>
+    </div>
   </section>
 </template>
 
 <style scoped>
-.bookquiz { margin: 6px 0 18px; }
-.bq-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid var(--doc-rule); border-radius: 10px; background: var(--bg-2); }
-.bq-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92em; }
-.bq-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.bq-tabs { display: inline-flex; border: 1px solid var(--doc-rule); border-radius: 10px; overflow: hidden; }
+.bookquiz { margin: 0; scroll-margin-top: 126px; }
+.bq-head {
+  position: relative; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 16px; border: 1px solid var(--doc-rule); border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mint) 9%, var(--bg-2)), var(--bg-2) 62%);
+  overflow: hidden;
+}
+.bq-summary { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bq-title { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95em; }
+.bq-badge {
+  width: 24px; height: 24px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--mint) 16%, transparent); color: var(--mint-ink);
+}
+.bq-total { padding: 1px 7px; border-radius: 999px; border: 1px solid var(--doc-rule); background: var(--bg); font-size: 11px; font-weight: 500; color: var(--text-3); }
+.bq-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.78em; color: var(--text-dim); }
+.bq-meta b { color: var(--text); font-weight: 600; }
+.bq-dot { color: var(--doc-ink-faint); }
+.bq-progress { flex: 0 0 96px; height: 5px; border-radius: 999px; background: var(--bg); border: 1px solid var(--doc-rule); overflow: hidden; }
+.bq-progress i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--mint), var(--lilac)); transition: width .25s var(--ease); }
+.bq-toggle { flex: none; height: 34px; min-height: 34px; padding: 0 12px; gap: 4px; border: 1px solid var(--doc-rule); border-radius: 9px; background: var(--bg); font-size: 12.5px; }
+.bq-toggle:hover { border-color: var(--mint); color: var(--mint-ink); }
+.bq-chev { transition: transform .2s var(--ease); }
+.bq-chev.flip { transform: rotate(180deg); }
+.bq-body { animation: bqIn .2s var(--ease); }
+.bq-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.bq-reset { font-size: 12px; color: var(--text-3); }
+.bq-tabs { display: inline-flex; border: 1px solid var(--doc-rule); border-radius: 10px; overflow: hidden; background: var(--bg-2); }
 .bq-tabs button { border: 0; background: transparent; padding: 5px 10px; font-size: 0.78em; color: var(--text-dim); cursor: pointer; }
 .bq-tabs button.on { background: var(--mint); color: #fff; }
 .bq-q { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--doc-rule); border-radius: 14px; background: var(--bg-2); }
@@ -403,12 +483,28 @@ const optClass = (q, key) => {
 .bq-self-hint { flex-basis: 100%; font-size: 0.75em; color: var(--doc-ink-faint); }
 .bq-confirm { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--doc-rule); border-radius: 10px; font-size: 0.85em; display: flex; gap: 10px; align-items: center; }
 .bq-toast { margin-top: 8px; font-size: 0.8em; color: var(--amber-ink); }
+.bq-empty { padding: 16px 0 4px; font-size: 13px; color: var(--text-2); }
+.bq-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 12px 2px 0; border-top: 1px dashed var(--doc-rule); }
+.bq-pageinfo { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); text-align: center; }
+.bq-pageinfo b { color: var(--text); font-weight: 600; }
+.bq-pager .btn { height: 34px; min-height: 34px; padding: 0 10px; gap: 3px; font-size: 12.5px; border: 1px solid var(--doc-rule); background: var(--bg-2); }
+.bq-pager .btn:disabled { opacity: .4; cursor: not-allowed; }
+@keyframes bqIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (max-width: 720px) {
+  .bq-head { padding: 12px; gap: 8px 10px; }
+  .bq-summary { gap: 8px 12px; }
+  .bq-progress { flex: 1 1 100%; order: 3; }
+  .bq-toggle { height: 32px; min-height: 32px; padding: 0 10px; }
+  .bq-range { display: none; }
   .bq-opts { grid-template-columns: 1fr; }
   .bq-opt { min-height: 44px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .bq-body { animation: none; }
+  .bq-progress i, .bq-chev { transition: none; }
+}
 @media print {
-  .bq-head, .bq-confirm, .bq-toast { display: none; }
+  .bq-head, .bq-confirm, .bq-toast, .bq-pager { display: none; }
   .bq-sol { display: block; }
 }
 </style>
