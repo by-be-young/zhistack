@@ -1,0 +1,71 @@
+/* 术语英文折叠（见 docs/32-术语英文折叠.md）：
+   正文里的「中文名词（English）」显示为名词 + 灰色虚线下划，英文收进 data-en，
+   由 TermTip.vue 在桌面悬停 / 移动端点按时用气泡展示。 */
+
+.term {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, var(--doc-ink-soft, var(--text-2)) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+  cursor: help;
+  transition: color .15s var(--ease), background-color .15s var(--ease), text-decoration-color .15s var(--ease);
+}
+.term:hover,
+.term.is-open {
+  color: var(--mint-ink);
+  background-color: color-mix(in srgb, var(--mint) 12%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--mint) 72%, transparent);
+}
+/* 触屏点按时不要闪系统高亮，避免和 .is-open 的背景打架 */
+@media (hover: none) {
+  .term { -webkit-tap-highlight-color: transparent; }
+}
+
+/* 浮出的英文气泡：fixed 定位，位置由 TermTip.vue 算好，横竖都夹在视口内 */
+.term-tip {
+  position: fixed;
+  z-index: 70;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 4px 11px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--mint) 38%, var(--line-strong));
+  background: color-mix(in srgb, var(--bg-1) 96%, var(--mint) 4%);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: .01em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: var(--elev-2);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity .12s var(--ease), transform .12s var(--ease);
+}
+.term-tip.ready { opacity: 1; transform: none; }
+.term-tip::before {
+  content: '';
+  position: absolute;
+  left: var(--dx, 50%);
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border: 1px solid color-mix(in srgb, var(--mint) 38%, var(--line-strong));
+  transform: translateX(-50%) rotate(45deg);
+}
+.term-tip.top::before { bottom: -5px; border-top: 0; border-left: 0; }
+.term-tip.bottom::before { top: -5px; border-bottom: 0; border-right: 0; }
+.term-tip.bottom { transform: translateY(-2px); }
+.term-tip.bottom.ready { transform: none; }
+
+@media print {
+  .term {
+    color: inherit;
+    background: none;
+    text-decoration: none;
+  }
+}

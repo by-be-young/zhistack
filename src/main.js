@@ -8,6 +8,7 @@ import { initProfile } from './cloud/profile.js'
 import 'katex/dist/katex.min.css'
 import './styles/base.css'
 import './styles/notes.css'
+import './styles/terms.css'
 
 async function boot() {
   initArchive()

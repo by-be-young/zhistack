@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import katex from 'katex'
+import { parseTermPair, splitTerms } from '../core/terms.js'
 
 const props = defineProps({
   text: { type: String, default: '' },
@@ -144,7 +145,49 @@ function parse(src) {
   return nodes
 }
 
-const nodes = computed(() => parse(props.text || ''))
+const BRACKET_HEAD = /^[ \t\u3000]?[（(]([^（）()\n]{1,60})[）)]/
+
+const plainParts = (text) => splitTerms(text).map(p => (p.en ? { type: 'term', text: p.text, en: p.en } : { type: 'text', text: p.text }))
+
+/** 把正文节点里的「名词（English）」拆成术语节点；粗体 + 紧邻括号英文合并成带字重的术语。 */
+function withTerms(nodes) {
+  const out = []
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i]
+    if (n.type === 'text') {
+      out.push(...plainParts(n.text))
+      continue
+    }
+    if (n.type === 'bold') {
+      const next = nodes[i + 1]
+      const m = next && next.type === 'text' ? BRACKET_HEAD.exec(next.text) : null
+      const inner = n.text.trim()
+      const hit = m ? parseTermPair(inner, m[1]) : null
+      if (hit && hit.term === inner) {
+        out.push({ type: 'term', text: inner, en: hit.en, bold: true })
+        const rest = next.text.slice(m[0].length)
+        if (rest) out.push(...plainParts(rest))
+        i += 1
+        continue
+      }
+      const parts = splitTerms(n.text)
+      out.push(parts.some(p => p.en) ? { type: 'bold', parts } : n)
+      continue
+    }
+    if (n.type === 'table') {
+      out.push({
+        type: 'table',
+        head: n.head.map(splitTerms),
+        rows: n.rows.map(row => row.map(splitTerms))
+      })
+      continue
+    }
+    out.push(n)
+  }
+  return out
+}
+
+const nodes = computed(() => withTerms(parse(props.text || '')))
 </script>
 
 <template>
@@ -152,7 +195,12 @@ const nodes = computed(() => parse(props.text || ''))
     <template v-for="(n, i) in nodes" :key="i">
       <br v-if="n.type === 'br'" />
       <code v-else-if="n.type === 'code'" class="inline-code">{{ n.text }}</code>
+      <b v-else-if="n.type === 'bold' && n.parts">
+        <template v-for="(p, pi) in n.parts" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template>
+      </b>
       <b v-else-if="n.type === 'bold'">{{ n.text }}</b>
+      <b v-else-if="n.type === 'term' && n.bold"><span class="term" :data-en="n.en">{{ n.text }}</span></b>
+      <span v-else-if="n.type === 'term'" class="term" :data-en="n.en">{{ n.text }}</span>
       <sup v-else-if="n.type === 'sup'">{{ n.text }}</sup>
       <sub v-else-if="n.type === 'sub'">{{ n.text }}</sub>
       <s v-else-if="n.type === 'strike'" class="dim">{{ n.text }}</s>
@@ -161,11 +209,17 @@ const nodes = computed(() => parse(props.text || ''))
       <span v-else-if="n.type === 'table'" class="md-table-wrap">
         <table class="md-table">
           <thead>
-            <tr><th v-for="(h, hi) in n.head" :key="hi">{{ h }}</th></tr>
+            <tr>
+              <th v-for="(h, hi) in n.head" :key="hi">
+                <template v-for="(p, pi) in h" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template>
+              </th>
+            </tr>
           </thead>
           <tbody>
             <tr v-for="(row, ri) in n.rows" :key="ri">
-              <td v-for="(cell, ci) in row" :key="ci">{{ cell }}</td>
+              <td v-for="(cell, ci) in row" :key="ci">
+                <template v-for="(p, pi) in cell" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template>
+              </td>
             </tr>
           </tbody>
         </table>

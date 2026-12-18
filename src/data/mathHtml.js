@@ -1,4 +1,6 @@
 // 数学真题的公式原始 HTML 体积较大，按年份放在 public/math-html/*.json.gz，按需加载
+import { decorateTermsHtml } from '../core/terms.js'
+
 const cache = new Map()
 const pending = new Map()
 
@@ -29,7 +31,9 @@ async function fetchPaper(paperId) {
   const map = (enc.includes('gzip') || !(bytes[0] === 0x1f && bytes[1] === 0x8b))
     ? JSON.parse(new TextDecoder().decode(buf))
     : JSON.parse(await gunzip(buf))
-  const fix = s => typeof s === 'string' ? s.replaceAll('src="notes/assets/', `src="${BASE}notes/assets/`) : s
+  const fix = s => typeof s === 'string'
+    ? decorateTermsHtml(s.replaceAll('src="notes/assets/', `src="${BASE}notes/assets/`))
+    : s
   for (const item of Object.values(map)) {
     item.stemHtml = fix(item.stemHtml)
     item.explainHtml = fix(item.explainHtml)

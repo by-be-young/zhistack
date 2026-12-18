@@ -30,6 +30,7 @@ const record = await import('../src/core/record.js')
 const bookquiz = await import('../src/core/bookquiz.js')
 const selfGrade = await import('../src/core/selfGrade.js')
 const reading = await import('../src/core/reading.js')
+const terms = await import('../src/core/terms.js')
 const libraryMod = await import('../src/core/library.js')
 const archiveMod = await import('../src/storage/archive.js')
 const practiceMod = await import('../src/stores/practice.js')
@@ -1030,3 +1031,76 @@ test('数据：卡片池与任务定义', () => {
 })
 
 
+
+
+/* ============================== 术语英文折叠 ============================== */
+test('术语：括号内像英文名称才折叠，公式与标识符排除', () => {
+  for (const en of ['PCB', 'Error Detection', 'Go-Back-N', 'Minimum-Spanning-Tree, MST', 'UA, User Agent', 'kb/s', 'e.g.']) {
+    assert.ok(terms.isEnglishGloss(en), en)
+  }
+  for (const en of ['O(n)', 'P(mutex)', 'n+1', 'A10A5', 'II', 'iv', '1.0', '802.11', 'x', 'G', 'R6', 'A/D', 'C/S', '']) {
+    assert.ok(!terms.isEnglishGloss(en), en)
+  }
+})
+
+test('术语：从括号前的连续字串里截出名词', () => {
+  const hit = (run, en) => terms.parseTermPair(run, en)
+  assert.deepEqual(hit('进程控制块', 'PCB'), { term: '进程控制块', en: 'PCB' })
+  assert.deepEqual(hit('这种地址称为有效地址', 'EA'), { term: '有效地址', en: 'EA' })
+  assert.deepEqual(hit('后退N帧协议', 'GBN'), { term: '后退N帧协议', en: 'GBN' })
+  assert.deepEqual(hit('为写回', 'Write-Back'), { term: '写回', en: 'Write-Back' })
+  // 不能误切的保护词
+  for (const run of ['目的地址', '与门', '只读存储器', '以太网', '近期最少使用法', '在线']) {
+    assert.equal(hit(run, 'Destination Address')?.term, run === '目的地址' ? '目的地址' : run)
+  }
+  assert.equal(hit('目的地址', 'Destination Address').term, '目的地址')
+  assert.equal(hit('与门', 'AND gate').term, '与门')
+  assert.equal(hit('只读存储器', 'ROM').term, '只读存储器')
+  // 标题、代码、公式等不由 parseTermPair 判断，但函数本体要求中文结尾
+  assert.equal(hit('O', 'n'), null)
+  assert.equal(hit('A10A5', 'x'), null)
+})
+
+test('术语：splitTerms 只折叠名词与括号英文，不丢前文', () => {
+  const parts = terms.splitTerms('这种地址称为有效地址（EA），页面大小为 4KB（4 KiloBytes）。')
+  assert.deepEqual(parts, [
+    { text: '这种地址称为' },
+    { text: '有效地址', en: 'EA' },
+    { text: '，页面大小为 4KB（4 KiloBytes）。' }
+  ])
+  assert.deepEqual(terms.splitTerms('没有术语的普通文本'), [{ text: '没有术语的普通文本' }])
+})
+
+test('术语：decorateTermsHtml 只改文本节点，跳过标题/代码/公式/锚点，幂等', () => {
+  const src = '<p>进程控制块（PCB）与<a href="#">进程（process）</a>的<code>数组（array）</code></p>' +
+    '<h3>进程（process）</h3><div class="katex"><span>速度（speed）</span></div>' +
+    '<p>这种地址称为有效地址（EA）。</p><p>页表项（Page Table Entry, PTE）</p>'
+  const out = terms.decorateTermsHtml(src)
+  assert.ok(out.includes('<span class="term" data-en="PCB">进程控制块</span>'))
+  assert.ok(out.includes('这种地址称为<span class="term" data-en="EA">有效地址</span>'))
+  assert.ok(out.includes('<span class="term" data-en="Page Table Entry, PTE">页表项</span>'))
+  assert.ok(out.includes('<a href="#">进程（process）</a>'))
+  assert.ok(out.includes('<code>数组（array）</code>'))
+  assert.ok(out.includes('<h3>进程（process）</h3>'))
+  assert.ok(out.includes('<span>速度（speed）</span>'))
+  assert.equal(terms.decorateTermsHtml(out), out)
+  // 文字一个不少：去标签后中文完全一致
+  const cjk = s => (s.replace(/<[^>]+>/g, '').match(/[\u4e00-\u9fff]/g) || []).join('')
+  assert.equal(cjk(out), cjk(src))
+})
+
+test('术语：decorateTermsHtml 合并粗体名词与紧邻括号英文', () => {
+  const out = terms.decorateTermsHtml('<p><strong>顶级域名</strong>（TLD）和<strong>检错（Error Detection）</strong></p>')
+  assert.ok(out.includes('<strong><span class="term" data-en="TLD">顶级域名</span></strong>'))
+  assert.ok(out.includes('<strong><span class="term" data-en="Error Detection">检错</span></strong>'))
+  // 注释与落单的 < 原样透传
+  assert.equal(terms.decorateTermsHtml('<p>a <!-- 进程（PCB） --> b</p>'), '<p>a <!-- 进程（PCB） --> b</p>')
+})
+
+test('术语：decorateTermsHtml 对真实读本片段生效且不破坏结构', () => {
+  const src = '<p>数据链路层的介质访问控制子层（MAC）负责帧（frame）的收发。</p>'
+  const out = terms.decorateTermsHtml(src)
+  assert.ok(out.includes('data-en="MAC"'))
+  assert.ok(out.includes('data-en="frame"'))
+  assert.equal((out.match(/<span /g) || []).length, 2)
+})

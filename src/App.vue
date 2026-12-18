@@ -3,6 +3,7 @@ import { onErrorCaptured, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppShell from './components/AppShell.vue'
 import ToastHost from './components/ToastHost.vue'
+import TermTip from './components/TermTip.vue'
 import { toast } from './core/toast.js'
 
 const route = useRoute()
@@ -43,4 +44,5 @@ watch(
     </div>
   </div>
   <ToastHost />
+  <TermTip />
 </template>

@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
 import { clearItem, judge, judgeBlank, judgeBlanks, flattenBlanks, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
 import { stripFootnoteBodies } from '../core/reading.js'
+import { decorateTermsHtml, splitTerms } from '../core/terms.js'
 import { tidyTables } from '../core/mdtext.js'
 import { SELF_LEVELS, selfPctOfItem } from '../core/selfGrade.js'
 import { bookMap } from '../data/index.js'
@@ -81,7 +82,21 @@ function gotoPage(p) {
 
 /** 题干/解析来自书稿抽取，行间可能被插了空行；表格块内部不能有空行，表前需要一行空行，否则会被当成普通文字 */
 function render(text) {
-  return md.render(tidyTables(stripFootnoteBodies(String(text || ''))))
+  return decorateTermsHtml(md.render(tidyTables(stripFootnoteBodies(String(text || '')))))
+}
+
+/** 选项是纯文本（不走 Markdown），只拆「名词（English）」成术语片段 */
+const optParts = (text) => splitTerms(String(text || ''))
+
+/** 选项按钮里的术语气泡：点术语只看英文，不顺手把选项选了 */
+const hitTerm = (e) => !!(e.target?.closest?.('.term'))
+function onOptClick(e, q, key) {
+  if (hitTerm(e) || isLocked(q) || !(q.answer || []).length) return
+  choose(q, key)
+}
+function onBlankClick(e, q, blank, key) {
+  if (hitTerm(e) || blankDone(q, blank.label) || !(blank.answer || []).length || !(q.answer || []).length) return
+  chooseBlank(q, blank, key)
 }
 
 function pickOf(q) {
@@ -293,11 +308,11 @@ const optClass = (q, key) => {
         <button
           v-for="o in q.options" :key="o.key"
           class="bq-opt" :class="optClass(q, o.key)"
-          :disabled="isLocked(q) || !q.answer?.length"
-          @click="choose(q, o.key)"
+          :aria-disabled="isLocked(q) || !q.answer?.length"
+          @click="onOptClick($event, q, o.key)"
         >
           <span class="bq-key mono">{{ o.key }}</span>
-          <span class="bq-opt-text">{{ o.text }}</span>
+          <span class="bq-opt-text"><template v-for="(p, pi) in optParts(o.text)" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></span>
         </button>
         <p v-if="!q.answer?.length" class="bq-note">
           {{ q.options.length ? '本题暂无参考答案，暂不参与统计。' : '题干或选项暂未完整识别，暂不参与统计。' }}
@@ -328,11 +343,11 @@ const optClass = (q, key) => {
             <button
               v-for="o in b.options" :key="o.key"
               class="bq-opt" :class="blankOptClass(q, b, o.key)"
-              :disabled="blankDone(q, b.label) || !b.answer?.length || !q.answer?.length"
-              @click="chooseBlank(q, b, o.key)"
+              :aria-disabled="blankDone(q, b.label) || !b.answer?.length || !q.answer?.length"
+              @click="onBlankClick($event, q, b, o.key)"
             >
               <span class="bq-key mono">{{ o.key }}</span>
-              <span class="bq-opt-text">{{ o.text }}</span>
+              <span class="bq-opt-text"><template v-for="(p, pi) in optParts(o.text)" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></span>
             </button>
           </div>
           <div v-if="b.mode === 'multi' && !blankDone(q, b.label) && b.answer?.length" class="bq-submit">
@@ -428,7 +443,7 @@ const optClass = (q, key) => {
 .bq-opts.single { grid-template-columns: 1fr; }
 .bq-opt { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 9px 12px; border: 1px solid var(--doc-rule); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 0.9em; line-height: 1.7; cursor: pointer; transition: border-color .15s, background .15s; }
 .bq-opt:hover:not(:disabled) { border-color: var(--mint); }
-.bq-opt:disabled { cursor: default; opacity: 1; }
+.bq-opt:disabled, .bq-opt[aria-disabled='true'] { cursor: default; opacity: 1; }
 .bq-key { font-weight: 700; color: var(--doc-ink-faint); }
 .bq-opt.is-pick { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 12%, var(--bg)); }
 .bq-opt.is-right { border-color: #3fa66b; background: color-mix(in srgb, #3fa66b 14%, var(--bg)); }

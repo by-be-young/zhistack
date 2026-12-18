@@ -1,6 +1,8 @@
-/* 正文渲染前处理：标题层级归一 + 表格包裹 + 深色主题下的代码配色。
+/* 正文渲染前处理：标题层级归一 + 表格包裹 + 深色主题下的代码配色 + 术语英文折叠。
    数据里的标题从 h3 起跳（Docsy/Booktext 导出结果），这里整体上提到 h1 顶层，
    让「h1 = 一级标题」在数据层和视觉层同时成立。 */
+
+import { decorateTermsHtml } from './terms.js'
 
 const DARK_SYNTAX = {
   '#000': '#C9D3CE',
@@ -75,6 +77,7 @@ export function prepareDocHtml(html) {
   const leveled = levelHeadings(html)
   let out = wrapTables(wrapFigures(stripFootnoteBodies(leveled.html)))
   if (isDarkTheme()) out = paintSyntax(out)
+  out = decorateTermsHtml(out)
   return { html: out, shift: leveled.shift }
 }
 
