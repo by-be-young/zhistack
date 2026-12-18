@@ -1,0 +1,276 @@
+{
+ "id": "zyq-3-1",
+ "no": "3.1",
+ "title": "3.1 随机事件与概率",
+ "questions": [
+  {
+   "id": "q01",
+   "no": "01",
+   "type": "single",
+   "stem": "对任意事件 $A,B$, 下列结论正确的是（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$P(A)P(B) \\geqslant P(A \\cup B)P(AB)$"
+    },
+    {
+     "key": "B",
+     "text": "$P(A) + P(B) \\leqslant 2P(AB)$"
+    },
+    {
+     "key": "C",
+     "text": "$P(A) + P(AB) \\geqslant P(A \\cup B)$"
+    },
+    {
+     "key": "D",
+     "text": "$P(A) + P(B) \\leqslant P(A \\cup B)P(AB)$"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "对于正确选项(A)，可证明如下：\n由于\n$$A = A\\Omega = A(B \\cup \\overline{B}) = AB \\cup A\\overline{B},$$\n$$B = B\\Omega = B(A \\cup \\overline{A}) = AB \\cup \\overline{A}B,$$\n故\n$$P(A)P(B) = [P(AB) + P(A\\overline{B})][P(AB) + P(\\overline{A}B)]$$\n$$= [P(AB) + P(A\\overline{B}) + P(\\overline{A}B)]P(AB) + P(\\overline{A}B)P(A\\overline{B})$$\n$$\\geqslant [P(AB) + P(A\\overline{B}) + P(\\overline{A}B)]P(AB) = P(A \\cup B)P(AB).$$\n对于选项(B)，(C)，(D)，可取反例排除：\n设 $\\Omega = \\{\\omega_1, \\omega_2, \\omega_3, \\omega_4, \\omega_5, \\omega_6\\}$，$A = \\{\\omega_1, \\omega_2\\}$，$B = \\{\\omega_2, \\omega_3, \\omega_4\\}$，且 $P(\\omega_1) = P(\\omega_2) = \\cdots = P(\\omega_6) = \\frac{1}{6}$，则\n$$P(A) = \\frac{1}{3}, P(B) = \\frac{1}{2}, P(A \\cup B) = \\frac{2}{3}, P(AB) = \\frac{1}{6},$$\n于是\n$$P(A) + P(B) = \\frac{5}{6} > 2 \\times \\frac{1}{6} = 2P(AB),$$\n$$P(A) + P(AB) = \\frac{1}{2} < \\frac{2}{3} = P(A \\cup B),$$\n$$P(A) + P(B) = \\frac{5}{6} > \\frac{2}{3} \\times \\frac{1}{6} = P(A \\cup B)P(AB).$$"
+  },
+  {
+   "id": "q02",
+   "no": "02",
+   "type": "single",
+   "stem": "对于任意事件 $A$, “$P(A) = P(\\bar{A})$” 是 “$P(A) = \\frac{1}{4} + [P(A)]^2$” 的（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "充分非必要条件"
+    },
+    {
+     "key": "B",
+     "text": "必要非充分条件"
+    },
+    {
+     "key": "C",
+     "text": "充分必要条件"
+    },
+    {
+     "key": "D",
+     "text": "既非充分又非必要条件"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "充分性：\n由 $P(A) = P(\\overline{A})$，知 $P(A) = 1 - P(A)$，得 $P(A) = \\frac{1}{2}$，故\n$$P(A) = \\frac{1}{2} = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{4} + [P(A)]^2.$$\n必要性：\n由 $P(A) = \\frac{1}{4} + [P(A)]^2$，解得 $P(A) = \\frac{1}{2}$，故 $P(A) = P(\\overline{A}) = \\frac{1}{2}$."
+  },
+  {
+   "id": "q03",
+   "no": "03",
+   "type": "single",
+   "stem": "一平面质点从原点出发，每次走一个单位，只有向上、向右两种走法，且向上走的概率为 $p\\ (0 < p < 1)$，现质点走到了点 $(3,2)$，则这 5 步按照：右，上，右，上，右的方式走的概率为（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\frac{3}{20}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\frac{1}{13}$"
+    },
+    {
+     "key": "C",
+     "text": "$\\frac{1}{20}$"
+    },
+    {
+     "key": "D",
+     "text": "$\\frac{1}{10}$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "设 $A = \\{\\text{向上走}\\}$，则 $\\overline{A} = \\{\\text{向右走}\\}$，又设\n$$B = \\{\\text{走到}(3,2)\\}, \\quad B_0 = \\{\\text{按向右, 向上, 向右, 向上, 向右的方式走到}(3,2)\\},$$\n从而有\n$$P(A) = p, P(\\overline{A}) = 1 - p,$$\n$$P(B) = C_5^2 p^2 (1 - p)^3, \\quad P(B_0) = (1 - p)p(1 - p)p(1 - p),$$\n且 $B_0 \\subset B$，故 $B \\cap B_0 = B_0$. 于是\n$$P(B_0 \\mid B) = \\frac{P(BB_0)}{P(B)} = \\frac{P(B_0)}{P(B)} = \\frac{1}{C_5^2} = \\frac{1}{10}.$$"
+  },
+  {
+   "id": "q04",
+   "no": "04",
+   "type": "single",
+   "stem": "甲、乙两个篮球队进行比赛，假设有三种可能的结局：甲胜，乙胜与平局. 考虑事件 $A = \\{$甲胜而乙负$\\}$，则 $\\bar{A} =$（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$B_1 = \\{$甲负而乙胜$\\}$"
+    },
+    {
+     "key": "B",
+     "text": "$B_2 = \\{$平局$\\}$"
+    },
+    {
+     "key": "C",
+     "text": "$B_3 = \\{$甲胜或平局$\\}$"
+    },
+    {
+     "key": "D",
+     "text": "$B_4 = \\{$乙胜或平局$\\}$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "把“甲、乙两个篮球队比赛”视为随机试验 $E$，其基本事件空间为 $\\Omega = \\{\\omega_1, \\omega_2, \\omega_3\\}$，其中 $\\omega_1 = \\{\\text{甲胜}\\}$，$\\omega_2 = \\{\\text{乙胜}\\}$，$\\omega_3 = \\{\\text{平局}\\}$.\n事件 $A = \\{\\text{甲胜而乙负}\\} = \\{\\omega_1\\}$，因此 $\\overline{A} = \\{\\omega_2, \\omega_3\\}$，即表示“$\\{\\text{乙胜或平局}\\} = B_4$”. 于是选项(D)正确.\n【注】选项中事件 $B_1, B_2, B_3, B_4$ 可以通过基本事件分别表示为\n$$B_1 = \\{\\omega_2\\}, B_2 = \\{\\omega_3\\}, B_3 = \\{\\omega_1, \\omega_3\\}, B_4 = \\{\\omega_2, \\omega_3\\}.$$"
+  },
+  {
+   "id": "q05",
+   "no": "05",
+   "type": "subjective",
+   "stem": "设事件 $A,B$ 满足 $P(A|B) = P(B|A) = \\frac{1}{3}$, $P(A - B) = \\frac{1}{6}$, 则 $P(\\overline{A}\\,\\overline{B}) =$ ______.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\frac{7}{12}$\n\n由条件 $P(A \\mid B) = P(B \\mid A) = \\frac{1}{3}$，$P(A - B) = \\frac{1}{6}$，得\n$$P(A) = P(B) = 3P(AB),$$\n$$P(A) - P(AB) = \\frac{1}{6}.$$\n由此得，$P(A) = P(B) = \\frac{1}{4}$，$P(AB) = \\frac{1}{12}$. 于是，\n$$P(\\overline{A}\\,\\overline{B}) = P(\\overline{A \\cup B}) = 1 - P(A \\cup B)$$\n$$= 1 - P(A) - P(B) + P(AB)$$\n$$= 1 - \\frac{1}{4} - \\frac{1}{4} + \\frac{1}{12} = \\frac{7}{12}.$$"
+  },
+  {
+   "id": "q06",
+   "no": "06",
+   "type": "single",
+   "stem": "设 $A,B$ 为随机事件, $0 < P(A) < 1$, $0 < P(B) < 1$, 且 $P(A - B) = 0$, 则（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\bar{A} \\supset \\bar{B}$"
+    },
+    {
+     "key": "B",
+     "text": "$P(\\bar{A}) < P(\\bar{B})$"
+    },
+    {
+     "key": "C",
+     "text": "$P(\\bar{B} \\mid \\bar{A}) = 0$"
+    },
+    {
+     "key": "D",
+     "text": "$P(\\bar{A} \\mid \\bar{B}) = 1$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "$P(\\overline{A} \\mid \\overline{B}) = 1 - P(A \\mid \\overline{B}) = 1 - \\frac{P(A\\overline{B})}{P(\\overline{B})} = 1 - \\frac{P(A - B)}{P(\\overline{B})} = 1 - 0 = 1$，所以应选(D).\n由 $P(A - B) = 0$ 得不出 $A - B = \\varnothing$，也就得不出 $A \\subset B$，即选项(A)不正确.\n由选项(B)得 $P(A) > P(B)$，也就有 $P(A) > P(AB)$，这与题设条件 $P(A - B) = P(A) - P(AB) = 0$ 矛盾，故选项(B)也不正确.\n对于选项(C)，由 $P(\\overline{B} \\mid \\overline{A}) = \\frac{P(\\overline{A}\\,\\overline{B})}{P(\\overline{A})} = 0$，得 $P(\\overline{A}\\,\\overline{B}) = 0$. 而实际上，\n$$P(\\overline{A}\\,\\overline{B}) = 1 - P(A \\cup B) = 1 - [P(B) + P(A - B)] = 1 - P(B) \\neq 0,$$\n故选项(C)也不正确."
+  },
+  {
+   "id": "q07",
+   "no": "07",
+   "type": "single",
+   "stem": "对于任意事件 $A,B,C$, 若 $\\overline{A + B} \\supset C$, 则（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\overline{A} + \\overline{B} \\supset \\overline{C}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\overline{A}\\,\\overline{B} \\supset \\overline{C}$"
+    },
+    {
+     "key": "C",
+     "text": "$A + B \\subset \\overline{C}$"
+    },
+    {
+     "key": "D",
+     "text": "$AB \\subset C$"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "【分析】本题采用直选法比较简便.\n【解析】方法一　直选法. 由 $\\overline{A+B} \\supset C$，可见 $A + B \\subset \\overline{C}$，所以选项(C)正确.\n方法二　排除法. 容易证明选项(A)，(B)和(D)不正确. 事实上，设 $A = B$，由 $\\overline{A} = \\overline{A+B} \\supset C$，可见\n$$\\overline{A} + \\overline{B} = \\overline{A} \\supset C, \\quad AB = \\overline{\\overline{A} + \\overline{B}} = A \\subset \\overline{C},$$\n因此选项(A)和(D)都不正确. 其次由条件 $\\overline{A+B} \\supset C$，可见\n$$\\overline{AB} = \\overline{A} + \\overline{B} \\supset C,$$\n所以选项(B)不正确. 于是选项(C)正确.\n【注】该题可以用概率的语言表述. 对于任意事件 $A, B, C$，若 $\\overline{A+B} \\supset C$，则（　）.\n(A) $P(\\overline{A} + \\overline{B}) > P(\\overline{C})$　　(B) $P(\\overline{A}\\,\\overline{B}) > P(\\overline{C})$\n(C) $P(A + B) < P(\\overline{C})$　　(D) $P(AB) < P(C)$\n那么，利用上面的分析容易得到选项(C)正确."
+  },
+  {
+   "id": "q08",
+   "no": "08",
+   "type": "subjective",
+   "stem": "从数 $1,2,3,4$ 中有放回地取两次，每次取一个数，得到的两个数为 $X_1, X_2$，记 $X = \\min\\{X_1, X_2\\}$，则 $P\\{X = 2\\} =$ ______.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\frac{5}{16}$\n\n$X = 2$，即两个数中较小的数为2，另一个数可能是2，也可能是3或4.\n$$P\\{X = 2\\} = P\\{X_1 = 2, X_2 = 2\\} + P\\{X_1 = 2, X_2 = 3\\} + P\\{X_1 = 2, X_2 = 4\\} +$$\n$$P\\{X_1 = 3, X_2 = 2\\} + P\\{X_1 = 4, X_2 = 2\\}$$\n$$= P\\{X_1 = 2\\}P\\{X_2 = 2\\} + P\\{X_1 = 2\\}P\\{X_2 = 3\\} +$$\n$$P\\{X_1 = 2\\}P\\{X_2 = 4\\} + P\\{X_1 = 3\\}P\\{X_2 = 2\\} +$$\n$$P\\{X_1 = 4\\}P\\{X_2 = 2\\}$$\n$$= \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} = \\frac{5}{16}.$$"
+  },
+  {
+   "id": "q09",
+   "no": "09",
+   "type": "single",
+   "stem": "设口袋中有 10 个球，其中 6 个红球，4 个白球，每次不放回地从中任取一个，取两次，若取出的两个球中有 1 个是白球，则两个都是白球的概率为（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\frac{1}{3}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\frac{1}{5}$"
+    },
+    {
+     "key": "C",
+     "text": "$\\frac{1}{4}$"
+    },
+    {
+     "key": "D",
+     "text": "$\\frac{1}{6}$"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "设 $A_k$ 表示事件“第 $k$ 次取到白球”（$k = 1, 2$），则所求概率为\n$$P[A_1A_2 \\mid (A_1 \\cup \\overline{A}_1A_2)] = \\frac{P(A_1A_2)}{P(A_1 \\cup \\overline{A}_1A_2)} = \\frac{P(A_1A_2)}{P(A_1) + P(\\overline{A}_1A_2)}$$\n$$= \\frac{\\dfrac{C_4^1 C_3^1}{C_{10}^1 C_9^1}}{\\dfrac{C_4^1 C_9^1 + C_6^1 C_4^1}{C_{10}^1 C_9^1}} = \\frac{1}{5}.$$"
+  },
+  {
+   "id": "q10",
+   "no": "10",
+   "type": "single",
+   "stem": "设 $P[A \\mid (A \\cup BC)] = \\frac{1}{2}$, $P(B) = P(C) = \\frac{1}{2}$, 其中 $A,B$ 互不相容, $B,C$ 相互独立, 则 $P(A) =$（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\frac{1}{4}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\frac{3}{4}$"
+    },
+    {
+     "key": "C",
+     "text": "$\\frac{1}{2}$"
+    },
+    {
+     "key": "D",
+     "text": "1"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "因为 $A, B$ 互不相容，故 $P(ABC) = 0$. 又 $B, C$ 相互独立，故 $P(BC) = P(B)P(C) = \\frac{1}{4}$，所以\n$$P[A \\mid (A \\cup BC)] = \\frac{P(A \\cup ABC)}{P(A \\cup BC)} = \\frac{P(A)}{P(A) + P(BC) - P(ABC)}$$\n$$= \\frac{P(A)}{P(A) + P(B)P(C)} = \\frac{P(A)}{P(A) + \\frac{1}{4}} = \\frac{1}{2},$$\n解得 $P(A) = \\frac{1}{4}$."
+  },
+  {
+   "id": "q11",
+   "no": "11",
+   "type": "subjective",
+   "stem": "设 $A,B,C$ 是 3 个随机事件，其中 $A$ 与 $B$ 相互独立，$A$ 与 $C$ 互不相容，$P(A) = \\frac{1}{2}$, $P(B) = \\frac{1}{3}$, $P(C) = \\frac{1}{4}$, $P(B \\mid C) = \\frac{1}{8}$, 则 $P(C \\mid A \\cup B) =$ ______.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\frac{3}{64}$\n\n因为 $A$ 与 $B$ 相互独立，所以 $P(AB) = P(A)P(B)$. 因为 $A$ 与 $C$ 互不相容，所以 $P(AC) = 0$，故 $P(ABC) = 0$，则\n$$P(C \\mid A \\cup B) = \\frac{P[C(A \\cup B)]}{P(A \\cup B)} = \\frac{P(CA \\cup CB)}{P(A \\cup B)}$$\n$$= \\frac{P(CA) + P(CB) - P(CAB)}{P(A) + P(B) - P(AB)} = \\frac{P(CB)}{P(A) + P(B) - P(A)P(B)}$$\n$$= \\frac{P(B \\mid C)P(C)}{P(A) + P(B) - P(A)P(B)} = \\frac{\\dfrac{1}{8} \\times \\dfrac{1}{4}}{\\dfrac{1}{2} + \\dfrac{1}{3} - \\dfrac{1}{2} \\times \\dfrac{1}{3}} = \\frac{3}{64}.$$"
+  },
+  {
+   "id": "q12",
+   "no": "12",
+   "type": "subjective",
+   "stem": "设事件 $A$ 和 $B$ 互不相容，$\\bar{A}$ 和 $\\bar{B}$ 也互不相容，则 $A$ 和 $B$ 为 ______.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：对立事件\n\n由事件 $A$ 和 $B$ 及 $\\overline{A}$ 和 $\\overline{B}$ 各互不相容，知\n$$AB = \\varnothing, \\quad \\overline{A}\\,\\overline{B} = \\varnothing, \\quad A + B = \\overline{\\overline{A}\\,\\overline{B}} = \\overline{\\varnothing} = \\Omega,$$\n因此 $A$ 和 $B$ 互为对立事件，即 $\\overline{A} = B, \\overline{B} = A$."
+  },
+  {
+   "id": "q13",
+   "no": "13",
+   "type": "subjective",
+   "stem": "设 $A$ 和 $B$ 是概率不等于 0 和 1 的任意两个事件，且满足 $P(B \\mid A) + P(\\bar{B} \\mid \\bar{A}) = 1$，则事件 $A$ 和 $B$ 一定 ______.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：相互独立\n\n由条件知 $P(B \\mid A) + P(\\overline{B} \\mid \\overline{A}) = 1$，而由条件概率的性质，可见\n$$P(B \\mid \\overline{A}) + P(\\overline{B} \\mid \\overline{A}) = 1.$$\n因此\n$$P(B \\mid A) + P(\\overline{B} \\mid \\overline{A}) = P(B \\mid \\overline{A}) + P(\\overline{B} \\mid \\overline{A}),$$\n$$P(B \\mid A) = P(B \\mid \\overline{A}).$$\n由此可见\n$$\\frac{P(AB)}{P(A)} = \\frac{P(\\overline{A}B)}{P(\\overline{A})} = \\frac{P(B) - P(AB)}{1 - P(A)},$$\n$$P(AB)[1 - P(A)] = P(A)P(B) - P(A)P(AB),$$\n从而 $P(AB) = P(A)P(B)$，即 $A$ 和 $B$ 相互独立."
+  }
+ ]
+}

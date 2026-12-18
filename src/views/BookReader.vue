@@ -9,10 +9,12 @@ import BookQuiz from '../components/BookQuiz.vue'
 import SkeletonBlock from '../components/SkeletonBlock.vue'
 import { readerPrefs, setReaderPref } from '../core/readerPrefs.js'
 import { prepareDocHtml, stripExerciseSection, decorateHeadingIds, watchTheme } from '../core/reading.js'
+import { mathPlugin } from '../core/mdMath.js'
 import { archive, save } from '../storage/archive.js'
 import { loadBookQuizForSection } from '../data/questions/bookQuestions.js'
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
+md.use(mathPlugin) // 仅 text.math 书目启用（env.math），其余书稿的 $ 原样保留
 // 行内只允许 <sup>/<sub>/<b>/<i> 这类排版标签，其余原始 HTML 直接转义
 const ALLOWED_INLINE = /^(sup|sub|b|i|em|strong|br|code|small)$/i
 const defaultHtmlInline = md.renderer.rules.html_inline || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options))
@@ -129,7 +131,7 @@ function showSection(data) {
   // 书稿 md 保留原书全文；习题区一律剥离，题卡由题库按节 id 提供，避免答案提前暴露。
   const visibleSubs = (data?.subs || []).filter(s => !/(?:试题|习题)精选|答案与解析/.test(s.title || ''))
   current.value = data ? { ...data, subs: visibleSubs } : null
-  const text = data?.md != null ? md.render(data.md) : (data?.html || '')
+  const text = data?.md != null ? md.render(data.md, { math: !!book.value?.text?.math }) : (data?.html || '')
   const html = prepareDocHtml(text).html
   let body = stripExerciseSection(html)
   quiz.value = data?.quiz || null

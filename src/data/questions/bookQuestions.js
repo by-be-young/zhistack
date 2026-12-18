@@ -9,9 +9,9 @@
 import { textBooks } from '../booktext.js'
 import { bookQuizBanks, bookQuizBySection, bookQuizStats } from '../quizbank/index.js'
 
-/** 有全文读本、且带本节习题的书目（目前是 2025 王道四本）。 */
+/** 有全文读本、且带本节习题的书目（2025 王道四本 + 2026 张宇 1000 题）。 */
 export const bookQuizBooks = textBooks
-  .filter(b => b?.text?.base)
+  .filter(b => b?.text?.base && (bookQuizStats[b.id]?.questions || 0) > 0)
   .map(b => ({
     id: b.id,
     subject: b.subject,

@@ -17,7 +17,7 @@ import { prepareQuizText } from '../src/core/mdtext.js'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_DIR = path.join(ROOT, 'data', 'bookquiz')
 const OUT_DIR = path.join(ROOT, 'src', 'data', 'quizbank')
-const BANK_BY_SUBJECT = { ds: 'ds', co: 'co', os: 'os', cn: 'cn' }
+const BANK_BY_SUBJECT = { ds: 'ds', co: 'co', os: 'os', cn: 'cn', math: 'math' }
 const MANUAL_FILE = path.join(SRC_DIR, 'manual-answers.json')
 
 // 人工补录：键为 `${bookId}/${sectionId}/${qid}`。原书缺答案时不再丢弃题目，
@@ -229,6 +229,8 @@ for (const book of textBooks) {
     const ids = []
     for (const q of quiz?.questions || []) {
       if (!q?.id) continue
+      // 原书缺页等无法成题的（raw 里显式标 drop），跳过并计入 stats.dropped，不做静默丢弃
+      if (q.drop) { stats.dropped += 1; continue }
       const out = convert(book, sectionId, meta, q, stats)
       for (const item of out) { list.push(item); ids.push(item.id) }
     }

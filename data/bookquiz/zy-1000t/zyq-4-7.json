@@ -1,0 +1,25 @@
+{
+ "id": "zyq-4-7",
+ "no": "4.7",
+ "title": "4.7 一元函数微分学的应用(三)——物理应用",
+ "questions": [
+  {
+   "id": "q01",
+   "no": "01",
+   "type": "subjective",
+   "stem": "质点 $P$ 沿抛物线 $x=y^2$（$y>0$）移动，$P$ 的横坐标 $x$ 的变化速度为 5 cm/s. 当 $x=9$ 时，点 $P$ 到原点 $O$ 的距离变化速度为 ______.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\dfrac{95}{6\\sqrt{10}}$ cm/s\n\n$P$ 到原点 $O$ 的距离 $s=\\sqrt{x^2+y^2}$，于是\n$$\\frac{\\mathrm{d}s}{\\mathrm{d}t}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\sqrt{x^2+y^2}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\sqrt{x^2+x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{5(2x+1)}{2\\sqrt{x^2+x}}.$$\n当 $x=9$ 时，$\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\sqrt{x^2+y^2}\\bigg|_{x=9}=\\dfrac{5(2x+1)}{2\\sqrt{x^2+x}}\\bigg|_{x=9}=\\dfrac{95}{6\\sqrt{10}}(\\mathrm{cm/s})$."
+  },
+  {
+   "id": "q02",
+   "no": "02",
+   "type": "subjective",
+   "stem": "球的半径以 5 cm/s 的速度匀速增长，问球的半径为 50 cm 时，球的表面积和体积的增长速度各是多少？",
+   "options": [],
+   "answer": [],
+   "explanation": "表面积为 $S=4\\pi r^2$，\n$$\\frac{\\mathrm{d}S}{\\mathrm{d}t}=8\\pi r\\frac{\\mathrm{d}r}{\\mathrm{d}t}=8\\pi\\cdot 50\\cdot 5=2\\,000\\pi(\\mathrm{cm}^2/\\mathrm{s}).$$\n体积为 $V=\\dfrac{4}{3}\\pi r^3$，\n$$\\frac{\\mathrm{d}V}{\\mathrm{d}t}=4\\pi r^2\\frac{\\mathrm{d}r}{\\mathrm{d}t}=4\\pi\\cdot(50)^2\\cdot 5=50\\,000\\pi(\\mathrm{cm}^3/\\mathrm{s}).$$"
+  }
+ ]
+}

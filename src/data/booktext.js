@@ -5,6 +5,7 @@ import osWd2025 from './booktext/os-wd2025.js'
 import cnWd2025 from './booktext/cn-wd2025.js'
 import dsWd2025 from './booktext/ds-wd2025.js'
 import coWd2025 from './booktext/co-wd2025.js'
+import zy1000t from './booktext/zy-1000t.js'
 
 export const textBooks = [
   {
@@ -19,7 +20,7 @@ export const textBooks = [
     id: 'book-ds-wd2025', subject: 'ds',
     title: '2025 数据结构考研复习指导', author: '王道论坛',
     edition: '2025 版', publisher: '电子工业出版社', pages: 420,
-    note: '整本按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），结构图与算法代码保留原行序，插图暂未图形化，个别字符可能有识别误差。',
+    note: '整本按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），结构图与算法代码保留原行序，205 张插图按原页裁入，个别字符可能有识别误差。',
     text: { base: 'booktext/ds-wd2025', md: true, sections: dsWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: dsWd2025.chars },
     chapters: dsWd2025.chapters
   },
@@ -27,7 +28,7 @@ export const textBooks = [
     id: 'book-cn-wd2025', subject: 'cn',
     title: '2025 计算机网络考研复习指导', author: '王道论坛',
     edition: '2025 版', publisher: '电子工业出版社', pages: 310,
-    note: '整本按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），插图暂未图形化，个别字符可能有识别误差。',
+    note: '整本按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），141 张插图按原页裁入，个别字符可能有识别误差。',
     text: { base: 'booktext/cn-wd2025', md: true, sections: cnWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: cnWd2025.chars },
     chapters: cnWd2025.chapters
   },
@@ -38,5 +39,13 @@ export const textBooks = [
     note: '整本 348 页按原书目录逐页 OCR 录入，正文为 Markdown（标题、提示块、表格已结构化），插图按原页裁入，公式与位级表格保留 OCR 行文，个别字符可能有识别误差。',
     text: { base: 'booktext/co-wd2025', md: true, sections: coWd2025.chapters.reduce((n, c) => n + c.children.length, 0), chars: coWd2025.chars },
     chapters: coWd2025.chapters
+  },
+  {
+    id: 'book-zy-1000t', subject: 'math',
+    title: '2026 张宇考研数学题源探析经典1000题（数学一）', author: '张宇',
+    edition: '2026 版', publisher: '北京理工大学出版社',
+    note: '据公开流传的 2026 版数学一刷题版电子稿逐题收录：基础篇 / 强化篇 / 综合篇共 71 个章节单元、1307 道题，题干、选项、答案与解析照原书录入，题序与题号沿用刷题版（题型混杂排列，每题题号后已标注题型）；公式以 LaTeX 原样保存、阅读页用 KaTeX 渲染；原书插图未收录，图题以文字保留。',
+    text: { base: 'booktext/zy-1000t', md: true, math: true, sections: zy1000t.chapters.reduce((n, c) => n + c.children.length, 0), chars: zy1000t.chars },
+    chapters: zy1000t.chapters
   },
 ]

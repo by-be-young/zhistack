@@ -90,7 +90,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const bookQuizIds = new Set()
 const bookQuizById = new Map()
 let bookQuizTotal = 0
-for (const subject of ['os', 'ds', 'cn', 'co']) {
+for (const subject of ['os', 'ds', 'cn', 'co', 'math']) {
   const file = path.join(ROOT, 'src/data/quizbank', `${subject}.json`)
   if (!fs.existsSync(file)) { err(`书库题库分片缺失：${subject}.json`); continue }
   const bank = JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -123,9 +123,9 @@ for (const subject of ['os', 'ds', 'cn', 'co']) {
     const toc = (chaptersByBook[q.bookId] || []).flatMap(c => c.children || [])
     if (q.bookSectionId && !toc.some(s => s.id === q.bookSectionId)) err(`书库题 ${q.id} 节不存在于书目：${q.bookSectionId}`)
   }
-  const stat = bookQuizStats[`book-${subject}-wd2025`]
-  if (!stat) err(`书库统计缺少 ${subject}`)
-  else if (stat.questions !== bank.length) err(`书库统计题量与分片不一致：${subject} ${stat.questions} ≠ ${bank.length}`)
+  const stats = Object.values(bookQuizStats).filter(s => s.subject === subject)
+  if (!stats.length) err(`书库统计缺少 ${subject}`)
+  else if (stats.reduce((n, s) => n + s.questions, 0) !== bank.length) err(`书库统计题量与分片不一致：${subject} ${stats.reduce((n, s) => n + s.questions, 0)} ≠ ${bank.length}`)
 }
 const mappedIds = new Set(Object.values(bookQuizBySection).flat())
 for (const qid of mappedIds) if (!bookQuizById.has(qid)) err(`书库节索引引用不存在的题：${qid}`)

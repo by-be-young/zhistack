@@ -2,6 +2,8 @@
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import MarkdownIt from 'markdown-it'
 import AppIcon from './AppIcon.vue'
+import RichText from './RichText.vue'
+import { mathPlugin } from '../core/mdMath.js'
 import { clearItem, judge, judgeBlank, judgeBlanks, flattenBlanks, record, resetSection, sectionItems, stats } from '../core/bookquiz.js'
 import { stripFootnoteBodies } from '../core/reading.js'
 import { decorateTermsHtml, splitTerms } from '../core/terms.js'
@@ -16,9 +18,11 @@ const props = defineProps({
 })
 const emit = defineEmits(['answered'])
 
-const md = new MarkdownIt({ html: true, linkify: false })
+const md = new MarkdownIt({ html: true, linkify: false, breaks: true })
+md.use(mathPlugin) // 数学书库题（1000 题）的题干/解析里是 $…$ / $$…$$，按书目 text.math 决定是否编译
 // 答案/解析里同样有 img/xxx.png 插图，按书库资源前缀改写，规则与 BookReader 一致
 const imgBase = computed(() => bookMap[props.bookKey]?.text?.base || '')
+const mathOn = computed(() => !!bookMap[props.bookKey]?.text?.math)
 const defaultImage = md.renderer.rules.image || ((t, i, o, e, s) => s.renderToken(t, i, o))
 md.renderer.rules.image = (tokens, idx, options, env, self) => {
   const src = tokens[idx].attrGet('src') || ''
@@ -127,12 +131,26 @@ function gotoPage(p) {
   })
 }
 
-/** 题干/解析来自书稿抽取，行间可能被插了空行；表格块内部不能有空行，表前需要一行空行，否则会被当成普通文字 */
-function render(text) {
-  return decorateTermsHtml(md.render(tidyTables(stripFootnoteBodies(String(text || '')))))
+/** 原书解析按行排（单换行由 breaks 保留成换行）；独占一行的 $$…$$ 前后补空行独立成段，
+ *  否则块级公式前后的 <br> 会和 katex-display 叠加出多余空行 */
+function isolateDisplayMath(src) {
+  const out = []
+  for (const line of src.split('\n')) {
+    if (/^\s*\$\$[\s\S]+\$\$\s*$/.test(line)) {
+      if (out.length && out[out.length - 1].trim() !== '') out.push('')
+      out.push(line.trim(), '')
+    } else out.push(line)
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n')
 }
 
-/** 选项是纯文本（不走 Markdown），只拆「名词（English）」成术语片段 */
+/** 题干/解析来自书稿抽取，行间可能被插了空行；表格块内部不能有空行，表前需要一行空行，否则会被当成普通文字 */
+function render(text) {
+  const src = isolateDisplayMath(tidyTables(stripFootnoteBodies(String(text || ''))))
+  return decorateTermsHtml(md.render(src, { math: mathOn.value }))
+}
+
+/** 选项是纯文本（不走 Markdown），只拆「名词（English）」成术语片段；数学书库题的选项含 $…$，改由 RichText 渲染 */
 const optParts = (text) => splitTerms(String(text || ''))
 
 /** 选项按钮里的术语气泡：点术语只看英文，不顺手把选项选了 */
@@ -359,7 +377,7 @@ const optClass = (q, key) => {
           @click="onOptClick($event, q, o.key)"
         >
           <span class="bq-key mono">{{ o.key }}</span>
-          <span class="bq-opt-text"><template v-for="(p, pi) in optParts(o.text)" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></span>
+          <span class="bq-opt-text"><RichText v-if="mathOn" :text="o.text" /><template v-else><template v-for="(p, pi) in optParts(o.text)" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></template></span>
         </button>
         <p v-if="!q.answer?.length" class="bq-note">
           {{ q.options.length ? '本题暂无参考答案，暂不参与统计。' : '题干或选项暂未完整识别，暂不参与统计。' }}
@@ -394,7 +412,7 @@ const optClass = (q, key) => {
               @click="onBlankClick($event, q, b, o.key)"
             >
               <span class="bq-key mono">{{ o.key }}</span>
-              <span class="bq-opt-text"><template v-for="(p, pi) in optParts(o.text)" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></span>
+              <span class="bq-opt-text"><RichText v-if="mathOn" :text="o.text" /><template v-else><template v-for="(p, pi) in optParts(o.text)" :key="pi"><span v-if="p.en" class="term" :data-en="p.en">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></template></span>
             </button>
           </div>
           <div v-if="b.mode === 'multi' && !blankDone(q, b.label) && b.answer?.length" class="bq-submit">
@@ -423,14 +441,16 @@ const optClass = (q, key) => {
       </div>
 
       <div v-if="q.type !== 'subjective' && isLocked(q)" class="bq-result">
-        <span class="bq-flag" :class="items[q.id].correct ? 'ok' : 'no'">
-          {{ items[q.id].correct ? '✓ 正确' : '✗ 错误' }}{{ q.answer?.length ? ' · 正确答案 ' + (isBlanks(q) ? blankAnswerText(q) : q.answer.join('')) : '' }}
-        </span>
+        <div class="bq-result-head">
+          <span class="bq-flag" :class="items[q.id].correct ? 'ok' : 'no'">
+            {{ items[q.id].correct ? '✓ 正确' : '✗ 错误' }}{{ q.answer?.length ? ' · 正确答案 ' + (isBlanks(q) ? blankAnswerText(q) : q.answer.join('')) : '' }}
+          </span>
+          <button class="btn btn-ghost btn-sm" @click="redo(q)">重做本题</button>
+        </div>
         <details v-if="q.explain" class="bq-sol" :open="!items[q.id].correct">
           <summary>解析</summary>
           <div class="bq-expl" v-html="render(q.explain)" />
         </details>
-        <button class="btn btn-ghost btn-sm" @click="redo(q)">重做本题</button>
       </div>
     </article>
 
@@ -506,14 +526,17 @@ const optClass = (q, key) => {
 .bq-blank-flag.ok { color: #3fa66b; }
 .bq-blank-flag.no { color: #d4687a; }
 .bq-submit { margin-top: 10px; }
-.bq-result { margin-top: 10px; display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.bq-result { margin-top: 12px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.bq-result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; }
 .bq-flag { font-size: 0.85em; font-weight: 700; }
 .bq-flag.ok { color: #3fa66b; }
 .bq-flag.no { color: #d4687a; }
-.bq-sol { flex: 1 1 260px; }
-.bq-sol summary { cursor: pointer; font-size: 0.82em; color: var(--doc-ink-faint); }
-.bq-expl { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 0.88em; line-height: 1.85; color: var(--doc-ink-soft); }
-.bq-expl :deep(p) { margin: 0 0 0.5em; }
+.bq-sol { width: 100%; }
+.bq-sol summary { display: inline-block; cursor: pointer; font-size: 0.82em; color: var(--doc-ink-faint); }
+.bq-expl { margin-top: 8px; padding: 12px 16px; border-radius: 10px; background: var(--bg); font-size: 0.9em; line-height: 1.9; color: var(--doc-ink-soft); overflow-x: auto; }
+.bq-expl :deep(p) { margin: 0 0 0.55em; }
+.bq-expl :deep(p:last-child) { margin-bottom: 0; }
+.bq-expl :deep(.katex-display) { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; }
 /* 解析里的 ```c 围栏代码块：沿用正文同样的等宽衬底，避免裸 pre 挤成一段散文 */
 .bq-expl :deep(pre),
 .bq-text :deep(pre) {

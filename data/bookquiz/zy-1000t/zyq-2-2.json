@@ -1,0 +1,312 @@
+{
+ "id": "zyq-2-2",
+ "no": "2.2",
+ "title": "2.2 矩阵",
+ "questions": [
+  {
+   "id": "q01",
+   "no": "01",
+   "type": "single",
+   "stem": "已知矩阵方程 $\\boldsymbol{A}=\\boldsymbol{B}\\boldsymbol{C}$，其中 $\\boldsymbol{A}=\\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & -1 & 0 \\\\ 0 & 1 & 1 \\end{bmatrix}$，则 $\\boldsymbol{B},\\boldsymbol{C}$ 可以是（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\begin{bmatrix} \\frac{1}{\\sqrt{2}} & \\frac{1}{\\sqrt{3}} & -\\frac{1}{\\sqrt{6}} \\\\ \\frac{1}{\\sqrt{2}} & -\\frac{1}{\\sqrt{3}} & \\frac{1}{\\sqrt{6}} \\\\ 0 & \\frac{1}{\\sqrt{3}} & \\frac{2}{\\sqrt{6}} \\end{bmatrix},\\begin{bmatrix} \\sqrt{2} & 0 & 0 \\\\ 0 & \\sqrt{3} & 0 \\\\ \\frac{1}{\\sqrt{2}} & \\frac{2}{\\sqrt{3}} & \\frac{1}{\\sqrt{6}} \\end{bmatrix}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\begin{bmatrix} \\frac{1}{\\sqrt{2}} & \\frac{1}{\\sqrt{3}} & -\\frac{1}{\\sqrt{6}} \\\\ \\frac{1}{\\sqrt{3}} & -\\frac{1}{\\sqrt{3}} & \\frac{1}{\\sqrt{3}} \\\\ \\frac{1}{\\sqrt{6}} & \\frac{1}{\\sqrt{3}} & \\frac{1}{\\sqrt{2}} \\end{bmatrix},\\begin{bmatrix} \\sqrt{2} & 0 & \\frac{1}{\\sqrt{2}} \\\\ 0 & \\sqrt{3} & \\frac{2}{\\sqrt{3}} \\\\ 0 & 0 & \\frac{1}{\\sqrt{6}} \\end{bmatrix}$"
+    },
+    {
+     "key": "C",
+     "text": "$\\begin{bmatrix} \\frac{1}{\\sqrt{2}} & \\frac{1}{\\sqrt{3}} & -\\frac{1}{\\sqrt{6}} \\\\ \\frac{1}{\\sqrt{3}} & -\\frac{1}{\\sqrt{3}} & \\frac{1}{\\sqrt{3}} \\\\ \\frac{1}{\\sqrt{6}} & \\frac{1}{\\sqrt{3}} & \\frac{1}{\\sqrt{2}} \\end{bmatrix},\\begin{bmatrix} \\sqrt{2} & 0 & 0 \\\\ 0 & \\sqrt{3} & \\frac{2}{\\sqrt{3}} \\\\ 0 & 0 & \\frac{1}{\\sqrt{6}} \\end{bmatrix}$"
+    },
+    {
+     "key": "D",
+     "text": "$\\begin{bmatrix} \\frac{1}{\\sqrt{2}} & \\frac{1}{\\sqrt{3}} & -\\frac{1}{\\sqrt{6}} \\\\ \\frac{1}{\\sqrt{2}} & -\\frac{1}{\\sqrt{3}} & \\frac{1}{\\sqrt{6}} \\\\ 0 & \\frac{1}{\\sqrt{3}} & \\frac{2}{\\sqrt{6}} \\end{bmatrix},\\begin{bmatrix} \\sqrt{2} & 0 & \\frac{1}{\\sqrt{2}} \\\\ 0 & \\sqrt{3} & \\frac{2}{\\sqrt{3}} \\\\ 0 & 0 & \\frac{1}{\\sqrt{6}} \\end{bmatrix}$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "在考研范围内，可认为本题考查矩阵相乘的运算规则.\n$$\\begin{pmatrix}\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{3}}&-\\frac{1}{\\sqrt{6}}\\\\\\frac{1}{\\sqrt{2}}&-\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{6}}\\\\0&\\frac{1}{\\sqrt{3}}&\\frac{2}{\\sqrt{6}}\\end{pmatrix}\\begin{pmatrix}\\sqrt{2}&0&\\frac{1}{\\sqrt{2}}\\\\0&\\sqrt{3}&\\frac{2}{\\sqrt{3}}\\\\0&0&\\frac{1}{\\sqrt{6}}\\end{pmatrix}=\\begin{pmatrix}1&1&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix},$$\n(D) 选项符合题意.\n事实上，(A) 选项中左边矩阵第 1 行乘右边矩阵第 1 列得 $1-\\frac{\\sqrt{3}}{6}\\neq1$，不符合题意，排除；\n(B)，(C) 选项中左边矩阵第 3 行乘右边矩阵第 1 列得 $\\frac{\\sqrt{3}}{3}\\neq0$，不符合题意，也排除."
+  },
+  {
+   "id": "q02",
+   "no": "02",
+   "type": "subjective",
+   "stem": "设 $\\boldsymbol{A}=\\begin{bmatrix} 0 & 0 & -1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\end{bmatrix}$，则 $\\boldsymbol{A}^{13}=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\begin{pmatrix}0&0&-1\\\\0&1&0\\\\1&0&0\\end{pmatrix}$\n\n由于 $\\boldsymbol{A}^{2}=\\begin{pmatrix}-1&0&0\\\\0&1&0\\\\0&0&-1\\end{pmatrix}$，则 $\\boldsymbol{A}^{4}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}=\\boldsymbol{E}$，故\n$$\\boldsymbol{A}^{13}=(\\boldsymbol{A}^{4})^{3}\\boldsymbol{A}=\\boldsymbol{E}^{3}\\boldsymbol{A}=\\boldsymbol{A}=\\begin{pmatrix}0&0&-1\\\\0&1&0\\\\1&0&0\\end{pmatrix}.$$"
+  },
+  {
+   "id": "q03",
+   "no": "03",
+   "type": "subjective",
+   "stem": "设 $\\boldsymbol{B}=\\begin{bmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$，$\\boldsymbol{A}=\\boldsymbol{E}+\\boldsymbol{B}+\\boldsymbol{B}^2+\\boldsymbol{B}^3$，则 $\\boldsymbol{A}^{-1}=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\begin{pmatrix}1&-1&0&0\\\\0&1&-1&0\\\\0&0&1&-1\\\\0&0&0&1\\end{pmatrix}$\n\n容易验证，$\\boldsymbol{B}^{4}=\\boldsymbol{O}$，故\n$$\\boldsymbol{A}(\\boldsymbol{E}-\\boldsymbol{B})=(\\boldsymbol{E}+\\boldsymbol{B}+\\boldsymbol{B}^{2}+\\boldsymbol{B}^{3})(\\boldsymbol{E}-\\boldsymbol{B})=\\boldsymbol{E}-\\boldsymbol{B}^{4}=\\boldsymbol{E},$$\n从而 $\\boldsymbol{A}^{-1}=\\boldsymbol{E}-\\boldsymbol{B}=\\begin{pmatrix}1&-1&0&0\\\\0&1&-1&0\\\\0&0&1&-1\\\\0&0&0&1\\end{pmatrix}$."
+  },
+  {
+   "id": "q04",
+   "no": "04",
+   "type": "subjective",
+   "stem": "已知 $\\boldsymbol{A}=\\begin{bmatrix} 1 & -1 \\\\ 1 & 0 \\end{bmatrix}$，若 $(\\boldsymbol{P}\\boldsymbol{A})^2=\\boldsymbol{P}\\boldsymbol{A}$，$\\boldsymbol{P}$ 为可逆矩阵，则 $\\boldsymbol{P}=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\begin{pmatrix}0&1\\\\-1&1\\end{pmatrix}$\n\n由 $\\boldsymbol{A},\\boldsymbol{P}$ 均可逆，$(\\boldsymbol{PA})^{2}=\\boldsymbol{PA}$，则 $\\boldsymbol{PA}(\\boldsymbol{PA}-\\boldsymbol{E})=\\boldsymbol{O}$，知 $\\boldsymbol{PA}=\\boldsymbol{E}$，于是\n$$\\boldsymbol{P}=\\boldsymbol{A}^{-1}=\\begin{pmatrix}0&1\\\\-1&1\\end{pmatrix}.$$"
+  },
+  {
+   "id": "q05",
+   "no": "05",
+   "type": "subjective",
+   "stem": "设 $\\boldsymbol{A},\\boldsymbol{B}$ 都是 3 阶矩阵，若 $|\\boldsymbol{A}|=-3$，$|\\boldsymbol{B}|=4$，$\\boldsymbol{C}=\\begin{bmatrix} 2\\boldsymbol{A}^{*} & (\\boldsymbol{A}\\boldsymbol{B})^{*} \\\\ \\boldsymbol{O} & \\boldsymbol{B}^{-1} \\end{bmatrix}$，则 $|\\boldsymbol{C}|=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：18\n\n$$|\\boldsymbol{C}|=\\begin{vmatrix}2\\boldsymbol{A}^{*}&(\\boldsymbol{AB})^{*}\\\\\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\end{vmatrix}=|2\\boldsymbol{A}^{*}||\\boldsymbol{B}^{-1}|=\\frac{2^{3}|\\boldsymbol{A}|^{2}}{|\\boldsymbol{B}|}=\\frac{8\\times(-3)^{2}}{4}=18.$$"
+  },
+  {
+   "id": "q06",
+   "no": "06",
+   "type": "single",
+   "stem": "设 $\\boldsymbol{A}$ 为 2 阶方阵，$\\boldsymbol{B}$ 为 3 阶方阵，$|\\boldsymbol{A}|=2$，$|\\boldsymbol{B}|=3$，$\\boldsymbol{C}=\\begin{bmatrix} \\boldsymbol{O} & \\boldsymbol{A} \\\\ \\boldsymbol{B} & \\boldsymbol{O} \\end{bmatrix}$，则 $\\boldsymbol{C}^{*}=$（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\begin{bmatrix} \\boldsymbol{O} & -3\\boldsymbol{A}^{*} \\\\ -2\\boldsymbol{B}^{*} & \\boldsymbol{O} \\end{bmatrix}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\begin{bmatrix} \\boldsymbol{O} & 3\\boldsymbol{A}^{*} \\\\ 2\\boldsymbol{B}^{*} & \\boldsymbol{O} \\end{bmatrix}$"
+    },
+    {
+     "key": "C",
+     "text": "$\\begin{bmatrix} \\boldsymbol{O} & -2\\boldsymbol{B}^{*} \\\\ -3\\boldsymbol{A}^{*} & \\boldsymbol{O} \\end{bmatrix}$"
+    },
+    {
+     "key": "D",
+     "text": "$\\begin{bmatrix} \\boldsymbol{O} & 2\\boldsymbol{B}^{*} \\\\ 3\\boldsymbol{A}^{*} & \\boldsymbol{O} \\end{bmatrix}$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "$|\\boldsymbol{C}|=(-1)^{2\\times3}|\\boldsymbol{A}||\\boldsymbol{B}|=|\\boldsymbol{A}||\\boldsymbol{B}|$，$\\boldsymbol{C}^{-1}=\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\\\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}$，故\n$$\\boldsymbol{C}^{*}=|\\boldsymbol{C}|\\boldsymbol{C}^{-1}=|\\boldsymbol{A}||\\boldsymbol{B}|\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\\\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}=\\begin{pmatrix}\\boldsymbol{O}&|\\boldsymbol{A}||\\boldsymbol{B}|\\boldsymbol{B}^{-1}\\\\|\\boldsymbol{A}||\\boldsymbol{B}|\\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}=\\begin{pmatrix}\\boldsymbol{O}&2\\boldsymbol{B}^{*}\\\\3\\boldsymbol{A}^{*}&\\boldsymbol{O}\\end{pmatrix}.$$"
+  },
+  {
+   "id": "q07",
+   "no": "07",
+   "type": "subjective",
+   "stem": "设矩阵 $\\boldsymbol{A}=\\begin{bmatrix} 1 & 2 & 4 \\\\ 0 & 1 & 5 \\\\ 0 & 0 & 3 \\end{bmatrix}$，$\\boldsymbol{B}=\\begin{bmatrix} 1 & 0 & 0 \\\\ 3 & 1 & 0 \\\\ 4 & 5 & 1 \\end{bmatrix}$，则 $|\\boldsymbol{A}^{-1}\\boldsymbol{B}^{*}-\\boldsymbol{A}^{*}\\boldsymbol{B}^{-1}|=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$-\\dfrac{8}{3}$\n\n由题设 $|\\boldsymbol{A}|=3$，$|\\boldsymbol{B}|=1$，所以 $\\boldsymbol{A}^{*}=|\\boldsymbol{A}|\\boldsymbol{A}^{-1}=3\\boldsymbol{A}^{-1}$，$\\boldsymbol{B}^{*}=|\\boldsymbol{B}|\\boldsymbol{B}^{-1}=\\boldsymbol{B}^{-1}$，故\n$$|\\boldsymbol{A}^{-1}\\boldsymbol{B}^{*}-\\boldsymbol{A}^{*}\\boldsymbol{B}^{-1}|=|\\boldsymbol{A}^{-1}\\boldsymbol{B}^{-1}-3\\boldsymbol{A}^{-1}\\boldsymbol{B}^{-1}|=|-2\\boldsymbol{A}^{-1}\\boldsymbol{B}^{-1}|=(-2)^{3}|\\boldsymbol{A}^{-1}||\\boldsymbol{B}^{-1}|=-\\frac{8}{3}.$$\n【注】本题如果通过求逆矩阵与伴随矩阵得到 $\\boldsymbol{A}^{-1}\\boldsymbol{B}^{*}-\\boldsymbol{A}^{*}\\boldsymbol{B}^{-1}$，再求行列式，计算量会非常大. 所以要先化简，再计算行列式，同时要注意 $|\\boldsymbol{A}+\\boldsymbol{B}|\\neq|\\boldsymbol{A}|+|\\boldsymbol{B}|$."
+  },
+  {
+   "id": "q08",
+   "no": "08",
+   "type": "single",
+   "stem": "设 $\\boldsymbol{A},\\boldsymbol{B}$ 为 3 阶矩阵，且 $\\boldsymbol{A}\\boldsymbol{B}=\\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$，则必有（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "互换矩阵 $\\boldsymbol{A}^{-1}$ 的第 1,2 行得矩阵 $\\boldsymbol{B}$"
+    },
+    {
+     "key": "B",
+     "text": "互换矩阵 $\\boldsymbol{A}^{-1}$ 的第 1,2 列得矩阵 $\\boldsymbol{B}^{-1}$"
+    },
+    {
+     "key": "C",
+     "text": "互换矩阵 $\\boldsymbol{A}$ 的第 1,2 行得矩阵 $\\boldsymbol{B}^{-1}$"
+    },
+    {
+     "key": "D",
+     "text": "互换矩阵 $\\boldsymbol{A}$ 的第 1,2 列得矩阵 $\\boldsymbol{B}^{-1}$"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "由 $\\boldsymbol{AB}=\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$，所以 $\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}\\boldsymbol{A}=\\boldsymbol{B}^{-1}$，故互换矩阵 $\\boldsymbol{A}$ 的第 1,2 行得矩阵 $\\boldsymbol{B}^{-1}$，选项 (C) 正确.\n现举例说明选项 (A)，(B)，(D) 不正确.\n当 $\\boldsymbol{A}=\\begin{pmatrix}1&2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$，$\\boldsymbol{B}=\\begin{pmatrix}-2&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$，满足 $\\boldsymbol{AB}=\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$.\n互换 $\\boldsymbol{A}^{-1}=\\begin{pmatrix}1&-2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ 的第 1,2 行得矩阵 $\\begin{pmatrix}0&1&0\\\\1&-2&0\\\\0&0&1\\end{pmatrix}\\neq\\boldsymbol{B}$，从而选项 (A) 不正确.\n互换 $\\boldsymbol{A}^{-1}=\\begin{pmatrix}1&-2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ 的第 1,2 列得矩阵 $\\begin{pmatrix}-2&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}\\neq\\boldsymbol{B}^{-1}=\\begin{pmatrix}0&1&0\\\\1&2&0\\\\0&0&1\\end{pmatrix}$，从而选项 (B) 不正确.\n互换矩阵 $\\boldsymbol{A}=\\begin{pmatrix}1&2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ 的第 1,2 列得矩阵 $\\begin{pmatrix}2&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}\\neq\\boldsymbol{B}^{-1}=\\begin{pmatrix}0&1&0\\\\1&2&0\\\\0&0&1\\end{pmatrix}$，从而选项 (D) 不正确."
+  },
+  {
+   "id": "q09",
+   "no": "09",
+   "type": "single",
+   "stem": "设 $\\boldsymbol{A}$ 为 3 阶矩阵，将 $\\boldsymbol{A}$ 的第 1 行加到第 2 行得到 $\\boldsymbol{B}$，再将 $\\boldsymbol{B}$ 的第 2 列的 $-1$ 倍加到第 1 列得到 $\\boldsymbol{C}$，记 $\\boldsymbol{P}=\\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$，则 $\\boldsymbol{C}=$（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\boldsymbol{P}^{-1}\\boldsymbol{A}\\boldsymbol{P}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\boldsymbol{P}\\boldsymbol{A}\\boldsymbol{P}^{-1}$"
+    },
+    {
+     "key": "C",
+     "text": "$\\boldsymbol{P}^{\\mathrm{T}}\\boldsymbol{A}\\boldsymbol{P}$"
+    },
+    {
+     "key": "D",
+     "text": "$\\boldsymbol{P}^{\\mathrm{T}}\\boldsymbol{A}(\\boldsymbol{P}^{\\mathrm{T}})^{-1}$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "令 $\\boldsymbol{Q}=\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&0&1\\end{pmatrix}$，则由题设知，$\\boldsymbol{C}=\\boldsymbol{P}^{\\mathrm{T}}\\boldsymbol{A}\\boldsymbol{Q}$. 容易验证：$(\\boldsymbol{P}^{\\mathrm{T}})^{-1}=\\boldsymbol{Q}$. 故 $\\boldsymbol{C}=\\boldsymbol{P}^{\\mathrm{T}}\\boldsymbol{A}(\\boldsymbol{P}^{\\mathrm{T}})^{-1}$."
+  },
+  {
+   "id": "q10",
+   "no": "10",
+   "type": "single",
+   "stem": "设 3 阶矩阵 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 等价，则下列结论正确的是（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "存在可逆矩阵 $\\boldsymbol{P}$，使得 $\\boldsymbol{P}\\boldsymbol{A}=\\boldsymbol{B}$"
+    },
+    {
+     "key": "B",
+     "text": "存在可逆矩阵 $\\boldsymbol{Q}$，使得 $\\boldsymbol{A}\\boldsymbol{Q}=\\boldsymbol{B}$"
+    },
+    {
+     "key": "C",
+     "text": "若 $r(\\boldsymbol{A})=2$，$\\boldsymbol{A}$ 可经初等行变换化为矩阵 $\\boldsymbol{B}$"
+    },
+    {
+     "key": "D",
+     "text": "若 $r(\\boldsymbol{A})=3$，$\\boldsymbol{A}$ 可经初等列变换化为矩阵 $\\boldsymbol{B}$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "当 $\\boldsymbol{A}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}$，$\\boldsymbol{B}=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ 时，矩阵 $\\boldsymbol{A}$ 不能经初等行变换化为矩阵 $\\boldsymbol{B}$，也不存在可逆矩阵 $\\boldsymbol{P}$，使得 $\\boldsymbol{PA}=\\boldsymbol{B}$，从而选项 (A)，(C) 不正确.\n当 $\\boldsymbol{A}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}$，$\\boldsymbol{B}=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\1&0&0\\end{pmatrix}$ 时，矩阵 $\\boldsymbol{A}$ 不能经初等列变换化为矩阵 $\\boldsymbol{B}$，也不存在可逆矩阵 $\\boldsymbol{Q}$，使得 $\\boldsymbol{AQ}=\\boldsymbol{B}$，从而选项 (B) 不正确.\n若 $r(\\boldsymbol{A})=3$，则 $\\boldsymbol{A}$ 为可逆矩阵，由于 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 等价，$\\boldsymbol{B}$ 也为可逆矩阵，从而 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 均可通过初等列变换化为单位矩阵，故 $\\boldsymbol{A}$ 可经初等列变换化为矩阵 $\\boldsymbol{B}$，从而选项 (D) 正确.\n【注】注意当矩阵 $\\boldsymbol{A}$ 与矩阵 $\\boldsymbol{B}$ 等价时，存在可逆矩阵 $\\boldsymbol{P},\\boldsymbol{Q}$，使得 $\\boldsymbol{PAQ}=\\boldsymbol{B}$，此时 $\\boldsymbol{A}$ 经初等行变换与初等列变换可以化为矩阵 $\\boldsymbol{B}$."
+  },
+  {
+   "id": "q11",
+   "no": "11",
+   "type": "single",
+   "stem": "将 3 阶方阵 $\\boldsymbol{A}$ 的第 1 行的 2 倍加到第 2 行得到矩阵 $\\boldsymbol{B}$，将 3 阶方阵 $\\boldsymbol{C}$ 的第 3 列的 $-3$ 倍加到第 1 列得到矩阵 $\\boldsymbol{D}$. 若 $\\boldsymbol{B}\\boldsymbol{D}=\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{bmatrix}$，则 $\\boldsymbol{A}\\boldsymbol{C}=$（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\begin{bmatrix} 1 & 0 & 0 \\\\ 2 & 2 & 0 \\\\ -9 & 0 & 3 \\end{bmatrix}$"
+    },
+    {
+     "key": "B",
+     "text": "$\\begin{bmatrix} 1 & 0 & 0 \\\\ -2 & 2 & 0 \\\\ 9 & 0 & 3 \\end{bmatrix}$"
+    },
+    {
+     "key": "C",
+     "text": "$\\begin{bmatrix} -3 & 0 & 0 \\\\ -6 & 2 & 0 \\\\ 0 & 0 & 3 \\end{bmatrix}$"
+    },
+    {
+     "key": "D",
+     "text": "$\\begin{bmatrix} 1 & 0 & 0 \\\\ -2 & 2 & 0 \\\\ -1 & 0 & 3 \\end{bmatrix}$"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "记 $\\boldsymbol{E}_{ij}(k)$ 为将单位矩阵 $\\boldsymbol{E}$ 的第 $j$ 行的 $k$ 倍加到第 $i$ 行（或第 $i$ 列的 $k$ 倍加到第 $j$ 列）得到的初等矩阵，则 $[\\boldsymbol{E}_{ij}(k)]^{-1}=\\boldsymbol{E}_{ij}(-k)$.\n由题意知，$\\boldsymbol{B}=\\boldsymbol{E}_{21}(2)\\boldsymbol{A}$，$\\boldsymbol{D}=\\boldsymbol{C}\\boldsymbol{E}_{31}(-3)$，故\n$$\\boldsymbol{A}=[\\boldsymbol{E}_{21}(2)]^{-1}\\boldsymbol{B}=\\boldsymbol{E}_{21}(-2)\\boldsymbol{B},\\boldsymbol{C}=\\boldsymbol{D}[\\boldsymbol{E}_{31}(-3)]^{-1}=\\boldsymbol{D}\\boldsymbol{E}_{31}(3).$$\n于是，\n$$\\boldsymbol{AC}=\\boldsymbol{E}_{21}(-2)\\boldsymbol{BD}\\boldsymbol{E}_{31}(3)=\\begin{pmatrix}1&0&0\\\\-2&1&0\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&3\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&1&0\\\\3&0&1\\end{pmatrix}=\\begin{pmatrix}1&0&0\\\\-2&2&0\\\\0&0&3\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&1&0\\\\3&0&1\\end{pmatrix}=\\begin{pmatrix}1&0&0\\\\-2&2&0\\\\9&0&3\\end{pmatrix}.$$"
+  },
+  {
+   "id": "q12",
+   "no": "12",
+   "type": "single",
+   "stem": "设 $\\boldsymbol{A},\\boldsymbol{B}$ 是 3 阶矩阵，$\\boldsymbol{A}$ 是非零矩阵，且满足 $\\boldsymbol{A}\\boldsymbol{B}=\\boldsymbol{O}$，$\\boldsymbol{B}=\\begin{bmatrix} 1 & -1 & 1 \\\\ 2a & 1-a & 2a \\\\ a & -a & a^2-2 \\end{bmatrix}$，则（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$a=-1$，必有 $r(\\boldsymbol{A})=1$"
+    },
+    {
+     "key": "B",
+     "text": "$a=2$，必有 $r(\\boldsymbol{A})=2$"
+    },
+    {
+     "key": "C",
+     "text": "$a=-1$，必有 $r(\\boldsymbol{A})=2$"
+    },
+    {
+     "key": "D",
+     "text": "$a=2$，必有 $r(\\boldsymbol{A})=1$"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "由 $\\boldsymbol{AB}=\\boldsymbol{O}$，知 $r(\\boldsymbol{A})+r(\\boldsymbol{B})\\leqslant3$. 又 $r(\\boldsymbol{A})>0$，\n$$\\boldsymbol{B}=\\begin{pmatrix}1&-1&1\\\\2a&1-a&2a\\\\a&-a&a^{2}-2\\end{pmatrix}\\to\\begin{pmatrix}1&-1&1\\\\0&a+1&0\\\\0&0&(a+1)(a-2)\\end{pmatrix},$$\n故当 $a=-1$ 时，$r(\\boldsymbol{B})=1$，$r(\\boldsymbol{A})=1$ 或 $r(\\boldsymbol{A})=2$，因此选项 (A)，(C) 不正确；当 $a=2$ 时，$r(\\boldsymbol{B})=2$，必有 $r(\\boldsymbol{A})=1$，因此选项 (D) 正确，选项 (B) 不正确."
+  },
+  {
+   "id": "q13",
+   "no": "13",
+   "type": "single",
+   "stem": "设 $\\boldsymbol{A},\\boldsymbol{B},\\boldsymbol{C}$ 均是 3 阶方阵，满足 $\\boldsymbol{A}\\boldsymbol{B}=\\boldsymbol{C}$，其中 $\\boldsymbol{B}=\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 1 \\\\ -2 & -1 & a \\end{bmatrix}$，$\\boldsymbol{C}=\\begin{bmatrix} 0 & 0 & 0 \\\\ 2 & 1 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}$，则必有（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$a=-1$ 时，$r(\\boldsymbol{A})=1$"
+    },
+    {
+     "key": "B",
+     "text": "$a=-1$ 时，$r(\\boldsymbol{A})=2$"
+    },
+    {
+     "key": "C",
+     "text": "$a\\neq -1$ 时，$r(\\boldsymbol{A})=1$"
+    },
+    {
+     "key": "D",
+     "text": "$a\\neq -1$ 时，$r(\\boldsymbol{A})=2$"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "显然 $r(\\boldsymbol{C})=1$，且\n$$\\boldsymbol{B}=\\begin{pmatrix}1&2&2\\\\2&1&1\\\\-2&-1&a\\end{pmatrix}\\to\\begin{pmatrix}1&2&2\\\\0&-3&-3\\\\0&3&a+4\\end{pmatrix}\\to\\begin{pmatrix}1&2&2\\\\0&1&1\\\\0&0&a+1\\end{pmatrix},$$\n当 $a\\neq-1$ 时，有 $r(\\boldsymbol{B})=3$，即 $\\boldsymbol{B}$ 可逆，因为 $\\boldsymbol{AB}=\\boldsymbol{C}$，故 $r(\\boldsymbol{A})=r(\\boldsymbol{AB})=r(\\boldsymbol{C})=1$. 故应选 (C).\n因为 (C) 成立，所以 (D) 显然不成立. (A)，(B) 也不成立，可举反例如下.\n当 $a=-1$ 时，可取 $\\boldsymbol{A}=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}$，有 $\\boldsymbol{AB}=\\boldsymbol{C}$，此时 $r(\\boldsymbol{A})=1$；也可取 $\\boldsymbol{A}=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&1&1\\end{pmatrix}$，也有 $\\boldsymbol{AB}=\\boldsymbol{C}$，此时 $r(\\boldsymbol{A})=2$."
+  },
+  {
+   "id": "q14",
+   "no": "14",
+   "type": "subjective",
+   "stem": "设 2 阶正交矩阵 $\\boldsymbol{A}$ 的主对角线元素满足 $a_{11}+2=a_{22}$，则 $\\boldsymbol{A}=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix}$\n\n因为矩阵 $\\boldsymbol{A}$ 的主对角线元素满足 $a_{11}+2=a_{22}$，故可设矩阵 $\\boldsymbol{A}=\\begin{pmatrix}a_{11}&b\\\\c&a_{11}+2\\end{pmatrix}$. 由于矩阵 $\\boldsymbol{A}$ 为正交矩阵，故 $\\boldsymbol{AA}^{\\mathrm{T}}=\\boldsymbol{E}$，即 $a_{11}^{2}+b^{2}=c^{2}+(a_{11}+2)^{2}=1$，于是\n$$\\begin{cases}a_{11}^{2}\\leqslant1,\\\\(a_{11}+2)^{2}\\leqslant1,\\end{cases}\\text{解得}\\begin{cases}-1\\leqslant a_{11}\\leqslant1,\\\\-3\\leqslant a_{11}\\leqslant-1,\\end{cases}$$\n故 $a_{11}=-1$，于是 $b=c=0$. 故 $\\boldsymbol{A}=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix}$."
+  },
+  {
+   "id": "q15",
+   "no": "15",
+   "type": "subjective",
+   "stem": "设 $\\boldsymbol{A}$ 是 $n$ 阶矩阵，满足 $(\\boldsymbol{A}-\\boldsymbol{E})^5=\\boldsymbol{O}$，则 $\\boldsymbol{A}^{-1}=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$\\boldsymbol{A}^{4}-5\\boldsymbol{A}^{3}+10\\boldsymbol{A}^{2}-10\\boldsymbol{A}+5\\boldsymbol{E}$\n\n由题设条件\n$$(\\boldsymbol{A}-\\boldsymbol{E})^{5}=\\boldsymbol{A}^{5}-5\\boldsymbol{A}^{4}+10\\boldsymbol{A}^{3}-10\\boldsymbol{A}^{2}+5\\boldsymbol{A}-\\boldsymbol{E}=\\boldsymbol{O},$$\n得\n$$\\boldsymbol{A}(\\boldsymbol{A}^{4}-5\\boldsymbol{A}^{3}+10\\boldsymbol{A}^{2}-10\\boldsymbol{A}+5\\boldsymbol{E})=\\boldsymbol{E},$$\n知\n$$\\boldsymbol{A}^{-1}=\\boldsymbol{A}^{4}-5\\boldsymbol{A}^{3}+10\\boldsymbol{A}^{2}-10\\boldsymbol{A}+5\\boldsymbol{E}.$$"
+  },
+  {
+   "id": "q16",
+   "no": "16",
+   "type": "subjective",
+   "stem": "设 $\\boldsymbol{A}$ 是 $n$ 阶矩阵，满足 $\\boldsymbol{A}^2=\\boldsymbol{A}$，则 $(\\boldsymbol{A}-2\\boldsymbol{E})^3-3\\boldsymbol{A}=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：$4\\boldsymbol{A}-8\\boldsymbol{E}$\n\n由于 $\\boldsymbol{A}^{2}=\\boldsymbol{A}$，故 $\\boldsymbol{A}^{3}=\\boldsymbol{A}^{2}\\boldsymbol{A}=\\boldsymbol{AA}=\\boldsymbol{A}$，\n$$\\begin{aligned}(\\boldsymbol{A}-2\\boldsymbol{E})^{3}-3\\boldsymbol{A}&=\\boldsymbol{A}^{3}-3\\boldsymbol{A}^{2}(2\\boldsymbol{E})+3\\boldsymbol{A}(2\\boldsymbol{E})^{2}-(2\\boldsymbol{E})^{3}-3\\boldsymbol{A}\\\\&=\\boldsymbol{A}-6\\boldsymbol{A}+12\\boldsymbol{A}-8\\boldsymbol{E}-3\\boldsymbol{A}\\\\&=7\\boldsymbol{A}-8\\boldsymbol{E}-3\\boldsymbol{A}=4\\boldsymbol{A}-8\\boldsymbol{E}.\\end{aligned}$$"
+  },
+  {
+   "id": "q17",
+   "no": "17",
+   "type": "subjective",
+   "stem": "设 $\\boldsymbol{A}$ 是 4 阶矩阵，满足 $\\boldsymbol{A}^2=\\boldsymbol{O}$，则 $r(\\boldsymbol{A}^{*})=\\underline{\\quad\\quad}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "**答案**：0\n\n因为 $\\boldsymbol{A}^{2}=\\boldsymbol{O}$，故有 $r(\\boldsymbol{A})+r(\\boldsymbol{A})\\leqslant4$，$r(\\boldsymbol{A})\\leqslant2$.\n$\\boldsymbol{A}^{*}$ 由 $\\boldsymbol{A}$ 中元素 $a_{ij}$ 的代数余子式（有正负号的 3 阶余子式）$A_{ij}$ 组成，而 $r(\\boldsymbol{A})\\leqslant2$，故 $A_{ij}=0(i,j=1,2,3,4)$，从而 $\\boldsymbol{A}^{*}=\\boldsymbol{O}$，故 $r(\\boldsymbol{A}^{*})=0$."
+  }
+ ]
+}

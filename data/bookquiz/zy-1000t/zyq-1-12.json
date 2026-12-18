@@ -1,0 +1,182 @@
+{
+ "id": "zyq-1-12",
+ "no": "1.12",
+ "title": "1.12 一元函数积分学的应用(二)——积分等式与积分不等式",
+ "questions": [
+  {
+   "id": "q01",
+   "no": "01",
+   "type": "single",
+   "stem": "设 $a>0$，则在 $[0,a]$ 上方程 $\\int_{0}^{x}\\sqrt{4a^{2}-t^{2}}\\,\\mathrm{d}t+\\int_{a}^{x}\\dfrac{1}{\\sqrt{4a^{2}-t^{2}}}\\,\\mathrm{d}t=0$ 根的个数为（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "0"
+    },
+    {
+     "key": "B",
+     "text": "1"
+    },
+    {
+     "key": "C",
+     "text": "2"
+    },
+    {
+     "key": "D",
+     "text": "3"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "设 $F(x)=\\int_{0}^{x}\\sqrt{4a^2-t^2}\\,\\mathrm{d}t+\\int_{a}^{x}\\frac{1}{\\sqrt{4a^2-t^2}}\\,\\mathrm{d}t$，则\n$$F(0)=\\int_{a}^{0}\\frac{1}{\\sqrt{4a^2-t^2}}\\,\\mathrm{d}t<0,\\quad F(a)=\\int_{0}^{a}\\sqrt{4a^2-t^2}\\,\\mathrm{d}t>0,$$\n又 $F(x)$ 在 $[0,a]$ 上连续，由连续函数的零点定理知，存在 $\\xi\\in(0,a)$，使得 $F(\\xi)=0$.\n又 $F'(x)=\\sqrt{4a^2-x^2}+\\frac{1}{\\sqrt{4a^2-x^2}}>0$，所以 $F(x)$ 在 $[0,a]$ 上至多有一个零点.\n综上所述，$F(x)$ 在 $[0,a]$ 上只有一个零点，即方程 $\\int_{0}^{x}\\sqrt{4a^2-t^2}\\,\\mathrm{d}t+\\int_{a}^{x}\\frac{1}{\\sqrt{4a^2-t^2}}\\,\\mathrm{d}t=0$ 在 $[0,a]$ 上只有一个根.\n故正确选项为(B)."
+  },
+  {
+   "id": "q02",
+   "no": "02",
+   "type": "single",
+   "stem": "当 $x\\geqslant 0$ 时，函数 $f(x)$ 可导，有反函数 $g(x)$，且恒等式 $\\int_{1}^{f(x)}g(t)\\,\\mathrm{d}t=x^{2}-1$ 成立，则函数 $f(x)=$（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$2x+1$"
+    },
+    {
+     "key": "B",
+     "text": "$2x-1$"
+    },
+    {
+     "key": "C",
+     "text": "$x^{2}+1$"
+    },
+    {
+     "key": "D",
+     "text": "$x^{2}$"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "由 $\\int_{1}^{f(x)}g(t)\\,\\mathrm{d}t=x^2-1$，得 $f'(x)g[f(x)]=2x$，又 $g[f(x)]=x$，所以 $f'(x)=2$，即 $f(x)=2x+C$.\n又由 $\\int_{1}^{f(x)}g(t)\\,\\mathrm{d}t=x^2-1$ 知 $\\int_{1}^{f(1)}g(t)\\,\\mathrm{d}t=1^2-1=0$，因 $g(x)$ 的值域为 $f(x)$ 的定义域，即 $g(x)\\geqslant 0$，且仅在 $x=f(0)$ 处等号成立，故 $f(1)=1$，所以 $C=-1$，故 $f(x)=2x-1$.\n故正确选项为(B)."
+  },
+  {
+   "id": "q03",
+   "no": "03",
+   "type": "subjective",
+   "stem": "设 $S(x)=\\int_{0}^{x}f(t)\\,\\mathrm{d}t$，其中 $f(x)=\\left|\\arcsin(\\sin x)\\right|$.\n(1) 写出 $f(x)$ 在 $[0,\\pi]$ 上的表达式；\n(2) 计算 $\\lim\\limits_{x\\to+\\infty}\\dfrac{S(x)}{\\sqrt{1+x^{2}}}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "(1) 当 $x\\in\\left[0,\\frac{\\pi}{2}\\right)$ 时，$f(x)=|\\arcsin(\\sin x)|=|x|=x$；\n当 $x\\in\\left[\\frac{\\pi}{2},\\pi\\right]$ 时，\n$$f(x)=|\\arcsin(\\sin x)|=|\\arcsin[\\sin(\\pi-x)]|=|\\pi-x|=\\pi-x.$$\n故当 $x\\in[0,\\pi]$ 时，$f(x)=\\begin{cases}x, & x\\in\\left[0,\\frac{\\pi}{2}\\right),\\\\ \\pi-x, & x\\in\\left[\\frac{\\pi}{2},\\pi\\right].\\end{cases}$\n(2) 因为 $f(x+\\pi)=|\\arcsin[\\sin(x+\\pi)]|=|\\arcsin(\\sin x)|=f(x)$，所以 $f(x)$ 以 $\\pi$ 为周期. 故可画出函数 $f(x)=|\\arcsin(\\sin x)|$ 的图形，如图所示.\n【图】周期为 $\\pi$ 的三角折线波形曲线，在 $[0,\\pi]$ 上从原点升至 $x=\\frac{\\pi}{2}$ 处的最大值 $\\frac{\\pi}{2}$ 再降回 $0$，横轴标注 $-2\\pi$，$-\\pi$，$O$，$\\pi$，$2\\pi$.\n当 $x\\in[n\\pi,(n+1)\\pi)$ 时，$S(x)$ 为增函数，有 $S(n\\pi)\\leqslant S(x)<S[(n+1)\\pi]$，即\n$$\\frac{S(n\\pi)}{(n+1)\\pi}<\\frac{S(x)}{x}<\\frac{S[(n+1)\\pi]}{n\\pi}.$$\n又\n$$S(n\\pi)=\\int_{0}^{n\\pi}f(x)\\,\\mathrm{d}x=n\\int_{0}^{\\pi}f(x)\\,\\mathrm{d}x=n\\left[\\int_{0}^{\\frac{\\pi}{2}}x\\,\\mathrm{d}x+\\int_{\\frac{\\pi}{2}}^{\\pi}(\\pi-x)\\,\\mathrm{d}x\\right]=\\frac{n}{4}\\pi^2,$$\n$$S[(n+1)\\pi]=\\int_{0}^{(n+1)\\pi}f(x)\\,\\mathrm{d}x=(n+1)\\int_{0}^{\\pi}f(x)\\,\\mathrm{d}x=(n+1)\\left[\\int_{0}^{\\frac{\\pi}{2}}x\\,\\mathrm{d}x+\\int_{\\frac{\\pi}{2}}^{\\pi}(\\pi-x)\\,\\mathrm{d}x\\right]=\\frac{n+1}{4}\\pi^2,$$\n故有\n$$\\frac{\\frac{n}{4}\\pi^2}{(n+1)\\pi}<\\frac{S(x)}{x}<\\frac{\\frac{n+1}{4}\\pi^2}{n\\pi}.$$\n由于\n$$\\lim_{n\\to\\infty}\\frac{\\frac{n}{4}\\pi^2}{(n+1)\\pi}=\\lim_{n\\to\\infty}\\frac{\\frac{n+1}{4}\\pi^2}{n\\pi}=\\frac{\\pi}{4},$$\n由夹逼准则得\n$$\\lim_{x\\to+\\infty}\\frac{S(x)}{x}=\\frac{\\pi}{4},$$\n故 $\\lim\\limits_{x\\to+\\infty}\\frac{S(x)}{\\sqrt{1+x^2}}=\\lim\\limits_{x\\to+\\infty}\\frac{S(x)}{x}=\\frac{\\pi}{4}$."
+  },
+  {
+   "id": "q04",
+   "no": "04",
+   "type": "subjective",
+   "stem": "设 $f(x)$ 连续，证明：$\\int_{0}^{x}\\left[\\int_{0}^{t}f(u)\\,\\mathrm{d}u\\right]\\mathrm{d}t=\\int_{0}^{x}f(t)(x-t)\\,\\mathrm{d}t$.",
+   "options": [],
+   "answer": [],
+   "explanation": "【分析】本题可视为证明两个函数相等（等式两端看作两个函数）.\n【解析】记\n$$\\varphi(x)=\\int_{0}^{x}\\left[\\int_{0}^{t}f(u)\\,\\mathrm{d}u\\right]\\mathrm{d}t,$$\n$$\\psi(x)=\\int_{0}^{x}f(t)(x-t)\\,\\mathrm{d}t,$$\n又由 $f(x)$ 连续，于是\n$$\\varphi'(x)=\\int_{0}^{x}f(u)\\,\\mathrm{d}u=\\int_{0}^{x}f(t)\\,\\mathrm{d}t,$$\n$$\\psi'(x)=\\left[x\\int_{0}^{x}f(t)\\,\\mathrm{d}t-\\int_{0}^{x}tf(t)\\,\\mathrm{d}t\\right]'=\\int_{0}^{x}f(t)\\,\\mathrm{d}t+xf(x)-xf(x)=\\int_{0}^{x}f(t)\\,\\mathrm{d}t,$$\n故 $\\varphi'(x)=\\psi'(x)$，又 $\\varphi(0)=\\psi(0)=0$，从而 $\\varphi(x)=\\psi(x)$.\n【注】本题也可利用分部积分法直接证明."
+  },
+  {
+   "id": "q05",
+   "no": "05",
+   "type": "subjective",
+   "stem": "设 $f(x),g(x)$ 连续，$x\\in[a,b]$，证明至少存在一点 $\\xi\\in(a,b)$，使\n$$f(\\xi)\\int_{\\xi}^{b}g(x)\\,\\mathrm{d}x=g(\\xi)\\int_{a}^{\\xi}f(x)\\,\\mathrm{d}x.$$",
+   "options": [],
+   "answer": [],
+   "explanation": "【分析】由欲证结论出发，构造出辅助函数，再对其应用微分中值定理，即可得证.\n由欲证结论 $f(\\xi)\\int_{\\xi}^{b}g(x)\\,\\mathrm{d}x=g(\\xi)\\int_{a}^{\\xi}f(x)\\,\\mathrm{d}x$ 可得\n$$f(\\xi)\\int_{\\xi}^{b}g(x)\\,\\mathrm{d}x-g(\\xi)\\int_{a}^{\\xi}f(x)\\,\\mathrm{d}x=0,$$\n所以\n$$f(x)\\int_{x}^{b}g(t)\\,\\mathrm{d}t-g(x)\\int_{a}^{x}f(t)\\,\\mathrm{d}t=0,$$\n即\n$$\\left[\\int_{a}^{x}f(t)\\,\\mathrm{d}t\\int_{x}^{b}g(t)\\,\\mathrm{d}t\\right]'=0.$$\n记 $F(x)=\\int_{a}^{x}f(t)\\,\\mathrm{d}t\\int_{x}^{b}g(t)\\,\\mathrm{d}t$.\n【解析】由题设知，辅助函数 $F(x)=\\int_{a}^{x}f(t)\\,\\mathrm{d}t\\int_{x}^{b}g(t)\\,\\mathrm{d}t$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且有 $F(a)=F(b)=0$，于是由罗尔定理，知存在 $\\xi\\in(a,b)$，使 $F'(\\xi)=0$，即\n$$\\left.\\left[\\int_{a}^{x}f(t)\\,\\mathrm{d}t\\int_{x}^{b}g(t)\\,\\mathrm{d}t\\right]'\\right|_{x=\\xi}=0,$$\n所以\n$$f(\\xi)\\int_{\\xi}^{b}g(x)\\,\\mathrm{d}x=g(\\xi)\\int_{a}^{\\xi}f(x)\\,\\mathrm{d}x.$$"
+  },
+  {
+   "id": "q06",
+   "no": "06",
+   "type": "subjective",
+   "stem": "证明：$\\int_{0}^{+\\infty}\\dfrac{\\mathrm{d}x}{1+x^{4}}=\\int_{0}^{+\\infty}\\dfrac{x^{2}}{1+x^{4}}\\,\\mathrm{d}x=\\dfrac{\\sqrt{2}}{4}\\pi$.",
+   "options": [],
+   "answer": [],
+   "explanation": "【分析】对第一个积分作倒代换，可变为第二个积分，因而二者相等，再从两个积分的和积分出发，选择适当变换，即可得证.\n【解析】令 $x=\\frac{1}{t}$，则有\n$$\\int_{0}^{+\\infty}\\frac{\\mathrm{d}x}{1+x^4}=\\int_{+\\infty}^{0}\\frac{-\\frac{1}{t^2}}{1+\\frac{1}{t^4}}\\,\\mathrm{d}t=\\int_{0}^{+\\infty}\\frac{t^2}{1+t^4}\\,\\mathrm{d}t,$$\n于是\n$$\\int_{0}^{+\\infty}\\frac{\\mathrm{d}x}{1+x^4}=\\int_{0}^{+\\infty}\\frac{x^2}{1+x^4}\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{+\\infty}\\frac{1+x^2}{1+x^4}\\,\\mathrm{d}x,$$\n$$\\int_{0}^{+\\infty}\\frac{1+x^2}{1+x^4}\\,\\mathrm{d}x=\\int_{0}^{+\\infty}\\frac{1+\\frac{1}{x^2}}{\\frac{1}{x^2}+x^2}\\,\\mathrm{d}x=\\int_{0}^{+\\infty}\\frac{\\mathrm{d}\\left(x-\\frac{1}{x}\\right)}{\\left(x-\\frac{1}{x}\\right)^2+2}$$\n$$\\xlongequal{\\text{令 } u=x-\\frac{1}{x}}\\int_{-\\infty}^{+\\infty}\\frac{\\mathrm{d}u}{u^2+2}=2\\int_{0}^{+\\infty}\\frac{\\mathrm{d}u}{2+u^2}$$\n$$=\\sqrt{2}\\int_{0}^{+\\infty}\\frac{\\mathrm{d}\\left(\\frac{u}{\\sqrt{2}}\\right)}{1+\\left(\\frac{u}{\\sqrt{2}}\\right)^2}=\\sqrt{2}\\arctan\\frac{u}{\\sqrt{2}}\\bigg|_{0}^{+\\infty}=\\frac{\\sqrt{2}}{2}\\pi,$$\n故\n$$\\int_{0}^{+\\infty}\\frac{\\mathrm{d}x}{1+x^4}=\\int_{0}^{+\\infty}\\frac{x^2}{1+x^4}\\,\\mathrm{d}x=\\frac{\\sqrt{2}}{4}\\pi.$$"
+  },
+  {
+   "id": "q07",
+   "no": "07",
+   "type": "single",
+   "stem": "已知函数 $f(x),g(x)$ 可导，且 $f'(x)>0,g'(x)<0$，则（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\int_{-1}^{0}f(x)g(x)\\,\\mathrm{d}x>\\int_{0}^{1}f(x)g(x)\\,\\mathrm{d}x$"
+    },
+    {
+     "key": "B",
+     "text": "$\\int_{-1}^{0}\\left|f(x)g(x)\\right|\\mathrm{d}x>\\int_{0}^{1}\\left|f(x)g(x)\\right|\\mathrm{d}x$"
+    },
+    {
+     "key": "C",
+     "text": "$\\int_{-1}^{0}f[g(x)]\\,\\mathrm{d}x>\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x$"
+    },
+    {
+     "key": "D",
+     "text": "$\\int_{-1}^{0}f[f(x)]\\,\\mathrm{d}x>\\int_{0}^{1}g[g(x)]\\,\\mathrm{d}x$"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "令 $f(x)=\\mathrm{e}^{x}$，$g(x)=\\mathrm{e}^{-x}$，满足题干条件，但\n$$\\int_{-1}^{0}f(x)g(x)\\,\\mathrm{d}x=\\int_{-1}^{0}\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\int_{0}^{1}\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\int_{0}^{1}f(x)g(x)\\,\\mathrm{d}x,$$\n且\n$$\\int_{-1}^{0}|f(x)g(x)|\\,\\mathrm{d}x=\\int_{-1}^{0}|\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}|\\,\\mathrm{d}x=\\int_{0}^{1}|\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}|\\,\\mathrm{d}x=\\int_{0}^{1}|f(x)g(x)|\\,\\mathrm{d}x,$$\n所以选项(A)(B)错误.\n令 $f(x)=x$，$g(x)=-x$，也满足题干条件，但\n$$\\int_{-1}^{0}f[f(x)]\\,\\mathrm{d}x=\\int_{-1}^{0}x\\,\\mathrm{d}x=\\frac{1}{2}x^2\\bigg|_{-1}^{0}=-\\frac{1}{2},$$\n$$\\int_{0}^{1}g[g(x)]\\,\\mathrm{d}x=\\int_{0}^{1}x\\,\\mathrm{d}x=\\frac{1}{2}x^2\\bigg|_{0}^{1}=\\frac{1}{2},$$\n所以选项(D)错误.\n对于选项(C)，\n$$\\int_{-1}^{0}f[g(x)]\\,\\mathrm{d}x-\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x=\\int_{0}^{1}f[g(-x)]\\,\\mathrm{d}x-\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x=\\int_{0}^{1}\\{f[g(-x)]-f[g(x)]\\}\\,\\mathrm{d}x.$$\n因为 $f'(x)>0$，$g'(x)<0$，所以 $f(x)$ 单调增加，$g(x)$ 单调减少，所以当 $x>0$ 时，\n$g(-x)>g(x)$，$f[g(-x)]>f[g(x)]$，\n故\n$$\\int_{-1}^{0}f[g(x)]\\,\\mathrm{d}x-\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x>0,$$\n即\n$$\\int_{-1}^{0}f[g(x)]\\,\\mathrm{d}x>\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x.$$"
+  },
+  {
+   "id": "q08",
+   "no": "08",
+   "type": "single",
+   "stem": "设 $f(x),g(x)$ 在 $[0,1]$ 上连续，则使得 $\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\int_{0}^{1}g(x)\\,\\mathrm{d}x\\geqslant\\int_{0}^{1}f(x)g(x)\\,\\mathrm{d}x$ 成立的条件是在 $[0,1]$ 上（　）.",
+   "options": [
+    {
+     "key": "A",
+     "text": "$f(x),g(x)$ 均为增函数"
+    },
+    {
+     "key": "B",
+     "text": "$f(x),g(x)$ 均为减函数"
+    },
+    {
+     "key": "C",
+     "text": "$f(x)$ 为减函数，$g(x)$ 为增函数"
+    },
+    {
+     "key": "D",
+     "text": "$f(x)$ 为奇函数，$g(x)$ 为偶函数"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "令 $F(x)=x\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t-\\int_{0}^{x}f(t)\\,\\mathrm{d}t\\int_{0}^{x}g(t)\\,\\mathrm{d}t$，$x\\geqslant 0$，则\n$$F(0)=0,$$\n$$F'(x)=\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t+xf(x)g(x)-f(x)\\int_{0}^{x}g(t)\\,\\mathrm{d}t-g(x)\\int_{0}^{x}f(t)\\,\\mathrm{d}t$$\n$$=\\int_{0}^{x}[f(t)g(t)+f(x)g(x)-f(x)g(t)-g(x)f(t)]\\,\\mathrm{d}t$$\n$$=\\int_{0}^{x}[f(x)-f(t)][g(x)-g(t)]\\,\\mathrm{d}t.$$\n当 $f(x)$，$g(x)$ 单调性相同时，$[f(x)-f(t)][g(x)-g(t)]\\geqslant 0$，$F'(x)\\geqslant 0$，有 $F(x)\\geqslant 0$，故 $F(1)\\geqslant 0$.\n当 $f(x)$，$g(x)$ 单调性相反时，$[f(x)-f(t)][g(x)-g(t)]\\leqslant 0$，$F'(x)\\leqslant 0$，有 $F(x)\\leqslant 0$，故 $F(1)\\leqslant 0$.\n【注】命制辅助函数时，为了前后统一量纲，令 $F(x)=x\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t-\\int_{0}^{x}f(t)\\,\\mathrm{d}t\\int_{0}^{x}g(t)\\,\\mathrm{d}t$，而不命制为 $F(x)=\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t-\\int_{0}^{x}f(t)\\,\\mathrm{d}t\\int_{0}^{x}g(t)\\,\\mathrm{d}t$."
+  },
+  {
+   "id": "q09",
+   "no": "09",
+   "type": "subjective",
+   "stem": "设 $f'(x)$ 在 $[a,b]$ 上连续，$f(a)=f(b)=0$，证明：当 $x\\in(a,b)$ 时，$\\left|f(x)\\right|\\leqslant\\dfrac{1}{2}\\int_{a}^{b}\\left|f'(x)\\right|\\mathrm{d}x$.",
+   "options": [],
+   "answer": [],
+   "explanation": "由已知条件 $f(a)=f(b)=0$，得\n$$f(x)=f(x)-f(a)=\\int_{a}^{x}f'(t)\\,\\mathrm{d}t,$$\n$$f(x)=f(x)-f(b)=-\\int_{x}^{b}f'(t)\\,\\mathrm{d}t,$$\n故\n$$2|f(x)|=\\left|\\int_{a}^{x}f'(t)\\,\\mathrm{d}t\\right|+\\left|-\\int_{x}^{b}f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_{a}^{x}|f'(t)|\\,\\mathrm{d}t+\\int_{x}^{b}|f'(t)|\\,\\mathrm{d}t=\\int_{a}^{b}|f'(t)|\\,\\mathrm{d}t,$$\n所以当 $x\\in(a,b)$ 时，$|f(x)|\\leqslant\\frac{1}{2}\\int_{a}^{b}|f'(x)|\\,\\mathrm{d}x$，得证."
+  },
+  {
+   "id": "q10",
+   "no": "10",
+   "type": "subjective",
+   "stem": "设 $f'(x)$ 在 $[0,1]$ 上连续，且 $f(0)=0$，证明：\n$$\\left|\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\dfrac{M}{2},$$\n其中 $M=\\max\\limits_{0\\leqslant x\\leqslant 1}\\left|f'(x)\\right|$.",
+   "options": [],
+   "answer": [],
+   "explanation": "方法一　任取 $x\\in(0,1]$，由微分中值定理有\n$$f(x)-f(0)=f'(\\xi)x,\\ \\xi\\in(0,x).$$\n又因 $f(0)=0$，故 $f(x)=f'(\\xi)x$，$x\\in(0,1]$，于是\n$$\\left|\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|=\\left|\\int_{0}^{1}f'(\\xi)x\\,\\mathrm{d}x\\right|\\leqslant\\int_{0}^{1}|f'(\\xi)|x\\,\\mathrm{d}x\\leqslant M\\int_{0}^{1}x\\,\\mathrm{d}x=\\frac{M}{2}.$$\n方法二　设 $x\\in[0,1]$，由 $f(0)=0$ 知\n$$\\int_{0}^{x}f'(t)\\,\\mathrm{d}t=f(x)-f(0)=f(x),$$\n于是\n$$|f(x)|=\\left|\\int_{0}^{x}f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_{0}^{x}|f'(t)|\\,\\mathrm{d}t\\leqslant\\int_{0}^{x}M\\,\\mathrm{d}t=Mx,$$\n故\n$$\\left|\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\int_{0}^{1}|f(x)|\\,\\mathrm{d}x\\leqslant\\int_{0}^{1}Mx\\,\\mathrm{d}x=\\frac{M}{2}.$$\n【注】对积分 $\\left|\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|$ 作估计，只要对被积函数 $f(x)$ 作估计即可. 条件中给出导数 $f'(x)$ 及 $f(0)=0$ 的信息，自然想办法把 $f(x)$ 和 $f'(x)$ 联系起来. 在高等数学中，联系 $f(x)$ 和 $f'(x)$ 有两种常用的办法：一是微分学中的拉格朗日中值定理（见方法一），二是积分学中的牛顿—莱布尼茨公式（见方法二）."
+  },
+  {
+   "id": "q11",
+   "no": "11",
+   "type": "subjective",
+   "stem": "设 $f(x)=\\int_{x}^{x+1}\\sin u^{2}\\,\\mathrm{d}u$，证明：当 $x>0$ 时，有 $\\left|f(x)\\right|\\leqslant\\dfrac{1}{x}$.",
+   "options": [],
+   "answer": [],
+   "explanation": "令 $u^2=t$，则\n$$f(x)=\\int_{x^2}^{(x+1)^2}\\sin u^2\\,\\mathrm{d}u=\\int_{x^2}^{(x+1)^2}\\frac{\\sin t}{2\\sqrt{t}}\\,\\mathrm{d}t=\\int_{x^2}^{(x+1)^2}\\frac{-1}{2\\sqrt{t}}\\,\\mathrm{d}(\\cos t)$$\n$$=\\frac{\\cos x^2}{2x}-\\frac{\\cos(x+1)^2}{2(x+1)}-\\frac{1}{4}\\int_{x^2}^{(x+1)^2}t^{-\\frac{3}{2}}\\cos t\\,\\mathrm{d}t.$$\n故当 $x>0$ 时，\n$$|f(x)|\\leqslant\\frac{1}{2x}+\\frac{1}{2(x+1)}+\\frac{1}{4}\\int_{x^2}^{(x+1)^2}t^{-\\frac{3}{2}}\\,\\mathrm{d}t$$\n$$=\\frac{1}{2x}+\\frac{1}{2(x+1)}+\\frac{1}{2}\\left(\\frac{1}{x}-\\frac{1}{x+1}\\right)=\\frac{1}{x},$$"
+  }
+ ]
+}

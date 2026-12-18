@@ -147,11 +147,103 @@ const co = Object.fromEntries(
   Object.entries(coKnowledgeBySection).map(([no, ids]) => [`cow-${no.replace('.', '-')}`, ids])
 )
 
+// 2026 张宇 1000 题（数学一）：按节挂站内数学考点（k-math-*），数组顺序即优先级。
+// 基础篇 / 强化篇按同名小节对齐；综合篇四套测试卷覆盖三科，候选取三科代表考点，
+// 逐题主考点由 sectionQuestionRules 按题干关键词改判。
+const zy = {
+  // 第 1 章 基础篇 · 高等数学
+  'zyq-1-1': ['k-math-021'],
+  'zyq-1-2': ['k-math-001', 'k-math-002', 'k-math-003'],
+  'zyq-1-3': ['k-math-022', 'k-math-001', 'k-math-002'],
+  'zyq-1-4': ['k-math-004', 'k-math-023', 'k-math-024'],
+  'zyq-1-5': ['k-math-023', 'k-math-004', 'k-math-006'],
+  'zyq-1-6': ['k-math-024', 'k-math-023', 'k-math-005'],
+  'zyq-1-7': ['k-math-005', 'k-math-006', 'k-math-028'],
+  'zyq-1-8': ['k-math-025', 'k-math-024', 'k-math-023'],
+  'zyq-1-9': ['k-math-008', 'k-math-026', 'k-math-028'],
+  'zyq-1-10': ['k-math-007', 'k-math-026', 'k-math-008'],
+  'zyq-1-11': ['k-math-027', 'k-math-026', 'k-math-008'],
+  'zyq-1-12': ['k-math-028', 'k-math-008', 'k-math-026'],
+  'zyq-1-13': ['k-math-025', 'k-math-027', 'k-math-026'],
+  'zyq-1-14': ['k-math-010', 'k-math-011', 'k-math-029'],
+  'zyq-1-15': ['k-math-012', 'k-math-030', 'k-math-031'],
+  'zyq-1-16': ['k-math-015', 'k-math-016', 'k-math-032'],
+  'zyq-1-17': ['k-math-013', 'k-math-014', 'k-math-033'],
+  'zyq-1-18': ['k-math-031', 'k-math-029', 'k-math-030'],
+  'zyq-1-19': ['k-math-031', 'k-math-030', 'k-math-029'],
+  // 第 2 章 基础篇 · 线性代数
+  'zyq-2-1': ['k-math-017', 'k-math-034', 'k-math-018'],
+  'zyq-2-2': ['k-math-034', 'k-math-035', 'k-math-017'],
+  'zyq-2-3': ['k-math-036', 'k-math-035', 'k-math-018'],
+  'zyq-2-4': ['k-math-018', 'k-math-035', 'k-math-036'],
+  'zyq-2-5': ['k-math-019', 'k-math-034', 'k-math-036'],
+  'zyq-2-6': ['k-math-037', 'k-math-019', 'k-math-034'],
+  // 第 3 章 基础篇 · 概率论与数理统计
+  'zyq-3-1': ['k-math-038', 'k-math-039'],
+  'zyq-3-2': ['k-math-039', 'k-math-040', 'k-math-020'],
+  'zyq-3-3': ['k-math-040', 'k-math-039', 'k-math-020'],
+  'zyq-3-4': ['k-math-020', 'k-math-039', 'k-math-040'],
+  'zyq-3-5': ['k-math-041', 'k-math-020', 'k-math-039'],
+  'zyq-3-6': ['k-math-042', 'k-math-043', 'k-math-041'],
+  // 第 4 章 强化篇 · 高等数学（与基础篇同名小节对齐）
+  'zyq-4-1': ['k-math-001', 'k-math-002', 'k-math-003'],
+  'zyq-4-2': ['k-math-022', 'k-math-001', 'k-math-002'],
+  'zyq-4-3': ['k-math-004', 'k-math-023', 'k-math-005'],
+  'zyq-4-4': ['k-math-023', 'k-math-004', 'k-math-006'],
+  'zyq-4-5': ['k-math-024', 'k-math-023', 'k-math-005'],
+  'zyq-4-6': ['k-math-005', 'k-math-006', 'k-math-028'],
+  'zyq-4-7': ['k-math-025', 'k-math-024', 'k-math-023'],
+  'zyq-4-8': ['k-math-008', 'k-math-026', 'k-math-028'],
+  'zyq-4-9': ['k-math-007', 'k-math-026', 'k-math-008'],
+  'zyq-4-10': ['k-math-027', 'k-math-026', 'k-math-008'],
+  'zyq-4-11': ['k-math-028', 'k-math-008', 'k-math-026'],
+  'zyq-4-12': ['k-math-025', 'k-math-027', 'k-math-026'],
+  'zyq-4-13': ['k-math-010', 'k-math-011', 'k-math-029'],
+  'zyq-4-14': ['k-math-012', 'k-math-030', 'k-math-031'],
+  'zyq-4-15': ['k-math-015', 'k-math-016', 'k-math-032'],
+  'zyq-4-16': ['k-math-013', 'k-math-014', 'k-math-033'],
+  'zyq-4-17': ['k-math-031', 'k-math-029', 'k-math-030'],
+  'zyq-4-18': ['k-math-031', 'k-math-030', 'k-math-029'],
+  // 第 5 章 强化篇 · 线性代数
+  'zyq-5-1': ['k-math-017', 'k-math-034', 'k-math-018'],
+  'zyq-5-2': ['k-math-017', 'k-math-034', 'k-math-019'],
+  'zyq-5-3': ['k-math-034', 'k-math-035', 'k-math-036'],
+  'zyq-5-4': ['k-math-035', 'k-math-034', 'k-math-036'],
+  'zyq-5-5': ['k-math-018', 'k-math-035', 'k-math-036'],
+  'zyq-5-6': ['k-math-036', 'k-math-018', 'k-math-035'],
+  'zyq-5-7': ['k-math-019', 'k-math-034', 'k-math-036'],
+  'zyq-5-8': ['k-math-019', 'k-math-037', 'k-math-034'],
+  'zyq-5-9': ['k-math-037', 'k-math-019', 'k-math-034'],
+  // 第 6 章 强化篇 · 概率论与数理统计
+  'zyq-6-1': ['k-math-038', 'k-math-039', 'k-math-020'],
+  'zyq-6-2': ['k-math-039', 'k-math-040', 'k-math-020'],
+  'zyq-6-3': ['k-math-039', 'k-math-020', 'k-math-040'],
+  'zyq-6-4': ['k-math-040', 'k-math-039', 'k-math-020'],
+  'zyq-6-5': ['k-math-040', 'k-math-020', 'k-math-039'],
+  'zyq-6-6': ['k-math-020', 'k-math-039', 'k-math-040'],
+  'zyq-6-7': ['k-math-041', 'k-math-020', 'k-math-039'],
+  'zyq-6-8': ['k-math-042', 'k-math-043', 'k-math-039'],
+  'zyq-6-9': ['k-math-043', 'k-math-042', 'k-math-041'],
+  // 第 7 章 综合篇 · 测试卷一～四
+  'zyq-7-1': ['k-math-001', 'k-math-018', 'k-math-039'],
+  'zyq-7-2': ['k-math-001', 'k-math-018', 'k-math-039'],
+  'zyq-7-3': ['k-math-001', 'k-math-018', 'k-math-039'],
+  'zyq-7-4': ['k-math-001', 'k-math-018', 'k-math-039']
+}
+
+// 综合篇测试卷：按题干关键词在三科代表考点间改判主考点
+const zyTestRules = [
+  { kid: 'k-math-018', match: ['行列式', '矩阵', '向量组', '线性方程组', '特征值', '特征向量', '二次型', '相似', '正交', '线性相关', '线性无关', '秩'] },
+  { kid: 'k-math-039', match: ['概率', '随机变量', '分布', '期望', '方差', '协方差', '估计', '假设检验', '样本', '统计量', '大数定律', '中心极限定理', '泊松', '正态', '二项'] },
+  { kid: 'k-math-001', match: ['极限', '导数', '微分', '积分', '级数', '微分方程', '连续', '渐近线', '极值', '中值定理', '洛必达', '泰勒', '拐点'] }
+]
+
 export const bookKnowledgeBySection = {
   'book-ds-wd2025': ds,
   'book-os-wd2025': os,
   'book-cn-wd2025': cn,
-  'book-co-wd2025': co
+  'book-co-wd2025': co,
+  'book-zy-1000t': zy
 }
 
 /** 取某节候选考点（按优先级）；没有登记则返回空数组。 */
@@ -254,5 +346,50 @@ export const sectionQuestionRules = {
     { kid: 'k-cn-016', match: ['握手', '挥手', 'syn', 'fin', '三次', '四次'] },
     { kid: 'k-cn-018', match: ['拥塞', '慢开始', '快重传', '快恢复', '阈值', 'cwnd', '拥塞窗口'] },
     { kid: 'k-cn-017', match: ['滑动窗口', '重传', '确认', '超时', 'rtt', '流量控制', '发送窗口'] }
-  ]
+  ],
+  // ---- 2026 张宇 1000 题：一节覆盖多个考点的，按题干关键词改判主考点 ----
+  'zyq-1-14': [
+    { kid: 'k-math-011', match: ['极值', '最值', '驻点', '条件极值', '拉格朗日乘子'] },
+    { kid: 'k-math-029', match: ['切平面', '法线', '方向导数', '梯度', '散度', '旋度', '切向量', '法向量'] }
+  ],
+  'zyq-4-13': [
+    { kid: 'k-math-011', match: ['极值', '最值', '驻点', '条件极值', '拉格朗日乘子'] },
+    { kid: 'k-math-029', match: ['切平面', '法线', '方向导数', '梯度', '散度', '旋度', '切向量', '法向量'] }
+  ],
+  'zyq-1-15': [
+    { kid: 'k-math-030', match: ['三重积分', '柱面坐标', '柱坐标', '球面坐标', '球坐标'] },
+    { kid: 'k-math-031', match: ['曲线积分', '曲面积分', '格林', '高斯', '斯托克斯', '通量', '环流'] }
+  ],
+  'zyq-4-14': [
+    { kid: 'k-math-030', match: ['三重积分', '柱面坐标', '柱坐标', '球面坐标', '球坐标'] },
+    { kid: 'k-math-031', match: ['曲线积分', '曲面积分', '格林', '高斯', '斯托克斯', '通量', '环流'] }
+  ],
+  'zyq-1-16': [
+    { kid: 'k-math-032', match: ['欧拉方程', '可降阶'] },
+    { kid: 'k-math-016', match: ['二阶', '三阶', '高阶', '特征方程', '特解', '线性无关'] }
+  ],
+  'zyq-4-15': [
+    { kid: 'k-math-032', match: ['欧拉方程', '可降阶'] },
+    { kid: 'k-math-016', match: ['二阶', '三阶', '高阶', '特征方程', '特解', '线性无关'] }
+  ],
+  'zyq-1-17': [
+    { kid: 'k-math-033', match: ['傅里叶', '傅立叶', 'fourier'] },
+    { kid: 'k-math-014', match: ['幂级数', '收敛半径', '收敛域', '和函数', '展开成', '麦克劳林'] }
+  ],
+  'zyq-4-16': [
+    { kid: 'k-math-033', match: ['傅里叶', '傅立叶', 'fourier'] },
+    { kid: 'k-math-014', match: ['幂级数', '收敛半径', '收敛域', '和函数', '展开成', '麦克劳林'] }
+  ],
+  'zyq-1-19': [
+    { kid: 'k-math-030', match: ['三重积分', '柱面坐标', '柱坐标', '球面坐标', '球坐标'] },
+    { kid: 'k-math-031', match: ['曲线积分', '曲面积分', '格林', '高斯', '斯托克斯', '通量', '环流'] }
+  ],
+  'zyq-4-18': [
+    { kid: 'k-math-030', match: ['三重积分', '柱面坐标', '柱坐标', '球面坐标', '球坐标'] },
+    { kid: 'k-math-031', match: ['曲线积分', '曲面积分', '格林', '高斯', '斯托克斯', '通量', '环流'] }
+  ],
+  'zyq-7-1': zyTestRules,
+  'zyq-7-2': zyTestRules,
+  'zyq-7-3': zyTestRules,
+  'zyq-7-4': zyTestRules
 }
