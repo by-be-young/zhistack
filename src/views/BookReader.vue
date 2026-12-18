@@ -126,20 +126,16 @@ async function readGzip(res) {
 }
 
 function showSection(data) {
-  const visibleSubs = (data?.subs || []).filter(s => !(data?.quiz && /(?:试题|习题)精选|答案与解析/.test(s.title || '')))
+  // 书稿 md 保留原书全文；习题区一律剥离，题卡由题库按节 id 提供，避免答案提前暴露。
+  const visibleSubs = (data?.subs || []).filter(s => !/(?:试题|习题)精选|答案与解析/.test(s.title || ''))
   current.value = data ? { ...data, subs: visibleSubs } : null
   const text = data?.md != null ? md.render(data.md) : (data?.html || '')
   const html = prepareDocHtml(text).html
-  let body = html
-  let tail = ''
+  let body = stripExerciseSection(html)
   quiz.value = data?.quiz || null
-  if (data?.quiz) {
-    // 「本节习题精选」整块换成作答视图；答案与解析已并入每张题卡，原题与答案不再重复渲染
-    body = stripExerciseSection(html)
-  }
   body = decorateHeadingIds(body, visibleSubs)
   bodyHtml.value = body
-  quizTailHtml.value = tail
+  quizTailHtml.value = ''
 }
 
 async function load(id) {
