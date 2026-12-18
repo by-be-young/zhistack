@@ -164,9 +164,10 @@ function convert(book, sectionId, meta, q, stats) {
     }]
   }
 
-  const single = type === 'multiple' ? 'multiple' : 'single'
   const options = normalizeOptions(q.options)
   const answer = normalizeAnswer(q.answer)
+  // 书里把「（）…（）」双空题也印在单项选择里，答案会挂两个字母；按多选收录，避免 UI 只让选一个。
+  const single = type === 'multiple' || answer.length > 1 ? 'multiple' : 'single'
   if (q.answerable === false || !answer.length || options.length < 2) { stats.dropped += 1; return [] }
   stats.byType[single] += 1
   return [{

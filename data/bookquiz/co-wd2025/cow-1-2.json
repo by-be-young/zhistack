@@ -260,19 +260,19 @@
    "options": [
     {
      "key": "A",
-     "text": "Cache>内存>寄存器"
+     "text": "Cache > 内存 > 寄存器"
     },
     {
      "key": "B",
-     "text": "Cache>寄存器>内存"
+     "text": "Cache > 寄存器 > 内存"
     },
     {
      "key": "C",
-     "text": "寄存器>Cache>内存"
+     "text": "寄存器 > Cache > 内存"
     },
     {
      "key": "D",
-     "text": "寄存器> 内存 >Cache"
+     "text": "寄存器 > 内存 > Cache"
     }
    ],
    "explanation": "寄存器在CPU内部，速度最快。Cache采用高速的SRAM制作，而内存常用DRAM制作，其速度较Cache慢。本题也可根据存储器层次结构的速度关系得出答案。",
@@ -484,15 +484,15 @@
    "options": [
     {
      "key": "A",
-     "text": "I"
-    },
-    {
-     "key": "B",
      "text": "II"
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "III"
+    },
+    {
+     "key": "C",
+     "text": "II和III"
     },
     {
      "key": "D",

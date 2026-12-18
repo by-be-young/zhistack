@@ -43,6 +43,7 @@ watch(
   ([bookKey, sectionId]) => {
     for (const key of Object.keys(items)) delete items[key]
     Object.assign(items, bookKey && sectionId ? sectionItems(bookKey, sectionId) : {})
+    seedLegacyBlanks()
     filter.value = 'all'
     open.value = false
     page.value = 1
@@ -51,9 +52,52 @@ watch(
 )
 
 // 题库题 id（bq-…）全局唯一；阅读页作答记录仍按书内题号（s01…）存，保证旧进度不丢。
-const questions = computed(() => (props.quiz.questions || []).map(q =>
-  q.bookQuizId && q.bookQuizId !== q.id ? { ...q, id: q.bookQuizId } : q
-))
+// 多空题在题库里按空拆成多题、共用同一个 bookQuizId，必须再补 -bN 后缀，否则几张卡会共用一条记录。
+const questions = computed(() => {
+  const list = props.quiz.questions || []
+  const counts = new Map()
+  for (const q of list) {
+    const base = q.bookQuizId || q.id
+    counts.set(base, (counts.get(base) || 0) + 1)
+  }
+  const seen = new Map()
+  return list.map(q => {
+    const base = q.bookQuizId || q.id
+    if (counts.get(base) === 1) return base !== q.id ? { ...q, id: base } : q
+    const n = (seen.get(base) || 0) + 1
+    seen.set(base, n)
+    return { ...q, id: `${base}-b${n}` }
+  })
+})
+
+/** 多空题拆分前，旧记录是「一个 sXX + blanks 对象」；按空序把旧选择迁到拆分后的题卡上（只读展示，不写回）。 */
+function seedLegacyBlanks() {
+  const groups = new Map()
+  for (const q of questions.value) {
+    const base = q.bookQuizId || q.id
+    if (!groups.has(base)) groups.set(base, [])
+    groups.get(base).push(q)
+  }
+  for (const [base, list] of groups) {
+    if (list.length < 2) continue
+    const old = items[base]
+    if (!old || !old.blanks) continue
+    const labels = Object.keys(old.blanks)
+    list.forEach((q, i) => {
+      if (items[q.id]) return
+      const pick = old.blanks[labels[i]]?.pick
+      if (!pick) return
+      const arr = Array.isArray(pick) ? pick : [pick]
+      items[q.id] = {
+        pick: arr,
+        correct: judge({ answer: q.answer }, arr),
+        firstAt: old.firstAt,
+        lastAt: old.lastAt,
+      }
+    })
+  }
+}
+seedLegacyBlanks()
 const stat = computed(() => stats(questions.value, items))
 const visible = computed(() => {
   if (filter.value === 'todo') return questions.value.filter(q => !items[q.id])
@@ -372,7 +416,7 @@ const optClass = (q, key) => {
           >{{ l.pct }}%</button>
           <span class="bq-self-hint">最高档 100% 计满分；主观题不计入正确率与成就</span>
         </div>
-        <details class="bq-sol" :open="!!items[q.id]?.pick">
+        <details v-if="q.explain" class="bq-sol" :open="!!items[q.id]?.pick">
           <summary>查看参考答案</summary>
           <div class="bq-expl" v-html="render(q.explain)" />
         </details>
@@ -382,7 +426,7 @@ const optClass = (q, key) => {
         <span class="bq-flag" :class="items[q.id].correct ? 'ok' : 'no'">
           {{ items[q.id].correct ? '✓ 正确' : '✗ 错误' }}{{ q.answer?.length ? ' · 正确答案 ' + (isBlanks(q) ? blankAnswerText(q) : q.answer.join('')) : '' }}
         </span>
-        <details class="bq-sol" :open="!items[q.id].correct">
+        <details v-if="q.explain" class="bq-sol" :open="!items[q.id].correct">
           <summary>解析</summary>
           <div class="bq-expl" v-html="render(q.explain)" />
         </details>

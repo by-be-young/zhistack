@@ -1,10 +1,14 @@
 // 构建前数据校验：主键、引用、枚举、答案合法性、分布。
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { knowledge } from '../src/data/knowledge/index.js'
 import { questions, allQuestions, loadPaperQuestions } from '../src/data/questions/index.js'
 import { papers } from '../src/data/papers/index.js'
 import { books, chaptersByBook } from '../src/data/books.js'
 import { cards } from '../src/data/cards.js'
 import { subjects } from '../src/data/subjects.js'
+import { bookQuizBySection, bookQuizStats } from '../src/data/quizbank/index.js'
 
 await loadPaperQuestions()
 
@@ -81,6 +85,56 @@ for (const q of allQuestions) {
   else stems.set(norm, q.id)
 }
 
+// 书库题库：与站内题同格式，但不进 allQuestions；单独校验分片、考点与节映射。
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const bookQuizIds = new Set()
+const bookQuizById = new Map()
+let bookQuizTotal = 0
+for (const subject of ['os', 'ds', 'cn', 'co']) {
+  const file = path.join(ROOT, 'src/data/quizbank', `${subject}.json`)
+  if (!fs.existsSync(file)) { err(`书库题库分片缺失：${subject}.json`); continue }
+  const bank = JSON.parse(fs.readFileSync(file, 'utf8'))
+  bookQuizTotal += bank.length
+  for (const q of bank) {
+    if (bookQuizIds.has(q.id)) err(`书库题 id 重复：${q.id}`)
+    bookQuizIds.add(q.id)
+    bookQuizById.set(q.id, q)
+    if (q.source !== 'book' || q.bookOnly !== true) err(`书库题 ${q.id} 缺 source/bookOnly 标记`)
+    if (!knowledge.some(k => k.id === q.knowledgeId)) err(`书库题 ${q.id} 主考点不存在：${q.knowledgeId}`)
+    if (!Array.isArray(q.knowledgeIds) || !q.knowledgeIds.length) err(`书库题 ${q.id} 缺 knowledgeIds`)
+    else {
+      if (q.knowledgeIds[0] !== q.knowledgeId) err(`书库题 ${q.id} knowledgeIds 首项不是主考点`)
+      if (q.knowledgeIds.length > 3) err(`书库题 ${q.id} knowledgeIds 超过 3 个`)
+      for (const kid of q.knowledgeIds) if (!ids.has(kid)) err(`书库题 ${q.id} 关联考点不存在：${kid}`)
+    }
+    if (!['single', 'multiple', 'judge', 'subjective'].includes(q.type)) err(`书库题 ${q.id} 题型非法`)
+    if (![1, 2, 3].includes(q.difficulty)) err(`书库题 ${q.id} 难度非法`)
+    if (!q.stem || q.stem.length < 6) err(`书库题 ${q.id} 题干过短`)
+    if (!q.explain) warn(`书库题 ${q.id} 无解析`)
+    if (q.type === 'subjective') {
+      if (!q.referenceAnswer) err(`书库主观题 ${q.id} 缺参考答案`)
+    } else {
+      const keys = new Set((q.options || []).map(o => o.key))
+      if (!q.answer?.length) err(`书库题 ${q.id} 无答案`)
+      for (const a of q.answer || []) if (!keys.has(a)) err(`书库题 ${q.id} 答案 ${a} 不在选项中`)
+      if (q.type === 'single' && q.answer.length !== 1) err(`书库题 ${q.id} 单选答案数量非法`)
+    }
+    if (!q.bookSectionId || !q.bookId) err(`书库题 ${q.id} 缺节/书目引用`)
+    const toc = (chaptersByBook[q.bookId] || []).flatMap(c => c.children || [])
+    if (q.bookSectionId && !toc.some(s => s.id === q.bookSectionId)) err(`书库题 ${q.id} 节不存在于书目：${q.bookSectionId}`)
+  }
+  const stat = bookQuizStats[`book-${subject}-wd2025`]
+  if (!stat) err(`书库统计缺少 ${subject}`)
+  else if (stat.questions !== bank.length) err(`书库统计题量与分片不一致：${subject} ${stat.questions} ≠ ${bank.length}`)
+}
+const mappedIds = new Set(Object.values(bookQuizBySection).flat())
+for (const qid of mappedIds) if (!bookQuizById.has(qid)) err(`书库节索引引用不存在的题：${qid}`)
+for (const qid of bookQuizIds) if (!mappedIds.has(qid)) err(`书库题未挂到任何节：${qid}`)
+for (const [sec, list] of Object.entries(bookQuizBySection)) {
+  if (!list.length) err(`书库节索引为空：${sec}`)
+  if (new Set(list).size !== list.length) err(`书库节索引有重复题：${sec}`)
+}
+
 for (const p of papers) {
   if (!p.qids?.length) err(`试卷 ${p.id} 无题目`)
   for (const qid of p.qids || []) {
@@ -111,7 +165,7 @@ for (const s of subjects) {
 
 if (!questions.some(q => q.type === 'multiple')) warn('题库缺少多选题')
 
-console.log(`知识点 ${knowledge.length} · 站内题 ${questions.length} · 原卷题 ${allQuestions.length - questions.length} · 试卷 ${papers.length} · 书目 ${books.length} · 知识卡 ${cards.length}`)
+console.log(`知识点 ${knowledge.length} · 站内题 ${questions.length} · 原卷题 ${allQuestions.length - questions.length} · 书库题 ${bookQuizTotal} · 试卷 ${papers.length} · 书目 ${books.length} · 知识卡 ${cards.length}`)
 console.log(`覆盖：${subjects.map(s => `${s.short} ${knowledge.filter(k => k.subject === s.id).length} 点 / ${questions.filter(q => q.subject === s.id).length} 题`).join('，')}`)
 
 if (warnings.length) {

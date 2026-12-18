@@ -7,10 +7,10 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-// 默认扫描三本书的原始题稿 data/bookquiz（blanks 跨书分布，单书目录达不到总量阈值）；QUIZ_DIR 可覆盖为单一临时目录
+// 默认扫描四本书的原始题稿 data/bookquiz（blanks 跨书分布，单书目录达不到总量阈值）；QUIZ_DIR 可覆盖为单一临时目录
 const QUIZ_DIRS = process.env.QUIZ_DIR
   ? [path.resolve(process.env.QUIZ_DIR)]
-  : ['os-wd2025', 'cn-wd2025', 'ds-wd2025'].map(b => path.join(ROOT, 'data/bookquiz', b))
+  : ['os-wd2025', 'cn-wd2025', 'ds-wd2025', 'co-wd2025'].map(b => path.join(ROOT, 'data/bookquiz', b))
 
 // localStorage 桩
 const store = new Map()
