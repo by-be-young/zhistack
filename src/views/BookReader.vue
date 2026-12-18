@@ -43,6 +43,7 @@ const FS_MAX = 23
 const LH_MIN = 1.7
 const LH_MAX = 2.4
 const TOC_COLLAPSE_KEY = 'zhizhan.reader.tocCollapsed'
+const TOC_TAB_KEY = 'zhizhan.reader.tocTab'
 
 const book = computed(() => bookMap[route.params.bookId])
 const base = computed(() => book.value?.text?.base || '')
@@ -62,14 +63,18 @@ const prefs = readerPrefs()
 const tocOpen = ref(false)
 const tocRef = ref(null)
 const tocListRef = ref(null)
+const outlineListRef = ref(null)
 const tocCollapsed = ref(false)
-try { tocCollapsed.value = localStorage.getItem(TOC_COLLAPSE_KEY) === '1' } catch (e) { /* 隐私模式下忽略 */ }
+const tocTab = ref('book')
+try {
+  tocCollapsed.value = localStorage.getItem(TOC_COLLAPSE_KEY) === '1'
+  if (localStorage.getItem(TOC_TAB_KEY) === 'outline') tocTab.value = 'outline'
+} catch (e) { /* 隐私模式下忽略 */ }
 const expandedChapters = ref(new Set())
 const stickyRef = ref(null)
 const settingsRef = ref(null)
 const settingsOpen = ref(false)
 const activeSub = ref('')
-const outlineOpen = ref(typeof window === 'undefined' ? true : window.innerWidth > 760)
 let subObserver = null
 
 const sections = computed(() => {
@@ -84,7 +89,7 @@ const prev = computed(() => (index.value > 0 ? sections.value[index.value - 1] :
 const next = computed(() => (index.value >= 0 && index.value < sections.value.length - 1 ? sections.value[index.value + 1] : null))
 const percent = computed(() => (sections.value.length && index.value >= 0
   ? Math.round(((index.value + 1) / sections.value.length) * 100) : 0))
-const activeSubTitle = computed(() => (current.value?.subs || []).find(s => s.id === activeSub.value)?.title || '')
+const subs = computed(() => current.value?.subs || [])
 const isMobileWidth = () => typeof window !== 'undefined' && window.innerWidth <= 900
 const tocActive = computed(() => (isMobileWidth() ? tocOpen.value : !tocCollapsed.value))
 
@@ -93,6 +98,16 @@ function secShort(sec) {
   const title = sec.title || ''
   const short = sec.no ? title.replace(sec.no, '').trim() : title
   return short || title
+}
+
+function subNo(s, i) {
+  const m = /^(\d+(?:\.\d+)+)\s+/.exec(s.title || '')
+  return m ? m[1] : String(i + 1).padStart(2, '0')
+}
+function subTitle(s) {
+  const title = s.title || ''
+  const m = /^\d+(?:\.\d+)+\s+(.*)$/.exec(title)
+  return (m && m[1]) || title
 }
 
 function chapterHasCurrent(ch) {
@@ -189,15 +204,24 @@ function anchor(id) {
 function jumpSub(id) {
   activeSub.value = id
   anchor(id)
+  if (isMobileWidth()) tocOpen.value = false
 }
 
-function toggleToc() {
-  if (isMobileWidth()) {
-    tocOpen.value = !tocOpen.value
+function persistTocCollapsed(v) {
+  tocCollapsed.value = v
+  try { localStorage.setItem(TOC_COLLAPSE_KEY, v ? '1' : '0') } catch (e) { /* ignore */ }
+}
+function setTocTab(tab, keepOpen = false) {
+  if (!keepOpen && tocActive.value && tocTab.value === tab) {
+    if (isMobileWidth()) tocOpen.value = false
+    else persistTocCollapsed(true)
     return
   }
-  tocCollapsed.value = !tocCollapsed.value
-  try { localStorage.setItem(TOC_COLLAPSE_KEY, tocCollapsed.value ? '1' : '0') } catch (e) { /* ignore */ }
+  tocTab.value = tab
+  try { localStorage.setItem(TOC_TAB_KEY, tab) } catch (e) { /* ignore */ }
+  if (isMobileWidth()) tocOpen.value = true
+  else if (tocCollapsed.value) persistTocCollapsed(false)
+  nextTick(() => { if (tab === 'book') scrollTocActive(); else scrollOutlineActive() })
 }
 
 function expandCurrentChapter() {
@@ -295,6 +319,21 @@ function scrollTocActive() {
     box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
   })
 }
+function scrollOutlineActive() {
+  nextTick(() => {
+    const box = outlineListRef.value
+    const el = box?.querySelector('.outline-sec.active')
+    if (!box || !el) return
+    const br = box.getBoundingClientRect()
+    const er = el.getBoundingClientRect()
+    const top = box.scrollTop + (er.top - br.top) - box.clientHeight / 2 + er.height / 2
+    box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+  })
+}
+watch(activeSub, (id) => {
+  if (!id || tocTab.value !== 'outline' || !tocActive.value) return
+  scrollOutlineActive()
+})
 
 // 当前小节内的标题随滚动高亮本节目录
 function setupSubObserver() {
@@ -315,6 +354,7 @@ watch(current, () => {
   activeSub.value = ''
   expandCurrentChapter()
   scrollTocActive()
+  if (tocTab.value === 'outline') scrollOutlineActive()
   nextTick(setupSubObserver)
 })
 
@@ -409,12 +449,20 @@ onBeforeUnmount(() => {
     <div ref="stickyRef" class="reader-sticky">
       <div class="reader-bar">
         <div class="rb-left">
-          <button
-            type="button" class="icon-btn rb-toc-btn toc-toggle" :class="{ on: tocActive }"
-            aria-label="切换目录" :aria-expanded="tocActive" @click="toggleToc"
-          >
-            <AppIcon name="menu" :size="16" />
-          </button>
+          <div class="rb-toc-btns">
+            <button
+              type="button" class="btn btn-ghost btn-sm rb-toc-btn toc-toggle" :class="{ on: tocActive && tocTab === 'book' }"
+              aria-label="全书目录" :aria-expanded="tocActive && tocTab === 'book'" title="全书目录" @click="setTocTab('book')"
+            >
+              <AppIcon name="menu" :size="15" /><span class="rb-toc-txt">目录</span>
+            </button>
+            <button
+              type="button" class="btn btn-ghost btn-sm rb-toc-btn toc-toggle" :class="{ on: tocActive && tocTab === 'outline' }"
+              aria-label="本节目录" :aria-expanded="tocActive && tocTab === 'outline'" title="本节目录" @click="setTocTab('outline')"
+            >
+              <AppIcon name="layers" :size="15" /><span class="rb-toc-txt">本节目录</span>
+            </button>
+          </div>
           <div class="rb-title">
             <span class="rb-sec">{{ current?.title || book.title }}</span>
             <span class="rb-sub">{{ book.title }} · 第 {{ Math.max(1, index + 1) }} / {{ sections.length }} 节</span>
@@ -476,15 +524,21 @@ onBeforeUnmount(() => {
       </transition>
       <aside ref="tocRef" class="card reader-toc" :class="{ open: tocOpen }" aria-label="章节目录">
         <div class="toc-head">
-          <div class="toc-head-main">
-            <span class="card-label">目录</span>
-            <span class="toc-cur">第 {{ Math.max(1, index + 1) }} / {{ sections.length }} 节</span>
+          <div class="toc-tabs" role="tablist" aria-label="目录视图">
+            <button
+              type="button" role="tab" class="toc-tab" :class="{ on: tocTab === 'book' }"
+              :aria-selected="tocTab === 'book'" @click="setTocTab('book', true)"
+            >全书目录</button>
+            <button
+              type="button" role="tab" class="toc-tab" :class="{ on: tocTab === 'outline' }"
+              :aria-selected="tocTab === 'outline'" @click="setTocTab('outline', true)"
+            >本节目录<span v-if="subs.length" class="toc-tab-n mono">{{ subs.length }}</span></button>
           </div>
           <button type="button" class="icon-btn toc-close" aria-label="关闭目录" @click="tocOpen = false">
             <AppIcon name="x" :size="15" />
           </button>
         </div>
-        <div ref="tocListRef" class="toc-list">
+        <div v-if="tocTab === 'book'" ref="tocListRef" class="toc-list">
           <div
             v-for="(ch, ci) in toc?.chapters || []" :key="ch.id"
             class="toc-chapter" :class="{ open: expandedChapters.has(ch.id), 'has-current': chapterHasCurrent(ch) }"
@@ -512,6 +566,23 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
+        <div v-else ref="outlineListRef" class="toc-list outline-list">
+          <template v-if="subs.length">
+            <div class="outline-head">
+              <span class="outline-sec-now">{{ current?.title }}</span>
+              <span class="outline-hint">随滚动高亮</span>
+            </div>
+            <button
+              v-for="(s, si) in subs" :key="s.id" type="button"
+              class="outline-sec" :class="{ active: activeSub === s.id }"
+              @click="jumpSub(s.id)"
+            >
+              <span class="outline-no mono">{{ subNo(s, si) }}</span>
+              <span class="outline-title">{{ subTitle(s) }}</span>
+            </button>
+          </template>
+          <p v-else class="toc-empty">本节没有小节标题</p>
+        </div>
       </aside>
 
       <section class="card reader-main">
@@ -523,24 +594,6 @@ onBeforeUnmount(() => {
           </div>
         </EmptyState>
         <div v-else-if="current" class="reader-inner">
-          <section v-if="current.subs?.length" class="sec-outline" :class="{ collapsed: !outlineOpen }">
-            <button type="button" class="so-head" :aria-expanded="outlineOpen" @click="outlineOpen = !outlineOpen">
-              <span class="so-label"><AppIcon name="layers" :size="13" /> 本节目录</span>
-              <span class="so-count mono">{{ current.subs.length }} 小节</span>
-              <span v-if="!outlineOpen && activeSubTitle" class="so-now">{{ activeSubTitle }}</span>
-              <AppIcon name="chevron-down" :size="14" class="so-chev" :class="{ flip: outlineOpen }" />
-            </button>
-            <div v-show="outlineOpen" class="so-list">
-              <button
-                v-for="s in current.subs" :key="s.id" type="button"
-                class="so-link" :class="{ active: activeSub === s.id }"
-                @click="jumpSub(s.id)"
-              >
-                {{ s.title }}
-              </button>
-            </div>
-          </section>
-
           <div
             ref="bodyRef"
             class="note-body reader-body"
@@ -649,13 +702,25 @@ body:not(.ink-pen-lock) .crumb-btn:hover { color: var(--mint-ink); background: v
   box-shadow: 0 6px 18px rgba(0, 0, 0, .05);
 }
 .rb-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-.rb-toc-btn { flex: none; width: 34px; height: 34px; border-radius: 9px; }
+.rb-toc-btns { display: flex; align-items: center; gap: 4px; flex: none; }
+.rb-toc-btn {
+  flex: none; height: 34px; min-height: 34px; padding: 0 10px; gap: 5px;
+  border: 1px solid transparent; border-radius: 9px; color: var(--text-2); font-size: 12px;
+  transition: background .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease);
+}
+body:not(.ink-pen-lock) .rb-toc-btn:hover { color: var(--text); background: var(--bg-2); }
 .rb-toc-btn.on {
   color: var(--mint-ink);
   border-color: color-mix(in srgb, var(--mint) 42%, var(--line));
   background: color-mix(in srgb, var(--mint) 10%, transparent);
 }
-.rb-title { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.25; }
+body:not(.ink-pen-lock) .rb-toc-btn.on:hover {
+  color: var(--mint-ink);
+  border-color: color-mix(in srgb, var(--mint) 42%, var(--line));
+  background: color-mix(in srgb, var(--mint) 14%, transparent);
+}
+.rb-toc-txt { font-size: 12px; }
+.rb-title { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.25; }
 .rb-sec { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rb-sub { font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rb-right { display: flex; align-items: center; gap: 6px; flex: none; }
@@ -728,9 +793,23 @@ body:not(.ink-pen-lock) .rs-step:hover:not(:disabled) { background: var(--bg-1);
   overflow: hidden; background: var(--bg-1);
   transition: opacity .16s var(--ease);
 }
-.toc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 10px 4px; margin-bottom: 4px; border-bottom: 1px solid var(--line); flex: none; }
-.toc-head-main { display: flex; align-items: baseline; gap: 8px; }
-.toc-cur { font-size: 11px; color: var(--text-3); }
+.toc-head { display: flex; align-items: center; gap: 6px; padding: 0 2px 10px 0; margin-bottom: 4px; border-bottom: 1px solid var(--line); flex: none; }
+.toc-tabs {
+  display: flex; flex: 1; min-width: 0; gap: 2px; padding: 2px;
+  border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line);
+}
+.toc-tab {
+  flex: 1; min-width: 0; height: 30px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-2); font-size: 12px; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+body:not(.ink-pen-lock) .toc-tab:hover { color: var(--text); }
+.toc-tab.on { background: var(--bg-1); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.toc-tab-n {
+  padding: 0 4px; border-radius: 999px; line-height: 1.5;
+  background: color-mix(in srgb, var(--mint) 14%, transparent); font-size: 9.5px; color: var(--mint-ink);
+}
 .toc-close { display: none; width: 30px; height: 30px; border-radius: 8px; }
 .toc-list { flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
 .toc-chapter { margin-bottom: 2px; }
@@ -768,37 +847,26 @@ body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--t
 .reader-inner { max-width: 860px; margin: 0 auto; padding: 30px 44px 38px; }
 .reader-loading { padding: 10px 0; }
 
-/* ---------- 本节目录 ---------- */
-.sec-outline {
-  margin-bottom: 20px; border: 1px solid var(--line); border-radius: 12px;
-  background: color-mix(in srgb, var(--bg-2) 68%, transparent);
+/* ---------- 本节目录（侧栏第二个标签页） ---------- */
+.outline-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding: 4px 6px 10px; margin-bottom: 4px; border-bottom: 1px dashed var(--line);
 }
-.so-head {
-  display: flex; align-items: center; gap: 8px; width: 100%;
-  padding: 9px 12px; border: 0; border-radius: 12px; background: transparent;
-  color: var(--text); cursor: pointer; text-align: left;
+.outline-sec-now { min-width: 0; font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outline-hint { flex: none; font-size: 10px; color: var(--text-3); }
+.outline-sec {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: baseline; gap: 6px;
+  width: 100%; padding: 9px 8px; margin: 1px 0;
+  border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-2); cursor: pointer; text-align: left; font-size: 12.5px; line-height: 1.5;
+  transition: background .15s var(--ease), color .15s var(--ease);
 }
-.so-label {
-  display: inline-flex; align-items: center; gap: 6px; flex: none;
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3);
-}
-.so-count { font-size: 10.5px; color: var(--text-3); flex: none; }
-.so-now { flex: 1; min-width: 0; font-size: 12px; color: var(--mint-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
-.so-chev { margin-left: auto; flex: none; color: var(--text-3); transition: transform .2s var(--ease); }
-.so-chev.flip { transform: rotate(180deg); }
-.so-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 11px; }
-.so-link {
-  max-width: 100%; padding: 4px 10px; border-radius: 10px; text-align: left;
-  border: 1px solid var(--line); background: var(--bg-1); color: var(--text-2);
-  font-size: 12px; line-height: 1.5; cursor: pointer;
-  transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease);
-}
-body:not(.ink-pen-lock) .so-link:hover { border-color: var(--line-strong); color: var(--text); }
-.so-link.active {
-  border-color: color-mix(in srgb, var(--mint) 55%, var(--line));
-  background: color-mix(in srgb, var(--mint) 12%, transparent);
-  color: var(--mint-ink);
-}
+body:not(.ink-pen-lock) .outline-sec:hover { background: var(--bg-2); color: var(--text); }
+.outline-sec.active { background: color-mix(in srgb, var(--mint) 13%, transparent); color: var(--text); font-weight: 600; }
+.outline-sec.active .outline-no { color: var(--mint-ink); }
+.outline-no { font-size: 10.5px; color: var(--text-3); }
+.outline-title { min-width: 0; }
+.toc-empty { padding: 20px 6px; margin: 0; font-size: 12px; color: var(--text-3); text-align: center; }
 
 /* 正文排版全部由 styles/notes.css 的 .note-body 规则负责（见 docs/04 §3.1）。
    此处只保留阅读页页框：目录、本节导航、习题容器、翻页器。
@@ -840,12 +908,13 @@ body:not(.ink-pen-lock) .pager-card:hover:not(.disabled) .pg-ico {
   .crumb-tag { display: none; }
   .reader-sticky { margin-bottom: 8px; }
   .reader-bar { height: 46px; padding: 0 6px; gap: 4px; border-radius: 11px; }
-  .rb-left { gap: 4px; }
+  .rb-left { gap: 6px; }
+  .rb-toc-btns { gap: 2px; }
+  .rb-toc-btn { width: 34px; padding: 0; justify-content: center; }
+  .rb-toc-txt { display: none; }
   .rb-sec { font-size: 13px; }
   .rb-sub { display: none; }
-  .rb-pct { display: none; }
-  .rb-track { width: 40px; height: 4px; }
-  .rb-progress { padding: 0 2px; }
+  .rb-progress { display: none; }
   .rb-aa { width: 34px; padding: 0; justify-content: center; }
   .rb-aa-txt { display: none; }
   .rb-divider { display: none; }
@@ -875,8 +944,6 @@ body:not(.ink-pen-lock) .pager-card:hover:not(.disabled) .pg-ico {
   .toc-close { display: inline-flex; }
 
   .reader-inner { padding: 18px 16px 24px; }
-  .sec-outline { margin-bottom: 14px; }
-  .so-list { gap: 5px; padding: 0 10px 10px; }
   .reader-quiz { margin-top: 26px; padding-top: 20px; }
   .reader-pager { gap: 8px; margin-top: 26px; padding-top: 16px; }
   .pager-card { padding: 10px 12px; gap: 0; border-radius: 12px; }
@@ -888,8 +955,9 @@ body:not(.ink-pen-lock) .pager-card:hover:not(.disabled) .pg-ico {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reader-grid, .reader-toc, .toc-ch-body, .toc-ch-chev, .so-chev, .rb-track i,
-  .reader-progress i, .pager-card, .pg-ico, .rs-step, .toc-sec, .toc-ch-btn, .so-link {
+  .reader-grid, .reader-toc, .toc-ch-body, .toc-ch-chev, .rb-track i,
+  .reader-progress i, .pager-card, .pg-ico, .rs-step, .toc-sec, .toc-ch-btn,
+  .toc-tab, .rb-toc-btn, .outline-sec {
     transition: none !important;
   }
   .pop-enter-active, .pop-leave-active, .mask-enter-active, .mask-leave-active { transition: none !important; }
