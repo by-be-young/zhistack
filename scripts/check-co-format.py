@@ -43,6 +43,8 @@ FOOTER_PAT = [
 ]
 LATEX_PAT = re.compile(r"\$\$|\\\(|\\\[|\\frac|\\times|\\cdot|\\leq|\\geq|\\sqrt|\\sum|\\alpha|\\beta|\\pi|\\left|\\right")
 FULLWIDTH_PIPE = re.compile(r"｜")
+# 站点可见的「缺内容」类说明：原稿缺就留空/留占位，不在正文解释
+NOTICE_PAT = re.compile(r"见原书|原书\s*PDF|原书扫描|（略）|\(略\)|此处略|从略|（图略）|待补|未收录|OCR\s*缺失|OCR\s*缺|识别不清|无法识别")
 
 
 def load_figs():
@@ -56,11 +58,13 @@ def issue(cat, sev, line, msg, out):
 
 
 def check_file(path: pathlib.Path, figs: dict, out: list):
-    raw = path.read_text(encoding="utf-8")
+    raw = path.read_bytes().decode("utf-8")
     if raw.startswith("\ufeff"):
         issue("残留", "error", 1, "文件含 BOM", out)
     if not raw.endswith("\n"):
         issue("残留", "error", 0, "文件末尾缺换行", out)
+    if "\r" in raw:
+        issue("残留", "error", 0, "含 CRLF 换行", out)
     lines = raw.replace("\r\n", "\n").split("\n")
     if lines and lines[-1] == "":
         lines = lines[:-1]
@@ -183,6 +187,8 @@ def check_file(path: pathlib.Path, figs: dict, out: list):
             if prev >= 0 and not lines[prev].startswith("!["):
                 issue("图", "error", i, f"孤立图题（上方无图片）：{line.strip()[:30]}", out)
 
+        if re.match(r"^\*\*表\s+\d", line):
+            issue("表", "error", i, f"表题 `**表` 与编号之间不要空格：{line[:36]}", out)
         tm = TAB_RE.match(line)
         if tm:
             tno = tm.group(1)
@@ -240,6 +246,8 @@ def check_file(path: pathlib.Path, figs: dict, out: list):
                 issue("残留", "error", i, f"{msg}：{line.strip()[:40]}", out)
         if LATEX_PAT.search(line):
             issue("残留", "error", i, f"疑似 LaTeX：{line.strip()[:50]}", out)
+        if NOTICE_PAT.search(line):
+            issue("残留", "error", i, f"正文含缺内容说明（不要写在站上）：{line.strip()[:40]}", out)
         if FULLWIDTH_PIPE.search(line):
             issue("表", "error", i, f"全角竖线 `｜`：{line.strip()[:40]}", out)
         if line.count("》") > line.count("《") or line.count("《") > line.count("》"):
