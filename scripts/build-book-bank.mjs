@@ -18,6 +18,19 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_DIR = path.join(ROOT, 'data', 'bookquiz')
 const OUT_DIR = path.join(ROOT, 'src', 'data', 'quizbank')
 const BANK_BY_SUBJECT = { ds: 'ds', co: 'co', os: 'os', cn: 'cn' }
+const MANUAL_FILE = path.join(SRC_DIR, 'manual-answers.json')
+
+// 人工补录：键为 `${bookId}/${sectionId}/${qid}`。原书缺答案时不再丢弃题目，
+// 优先用这里的答案/解析，仍缺则构建直接失败，避免出现「题没了但没人发现」。
+let manualAnswers = {}
+if (fs.existsSync(MANUAL_FILE)) {
+  try {
+    manualAnswers = JSON.parse(fs.readFileSync(MANUAL_FILE, 'utf8'))
+  } catch (err) {
+    throw new Error(`无法解析 ${MANUAL_FILE}: ${err.message}`)
+  }
+}
+const manualFor = (book, sectionId, qid) => manualAnswers?.[book.id]?.[sectionId]?.[qid] || null
 
 const TYPE_MAP = { single: 'single', multiple: 'multiple', judge: 'judge', subjective: 'subjective' }
 
@@ -100,7 +113,8 @@ function convert(book, sectionId, meta, q, stats) {
   if (!candidates.ids.length) { stats.orphan += 1; return [] }
 
   const stem = prepareQuizText(q.stem)
-  const explain = prepareQuizText(q.explanation)
+  const manual = manualFor(book, sectionId, q.id)
+  const explain = prepareQuizText((q.explanation || '').trim() || manual?.explanation || '')
   const optionText = (q.options || []).map(o => o?.text || '').join(' ')
   const stemText = stem.toLowerCase()
   const fullText = `${stem} ${optionText}`.toLowerCase()
@@ -115,7 +129,7 @@ function convert(book, sectionId, meta, q, stats) {
   const type = TYPE_MAP[q.type] || (q.blanks?.length ? 'blanks' : 'single')
 
   if (type === 'subjective') {
-    if (!explain) { stats.dropped += 1; return [] }
+    if (!explain) throw new Error(`书库主观题缺参考答案：${id}（请在 data/bookquiz/manual-answers.json 补录）`)
     stats.byType.subjective += 1
     return [{
       ...shared,
@@ -137,8 +151,9 @@ function convert(book, sectionId, meta, q, stats) {
   if (type === 'blanks') {
     return (q.blanks || []).flatMap((b, i) => {
       const options = normalizeOptions(b.options)
-      const answer = normalizeAnswer(b.answer)
-      if (!answer.length || options.length < 2) { stats.dropped += 1; return [] }
+      const rawAnswer = normalizeAnswer(b.answer)
+      const answer = rawAnswer.length ? rawAnswer : normalizeAnswer(manual?.blanks?.[b.label]?.answer)
+      if (!answer.length || options.length < 2) throw new Error(`书库多空题缺答案/选项：${id}-b${i + 1}（请在 data/bookquiz/manual-answers.json 补录）`)
       stats.byType[b.mode === 'multi' ? 'multiple' : 'single'] += 1
       return [{
         ...shared,
@@ -156,8 +171,9 @@ function convert(book, sectionId, meta, q, stats) {
   }
 
   if (type === 'judge') {
-    const answer = normalizeAnswer(q.answer)
-    if (!answer.length) { stats.dropped += 1; return [] }
+    const rawAnswer = normalizeAnswer(q.answer)
+    const answer = rawAnswer.length ? rawAnswer : normalizeAnswer(manual?.answer)
+    if (!answer.length) throw new Error(`书库判断题缺答案：${id}（请在 data/bookquiz/manual-answers.json 补录）`)
     stats.byType.judge += 1
     return [{
       ...shared, id, bookQuizId: q.id, no: q.no || '', type: 'judge', difficulty: 2, stem, options: [], answer, explain
@@ -165,10 +181,11 @@ function convert(book, sectionId, meta, q, stats) {
   }
 
   const options = normalizeOptions(q.options)
-  const answer = normalizeAnswer(q.answer)
+  const rawAnswer = normalizeAnswer(q.answer)
+  const answer = rawAnswer.length ? rawAnswer : normalizeAnswer(manual?.answer)
   // 书里把「（）…（）」双空题也印在单项选择里，答案会挂两个字母；按多选收录，避免 UI 只让选一个。
   const single = type === 'multiple' || answer.length > 1 ? 'multiple' : 'single'
-  if (q.answerable === false || !answer.length || options.length < 2) { stats.dropped += 1; return [] }
+  if (!answer.length || options.length < 2) throw new Error(`书库题缺答案/选项：${id}（请在 data/bookquiz/manual-answers.json 补录）`)
   stats.byType[single] += 1
   return [{
     ...shared, id, bookQuizId: q.id, no: q.no || '', type: single, difficulty: 2, stem, options, answer, explain
