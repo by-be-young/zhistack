@@ -10,6 +10,7 @@ import SkeletonBlock from '../components/SkeletonBlock.vue'
 import { readerPrefs, setReaderPref } from '../core/readerPrefs.js'
 import { prepareDocHtml, stripExerciseSection, decorateHeadingIds, watchTheme } from '../core/reading.js'
 import { archive, save } from '../storage/archive.js'
+import { loadBookQuizForSection } from '../data/questions/bookQuestions.js'
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
 // 行内只允许 <sup>/<sub>/<b>/<i> 这类排版标签，其余原始 HTML 直接转义
@@ -56,7 +57,6 @@ const bodyRef = ref(null)
 const tailRef = ref(null)
 const quiz = ref(null)
 const quizTailHtml = ref('')
-const quizIndex = ref([])
 const fnTip = ref(null)
 const cache = new Map()
 const prefs = readerPrefs()
@@ -162,12 +162,11 @@ async function load(id) {
       const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/md/${rid}.md`)
       if (!res.ok) throw new Error('HTTP ' + res.status)
       data = { ...(sections.value.find(s => s.id === rid) || { id: rid }), md: await res.text() }
-      if (quizIndex.value.includes(rid)) {
-        try {
-          const qr = await fetch(`${import.meta.env.BASE_URL}${base.value}/quiz/${rid}.json`)
-          if (qr.ok) data.quiz = await qr.json()
-        } catch (e) { /* 无题库数据则退回静态渲染 */ }
-      }
+      // 题目正文在题库分片里，读本只按节引用题目 id；没有题就去掉习题卡
+      try {
+        const list = await loadBookQuizForSection(book.value.id, rid)
+        if (list.length) data.quiz = { questions: list }
+      } catch (e) { /* 题库分片加载失败时退回纯正文阅读 */ }
     } else {
       const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/${rid}.json.gz`)
       if (!res.ok) throw new Error('HTTP ' + res.status)
@@ -415,7 +414,6 @@ watch(current, (cur) => {
 async function loadToc(preferredId) {
   loadSeq += 1
   toc.value = null
-  quizIndex.value = []
   current.value = null
   bodyHtml.value = ''
   quiz.value = null
@@ -428,10 +426,6 @@ async function loadToc(preferredId) {
     const res = await fetch(`${import.meta.env.BASE_URL}${base.value}/toc.json`)
     if (!res.ok) throw new Error('HTTP ' + res.status)
     toc.value = await res.json()
-    try {
-      const qi = await fetch(`${import.meta.env.BASE_URL}${base.value}/quiz/index.json`)
-      if (qi.ok) quizIndex.value = await qi.json()
-    } catch (e) { quizIndex.value = [] }
     const wanted = preferredId || route.params.sectionId || sections.value[0]?.id
     await load(wanted)
   } catch (e) {

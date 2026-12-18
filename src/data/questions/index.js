@@ -69,9 +69,9 @@ export function loadPaperQuestions() {
 }
 
 /* ---------------- 书库习题（可选入池） ----------------
-   书内「本节习题精选」正文在 public/booktext/<base>/quiz/，按读本、按需拉取。
-   加载后合并进 questionById/allQuestions，题目带 bookOnly 标记；
-   默认不进入组卷池，只有练习中心打开「书库题参与抽题」才会被抽取（见 core/paper.js）。 */
+   题目正文在 src/data/quizbank/<subject>.json（按科目分片、按需加载），
+   读本只按节引用题目 id；题目带 bookOnly 标记，默认不进组卷池，
+   只有练习中心打开「书库题参与抽题」才会被抽取（见 core/paper.js）。 */
 export const bookQuestions = []
 
 const loadedBookIds = new Set()

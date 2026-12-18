@@ -336,5 +336,57 @@ export const knowledgeCn = [
     pitfalls: ['把 DHCP 的 Offer 与 Request 顺序记反，或把 CDN 与普通 Web 缓存代理混为一谈。'],
     bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch6-3', page: 268, confidence: 'approx' }],
     related: ['k-cn-019', 'k-cn-020'], estMin: 14
+  },
+  {
+    id: 'k-cn-028', subject: 'cn', chapterId: 'cn-ch1', gid: 'CN-1.0-01',
+    title: '计算机网络的组成与分类', difficulty: 1, tags: ['资源子网', '通信子网', '交换方式'],
+    summary: '计算机网络由资源子网与通信子网组成，可按覆盖范围与交换方式分类。',
+    points: [
+      '按覆盖范围分为个域网、局域网、城域网与广域网；按交换方式分为电路交换、报文交换与分组交换。',
+      '分组交换采用存储转发，线路利用率高，但存在排队时延且可能乱序；电路交换建立连接后独占通路、时延稳定。',
+      '计算机网络的基本功能是数据通信与资源共享，分布式处理与提高可靠性是延伸功能。'
+    ],
+    pitfalls: ['把计算机网络等同于分布式系统；分布式系统强调透明性与协同，网络强调互连与通信。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch1', page: 1, confidence: 'approx' }],
+    related: ['k-cn-001', 'k-cn-002'], estMin: 10
+  },
+  {
+    id: 'k-cn-029', subject: 'cn', chapterId: 'cn-ch2', gid: 'CN-2.2-02',
+    title: '传输介质与物理层设备', difficulty: 1, tags: ['双绞线', '光纤', '中继器', '集线器'],
+    summary: '双绞线、同轴电缆、光纤与无线介质在带宽、抗干扰与成本上各有取舍；中继器与集线器工作在物理层。',
+    points: [
+      '双绞线绞合可抵消电磁干扰；同轴电缆抗干扰强于双绞线；光纤带宽高、抗电磁干扰，适合长距离主干。',
+      '中继器对信号放大整形后转发，用于延长传输距离；集线器是多端口中继器，所有端口同属一个冲突域。',
+      '物理层设备只处理比特，不识别 MAC 地址或 IP 地址，因此不能隔离冲突域或广播域。'
+    ],
+    pitfalls: ['误认为集线器能隔离冲突域；集线器各端口共享带宽，同一时刻只能有一个站点发送。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch2', page: 48, confidence: 'approx' }],
+    related: ['k-cn-003', 'k-cn-004'], estMin: 12
+  },
+  {
+    id: 'k-cn-030', subject: 'cn', chapterId: 'cn-ch4', gid: 'CN-4.0-01',
+    title: '网络层功能与路由器', difficulty: 1, tags: ['分组转发', '路由选择', '异构网络'],
+    summary: '网络层负责分组转发与路由选择；路由器连接异构网络，每个接口属于一个广播域。',
+    points: [
+      '转发是查表把分组从入接口送到出接口，路由是运行协议更新路由表，两者是不同层面的工作。',
+      '路由器连接的网络可以在物理层与数据链路层不同，靠统一的 IP 层互连，因此能连接异构网络。',
+      '路由器隔离广播域但不隔离冲突域的概念不再适用（每个接口是独立的冲突域）；拥塞表现为吞吐下降、时延增大。'
+    ],
+    pitfalls: ['把路由选择与分组转发混为一谈；路由器不转发广播分组。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch4', page: 122, confidence: 'approx' }],
+    related: ['k-cn-009', 'k-cn-013'], estMin: 12
+  },
+  {
+    id: 'k-cn-031', subject: 'cn', chapterId: 'cn-ch4', gid: 'CN-4.5-01',
+    title: 'IP 多播与移动 IP', difficulty: 2, tags: ['多播', 'IGMP', '移动 IP'],
+    summary: 'IP 多播用 D 类地址与 IGMP 管理组成员；移动 IP 通过归属代理与外地代理保持主机 IP 不变。',
+    points: [
+      '多播地址范围 224.0.0.0～239.255.255.255；以太网多播 MAC 以 01-00-5E 开头，只映射 IP 多播地址的低 23 位。',
+      'IGMP 让主机向本地路由器声明加入或退出某个多播组；多播路由用生成树避免环路。',
+      '移动 IP 中主机有归属地址与转交地址，归属代理截获发往归属地址的分组并隧道转发，外地代理负责本地交付。'
+    ],
+    pitfalls: ['以为 32 位多播 IP 能完整映射到 48 位 MAC；只映射低 23 位，多个多播组会共享同一 MAC 地址。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch4', page: 158, confidence: 'approx' }],
+    related: ['k-cn-011', 'k-cn-013'], estMin: 14
   }
 ]

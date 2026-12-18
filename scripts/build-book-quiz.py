@@ -1,6 +1,8 @@
-"""把章节 Markdown 里的「本节习题精选 / 答案与解析」抽成结构化 JSON，供阅读页作答。
+"""把章节 Markdown 里的「本节习题精选 / 答案与解析」抽成结构化 JSON，供生成书库题库。
 
-用法：python scripts/build-book-quiz.py（读取 md/2025操作系统/，输出 public/booktext/os-wd2025/quiz/）
+用法：python scripts/build-book-quiz.py（读取 md/2025操作系统/，输出 data/bookquiz/os-wd2025/）
+产物是原始题稿；随后运行 npm run build:bookbank 归一化成 src/data/quizbank/<subject>.json
+（统一字段、补知识点 id）。阅读页与练习中心只读归一化后的题库，不再直接读这里。
 """
 import argparse
 import json
@@ -11,7 +13,7 @@ import booklib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MD_DIR = ROOT / "md" / "2025操作系统"
-OUT = ROOT / "public" / "booktext" / "os-wd2025" / "quiz"
+OUT = ROOT / "data" / "bookquiz" / "os-wd2025"
 PREFIX = "osw"
 
 H_RE = re.compile(r"^###\s*(\d+\.\d+\.\d+)?\s*(.*)$")
@@ -54,6 +56,14 @@ def split_options(line):
     # 单行选项键识别（OPT_RE）已支持 A–E；这里的行内断点切分保持 A–D，
     # 避免散文里的孤立大写字母序列（A, B, C, D, E）被误切成选项。
     parts = [p.strip() for p in re.split(r"(?=[A-D]\s*[\.．、，,：:]\s)", line) if p.strip()]
+    # 误切修复：段首是「A、B」/「A,B」式字母枚举时，把它并回前一段（不是选项键）
+    merged = []
+    for seg in parts:
+        if merged and re.match(r"^[A-D]\s*[、，,]\s*[A-D]", seg) and not re.match(r"^[A-D]\s*\.\s", seg):
+            merged[-1] = merged[-1] + seg
+        else:
+            merged.append(seg)
+    parts = merged
     # 同行五选项（A. … B. … C. … D. … E. …）：只有在已切出 A–D 四段、
     # 且末段（D 选项文本）里出现独立 `E.` 断点时，才把 E 从 D 段里切出来；
     # 散文里的 "A, B, C, D, E" 不满足「四段都以 A–D 键开头」，不会被误切。
@@ -68,7 +78,7 @@ def split_options(line):
 def split_inline(line):
     """OCR 常把选项粘在题干/选项末尾：'（）A同一…'、'…运行D，对多处理器…'，先把断点补出来再切。"""
     line = re.sub(r"(?<=）)([A-D])(?=[^\s])", r" \1. ", line)
-    line = re.sub(r"(?<=[^\sA-D])([A-D])[，,、](?=\S)", r" \1. ", line)
+    line = re.sub(r"(?<=[\u4e00-\u9fff）】」》”])([A-D])[，,、](?=\S)", r" \1. ", line)
     return split_options(line)
 
 
@@ -474,13 +484,39 @@ def parse_section(sid, lines):
     return {"id": sid, "questions": qs}
 
 
+EMPTY_OPT_RE = __import__("re").compile(r"^\s*$")
+RESIDUE_RE = __import__("re").compile(r"^[A-D]\s*[、，,]\s*[A-D]")
+
+
+def audit_quiz(sid, quiz):
+    """选项体检：单选题四键齐全、无空文本、无「A、B」式残留（多为行内枚举被误切）。"""
+    bad = []
+    for q in quiz["questions"]:
+        if q["type"] != "single":
+            continue
+        if len(q.get("answer") or []) > 1:
+            continue  # 双空题：一题多组答案，选项可少于 4 个
+        keys = [o["key"] for o in q["options"]]
+        if len(keys) < 4:
+            bad.append(f"{sid} {q['no']} 选项数 {len(keys)}（{''.join(keys) or '无'}）")
+            continue
+        for o in q["options"]:
+            if EMPTY_OPT_RE.match(o["text"]):
+                bad.append(f"{sid} {q['no']} {o['key']} 选项为空")
+            elif len(o["text"]) <= 2 and not re.search(r"[\u4e00-\u9fffA-Za-z0-9]", o["text"]):
+                bad.append(f"{sid} {q['no']} {o['key']} 选项疑似被截断：{o['text']!r}")
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=str(MD_DIR))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--prefix", default=PREFIX)
+    ap.add_argument("--strict", action="store_true", help="单选题出现空选项/选项疑似被截断时报错退出")
     args = ap.parse_args()
     src, out, prefix = pathlib.Path(args.src), pathlib.Path(args.out), args.prefix
+    defects = []
     out.mkdir(parents=True, exist_ok=True)
     index = []
     for sid, _no, _title, _path, lines in booklib.iter_sections(src, prefix):
@@ -491,7 +527,14 @@ def main():
         (out / f"{sid}.json").write_text(json.dumps(quiz, ensure_ascii=False, indent=1), encoding="utf-8")
         index.append(sid)
         print(f"[quiz] {sid}: {len(quiz['questions'])} 题")
+        if args.strict:
+            defects.extend(audit_quiz(sid, quiz))
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    if defects:
+        print("\n[quiz][strict] 选项异常 %d 处：" % len(defects))
+        for d in defects:
+            print("  ", d)
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

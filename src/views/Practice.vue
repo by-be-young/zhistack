@@ -170,7 +170,7 @@ async function toggleIncludePaper() {
   save()
 }
 
-/** 书库习题按科目从 public/booktext/<base>/quiz/ 拉取；只装载当前勾选的科目，减少一次性请求量。 */
+/** 书库习题按科目从题库分片（src/data/quizbank）装载；只装载当前勾选的科目。 */
 async function ensureBookLoaded() {
   if (isBookQuestionsLoaded(picked.value)) return true
   bookLoading.value = true

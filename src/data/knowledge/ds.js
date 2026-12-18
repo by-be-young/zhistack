@@ -375,5 +375,57 @@ export const knowledgeDs = [
     pitfalls: ['只看平均时间选快排而忽略已排序输入会退化为 O(n²)。'],
     bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch8-4', page: 270, confidence: 'approx' }],
     related: ['k-ds-020', 'k-ds-021', 'k-ds-023'], estMin: 18
+  },
+  {
+    id: 'k-ds-031', subject: 'ds', chapterId: 'ds-ch1', gid: 'DS-1.1-02',
+    title: '数据结构的基本概念与三要素', difficulty: 1, tags: ['逻辑结构', '存储结构', '抽象数据类型'],
+    summary: '数据结构 = 逻辑结构 + 存储结构 + 数据运算；逻辑结构独立于计算机，存储结构是它在内存中的实现。',
+    points: [
+      '逻辑结构分集合、线性、树形、图状四类；存储结构分顺序、链式、索引、散列四种，同一逻辑结构可有多种存储实现。',
+      '抽象数据类型（ADT）用数据对象、数据关系、基本操作三元组描述，与具体实现无关。',
+      '数据的运算定义在逻辑结构上，运算的具体实现依赖存储结构，例如插入在顺序表与链表上的代价不同。'
+    ],
+    pitfalls: ['把「顺序存储」当成逻辑结构，或把逻辑结构与存储结构混为一谈。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch1-1', page: 1, confidence: 'approx' }],
+    related: ['k-ds-001', 'k-ds-002'], estMin: 10
+  },
+  {
+    id: 'k-ds-032', subject: 'ds', chapterId: 'ds-ch5', gid: 'DS-5.1-03',
+    title: '树的基本概念与性质', difficulty: 1, tags: ['树', '结点的度', '路径长度'],
+    summary: '树是 n 个结点的有限集，有且仅有一个根；结点的度、树的度、层次、高度与路径长度是常考量。',
+    points: [
+      'n 个结点的树有 n−1 条边，所有结点度数之和等于边数的两倍，即结点数 = 度数之和 + 1。',
+      '度为 m 的树第 i 层最多有 m^(i−1) 个结点；高度为 h 的 m 叉树最多有 (m^h−1)/(m−1) 个结点。',
+      '路径长度按边数计算；树的路径长度是根到每个结点路径长度之和，结点带权时用带权路径长度 WPL。'
+    ],
+    pitfalls: ['把树的高度从 0 开始计；空树高度记为 0，只有一个根结点时高度为 1。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch5-1', page: 88, confidence: 'approx' }],
+    related: ['k-ds-008', 'k-ds-033'], estMin: 12
+  },
+  {
+    id: 'k-ds-033', subject: 'ds', chapterId: 'ds-ch5', gid: 'DS-5.4-01',
+    title: '树、森林的转换与并查集', difficulty: 2, tags: ['孩子兄弟表示法', '森林', '并查集'],
+    summary: '树与森林用孩子兄弟表示法转成二叉树；并查集用双亲表示，配合按秩合并与路径压缩。',
+    points: [
+      '树转二叉树：左指针指向第一个孩子，右指针指向下一个兄弟，根结点没有右子树。',
+      '森林转二叉树：各棵树的根依次作为前一棵二叉树根的右孩子；森林的遍历对应二叉树的前序与中序遍历。',
+      '并查集用数组存双亲下标，find 带路径压缩、union 按秩（或按大小）合并后，单次操作近似 O(α(n))。'
+    ],
+    pitfalls: ['把森林转成的二叉树根结点右链当成原树的孩子；并查集只做路径压缩而不按秩合并，最坏仍可能退化成链。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch5-4', page: 132, confidence: 'approx' }],
+    related: ['k-ds-008', 'k-ds-009'], estMin: 16
+  },
+  {
+    id: 'k-ds-034', subject: 'ds', chapterId: 'ds-ch2', gid: 'DS-2.0-01',
+    title: '线性表的定义与基本操作', difficulty: 1, tags: ['线性表', '前驱与后继', '基本操作'],
+    summary: '线性表是 n 个同类型元素的有限序列，除首尾外每个元素有唯一前驱和后继。',
+    points: [
+      '逻辑特征是一对一：表头无前驱、表尾无后继，其余元素前驱与后继各一个。',
+      '基本操作包括初始化、求表长、按位查找、按值查找、插入、删除，操作结果仍应是线性表。',
+      '表长为 0 时是空表；线性表是逻辑结构，顺序表和链表是它的两种常见存储实现。'
+    ],
+    pitfalls: ['把线性表与顺序表等同；线性表允许元素为空表，也允许元素本身是复杂对象。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch2', page: 18, confidence: 'approx' }],
+    related: ['k-ds-002', 'k-ds-003'], estMin: 8
   }
 ]

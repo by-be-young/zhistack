@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "validate": "node scripts/validate-data.mjs",
+    "build:bookbank": "node scripts/build-book-bank.mjs",
     "build": "npm run validate && vite build",
     "preview": "vite preview",
     "test:data": "node scripts/validate-data.mjs",

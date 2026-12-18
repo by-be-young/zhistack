@@ -50,7 +50,10 @@ watch(
   }
 )
 
-const questions = computed(() => props.quiz.questions || [])
+// 题库题 id（bq-…）全局唯一；阅读页作答记录仍按书内题号（s01…）存，保证旧进度不丢。
+const questions = computed(() => (props.quiz.questions || []).map(q =>
+  q.bookQuizId && q.bookQuizId !== q.id ? { ...q, id: q.bookQuizId } : q
+))
 const stat = computed(() => stats(questions.value, items))
 const visible = computed(() => {
   if (filter.value === 'todo') return questions.value.filter(q => !items[q.id])
@@ -371,7 +374,7 @@ const optClass = (q, key) => {
         </div>
         <details class="bq-sol" :open="!!items[q.id]?.pick">
           <summary>查看参考答案</summary>
-          <div class="bq-expl" v-html="render(q.explanation)" />
+          <div class="bq-expl" v-html="render(q.explain)" />
         </details>
       </div>
 
@@ -381,7 +384,7 @@ const optClass = (q, key) => {
         </span>
         <details class="bq-sol" :open="!items[q.id].correct">
           <summary>解析</summary>
-          <div class="bq-expl" v-html="render(q.explanation)" />
+          <div class="bq-expl" v-html="render(q.explain)" />
         </details>
         <button class="btn btn-ghost btn-sm" @click="redo(q)">重做本题</button>
       </div>

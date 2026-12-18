@@ -323,5 +323,31 @@ export const knowledgeOs = [
     pitfalls: ['把「当前无安全序列」直接等同于死锁，或忽略单资源时死锁可直接看环判断。'],
     bookRefs: [{ bookId: 'book-os-tang', chapterId: 'os-ch3-3', page: 118, confidence: 'approx' }],
     related: ['k-os-010', 'k-os-011'], estMin: 18
+  },
+  {
+    id: 'k-os-026', subject: 'os', chapterId: 'os-ch1', gid: 'OS-1.3-01',
+    title: '操作系统结构与虚拟机', difficulty: 2, tags: ['分层结构', '微内核', '虚拟机'],
+    summary: '单体、模块化、分层、微内核四种结构各有取舍；虚拟机在硬件与操作系统之间加一层 Hypervisor 复用物理资源。',
+    points: [
+      '分层结构层次清晰、便于调试，但每层都要跨边界，效率较低；模块化结构按功能划分，模块间可调用。',
+      '微内核只保留进程调度、内存管理、IPC 等最基本功能，其余服务移到用户态，可靠性高但消息传递开销大。',
+      '第一类虚拟机（Type-1）直接运行在硬件上，第二类（Type-2）作为应用运行在宿主操作系统上；虚拟机监视器负责资源分配与隔离。'
+    ],
+    pitfalls: ['误认为微内核一定比宏内核高效；微内核的进程间通信与上下文切换反而更频繁。'],
+    bookRefs: [{ bookId: 'book-os-tang', chapterId: 'os-ch1', page: 22, confidence: 'approx' }],
+    related: ['k-os-001', 'k-os-002'], estMin: 14
+  },
+  {
+    id: 'k-os-027', subject: 'os', chapterId: 'os-ch7', gid: 'OS-7.0-01',
+    title: 'I/O 系统结构与设备控制器', difficulty: 2, tags: ['设备控制器', 'I/O 软件层次', '设备分类'],
+    summary: 'I/O 软件分用户层、设备独立性软件、设备驱动与中断处理四层；设备控制器是 CPU 与设备之间的硬件接口。',
+    points: [
+      '控制器包含数据、状态、控制三类寄存器；CPU 通过内存映射或独立端口两种方式访问。',
+      '设备按传输单位分块设备与字符设备，按共享属性分独占、共享与虚拟设备。',
+      '设备独立性软件负责缓冲、缓存、设备分配与错误处理，向上提供统一的逻辑接口，不直接操作硬件。'
+    ],
+    pitfalls: ['把设备独立性软件与设备驱动程序混为一层；缓冲区管理属于设备独立性软件，不属于驱动。'],
+    bookRefs: [{ bookId: 'book-os-tang', chapterId: 'os-ch7', page: 245, confidence: 'approx' }],
+    related: ['k-os-021', 'k-os-023'], estMin: 14
   }
 ]
