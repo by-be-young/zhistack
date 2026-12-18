@@ -14,7 +14,7 @@ export const knowledgeOs = [
   },
   {
     id: 'k-os-002', subject: 'os', chapterId: 'os-ch1', gid: 'OS-1.2-01',
-    title: '内核态、用户态与系统调用', difficulty: 2, tags: ['内核态', '系统调用'],
+    title: '内核态、系统调用与中断异常', difficulty: 2, tags: ['内核态', '系统调用'],
     summary: 'CPU 分特权级，用户程序通过陷入指令进入内核态执行特权操作，完成后返回。',
     points: [
       '系统调用是用户程序主动请求内核服务的唯一入口。',
@@ -79,7 +79,7 @@ export const knowledgeOs = [
   },
   {
     id: 'k-os-007', subject: 'os', chapterId: 'os-ch2', gid: 'OS-2.3-01',
-    title: '经典同步问题：生产者消费者', difficulty: 3, tags: ['生产者消费者', '同步'],
+    title: '经典同步问题：生产者消费者、读者写者与哲学家', difficulty: 3, tags: ['生产者消费者', '同步'],
     summary: '缓冲区满则生产者等待，空则消费者等待；用 empty/full/mutex 三个信号量协调。',
     points: [
       '`empty=n`、`full=0`、`mutex=1`；生产者先 P(empty) 再 P(mutex)。',
@@ -310,5 +310,18 @@ export const knowledgeOs = [
     pitfalls: ['认为核数翻倍性能就翻倍，忽略串行部分（Amdahl 定律）。'],
     bookRefs: [{ bookId: 'book-os-tang', chapterId: 'os-ch8', page: 272, confidence: 'approx' }],
     related: ['k-os-009'], estMin: 12
+  },
+  {
+    id: 'k-os-025', subject: 'os', chapterId: 'os-ch3-3', gid: 'OS-3.2-03',
+    title: '死锁检测、解除与预防策略', difficulty: 2, tags: ['死锁', '检测', '预防'],
+    summary: '死锁预防（破坏四个必要条件）、死锁避免（银行家算法与安全序列）、死锁检测解除（资源分配图、终止或剥夺）。',
+    points: [
+      '预防：破坏互斥、请求并保持（一次性申请全部资源）、不可剥夺（可抢占）、循环等待（资源有序分配）。',
+      '避免：银行家算法每次分配前试探，剩余可用资源能满足某进程最大需求就回收，只有存在安全序列才分配。',
+      '检测：资源分配图存在环时可能死锁，化简后仍消不掉环才是死锁；解除可终止进程或剥夺资源。'
+    ],
+    pitfalls: ['把「当前无安全序列」直接等同于死锁，或忽略单资源时死锁可直接看环判断。'],
+    bookRefs: [{ bookId: 'book-os-tang', chapterId: 'os-ch3-3', page: 118, confidence: 'approx' }],
+    related: ['k-os-010', 'k-os-011'], estMin: 18
   }
 ]

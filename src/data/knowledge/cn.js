@@ -131,7 +131,7 @@ export const knowledgeCn = [
   },
   {
     id: 'k-cn-011', subject: 'cn', chapterId: 'cn-ch4', gid: 'CN-4.2-01',
-    title: 'ARP 与 ICMP', difficulty: 2, tags: ['ARP', 'ICMP'],
+    title: 'ARP、ICMP 与 DHCP', difficulty: 2, tags: ['ARP', 'ICMP'],
     summary: 'ARP 由 IP 求 MAC（广播请求、单播应答）；ICMP 报告差错与探测。',
     points: [
       'ARP 缓存有超时，跨网段解析的是下一跳路由器地址。',
@@ -284,5 +284,57 @@ export const knowledgeCn = [
     pitfalls: ['用公钥加密实现「签名」，方向相反。'],
     bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch7', page: 278, confidence: 'approx' }],
     related: ['k-cn-020'], estMin: 14
+  },
+  {
+    id: 'k-cn-023', subject: 'cn', chapterId: 'cn-ch3-3', gid: 'CN-3.4-01',
+    title: '流量控制与可靠传输协议', difficulty: 2, tags: ['滑动窗口', '停止等待', 'GBN'],
+    summary: '停止等待、后退 N 帧（GBN）、选择重传（SR）协议与滑动窗口的窗口大小约束、信道利用率计算。',
+    points: [
+      '停止等待：发送窗口等于接收窗口等于 1，信道利用率 = Td/(Td+RTT+Ta)。',
+      'GBN 发送窗口 1<W≤2^n−1，接收窗口为 1，出错时重传该帧及其后续已发帧。',
+      'SR 发送窗口与接收窗口均不超过 2^(n−1)，只重传出错帧；窗口至少 1+2a 才能跑满链路。'
+    ],
+    pitfalls: ['把 GBN 与 SR 的窗口上限公式记反，或计算利用率时漏掉确认帧传输时延。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch3-3', page: 78, confidence: 'approx' }],
+    related: ['k-cn-017', 'k-cn-005'], estMin: 20
+  },
+  {
+    id: 'k-cn-024', subject: 'cn', chapterId: 'cn-ch2-3', gid: 'CN-2.3-01',
+    title: '信道容量：奈氏准则与香农定理', difficulty: 2, tags: ['奈氏准则', '香农定理', '波特率'],
+    summary: '无噪声信道用奈氏准则 2W log2 M，带噪信道用香农定理 W log2(1+S/N)，共同限定信道的极限数据率。',
+    points: [
+      '奈氏准则：理想低通信道极限波特率为 2W Baud，M 元调制时最大数据率为 2W log2 M（bit/s）。',
+      '香农定理：C = W log2(1+S/N)，S/N 是信噪比比值，dB 换算为 dB = 10 lg(S/N)。',
+      '波特率是码元速率，数据率等于波特率乘以 log2 调制电平数；带宽、信噪比与编码方式共同决定极限速率。'
+    ],
+    pitfalls: ['把信噪比 30dB 直接代入公式而不换算成 1000，或把带宽 3kHz 当成 3000Baud 的上限。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch2-3', page: 62, confidence: 'approx' }],
+    related: ['k-cn-002', 'k-cn-003'], estMin: 15
+  },
+  {
+    id: 'k-cn-025', subject: 'cn', chapterId: 'cn-ch3-4', gid: 'CN-3.5-01',
+    title: '无线局域网与介质访问控制', difficulty: 2, tags: ['802.11', 'CSMA/CA', 'ALOHA'],
+    summary: '无线局域网（IEEE 802.11）的 CSMA/CA 与帧地址，以及 ALOHA、令牌环等介质访问控制协议。',
+    points: [
+      '802.11 采用 CSMA/CA：无线站点不能边发边听冲突，靠 ACK 确认与帧间间隔（SIFS/DIFS）避让。',
+      '802.11 帧含地址 1、2、3 等字段，需结合 To DS 与 From DS 判断接收方、发送方与源/目的。',
+      '纯 ALOHA 最大吞吐率 18.4%，时隙 ALOHA 为 36.8%；令牌环用令牌轮转控制接入，需监控站检测令牌丢失。'
+    ],
+    pitfalls: ['把 CSMA/CA 与 CSMA/CD 混淆，或误认为 802.11 能进行冲突检测。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch3-4', page: 100, confidence: 'approx' }],
+    related: ['k-cn-007', 'k-cn-008'], estMin: 16
+  },
+  {
+    id: 'k-cn-027', subject: 'cn', chapterId: 'cn-ch6-3', gid: 'CN-6.3-01',
+    title: '网络应用模型：P2P、CDN 与 DHCP', difficulty: 2, tags: ['P2P', 'CDN', 'DHCP'],
+    summary: 'C/S 与 P2P 应用模型、内容分发网络 CDN 的就近访问，以及 DHCP 动态获取 IP 配置的四步交互。',
+    points: [
+      'P2P 中每个节点既是客户端又是服务器，文件分发时间不随用户数线性增长。',
+      'CDN 通过 DNS 重定向让用户访问最近的边缘缓存节点，DNS 解析返回 CNAME 指向 CDN 调度域名。',
+      'DHCP 使用 UDP 的 67/68 端口，四步为 Discover（广播）、Offer、Request、ACK，租期到期前需续租。'
+    ],
+    pitfalls: ['把 DHCP 的 Offer 与 Request 顺序记反，或把 CDN 与普通 Web 缓存代理混为一谈。'],
+    bookRefs: [{ bookId: 'book-cn-xie', chapterId: 'cn-ch6-3', page: 268, confidence: 'approx' }],
+    related: ['k-cn-019', 'k-cn-020'], estMin: 14
   }
 ]

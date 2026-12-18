@@ -48,7 +48,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0002"
   },
@@ -67,7 +67,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0003"
   },
@@ -87,7 +87,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0004"
   },
@@ -107,7 +107,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0005"
   },
@@ -127,7 +127,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0006"
   },
@@ -146,7 +146,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0007"
   },
@@ -165,7 +165,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0008"
   },
@@ -184,7 +184,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0009"
   },
@@ -216,7 +216,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$f(x)=x(ax^2+bx-2)=ax(x-x_1)(x-x_2)$，由韦达定理，$x_1x_2=-\\frac{2}{a}<0$，故 $a>0$. 又 $x_1+x_2=-\\frac{b}{a}<0$，所以 $b>0$. 故选(A).",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0010"
   },
@@ -235,7 +235,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0011"
   },
@@ -255,7 +255,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0012"
   },
@@ -274,7 +274,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0013"
   },
@@ -293,7 +293,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0014"
   },
@@ -325,7 +325,7 @@ export const questionsMathExercise = [
     ],
     "explain": "分析函数 $f(x)=-x^2+(\\mathrm{e}^x-\\mathrm{e}^{-x})\\sin x$ 的奇偶性.\n因为 $f(-x)=-x^2-(\\mathrm{e}^{-x}-\\mathrm{e}^x)\\sin x=f(x)$，所以 $f(x)$ 为偶函数，选项(A)和选项(C)错误.\n因为 $f(1)=-1+\\left(\\mathrm{e}-\\frac{1}{\\mathrm{e}}\\right)\\sin 1>\\frac{1}{2}\\times\\left(\\frac{5}{2}-\\frac{2}{5}\\right)-1=\\frac{1}{2}\\times\\frac{21}{10}-1=\\frac{1}{20}>0$，所以选项(B)正确，选项(D)错误.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0015"
   },
@@ -344,7 +344,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0016"
   },
@@ -376,7 +376,7 @@ export const questionsMathExercise = [
     ],
     "explain": "显然 $f(x)$ 无界. 由于 $\\tan x,\\cos x$ 具有一定的周期性，因此无法保证 $f(x)$ 的单调性，又加之乘 $x^2$ 项，故 $f(x)$ 不是周期函数. 由于 $x^2\\mathrm{e}^{\\cos x}$ 为偶函数，$\\tan x$ 为奇函数，因此 $f(x)$ 为奇函数，故选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-021",
     "source": "original",
     "id": "q-math-x0017"
   },
@@ -395,7 +395,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0018"
   },
@@ -433,7 +433,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0020"
   },
@@ -465,7 +465,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$\\lim_{x\\to 0}\\frac{\\mathrm{e}-\\mathrm{e}^{\\cos x}}{\\sqrt[3]{1+x^2}-1}=\\lim_{x\\to 0}\\frac{\\mathrm{e}(1-\\mathrm{e}^{\\cos x-1})}{\\dfrac{1}{3}x^2}=3\\mathrm{e}\\lim_{x\\to 0}\\frac{1-\\cos x}{x^2}=\\frac{3\\mathrm{e}}{2},$$\n所以当 $x\\to 0$ 时，它们为同阶但非等价无穷小.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0021"
   },
@@ -497,7 +497,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\lim\\limits_{x\\to 1}\\dfrac{x-f(x-1)-1}{\\ln x}=1$，令 $x-1=t$，有 $\\lim\\limits_{t\\to 0}\\dfrac{t-f(t)}{\\ln(1+t)}=1$，即 $\\lim\\limits_{t\\to 0}\\dfrac{t-f(t)}{t}=1$，所以 $\\lim\\limits_{t\\to 0}\\dfrac{f(t)}{t}=0$，故 ③ 不正确，④ 正确，且 $\\lim\\limits_{t\\to 0}f(t)=\\lim\\limits_{t\\to 0}\\dfrac{f(t)}{t}\\cdot t=0$，故 ② 正确.\n由于没有给出 $f(x)$ 在 $x=0$ 处的连续性，因此不能得到关于 $f(0)$ 的任何信息，故 ① 不正确.",
     "subject": "math",
-    "knowledgeId": "k-math-002",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0022"
   },
@@ -549,7 +549,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由\n$$\\lim_{x\\to 0}\\frac{2\\cos x+f(x)}{x^2}=\\lim_{x\\to 0}\\left[\\frac{\\sin 2x+xf(x)}{x^3}-\\frac{\\sin 2x-2x\\cos x}{x^3}\\right],$$\n且\n$$\\lim_{x\\to 0}\\frac{\\sin 2x-2x\\cos x}{x^3}=\\lim_{x\\to 0}2\\cos x\\cdot\\frac{\\sin x-x}{x^3}=-2\\lim_{x\\to 0}\\frac{x-\\sin x}{x^3}=-\\frac{1}{3},$$\n故\n$$\\lim_{x\\to 0}\\frac{2\\cos x+f(x)}{x^2}=1+\\frac{1}{3}=\\frac{4}{3}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-002",
     "source": "original",
     "id": "q-math-x0024"
   },
@@ -581,7 +581,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$\\lim_{x\\to+\\infty}\\frac{\\mathrm{e}^x-x\\arctan x}{\\mathrm{e}^x+x}=\\lim_{x\\to+\\infty}\\frac{1-\\dfrac{x}{\\mathrm{e}^x}\\arctan x}{1+\\dfrac{x}{\\mathrm{e}^x}}=1,$$\n$$\\lim_{x\\to-\\infty}\\frac{\\mathrm{e}^x-x\\arctan x}{\\mathrm{e}^x+x}=\\lim_{x\\to-\\infty}\\frac{\\dfrac{1}{x}\\mathrm{e}^x-\\arctan x}{\\dfrac{1}{x}\\mathrm{e}^x+1}=\\frac{\\pi}{2},$$\n故极限不存在.\n【注】由于 $\\lim\\limits_{x\\to+\\infty}\\mathrm{e}^x\\neq\\lim\\limits_{x\\to-\\infty}\\mathrm{e}^x$，$\\lim\\limits_{x\\to+\\infty}\\arctan x\\neq\\lim\\limits_{x\\to-\\infty}\\arctan x$，因此计算时一定要注意 $x$ 是趋向于正无穷还是负无穷.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0025"
   },
@@ -601,7 +601,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0026"
   },
@@ -621,7 +621,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0027"
   },
@@ -641,7 +641,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0028"
   },
@@ -661,7 +661,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0029"
   },
@@ -681,7 +681,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0030"
   },
@@ -701,7 +701,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0031"
   },
@@ -721,7 +721,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0032"
   },
@@ -741,7 +741,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0033"
   },
@@ -761,7 +761,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0034"
   },
@@ -781,7 +781,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-003",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0035"
   },
@@ -897,7 +897,7 @@ export const questionsMathExercise = [
     ],
     "explain": "写出 $f(x)$ 的分段表达式（按其定义域）.\n当 $x>0$ 时，$f(x)=\\lim\\limits_{t\\to+\\infty}\\dfrac{x+\\mathrm{e}^{xt}}{1+\\mathrm{e}^{xt}}=\\lim\\limits_{t\\to+\\infty}\\dfrac{x\\mathrm{e}^{-xt}+1}{\\mathrm{e}^{-xt}+1}=1$；\n当 $x=0$ 时，$f(x)=\\lim\\limits_{t\\to+\\infty}\\dfrac{x+\\mathrm{e}^{xt}}{1+\\mathrm{e}^{xt}}=\\dfrac{1}{2}$；\n当 $x<0$ 时，$f(x)=\\lim\\limits_{t\\to+\\infty}\\dfrac{x+\\mathrm{e}^{xt}}{1+\\mathrm{e}^{xt}}=x$.\n故\n$$f(x)=\\begin{cases}1, & x>0,\\\\[1mm]\\dfrac{1}{2}, & x=0,\\\\[1mm]x, & x<0.\\end{cases}$$\n因此 $x=0$ 为 $f(x)$ 的跳跃间断点.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-003",
     "source": "original",
     "id": "q-math-x0039"
   },
@@ -929,7 +929,7 @@ export const questionsMathExercise = [
     ],
     "explain": "首先考虑极限\n$$\\lim_{x \\to +\\infty}\\left(\\frac{4}{\\pi}\\arctan\\frac{x}{x+1}\\right)^{x}=\\mathrm{e}^{\\lim\\limits_{x \\to +\\infty}x\\ln\\left(\\frac{4}{\\pi}\\arctan\\frac{x}{x+1}\\right)}\\xlongequal{x=\\frac{1}{t}}\\mathrm{e}^{\\lim\\limits_{t \\to 0^{+}}\\frac{\\ln\\frac{4}{\\pi}+\\ln\\arctan\\frac{1}{1+t}}{t}}=\\mathrm{e}^{\\lim\\limits_{t \\to 0^{+}}\\frac{1}{\\arctan\\frac{1}{1+t}}\\cdot\\frac{-1}{(1+t)^{2}+1}}=\\mathrm{e}^{-\\frac{2}{\\pi}},$$\n由函数极限与数列极限关系可知$\\lim\\limits_{n \\to \\infty}\\left(\\frac{4}{\\pi}\\arctan\\frac{n}{n+1}\\right)^{n}=\\mathrm{e}^{-\\frac{2}{\\pi}}$.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0040"
   },
@@ -949,7 +949,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0041"
   },
@@ -969,7 +969,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0042"
   },
@@ -988,7 +988,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0043"
   },
@@ -1008,7 +1008,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0044"
   },
@@ -1028,7 +1028,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0045"
   },
@@ -1060,7 +1060,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当$x>0$时，由$x-1\\geqslant\\ln x$，知$x_{n+1}=\\ln x_{n}+1\\leqslant x_{n}$，即$x_{n+1}\\leqslant x_{n}$，则数列$\\{x_{n}\\}$单调不增.\n【注】若$x_{n}=1$，得到$\\{x_{n}\\}$为常数数列.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0046"
   },
@@ -1079,7 +1079,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0047"
   },
@@ -1098,7 +1098,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0048"
   },
@@ -1117,7 +1117,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0049"
   },
@@ -1136,7 +1136,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0050"
   },
@@ -1155,7 +1155,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0051"
   },
@@ -1175,7 +1175,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0052"
   },
@@ -1597,7 +1597,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0069"
   },
@@ -1617,7 +1617,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0070"
   },
@@ -1649,7 +1649,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$y'(x)=\\mathrm{e}^{\\sqrt{f(2x-1)}}\\cdot\\frac{2f'(2x-1)}{2\\sqrt{f(2x-1)}}=\\frac{f'(2x-1)}{\\sqrt{f(2x-1)}}\\mathrm{e}^{\\sqrt{f(2x-1)}},$$\n故\n$$y'(1)=\\frac{f'(1)}{\\sqrt{f(1)}}\\mathrm{e}^{\\sqrt{f(1)}}=\\frac{1}{2}\\sqrt{\\mathrm{e}}.$$\n故正确选项为(C).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0071"
   },
@@ -1669,7 +1669,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0072"
   },
@@ -1688,7 +1688,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0073"
   },
@@ -1708,7 +1708,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0074"
   },
@@ -1740,7 +1740,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $t\\geqslant 0$ 时，$\\begin{cases}x=3t,\\\\y=t\\tan t;\\end{cases}$ 当 $t<0$ 时，$\\begin{cases}x=t,\\\\y=-t\\tan t,\\end{cases}$ 即当 $x\\geqslant 0$ 时，$y=\\frac{x}{3}\\tan\\frac{x}{3}$；当 $x<0$ 时，$y=-x\\tan x$，也即\n$$y=f(x)=\\begin{cases}\\dfrac{x}{3}\\tan\\dfrac{x}{3}, & x\\geqslant 0,\\\\-x\\tan x, & x<0.\\end{cases}$$\n故 $f(x)$ 在 $\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$ 内连续.\n又\n$$f'_+(0)=\\lim_{x\\to 0^+}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0^+}\\frac{\\frac{x}{3}\\tan\\frac{x}{3}}{x}=0,$$\n$$f'_-(0)=\\lim_{x\\to 0^-}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0^-}\\frac{-x\\tan x}{x}=0.$$\n即 $f'_+(0)=f'_-(0)=0$，故 $f'(0)$ 存在且 $f'(0)=0$.\n因为当 $x>0$ 时，\n$$f'(x)=\\frac{1}{3}\\tan\\frac{x}{3}+\\frac{x}{9}\\sec^2\\frac{x}{3};$$\n当 $x<0$ 时，\n$$f'(x)=-\\tan x-x\\sec^2 x.$$\n故 $\\lim_{x\\to 0^+}f'(x)=\\lim_{x\\to 0^-}f'(x)=0=f'(0)$，则 $f'(x)$ 在 $x=0$ 处连续，故 $f'(x)$ 在 $\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$ 内连续.\n又\n$$f''_+(0)=\\lim_{x\\to 0^+}\\frac{f'(x)-f'(0)}{x-0}=\\lim_{x\\to 0^+}\\frac{\\frac{1}{3}\\tan\\frac{x}{3}+\\frac{x}{9}\\sec^2\\frac{x}{3}}{x}=\\frac{2}{9},$$\n$$f''_-(0)=\\lim_{x\\to 0^-}\\frac{f'(x)-f'(0)}{x-0}=\\lim_{x\\to 0^-}\\frac{-\\tan x-x\\sec^2 x}{x}=-2,$$\n故 $f''_+(0)\\neq f''_-(0)$，即 $f''(0)$ 不存在.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0075"
   },
@@ -1760,7 +1760,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0076"
   },
@@ -1792,7 +1792,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $f'(x)=f^2(x)$ 可得 $f''(x)=2f(x)f'(x)$，故\n$$f'''(x)=2\\left[f'(x)\\right]^2+2f(x)f''(x).$$\n又 $f'(0)=f^2(0)=1$，$f''(0)=2f(0)f'(0)=-2$，故\n$$f'''(0)=2\\left[f'(0)\\right]^2+2f(0)f''(0)=2+4=6.$$\n故正确选项为(D).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0077"
   },
@@ -1812,7 +1812,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0078"
   },
@@ -1832,7 +1832,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0079"
   },
@@ -1852,7 +1852,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0080"
   },
@@ -1872,7 +1872,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0081"
   },
@@ -1892,7 +1892,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0082"
   },
@@ -1924,7 +1924,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$f(x)=\\ln\\frac{1+x}{1-x}=\\ln(1+x)-\\ln(1-x).$$\n令 $g(x)=\\ln(1+x)$，$h(x)=\\ln(1-x)$，则有\n$$g'(x)=\\frac{1}{1+x},g''(x)=-\\frac{1}{(1+x)^2},g'''(x)=\\frac{2}{(1+x)^3},$$\n$$g^{(4)}(x)=-\\frac{2\\times 3}{(1+x)^4}=(-1)^{4-1}\\frac{(4-1)!}{(1+x)^4}.$$\n……\n$$g^{(n)}(x)=(-1)^{n-1}\\frac{(n-1)!}{(1+x)^n};$$\n$$h'(x)=\\frac{-1}{1-x},h''(x)=\\frac{-1}{(1-x)^2},h'''(x)=\\frac{-2}{(1-x)^3},$$\n$$h^{(4)}(x)=\\frac{-3!}{(1-x)^4}=-\\frac{(4-1)!}{(1-x)^4}.$$\n……\n$$h^{(n)}(x)=-\\frac{(n-1)!}{(1-x)^n}.$$\n故\n$$f^{(n)}(x)=g^{(n)}(x)-h^{(n)}(x)=(n-1)!\\left[\\frac{(-1)^{n-1}}{(1+x)^n}+\\frac{1}{(1-x)^n}\\right].$$",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0083"
   },
@@ -1944,7 +1944,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0084"
   },
@@ -1964,7 +1964,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0085"
   },
@@ -1996,7 +1996,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $x<0$ 时，$f(x)=\\cos(-x)-1=\\cos x-1$，所以有\n$$\\lim_{x\\to 0^-}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to 0^-}\\frac{\\cos x-1}{x}=\\lim_{x\\to 0^-}\\frac{-\\frac{1}{2}x^2}{x}=0,$$\n$$\\lim_{x\\to 0^+}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to 0^+}\\frac{x\\ln x}{x}=-\\infty,$$\n故 $f(x)$ 在 $x=0$ 处的右导数不存在，从而 $f(x)$ 在 $x=0$ 处不可导.\n当 $-\\dfrac{\\pi}{2}<x<0$ 时，$f'(x)=-\\sin x>0$，当 $0<x<\\mathrm{e}^{-1}$ 时，$f'(x)=\\ln x+1<0$，且 $f(x)$ 在 $x=0$ 处连续，所以 $x=0$ 是 $f(x)$ 的极大值点.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0086"
   },
@@ -2016,7 +2016,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0087"
   },
@@ -2048,7 +2048,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于在点 $x_1$、$x_2$ 左右两侧 $f''(x)$ 变号，知 $(x_1,f(x_1))$、$(x_2,f(x_2))$ 均为拐点，在点 $x=0$ 处，$f''(x)$ 不存在，但在点 $x=0$ 左右两侧 $f''(x)$ 变号，$(0,f(0))$ 也为拐点，共 3 个，选 (C).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0088"
   },
@@ -2068,7 +2068,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0089"
   },
@@ -2100,7 +2100,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为\n$$\\lim_{x\\to+\\infty}\\frac{\\ln|\\mathrm{e}^{2x}-1|}{x}=\\lim_{x\\to+\\infty}\\frac{\\ln(\\mathrm{e}^{2x}-1)}{x}=\\lim_{x\\to+\\infty}\\frac{2\\mathrm{e}^{2x}}{\\mathrm{e}^{2x}-1}=2,$$\n且\n$$\\begin{aligned}\\lim_{x\\to+\\infty}(\\ln|\\mathrm{e}^{2x}-1|-2x)&=\\lim_{x\\to+\\infty}\\left[\\ln(\\mathrm{e}^{2x}-1)-\\ln\\mathrm{e}^{2x}\\right]\\\\&=\\lim_{x\\to+\\infty}\\ln(1-\\mathrm{e}^{-2x})=0.\\end{aligned}$$\n所以直线 $y=2x$ 是曲线 $y(x)$ 在 $x\\to+\\infty$ 方向上的一条斜渐近线.\n因为\n$$\\lim_{x\\to-\\infty}\\ln|\\mathrm{e}^{2x}-1|=\\ln 1=0,$$\n所以 $y=0$ 是曲线 $y(x)$ 在 $x\\to-\\infty$ 方向上的一条水平渐近线，曲线在此方向上没有斜渐近线.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0090"
   },
@@ -2132,7 +2132,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于\n$$a=\\lim_{x\\to\\infty}\\frac{y}{x}=\\lim_{x\\to\\infty}\\ln\\left(\\mathrm{e}+\\frac{1}{x}\\right)=\\ln\\mathrm{e}=1,$$\n$$\\begin{aligned}b&=\\lim_{x\\to\\infty}(y-x)=\\lim_{x\\to\\infty}\\left[x\\ln\\left(\\mathrm{e}+\\frac{1}{x}\\right)-x\\right]\\\\&=\\lim_{x\\to\\infty}x\\cdot\\left[\\ln\\left(\\mathrm{e}+\\frac{1}{x}\\right)-\\ln\\mathrm{e}\\right]\\\\&=\\lim_{x\\to\\infty}x\\cdot\\ln\\left(1+\\frac{1}{\\mathrm{e}x}\\right)\\\\&=\\lim_{x\\to\\infty}x\\cdot\\frac{1}{\\mathrm{e}x}=\\frac{1}{\\mathrm{e}},\\end{aligned}$$\n故曲线的斜渐近线为 $y=x+\\dfrac{1}{\\mathrm{e}}$. 选 (C).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0091"
   },
@@ -2152,7 +2152,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0092"
   },
@@ -2184,7 +2184,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题可知，点 $(0,1)$ 在曲线上，故 $f(0)=1$.\n对曲率圆方程 $(x-1)^2+y^2=2$ 关于 $x$ 求导，得\n$$2(x-1)+2y\\cdot y'=0,\\qquad(*)$$\n故可得\n$$y'=\\frac{-2(x-1)}{2y},$$\n即有 $f'(0)=y'\\Big|_{x=0}=1$.\n对 $(*)$ 式两边关于 $x$ 求导，得\n$$2+2(y')^2+2y\\cdot y''=0,$$\n代入 $f(0)=1,f'(0)=1$，可得 $f''(0)=y''\\Big|_{x=0}=-2$.\n故当 $x\\to 0$ 时，有\n$$f(x)=f(0)+f'(0)x+\\frac{f''(0)}{2}x^2+o(x^2)=1+x-x^2+o(x^2).$$\n故由题意知，$a=1,b=1,c=-1$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0093"
   },
@@ -2216,7 +2216,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\left[\\dfrac{f(x)}{x}\\right]'=\\dfrac{xf'(x)-f(x)}{x^2}.$\n令 $F(x)=xf'(x)-f(x)$，\n则 $F'(x)=f'(x)+xf''(x)-f'(x)=xf''(x)$.\n因为在 $(-\\infty,+\\infty)$ 内，$f''(x)<0$，则当 $x>0$ 时，$F'(x)<0$；当 $x<0$ 时，$F'(x)>0$. 又 $F(0)=-f(0)\\leqslant 0$，故 $F(x)$ 在 $(-\\infty,0)$ 和 $(0,+\\infty)$ 内均小于 0.\n于是，在 $(-\\infty,0)$ 和 $(0,+\\infty)$ 内 $\\left[\\dfrac{f(x)}{x}\\right]'=\\dfrac{F(x)}{x^2}<0$，故应选 (B).\n【注】因为 $x^2>0$，所以在讨论 $\\dfrac{xf'(x)-f(x)}{x^2}$ 时，只需讨论 $xf'(x)-f(x)$ 的正负.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0094"
   },
@@ -2248,7 +2248,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知 $\\lim_{x\\to 0}f(x)=0=f(0)$.\n由 $\\lim_{x\\to 0}\\dfrac{f(x)}{x^2}=k\\,(k<0)$，知在点 $x=0$ 的某去心邻域内，有 $\\dfrac{f(x)}{x^2}=k+\\alpha$，其中，当 $x\\to 0$ 时，$\\alpha\\to 0$，则\n$$f(x)=kx^2+\\alpha x^2.$$\n于是在点 $x=0$ 的某去心邻域内，有 $f(x)-f(0)<0$，即 $f(0)$ 为极大值.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0095"
   },
@@ -2280,7 +2280,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $f(x)=\\sqrt[x]{x}$，则 $f'(x)=\\sqrt[x]{x}\\cdot\\dfrac{1}{x^2}(1-\\ln x)$. 令 $f'(x)=0$，得唯一驻点 $x=\\mathrm{e}$.\n当 $0<x<\\mathrm{e}$ 时，$f'(x)>0$，则 $f(1)<f(2)$，即 $1<\\sqrt{2}$；\n当 $\\mathrm{e}<x<+\\infty$ 时，$f'(x)<0$，则 $f(3)>f(4)>\\cdots>f(n)$，即 $\\sqrt[3]{3}>\\sqrt[4]{4}>\\cdots>\\sqrt[n]{n}$.\n因为\n$$(\\sqrt{2})^6=2^3=8<(\\sqrt[3]{3})^6=3^2=9,$$\n所以 $\\sqrt{2}<\\sqrt[3]{3}$.\n故选项 (B) 正确.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0096"
   },
@@ -2300,7 +2300,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0097"
   },
@@ -2319,7 +2319,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0098"
   },
@@ -2351,7 +2351,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$\\begin{aligned}f'(x)&=\\ln(1+x^2)-x\\int_0^x g(xt)\\,\\mathrm{d}t\\\\&=\\ln(1+x^2)-\\int_0^x g(xt)\\,\\mathrm{d}(xt)\\\\&\\xlongequal{xt=u}\\ln(1+x^2)-\\int_0^{x^2}g(u)\\,\\mathrm{d}u.\\end{aligned}$$\n$f''(x)=\\dfrac{2x}{1+x^2}-g(x)$，等式两边同除以 $x$ 并取极限，有\n$$\\lim_{x\\to 0}\\frac{f''(x)}{x}=\\lim_{x\\to 0}\\left[\\frac{2}{1+x^2}-\\frac{g(x)}{x}\\right]=2+3=5.$$\n由极限性质知 $f''(x)$ 在 $x=0$ 处左右两侧改变符号，因此 $(0,f(0))$ 是拐点，故选 (C).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0099"
   },
@@ -2383,7 +2383,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $f'(x_0)=0$ 知 $x=x_0$ 为驻点，将 $x=x_0$ 代入等式，有 $\\sqrt[3]{x_0}f''(x_0)=\\mathrm{e}^{-x_0}-1$，又 $x_0\\neq 0$，从而\n$$f''(x_0)=\\frac{1-\\mathrm{e}^{x_0}}{\\mathrm{e}^{x_0}\\sqrt[3]{x_0}}.$$\n当 $x_0>0$ 时，$f''(x_0)<0$；\n当 $x_0<0$ 时，仍有 $f''(x_0)<0$.\n故 $x=x_0$ 为 $f(x)$ 的极大值点.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0100"
   },
@@ -2402,7 +2402,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0101"
   },
@@ -2434,7 +2434,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设，$f(x)=nx(1-x)^n$，所以\n$$f'(x)=n(1-x)^{n-1}\\left[1-(n+1)x\\right].$$\n令 $f'(x)=0$，得 $x_1=\\dfrac{1}{n+1}$（易知其为极大值点），$x_2=1$（易知其不是极大值点）.\n于是 $f(x_1)=\\dfrac{n}{n+1}\\left(1-\\dfrac{1}{n+1}\\right)^n$（最大值），故\n$$\\lim_{n\\to\\infty}M(n)=\\lim_{n\\to\\infty}\\frac{n}{n+1}\\left(1-\\frac{1}{n+1}\\right)^n=\\lim_{n\\to\\infty}\\left(\\frac{n}{n+1}\\right)^{n+1}=\\lim_{n\\to\\infty}\\frac{1}{\\left(1+\\frac{1}{n}\\right)^n\\left(1+\\frac{1}{n}\\right)}=\\frac{1}{\\mathrm{e}}.$$\n【注】因 $f''\\left(\\dfrac{1}{n+1}\\right)<0$，故 $f\\left(\\dfrac{1}{n+1}\\right)$ 为极大值. 而当 $0<x<1$ 时，$f(x)>0=f(1)$，故 $f(1)$ 不是极大值.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0102"
   },
@@ -2466,7 +2466,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因 $\\lim_{x \\to \\pm 1} \\dfrac{x^2+1}{\\sqrt{x^2-1}}=+\\infty$，故 $x=-1$ 和 $x=1$ 是曲线的两条铅直渐近线.\n又\n$$a=\\lim_{x \\to \\infty} \\frac{y}{x}=\\lim_{x \\to \\infty} \\frac{x^2+1}{x\\sqrt{x^2-1}}=\\lim_{x \\to \\infty} \\frac{x^2+1}{x|x|\\sqrt{1-\\dfrac{1}{x^2}}}=-1,$$\n$$b=\\lim_{x \\to \\infty}(y-ax)=\\lim_{x \\to \\infty}\\left(\\frac{x^2-1}{\\sqrt{x^2-1}}-x\\right)=0.$$\n因此，$y=-x$ 是曲线的一条斜渐近线. 同理可求得 $y=x$ 也是曲线的一条斜渐近线.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0103"
   },
@@ -2498,7 +2498,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\lim_{x \\to \\infty} \\dfrac{2+\\mathrm{e}^{-x^2}}{1-\\mathrm{e}^{-x^2}}=2$，得 $y=2$ 为水平渐近线，从而知曲线无斜渐近线.\n由 $\\lim_{x \\to 0} \\dfrac{2+\\mathrm{e}^{-x^2}}{1-\\mathrm{e}^{-x^2}}=\\infty$，得 $x=0$ 为铅直渐近线.\n故选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0104"
   },
@@ -2518,7 +2518,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0105"
   },
@@ -2538,7 +2538,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0106"
   },
@@ -2570,7 +2570,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$f(x)=0$ 的实根为 $x_1=0$，$x_2=\\dfrac{5}{4}$，$x_3=\\dfrac{3}{2}$，即 $f(0)=f\\left(\\dfrac{5}{4}\\right)=f\\left(\\dfrac{3}{2}\\right)$，且 $f(x)$ 可导，则由罗尔定理，存在 $\\xi_1\\in\\left(0,\\dfrac{5}{4}\\right)$，使 $f'(\\xi_1)=0$；存在 $\\xi_2\\in\\left(\\dfrac{5}{4},\\dfrac{3}{2}\\right)$，使 $f'(\\xi_2)=0$，故 $f'(x)=0$ 至少有两个实根. 又 $f'(x)=0$ 为一元二次方程，至多有两个实根. 综上，选 (C).",
     "subject": "math",
-    "knowledgeId": "k-math-005",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0107"
   },
@@ -3121,7 +3121,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-005",
     "source": "original",
     "id": "q-math-x0129"
   },
@@ -3153,7 +3153,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$t \\in (0,3)$ 时，$f(t)$ 为凸曲线，故 $f''(t)<0$，于是有 $f'(t)$ 单调递减；$t \\in (7,10)$ 时，$f(t)$ 为凹曲线，故 $f''(t)>0$，于是有 $f'(t)$ 单调递增.\n$f'(t)$ 即为心跳次数对时间 $t$ 的变化率，即心跳次数增长速度. 故选 (A).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0130"
   },
@@ -3172,7 +3172,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0131"
   },
@@ -3204,7 +3204,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设圆柱体的底面半径为 $r$ cm，高为 $h$ cm，体积为 $V\\ \\mathrm{cm^3}$，表面积为 $S\\ \\mathrm{cm^2}$，时间为 $t$ s，则\n$$V=\\pi r^2h,\\ S=2\\pi rh+2\\pi r^2,$$\n所以\n$$\\frac{\\mathrm{d}V}{\\mathrm{d}t}=2\\pi rh\\frac{\\mathrm{d}r}{\\mathrm{d}t}+\\pi r^2\\frac{\\mathrm{d}h}{\\mathrm{d}t},\\ \\frac{\\mathrm{d}S}{\\mathrm{d}t}=2\\pi h\\frac{\\mathrm{d}r}{\\mathrm{d}t}+2\\pi r\\frac{\\mathrm{d}h}{\\mathrm{d}t}+4\\pi r\\frac{\\mathrm{d}r}{\\mathrm{d}t}.$$\n由题设，$\\frac{\\mathrm{d}r}{\\mathrm{d}t}=2,\\ \\frac{\\mathrm{d}h}{\\mathrm{d}t}=-3,\\ \\frac{\\mathrm{d}V}{\\mathrm{d}t}=-100\\pi,\\ \\frac{\\mathrm{d}S}{\\mathrm{d}t}=40\\pi$，代人上式，舍去负值，得 $r=10,\\ h=5$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0132"
   },
@@ -3236,7 +3236,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设时间为 $t$ s 时，物体离地面的距离为 $h(t)$ m，观测器视线的倾角为 $\\theta(t)$，如图所示，则有 $\\theta(t)=\\arctan\\dfrac{h(t)}{10}$，故\n$$\\frac{\\mathrm{d}[\\theta(t)]}{\\mathrm{d}t}=\\frac{\\dfrac{1}{10}}{1+\\left[\\dfrac{h(t)}{10}\\right]^{2}}\\cdot\\frac{\\mathrm{d}[h(t)]}{\\mathrm{d}t}.$$\n当 $h(t)=20$ m 时，$\\dfrac{\\mathrm{d}[h(t)]}{\\mathrm{d}t}=a$，得 $\\dfrac{\\mathrm{d}[\\theta(t)]}{\\mathrm{d}t}=\\dfrac{a}{50}=\\dfrac{1}{10}$，即 $a=5$.【图】直角三角形，底边水平标注 10，竖直边标注 $h(t)$，底角处标注 $\\theta(t)$",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0133"
   },
@@ -3268,7 +3268,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一 若函数 $f(x)$ 在区间 $[0,1]$ 上连续，由定积分的定义，对任意的划分 $T:0=x_0<x_1<\\cdots<x_n=1$，以及任意的 $\\xi_k\\in[x_{k-1},x_k]\\ (1\\leqslant k\\leqslant n)$，均有\n$$\\int_{0}^{1}f(x)\\mathrm{d}x=\\lim_{\\lambda(T)\\to 0}\\sum_{k=1}^{n}f(\\xi_k)\\Delta x_k,$$\n其中 $\\Delta x_k=x_k-x_{k-1},\\lambda(T)=\\max_{1\\leqslant k\\leqslant n}\\{\\Delta x_k\\}$。\n选项(A)中，分割 $T$ 是将区间 $[0,1]$ 作 $n$ 等分，点 $\\xi_k=\\dfrac{3k-1}{3n}$ 为各个小区间的内点，区间长度应该为 $\\dfrac{1}{n}$，而该选项错误地取为 $\\dfrac{1}{3n}$，所以计算结果应为 $\\dfrac{1}{3}\\int_{0}^{1}f(x)\\mathrm{d}x$。\n选项(C)中，分割 $T$ 是将区间 $[0,1]$ 作 $3n$ 等分，点 $\\xi_k=\\dfrac{k-1}{3n}$ 为各个小区间的左端点，区间长度应该为 $\\dfrac{1}{3n}$，而该选项错误地取为 $\\dfrac{1}{n}$，所以计算结果应为 $3\\int_{0}^{1}f(x)\\mathrm{d}x$。\n选项(D)中，分割 $T$ 是将区间 $[0,1]$ 作 $3n$ 等分，点 $\\xi_k=\\dfrac{k}{3n}$ 为各个小区间的右端点，区间长度应该为 $\\dfrac{1}{3n}$，而该选项错误地取为 $\\dfrac{3}{n}$，所以计算结果应为 $9\\int_{0}^{1}f(x)\\mathrm{d}x$。\n只有选项(B)中，分割 $T$ 是将区间 $[0,1]$ 作 $n$ 等分，点 $\\xi_k=\\dfrac{3k-1}{3n}$ 为各个小区间的内点，区间长度为 $\\dfrac{1}{n}$，计算结果为 $\\int_{0}^{1}f(x)\\mathrm{d}x$。\n故选(B)。\n方法二 作为选择题，本题也可以利用特殊值法得到正确答案。\n取 $f(x)=1$，则 $\\int_{0}^{1}f(x)\\mathrm{d}x=1$。而\n$$\\lim_{n\\to\\infty}\\sum_{k=1}^{n}f\\left(\\frac{3k-1}{3n}\\right)\\frac{1}{3n}=\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{1}{3n}=\\frac{1}{3},$$\n$$\\lim_{n\\to\\infty}\\sum_{k=1}^{n}f\\left(\\frac{3k-1}{3n}\\right)\\frac{1}{n}=\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{1}{n}=1,$$\n$$\\lim_{n\\to\\infty}\\sum_{k=1}^{3n}f\\left(\\frac{k-1}{3n}\\right)\\frac{1}{n}=\\lim_{n\\to\\infty}\\sum_{k=1}^{3n}\\frac{1}{n}=3,$$\n$$\\lim_{n\\to\\infty}\\sum_{k=1}^{3n}f\\left(\\frac{k}{3n}\\right)\\frac{3}{n}=\\lim_{n\\to\\infty}\\sum_{k=1}^{3n}\\frac{3}{n}=9,$$\n所以选项(A)，(C)，(D)都不是正确选项，故选(B)。",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0134"
   },
@@ -3660,7 +3660,7 @@ export const questionsMathExercise = [
     ],
     "explain": "此积分为有一个瑕点 $x=0$ 的无穷区间上的反常积分，可写为\n$$\\int_{0}^{+\\infty}\\frac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x=\\int_{0}^{1}\\frac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x+\\int_{1}^{+\\infty}\\frac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x.$$\n对任意 $\\varepsilon>0$，有\n$$\\lim_{x\\to 0^{+}}\\frac{\\dfrac{\\ln x}{(1+x)x^{1-p}}}{\\dfrac{1}{x^{1-p+\\varepsilon}}}=\\lim_{x\\to 0^{+}}x^{\\varepsilon}\\ln x=0,$$\n若 $\\int_0^1 \\frac{1}{x^{1-p}}\\mathrm{d}x$ 收敛，即 $1-p<1,p>0$，则 $\\int_0^1 \\frac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x$ 也收敛。对任意 $\\varepsilon>0$，有 $$\\lim_{x \\to +\\infty} \\frac{\\frac{\\ln x}{(1+x)x^{1-p}}}{\\frac{1}{x^{2-p+\\varepsilon}}}=\\lim_{x \\to +\\infty} \\frac{\\ln x}{x^{\\varepsilon}}=0,$$ 若 $\\int_1^{+\\infty} \\frac{1}{x^{2-p+\\varepsilon}}\\mathrm{d}x$ 收敛，即 $2-p>1,p<1$，则 $\\int_1^{+\\infty} \\frac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x$ 也收敛。综上，当 $0<p<1$ 时，反常积分 $\\int_0^{+\\infty} \\frac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x$ 收敛。",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0147"
   },
@@ -3692,7 +3692,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$\\int_2^{+\\infty} \\frac{1}{x \\ln x}\\mathrm{d}x=\\ln \\ln x \\Big|_2^{+\\infty}=+\\infty，发散.$$ $$\\int_{-1}^{1} \\frac{1}{\\sin x}\\mathrm{d}x=\\int_{-1}^{0} \\frac{1}{\\sin x}\\mathrm{d}x+\\int_0^{1} \\frac{1}{\\sin x}\\mathrm{d}x,$$ 当 $0<x\\leqslant 1$ 时，有 $\\frac{1}{\\sin x}>\\frac{1}{x}$，而 $\\int_0^1 \\frac{\\mathrm{d}x}{x}=+\\infty$，发散，故 $\\int_0^1 \\frac{1}{\\sin x}\\mathrm{d}x=+\\infty$，从而 $\\int_{-1}^{1} \\frac{1}{\\sin x}\\mathrm{d}x$ 发散。又 $\\int_0^1 \\frac{x}{\\ln^2(1+x)}\\mathrm{d}x$ 与 $\\int_0^1 \\frac{x}{x^2}\\mathrm{d}x=\\int_0^1 \\frac{1}{x}\\mathrm{d}x$ 同敛散，故 $\\int_0^1 \\frac{x}{\\ln^2(1+x)}\\mathrm{d}x$ 发散。因此，选项（A），（C），（D）都发散，选项（B）收敛（因 $\\int_0^{+\\infty} \\mathrm{e}^{-x^2}\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{2}$）。",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0148"
   },
@@ -3712,7 +3712,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0149"
   },
@@ -3887,7 +3887,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-008",
     "source": "original",
     "id": "q-math-x0156"
   },
@@ -3996,7 +3996,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0161"
   },
@@ -4016,7 +4016,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0162"
   },
@@ -4036,7 +4036,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0163"
   },
@@ -4056,7 +4056,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0164"
   },
@@ -4076,7 +4076,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0165"
   },
@@ -4108,7 +4108,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $f(x)=(\\mathrm{e}^{-x})'=-\\mathrm{e}^{-x}$，因此 $f(\\ln x)=-\\mathrm{e}^{-\\ln x}=-\\dfrac{1}{x}$，从而\n$$\\int_1^{\\sqrt{2}}\\frac{1}{x^2}f(\\ln x)\\mathrm{d}x=-\\int_1^{\\sqrt{2}}\\frac{1}{x^3}\\mathrm{d}x=\\frac{1}{2}\\cdot\\frac{1}{x^2}\\Big|_1^{\\sqrt{2}}=\\frac{1}{4}-\\frac{1}{2}=-\\frac{1}{4}.$$\n故正确选项为(A).",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0166"
   },
@@ -4172,7 +4172,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\lim_{x\\to 0}\\varphi(x)=\\lim_{x\\to 0}\\dfrac{\\displaystyle\\int_0^x tf(t)\\,\\mathrm{d}t}{x^2}\\xlongequal{\\text{洛必达法则}}\\lim_{x\\to 0}\\dfrac{xf(x)}{2x}=\\dfrac{1}{2}f(0)=0=\\varphi(0)$，\n因此 $\\varphi(x)$ 在 $x=0$ 处连续.\n当 $x\\neq 0$ 时，\n$$\\varphi'(x)=\\frac{x^3f(x)-2x\\displaystyle\\int_0^x tf(t)\\,\\mathrm{d}t}{x^4}=\\frac{f(x)}{x}-\\frac{2\\displaystyle\\int_0^x tf(t)\\,\\mathrm{d}t}{x^3};$$\n当 $x=0$ 时，\n$$\\varphi'(0)=\\lim_{x\\to 0}\\frac{\\varphi(x)-\\varphi(0)}{x-0}=\\lim_{x\\to 0}\\frac{\\displaystyle\\int_0^x tf(t)\\,\\mathrm{d}t}{x^3}=\\lim_{x\\to 0}\\frac{xf(x)}{3x^2}$$\n$$=\\frac{1}{3}\\lim_{x\\to 0}\\frac{f(x)}{x}=\\frac{1}{3}\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x}=\\frac{1}{3}f'(0).$$\n$$\\lim_{x\\to 0}\\varphi'(x)=\\lim_{x\\to 0}\\frac{f(x)}{x}-\\lim_{x\\to 0}\\frac{2\\displaystyle\\int_0^x tf(t)\\,\\mathrm{d}t}{x^3}$$\n$$=f'(0)-\\frac{2}{3}f'(0)=\\frac{1}{3}f'(0)=\\varphi'(0),$$\n这表明 $\\varphi'(x)$ 在 $x=0$ 处连续，故选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0168"
   },
@@ -4204,7 +4204,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\displaystyle\\int_{-1}^{x+6}f(t)\\,\\mathrm{d}t+\\int_{x-3}^{4}f(t)\\,\\mathrm{d}t=14$ 求导，得\n$$f(x+6)-f(x-3)=0,$$\n即 $f(x+6)=f(x-3)$，令 $x-3=t$，则 $x=t+3$，代入 $f(x+6)=f(x-3)$ 中得 $f(t+9)=f(t)$，\n所以 $f(x)$ 以 9 为周期.\n故正确选项为(C).",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0169"
   },
@@ -4236,7 +4236,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$g(x)=\\int_{-a}^{a}|x-t|f(t)\\,\\mathrm{d}t=\\int_{-a}^{x}(x-t)f(t)\\,\\mathrm{d}t+\\int_{x}^{a}(t-x)f(t)\\,\\mathrm{d}t$$\n$$=x\\int_{-a}^{x}f(t)\\,\\mathrm{d}t-\\int_{-a}^{x}tf(t)\\,\\mathrm{d}t+\\int_{x}^{a}tf(t)\\,\\mathrm{d}t-x\\int_{x}^{a}f(t)\\,\\mathrm{d}t.$$\n因为 $f(x)$ 连续，故上式中的变限积分函数均可导，求导得\n$$g'(x)=\\int_{-a}^{x}f(t)\\,\\mathrm{d}t+xf(x)-xf(x)-xf(x)-\\int_{x}^{a}f(t)\\,\\mathrm{d}t+xf(x)$$\n$$=\\int_{-a}^{x}f(t)\\,\\mathrm{d}t-\\int_{x}^{a}f(t)\\,\\mathrm{d}t,$$\n其中，$\\displaystyle\\int_{-a}^{x}f(t)\\,\\mathrm{d}t\\xlongequal{t=-u}\\int_{-x}^{a}f(-u)\\,\\mathrm{d}u\\xlongequal{f(x)\\text{为偶函数}}\\int_{-x}^{a}f(u)\\,\\mathrm{d}u=\\int_{-x}^{a}f(t)\\,\\mathrm{d}t.$\n故\n$$g'(x)=\\int_{-x}^{a}f(t)\\,\\mathrm{d}t-\\int_{x}^{a}f(t)\\,\\mathrm{d}t=\\int_{-x}^{x}f(t)\\,\\mathrm{d}t+\\int_{a}^{x}f(t)\\,\\mathrm{d}t$$\n$$=\\int_{-x}^{x}f(t)\\,\\mathrm{d}t,$$\n因无法确定 $f(x)$ 在 $(-x,x)$ 上的正负，故 $g(x)$ 的单调性未知.\n$$g(-x)=\\int_{-a}^{a}|-x-t|f(t)\\,\\mathrm{d}t=\\int_{-a}^{a}|x+t|f(t)\\,\\mathrm{d}t$$\n$$\\xlongequal{\\text{令 }t=-u}\\int_{a}^{-a}|x-u|f(-u)\\,\\mathrm{d}(-u)$$\n$$=\\int_{-a}^{a}\\left|x-u\\right|f(u)\\mathrm{d}u=g(x),$$故可知 $g(x)$ 是偶函数，所以选(C).",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0170"
   },
@@ -4268,7 +4268,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为\n$$F(x)=\\int_{-\\pi}^{\\pi}\\left|x-t\\right|\\sin t\\,\\mathrm{d}t=\\int_{-\\pi}^{x}(x-t)\\sin t\\,\\mathrm{d}t+\\int_{x}^{\\pi}(t-x)\\sin t\\,\\mathrm{d}t$$\n$$=x\\int_{-\\pi}^{x}\\sin t\\,\\mathrm{d}t-\\int_{-\\pi}^{x}t\\sin t\\,\\mathrm{d}t+\\int_{x}^{\\pi}t\\sin t\\,\\mathrm{d}t-x\\int_{x}^{\\pi}\\sin t\\,\\mathrm{d}t,$$\n所以\n$$F'(x)=\\int_{-\\pi}^{x}\\sin t\\,\\mathrm{d}t+x\\sin x-x\\sin x-x\\sin x-\\int_{x}^{\\pi}\\sin t\\,\\mathrm{d}t+x\\sin x$$\n$$=\\int_{-\\pi}^{x}\\sin t\\,\\mathrm{d}t-\\int_{x}^{\\pi}\\sin t\\,\\mathrm{d}t,$$\n即\n$$F'(0)=\\int_{-\\pi}^{0}\\sin t\\,\\mathrm{d}t-\\int_{0}^{\\pi}\\sin t\\,\\mathrm{d}t=-\\cos t\\Big|_{-\\pi}^{0}+\\cos t\\Big|_{0}^{\\pi}=-4.$$\n故正确选项为(A).",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0171"
   },
@@ -4300,7 +4300,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由于本题是求在 $x=-1$ 处的二阶导数值，不妨设 $x<0$.\n$$\\frac{\\mathrm{d}\\left[y(x)\\right]}{\\mathrm{d}x}=\\mathrm{e}^{-\\sqrt{x^2}}(x^2)'=2x\\mathrm{e}^{-\\sqrt{x^2}}=2x\\mathrm{e}^{x},$$\n$$\\frac{\\mathrm{d}^2\\left[y(x)\\right]}{\\mathrm{d}x^2}=(2x\\mathrm{e}^{x})'=2\\mathrm{e}^{x}+2x\\mathrm{e}^{x}=2(1+x)\\mathrm{e}^{x},$$\n所以\n$$\\frac{\\mathrm{d}^2\\left[y(x)\\right]}{\\mathrm{d}x^2}\\bigg|_{x=-1}=2(1+x)\\mathrm{e}^{x}\\Big|_{x=-1}=0.$$\n故正确选项为(A).",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0172"
   },
@@ -4320,7 +4320,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0173"
   },
@@ -4340,7 +4340,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0174"
   },
@@ -4360,7 +4360,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0175"
   },
@@ -4380,7 +4380,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0176"
   },
@@ -4400,7 +4400,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0177"
   },
@@ -4432,7 +4432,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由题可知，\n$$f(x)=\\begin{cases}x, & |x|<1,\\\\0, & |x|=1,\\\\-x, & |x|>1,\\end{cases}$$\n于是有\n$$\\int_{0}^{2}f(x)\\mathrm{d}x=\\int_{0}^{1}x\\,\\mathrm{d}x+\\int_{1}^{2}(-x)\\,\\mathrm{d}x=-1.$$",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0178"
   },
@@ -4452,7 +4452,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0179"
   },
@@ -4472,7 +4472,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0180"
   },
@@ -4492,7 +4492,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0181"
   },
@@ -4512,7 +4512,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0182"
   },
@@ -4532,7 +4532,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0183"
   },
@@ -4564,7 +4564,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】先求出 $f(x)$ 的表达式，再由定积分算出结果.\n$$f(x)=\\int_{0}^{x}\\frac{\\cos t}{1+\\sin^2t}\\mathrm{d}t=\\int_{0}^{x}\\frac{\\mathrm{d}(\\sin t)}{1+\\sin^2t}=\\arctan(\\sin x).$$\n$$\\int_{0}^{\\frac{\\pi}{2}}\\frac{f'(x)}{1+f^2(x)}\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\mathrm{d}\\left[f(x)\\right]}{1+f^2(x)}=\\arctan f(x)\\Big|_{0}^{\\frac{\\pi}{2}}$$\n$$=\\arctan f\\left(\\frac{\\pi}{2}\\right)-\\arctan f(0)=\\arctan\\frac{\\pi}{4}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0184"
   },
@@ -4596,7 +4596,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】$\\quad I=\\displaystyle\\int_{1}^{+\\infty}f(x)\\,\\mathrm{d}x=\\int_{1}^{+\\infty}x^3\\mathrm{e}^{-x^2}\\mathrm{d}x+\\int_{1}^{+\\infty}f(x)\\,\\mathrm{d}x\\cdot\\int_{1}^{+\\infty}\\frac{\\mathrm{d}x}{x(1+x)},$\n$$I=-\\frac{1}{2}\\int_{1}^{+\\infty}x^2\\,\\mathrm{d}(\\mathrm{e}^{-x^2})+I\\cdot\\int_{1}^{+\\infty}\\left(\\frac{1}{x}-\\frac{1}{1+x}\\right)\\mathrm{d}x$$\n$$=-\\frac{1}{2}x^2\\mathrm{e}^{-x^2}\\Big|_{1}^{+\\infty}+\\int_{1}^{+\\infty}x\\mathrm{e}^{-x^2}\\,\\mathrm{d}x+I\\ln 2,$$\n故\n$$(1-\\ln 2)I=\\frac{1}{2}\\mathrm{e}^{-1}-\\frac{1}{2}\\mathrm{e}^{-x^2}\\Big|_{1}^{+\\infty}=\\mathrm{e}^{-1},$$\n所以 $I=\\dfrac{1}{(1-\\ln 2)\\mathrm{e}}$.",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0185"
   },
@@ -4628,7 +4628,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】因\n$$\\lim_{x\\to 0^{+}}\\frac{\\alpha(x)}{\\beta(x)}=\\lim_{x\\to 0^{+}}\\frac{\\displaystyle\\int_{0}^{x}tf(t)\\,\\mathrm{d}t}{\\displaystyle x\\int_{0}^{x}f(t)\\,\\mathrm{d}t}$$\n$$=\\lim_{x\\to 0^{+}}\\frac{xf(x)}{\\displaystyle\\int_{0}^{x}f(t)\\,\\mathrm{d}t+xf(x)}$$\n$$=\\lim_{x\\to 0^{+}}\\frac{f(x)+xf'(x)}{2f(x)+xf'(x)}=\\frac{1}{2},$$\n故当 $x\\to 0^{+}$ 时，$\\alpha(x)$ 是 $\\beta(x)$ 的同阶但非等价无穷小.",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0186"
   },
@@ -4660,7 +4660,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】\n$$\\int_{2}^{f(x)}f^{-1}(t)\\,\\mathrm{d}t=\\frac{1}{3}x^{\\frac{3}{2}}-9,$$\n对上式两端求导，得\n$$f^{-1}\\left[f(x)\\right]\\cdot f'(x)=\\frac{1}{2}x^{\\frac{1}{2}},$$\n$$xf'(x)=\\frac{1}{2}x^{\\frac{1}{2}},$$\n$$f'(x)=\\frac{1}{2}x^{-\\frac{1}{2}},$$\n解得\n$$f(x)=\\sqrt{x}+C.$$\n当 $f(x)=2$ 时，有 $\\dfrac{1}{3}x^{\\frac{3}{2}}-9=0$，则 $x=9$，于是有 $C=-1$，故 $f(x)=\\sqrt{x}-1$.",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0187"
   },
@@ -4692,7 +4692,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】\n$$\\lim_{a\\to 0^{+}}\\frac{1}{4a^2}\\int_{-a}^{a}\\left[f(t+a)-f(t-a)\\right]\\mathrm{d}t$$\n$$=\\lim_{a\\to 0^{+}}\\frac{1}{4a^2}\\left[\\int_{-a}^{a}f(t+a)\\,\\mathrm{d}t-\\int_{-a}^{a}f(t-a)\\,\\mathrm{d}t\\right]$$\n$$=\\lim_{a\\to 0^{+}}\\frac{1}{4a^2}\\left[\\int_{0}^{2a}f(t)\\,\\mathrm{d}t-\\int_{-2a}^{0}f(t)\\,\\mathrm{d}t\\right]$$\n$$=\\lim_{a\\to 0^{+}}\\frac{2f(2a)-2f(-2a)}{8a}$$\n$$=\\lim_{a\\to 0^{+}}\\frac{4f'(2a)+4f'(-2a)}{8}$$\n$$=f'(0).$$",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0188"
   },
@@ -4711,7 +4711,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0189"
   },
@@ -4731,7 +4731,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0190"
   },
@@ -4751,7 +4751,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0191"
   },
@@ -4771,7 +4771,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0192"
   },
@@ -4791,7 +4791,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0193"
   },
@@ -4823,7 +4823,7 @@ export const questionsMathExercise = [
     ],
     "explain": "先求两条曲线的交点横坐标. 由\n$$\\begin{cases}y=x(b-x),\\\\y=(\\sqrt{2}-1)x^{2}\\end{cases}$$\n得 $x=0$ 或 $x=\\frac{b}{\\sqrt{2}}$. 因此\n$$S_{A}=\\int_{0}^{\\frac{b}{\\sqrt{2}}}\\left[x(b-x)-(\\sqrt{2}-1)x^{2}\\right]\\mathrm{d}x=\\int_{0}^{\\frac{b}{\\sqrt{2}}}(bx-\\sqrt{2}x^{2})\\,\\mathrm{d}x$$\n$$=\\frac{b}{2}x^{2}\\Big|_{0}^{\\frac{b}{\\sqrt{2}}}-\\frac{\\sqrt{2}}{3}x^{3}\\Big|_{0}^{\\frac{b}{\\sqrt{2}}}=\\frac{b^{3}}{4}-\\frac{b^{3}}{6}=\\frac{b^{3}}{12},$$\n$$S_{A}+S_{B}=\\int_{0}^{b}x(b-x)\\,\\mathrm{d}x=\\frac{b^{3}}{2}-\\frac{b^{3}}{3}=\\frac{b^{3}}{6},$$\n所以 $S_{B}=\\frac{b^{3}}{6}-\\frac{b^{3}}{12}=\\frac{b^{3}}{12}=S_{A}$.\n故正确选项为 (B).",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0194"
   },
@@ -4855,7 +4855,7 @@ export const questionsMathExercise = [
     ],
     "explain": "过点 $(p,\\sin p)$ 的切线方程为\n$$y=(x-p)\\cos p+\\sin p.$$\n令 $x=0$，得 $y=-p\\cos p+\\sin p$. 因为 $S_{2}=\\int_{0}^{p}\\sin x\\,\\mathrm{d}x=1-\\cos p$，而 $S_{1}+S_{2}$ 代表一个直角梯形的面积，即\n$$S_{1}+S_{2}=\\frac{1}{2}\\left[\\sin p+(-p\\cos p+\\sin p)\\right]p=-\\frac{p^{2}}{2}\\cos p+p\\sin p,$$\n所以\n$$\\lim_{p\\to 0^{+}}\\frac{S_{2}}{S_{1}+S_{2}}=\\lim_{p\\to 0^{+}}\\frac{1-\\cos p}{-\\frac{p^{2}}{2}\\cos p+p\\sin p}$$\n$$\\xlongequal{\\text{洛必达法则}}\\lim_{p\\to 0^{+}}\\frac{\\sin p}{-p\\cos p+\\frac{p^{2}}{2}\\sin p+\\sin p+p\\cos p}$$\n$$=\\lim_{p\\to 0^{+}}\\frac{\\sin p}{\\frac{p^{2}}{2}\\sin p+\\sin p}=\\lim_{p\\to 0^{+}}\\frac{1}{\\frac{p^{2}}{2}+1}=1.$$\n故正确选项为 (D).",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0195"
   },
@@ -4875,7 +4875,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0196"
   },
@@ -4895,7 +4895,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0197"
   },
@@ -4915,7 +4915,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0198"
   },
@@ -4934,7 +4934,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0199"
   },
@@ -4954,7 +4954,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0200"
   },
@@ -4974,7 +4974,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0201"
   },
@@ -4994,7 +4994,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0202"
   },
@@ -5026,7 +5026,7 @@ export const questionsMathExercise = [
     ],
     "explain": "先求出曲线 $y=\\mathrm{e}^{x}$ 上过原点的切线，设 $(x_{0},\\mathrm{e}^{x_{0}})$ 为曲线 $y=\\mathrm{e}^{x}$ 上任意一点，则该点处的切线方程为 $y-\\mathrm{e}^{x_{0}}=\\mathrm{e}^{x_{0}}(x-x_{0})$，因过原点，即 $x=0$，$y=0$，解出 $x_{0}=1$，于是过原点的切线方程为 $y=\\mathrm{e}x$，故所求的面积为 $\\int_{0}^{1}(\\mathrm{e}^{x}-\\mathrm{e}x)\\,\\mathrm{d}x$.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0203"
   },
@@ -5046,7 +5046,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0204"
   },
@@ -5066,7 +5066,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0205"
   },
@@ -5086,7 +5086,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0206"
   },
@@ -5118,7 +5118,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$V_{1}=\\int_{1}^{\\mathrm{e}}\\pi\\left[1-(\\ln x)^{2}\\right]\\mathrm{d}x=\\pi\\left[(\\mathrm{e}-1)-x(\\ln x)^{2}\\Big|_{1}^{\\mathrm{e}}+2\\int_{1}^{\\mathrm{e}}\\ln x\\,\\mathrm{d}x\\right]$$\n$$=\\pi\\left(-1+2x\\ln x\\Big|_{1}^{\\mathrm{e}}-2\\int_{1}^{\\mathrm{e}}1\\,\\mathrm{d}x\\right)=\\pi,$$\n$$V_{2}=\\int_{1}^{\\mathrm{e}}\\pi(1-\\ln x)^{2}\\,\\mathrm{d}x=\\pi\\left[(\\mathrm{e}-1)+\\int_{1}^{\\mathrm{e}}(\\ln x)^{2}\\,\\mathrm{d}x-2\\int_{1}^{\\mathrm{e}}\\ln x\\,\\mathrm{d}x\\right]$$\n$$=\\pi(2\\mathrm{e}-5),$$\n因此 $V_{1}>\\frac{\\pi}{2}>V_{2}$.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0207"
   },
@@ -5138,7 +5138,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0208"
   },
@@ -5158,7 +5158,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0209"
   },
@@ -5177,7 +5177,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0210"
   },
@@ -5196,7 +5196,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0211"
   },
@@ -5228,7 +5228,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设 $F(x)=\\int_{0}^{x}\\sqrt{4a^2-t^2}\\,\\mathrm{d}t+\\int_{a}^{x}\\frac{1}{\\sqrt{4a^2-t^2}}\\,\\mathrm{d}t$，则\n$$F(0)=\\int_{a}^{0}\\frac{1}{\\sqrt{4a^2-t^2}}\\,\\mathrm{d}t<0,\\quad F(a)=\\int_{0}^{a}\\sqrt{4a^2-t^2}\\,\\mathrm{d}t>0,$$\n又 $F(x)$ 在 $[0,a]$ 上连续，由连续函数的零点定理知，存在 $\\xi\\in(0,a)$，使得 $F(\\xi)=0$.\n又 $F'(x)=\\sqrt{4a^2-x^2}+\\frac{1}{\\sqrt{4a^2-x^2}}>0$，所以 $F(x)$ 在 $[0,a]$ 上至多有一个零点.\n综上所述，$F(x)$ 在 $[0,a]$ 上只有一个零点，即方程 $\\int_{0}^{x}\\sqrt{4a^2-t^2}\\,\\mathrm{d}t+\\int_{a}^{x}\\frac{1}{\\sqrt{4a^2-t^2}}\\,\\mathrm{d}t=0$ 在 $[0,a]$ 上只有一个根.\n故正确选项为(B).",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0212"
   },
@@ -5260,7 +5260,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\int_{1}^{f(x)}g(t)\\,\\mathrm{d}t=x^2-1$，得 $f'(x)g[f(x)]=2x$，又 $g[f(x)]=x$，所以 $f'(x)=2$，即 $f(x)=2x+C$.\n又由 $\\int_{1}^{f(x)}g(t)\\,\\mathrm{d}t=x^2-1$ 知 $\\int_{1}^{f(1)}g(t)\\,\\mathrm{d}t=1^2-1=0$，因 $g(x)$ 的值域为 $f(x)$ 的定义域，即 $g(x)\\geqslant 0$，且仅在 $x=f(0)$ 处等号成立，故 $f(1)=1$，所以 $C=-1$，故 $f(x)=2x-1$.\n故正确选项为(B).",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0213"
   },
@@ -5279,7 +5279,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0214"
   },
@@ -5298,7 +5298,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0215"
   },
@@ -5317,7 +5317,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0216"
   },
@@ -5336,7 +5336,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0217"
   },
@@ -5368,7 +5368,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $f(x)=\\mathrm{e}^{x}$，$g(x)=\\mathrm{e}^{-x}$，满足题干条件，但\n$$\\int_{-1}^{0}f(x)g(x)\\,\\mathrm{d}x=\\int_{-1}^{0}\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\int_{0}^{1}\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\int_{0}^{1}f(x)g(x)\\,\\mathrm{d}x,$$\n且\n$$\\int_{-1}^{0}|f(x)g(x)|\\,\\mathrm{d}x=\\int_{-1}^{0}|\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}|\\,\\mathrm{d}x=\\int_{0}^{1}|\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}|\\,\\mathrm{d}x=\\int_{0}^{1}|f(x)g(x)|\\,\\mathrm{d}x,$$\n所以选项(A)(B)错误.\n令 $f(x)=x$，$g(x)=-x$，也满足题干条件，但\n$$\\int_{-1}^{0}f[f(x)]\\,\\mathrm{d}x=\\int_{-1}^{0}x\\,\\mathrm{d}x=\\frac{1}{2}x^2\\bigg|_{-1}^{0}=-\\frac{1}{2},$$\n$$\\int_{0}^{1}g[g(x)]\\,\\mathrm{d}x=\\int_{0}^{1}x\\,\\mathrm{d}x=\\frac{1}{2}x^2\\bigg|_{0}^{1}=\\frac{1}{2},$$\n所以选项(D)错误.\n对于选项(C)，\n$$\\int_{-1}^{0}f[g(x)]\\,\\mathrm{d}x-\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x=\\int_{0}^{1}f[g(-x)]\\,\\mathrm{d}x-\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x=\\int_{0}^{1}\\{f[g(-x)]-f[g(x)]\\}\\,\\mathrm{d}x.$$\n因为 $f'(x)>0$，$g'(x)<0$，所以 $f(x)$ 单调增加，$g(x)$ 单调减少，所以当 $x>0$ 时，\n$g(-x)>g(x)$，$f[g(-x)]>f[g(x)]$，\n故\n$$\\int_{-1}^{0}f[g(x)]\\,\\mathrm{d}x-\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x>0,$$\n即\n$$\\int_{-1}^{0}f[g(x)]\\,\\mathrm{d}x>\\int_{0}^{1}f[g(x)]\\,\\mathrm{d}x.$$",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0218"
   },
@@ -5400,7 +5400,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $F(x)=x\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t-\\int_{0}^{x}f(t)\\,\\mathrm{d}t\\int_{0}^{x}g(t)\\,\\mathrm{d}t$，$x\\geqslant 0$，则\n$$F(0)=0,$$\n$$F'(x)=\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t+xf(x)g(x)-f(x)\\int_{0}^{x}g(t)\\,\\mathrm{d}t-g(x)\\int_{0}^{x}f(t)\\,\\mathrm{d}t$$\n$$=\\int_{0}^{x}[f(t)g(t)+f(x)g(x)-f(x)g(t)-g(x)f(t)]\\,\\mathrm{d}t$$\n$$=\\int_{0}^{x}[f(x)-f(t)][g(x)-g(t)]\\,\\mathrm{d}t.$$\n当 $f(x)$，$g(x)$ 单调性相同时，$[f(x)-f(t)][g(x)-g(t)]\\geqslant 0$，$F'(x)\\geqslant 0$，有 $F(x)\\geqslant 0$，故 $F(1)\\geqslant 0$.\n当 $f(x)$，$g(x)$ 单调性相反时，$[f(x)-f(t)][g(x)-g(t)]\\leqslant 0$，$F'(x)\\leqslant 0$，有 $F(x)\\leqslant 0$，故 $F(1)\\leqslant 0$.\n【注】命制辅助函数时，为了前后统一量纲，令 $F(x)=x\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t-\\int_{0}^{x}f(t)\\,\\mathrm{d}t\\int_{0}^{x}g(t)\\,\\mathrm{d}t$，而不命制为 $F(x)=\\int_{0}^{x}f(t)g(t)\\,\\mathrm{d}t-\\int_{0}^{x}f(t)\\,\\mathrm{d}t\\int_{0}^{x}g(t)\\,\\mathrm{d}t$.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0219"
   },
@@ -5419,7 +5419,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0220"
   },
@@ -5438,7 +5438,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0221"
   },
@@ -5457,7 +5457,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0222"
   },
@@ -5477,7 +5477,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0223"
   },
@@ -5497,7 +5497,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0224"
   },
@@ -5517,7 +5517,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0225"
   },
@@ -5536,7 +5536,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0226"
   },
@@ -5555,7 +5555,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0227"
   },
@@ -5574,7 +5574,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0228"
   },
@@ -5593,7 +5593,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0229"
   },
@@ -5612,7 +5612,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0230"
   },
@@ -5632,7 +5632,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0231"
   },
@@ -6074,7 +6074,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0251"
   },
@@ -6093,7 +6093,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-011",
+    "knowledgeId": "k-math-010",
     "source": "original",
     "id": "q-math-x0252"
   },
@@ -6220,7 +6220,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$l_1,l_2,l_3,l_4$ 的图形如图所示。【图】平面直角坐标系中过原点附近的四条直线：$l_4$ 位于第一象限且斜率最大，$l_3$ 斜率次之，$l_2$ 位于第二象限靠近 $y$ 轴，$l_1$ 位于第四象限，另有两关于 $y=x$ 对称的曲线弧。\n由于区域 $D_1$ 关于 $y=x$ 对称，由轮换对称性得\n$$I_1=\\iint_{D_1}\\sqrt[3]{x-y}\\mathrm{d}\\sigma=\\iint_{D_1}\\sqrt[3]{y-x}\\mathrm{d}\\sigma,$$\n故 $I_1=0$.\n由于 $D_2$ 在 $y=x$ 的下侧，故 $y<x$，则 $\\sqrt[3]{y-x}<0$；由于 $D_3$ 在 $y=x$ 的上侧，故 $y>x$，则 $\\sqrt[3]{y-x}>0$. 根据积分的保号性知，$I_2<0,I_3>0$.\n综上，$I_2<I_1<I_3$.",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0258"
   },
@@ -6748,7 +6748,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$f(x)=\\mathrm{e}^{-\\int(-1)\\mathrm{d}x}\\left[\\int 2x\\mathrm{e}^{x}\\mathrm{e}^{\\int(-1)\\mathrm{d}x}\\mathrm{d}x+C\\right]=\\mathrm{e}^{x}\\left(\\int 2x\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}\\mathrm{d}x+C\\right)=\\mathrm{e}^{x}(x^{2}+C).$\n$$f'(x)=\\mathrm{e}^{x}(x^{2}+2x+C),f''(x)=\\mathrm{e}^{x}(x^{2}+4x+2+C).$$\n$f(x)$ 无极值点，说明 $f'(x)$ 不变号，由于 $\\mathrm{e}^{x}>0$，则 $x^{2}+2x+C\\geqslant 0$，即对应的方程的判别式 $\\Delta\\leqslant 0$，也即 $4-4C\\leqslant 0$，故 $C\\geqslant 1$。\n曲线 $f(x)$ 有拐点，说明 $f''(x)$ 要变号，即 $x^{2}+4x+2+C=0$ 有两个不等实根，令其判别式 $\\Delta>0$，得 $C<2$。选（B）。",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-012",
     "source": "original",
     "id": "q-math-x0282"
   },
@@ -6780,7 +6780,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意知，所求过点 $(\\mathrm{e},1)$ 的曲线在任一点 $M(x,y)$ 处的切线斜率为\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{x+y\\ln x}{x\\ln x}=\\frac{1}{\\ln x}+\\frac{y}{x},$$\n即 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{1}{x}y=\\frac{1}{\\ln x}$（一阶线性微分方程），其通解为\n$$y=\\mathrm{e}^{\\int\\frac{1}{x}\\mathrm{d}x}\\left[\\int\\mathrm{e}^{\\left(-\\int\\frac{1}{x}\\mathrm{d}x\\right)}\\cdot\\frac{1}{\\ln x}\\mathrm{d}x+C\\right]=x[\\ln(\\ln x)+C].$$\n由 $y\\big|_{x=\\mathrm{e}}=1$，得 $C=\\frac{1}{\\mathrm{e}}$，故所求曲线方程为\n$$y=\\frac{x}{\\mathrm{e}}+x\\ln(\\ln x).$$",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0283"
   },
@@ -6800,7 +6800,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0284"
   },
@@ -6914,7 +6914,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0290"
   },
@@ -6933,7 +6933,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0291"
   },
@@ -7003,7 +7003,7 @@ export const questionsMathExercise = [
     ],
     "explain": "二阶常系数齐次线性微分方程 $y''+2y'+y=0$ 的特征方程为 $r^{2}+2r+1=0$，解得特征根为 $r_{1}=r_{2}=-1$，故通解为\n$$y=\\mathrm{e}^{-x}(C_{1}x+C_{2}).$$\n由题意知 $y(0)=4,y'(0)=-2$，于是可得 $C_{2}=4,C_{1}=2$。\n故曲线方程为 $y=\\mathrm{e}^{-x}(2x+4)=2(x+2)\\mathrm{e}^{-x}$，应选（D）。",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0294"
   },
@@ -7035,7 +7035,7 @@ export const questionsMathExercise = [
     ],
     "explain": "二阶常系数齐次线性微分方程 $y''-2y'+5y=0$ 的特征方程为 $r^{2}-2r+5=0$，特征根为 $r_{1,2}=1\\pm 2\\mathrm{i}$，可得通解为\n$$y=\\mathrm{e}^{x}(C_{1}\\cos 2x+C_{2}\\sin 2x).$$\n由题意知，$y\\big|_{x=0}=0,y'\\big|_{x=0}=-2$，于是可得 $C_{1}=0,C_{2}=-1$，故 $y=-\\mathrm{e}^{x}\\sin 2x$。",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0295"
   },
@@ -7055,7 +7055,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0296"
   },
@@ -7075,7 +7075,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0297"
   },
@@ -7107,7 +7107,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题可知，对应齐次方程的特征方程为 $4r^{2}-12r+9=0$，也即 $(2r-3)^{2}=0$，解得 $r_{1}=r_{2}=\\frac{3}{2}$。\n$\\frac{3}{2}$ 为二重根，再由原方程的非齐次项 $\\mathrm{e}^{\\frac{3}{2}x}(3x^{2}+2)$，可以确定原方程的特解形式为\n$$y^{*}=x^{2}(Ax^{2}+Bx+C)\\mathrm{e}^{\\frac{3}{2}x}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0298"
   },
@@ -7146,7 +7146,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0300"
   },
@@ -7165,7 +7165,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0301"
   },
@@ -7185,7 +7185,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0302"
   },
@@ -7217,7 +7217,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\frac{a_n}{c_n}+\\frac{c_n}{b_n}\\geqslant 2\\sqrt{\\frac{a_n}{b_n}}>0$，知若 $\\sum_{n=1}^{\\infty}\\frac{a_n}{c_n}$ 与 $\\sum_{n=1}^{\\infty}\\frac{c_n}{b_n}$ 均收敛，则 $\\sum_{n=1}^{\\infty}\\sqrt{\\frac{a_n}{b_n}}$ 收敛，故 $\\sum_{n=1}^{\\infty}\\frac{a_n}{b_n}$ 收敛。反之不能推出，可举反例，如取 $c_n=\\sqrt{a_nb_n}$，则 $\\frac{a_n}{c_n}=\\frac{c_n}{b_n}=\\sqrt{\\frac{a_n}{b_n}}$，但由 $\\sum_{n=1}^{\\infty}\\frac{a_n}{b_n}$ 收敛不能推出 $\\sum_{n=1}^{\\infty}\\sqrt{\\frac{a_n}{b_n}}$ 收敛。",
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0303"
   },
@@ -7403,7 +7403,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0310"
   },
@@ -7423,7 +7423,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0311"
   },
@@ -7483,7 +7483,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0314"
   },
@@ -7502,7 +7502,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0315"
   },
@@ -7534,7 +7534,7 @@ export const questionsMathExercise = [
     ],
     "explain": "对 $f(x)$ 先作奇延拓，再作周期为 2 的周期延拓，则其在 $(-\\infty,+\\infty)$ 上的正弦级数展开式为 $S(x)$。由于 $S(x)$ 是周期为 2 的周期函数，又是奇函数，故由狄利克雷收敛定理，得\n$$S\\left(-\\frac{5}{2}\\right)=-S\\left(\\frac{5}{2}\\right)=-S\\left(\\frac{1}{2}\\right)=-\\frac{f\\left(\\frac{1}{2}-0\\right)+f\\left(\\frac{1}{2}+0\\right)}{2}=-\\frac{\\frac{1}{4}+\\left(-\\frac{1}{2}\\right)}{2}=\\frac{1}{8}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0316"
   },
@@ -7592,7 +7592,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-033",
     "source": "original",
     "id": "q-math-x0319"
   },
@@ -7612,7 +7612,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0320"
   },
@@ -7632,7 +7632,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0321"
   },
@@ -7652,7 +7652,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0322"
   },
@@ -7672,7 +7672,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0323"
   },
@@ -7692,7 +7692,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0324"
   },
@@ -7712,7 +7712,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0325"
   },
@@ -7731,7 +7731,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0326"
   },
@@ -7751,7 +7751,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0327"
   },
@@ -7771,7 +7771,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0328"
   },
@@ -7791,7 +7791,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0329"
   },
@@ -7810,7 +7810,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0330"
   },
@@ -7829,7 +7829,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0331"
   },
@@ -7848,7 +7848,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0332"
   },
@@ -7868,7 +7868,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0333"
   },
@@ -7888,7 +7888,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0334"
   },
@@ -7908,7 +7908,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0335"
   },
@@ -7940,7 +7940,7 @@ export const questionsMathExercise = [
     ],
     "explain": "根据轮换对称性得\n$$\\oint_{L}xy\\,\\mathrm{d}s=\\oint_{L}yz\\,\\mathrm{d}s=\\oint_{L}xz\\,\\mathrm{d}s.$$\n因为 $xy+yz+xz=\\dfrac{1}{2}\\left[(x+y+z)^{2}-(x^{2}+y^{2}+z^{2})\\right]$，又\n$$\\oint_{L}(x+y+z)^{2}\\mathrm{d}s=0,$$\n$$\\oint_{L}(x^{2}+y^{2}+z^{2})\\,\\mathrm{d}s=\\oint_{L}1\\,\\mathrm{d}s=2\\pi,$$\n所以\n$$\\oint_{L}(xy+yz+xz)\\,\\mathrm{d}s=\\frac{1}{2}(-2\\pi)=-\\pi,$$\n$$3\\oint_{L}xy\\,\\mathrm{d}s=-\\pi,\\oint_{L}xy\\,\\mathrm{d}s=-\\frac{\\pi}{3},$$\n因此\n$$\\oint_{L}(x+z)y\\,\\mathrm{d}s=\\oint_{L}xy\\,\\mathrm{d}s+\\oint_{L}zy\\,\\mathrm{d}s=2\\oint_{L}xy\\,\\mathrm{d}s=-\\frac{2\\pi}{3}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-030",
     "source": "original",
     "id": "q-math-x0336"
   },
@@ -7960,7 +7960,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0337"
   },
@@ -7979,7 +7979,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0338"
   },
@@ -8011,7 +8011,7 @@ export const questionsMathExercise = [
     ],
     "explain": "如图所示，记点 $A$ 为 $(x_{A},y_{A})$，点 $B$ 为 $(x_{B},y_{B})$。由题可知\n$$I_{1}=\\int_{\\Gamma}1\\,\\mathrm{d}x=x_{B}-x_{A}<0,$$\n$$I_{2}=\\int_{\\Gamma}1\\,\\mathrm{d}s>0,$$\n【图】$xOy$ 平面上一条从第三象限点 $B$（$x_B<0$）出发经原点附近到达第一象限点 $A$（$x_A>0$）的曲线 $\\Gamma$。\n$$I_{3}=\\int_{A}^{B}\\mathrm{d}f=f(B)-f(A)=f(x_{B},y_{B})-f(x_{A},y_{A})=1-1=0.$$\n故 $I_{2}>I_{3}>I_{1}$.",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0339"
   },
@@ -8043,7 +8043,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由格林公式\n$$\\oint_{L}P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y=\\iint_{D_{xy}}\\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)\\mathrm{d}x\\mathrm{d}y,$$\n得\n$$\\oint_{L}(2y^{3}-3y)\\,\\mathrm{d}x-x^{3}\\,\\mathrm{d}y=\\iint_{D_{xy}}(-3x^{2}-6y^{2}+3)\\,\\mathrm{d}x\\mathrm{d}y\\xlongequal{\\text{记}}I.$$\n当被积函数在积分区域上恒小于 0 时，$I<0$；当被积函数在积分区域上恒大于 0 时，$I>0$。故当 $L$ 为区域 $-3x^{2}-6y^{2}+3\\geqslant 0$ 的正向边界时，$I$ 取最大值，即 $x^{2}+2y^{2}=1$.",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0340"
   },
@@ -8063,7 +8063,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0341"
   },
@@ -8082,7 +8082,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0342"
   },
@@ -8101,7 +8101,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0343"
   },
@@ -8121,7 +8121,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0344"
   },
@@ -8141,7 +8141,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0345"
   },
@@ -8161,7 +8161,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0346"
   },
@@ -8180,7 +8180,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0347"
   },
@@ -8199,7 +8199,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0348"
   },
@@ -8231,7 +8231,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一　由 $a,b,c$ 是方程 $x^3-2x+4=0$ 的三个根，有\n$$x^3-2x+4=(x-a)(x-b)(x-c)=x^3-(a+b+c)x^2+(bc+ac+ab)x-abc=0,$$\n从而 $a+b+c=0$，于是\n$$\\begin{vmatrix}a&b&c\\\\b&c&a\\\\c&a&b\\end{vmatrix}=\\begin{vmatrix}a+b+c&a+b+c&a+b+c\\\\b&c&a\\\\c&a&b\\end{vmatrix}=(a+b+c)\\begin{vmatrix}1&1&1\\\\b&c&a\\\\c&a&b\\end{vmatrix}=0.$$\n方法二　方程为 $x^3-2x+4=(x+2)(x^2-2x+2)=0$. 因 $a,b,c$ 是方程 $x^3-2x+4=0$ 的三个根，不妨设 $a=-2$，则 $b,c$ 应满足 $x^2-2x+2=0$，由二次方程根与方程系数的关系，得 $b+c=-(-2)=2$，因此有 $a+b+c=0$. 于是\n$$\\begin{vmatrix}a&b&c\\\\b&c&a\\\\c&a&b\\end{vmatrix}=\\begin{vmatrix}a+b+c&a+b+c&a+b+c\\\\b&c&a\\\\c&a&b\\end{vmatrix}=(a+b+c)\\begin{vmatrix}1&1&1\\\\b&c&a\\\\c&a&b\\end{vmatrix}=0.$$",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0349"
   },
@@ -8523,7 +8523,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0360"
   },
@@ -8543,7 +8543,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0361"
   },
@@ -8563,7 +8563,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0362"
   },
@@ -8583,7 +8583,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0363"
   },
@@ -8615,7 +8615,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$|\\boldsymbol{C}|=(-1)^{2\\times3}|\\boldsymbol{A}||\\boldsymbol{B}|=|\\boldsymbol{A}||\\boldsymbol{B}|$，$\\boldsymbol{C}^{-1}=\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\\\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}$，故\n$$\\boldsymbol{C}^{*}=|\\boldsymbol{C}|\\boldsymbol{C}^{-1}=|\\boldsymbol{A}||\\boldsymbol{B}|\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\\\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}=\\begin{pmatrix}\\boldsymbol{O}&|\\boldsymbol{A}||\\boldsymbol{B}|\\boldsymbol{B}^{-1}\\\\|\\boldsymbol{A}||\\boldsymbol{B}|\\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}=\\begin{pmatrix}\\boldsymbol{O}&2\\boldsymbol{B}^{*}\\\\3\\boldsymbol{A}^{*}&\\boldsymbol{O}\\end{pmatrix}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0364"
   },
@@ -8635,7 +8635,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0365"
   },
@@ -8667,7 +8667,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\boldsymbol{AB}=\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$，所以 $\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}\\boldsymbol{A}=\\boldsymbol{B}^{-1}$，故互换矩阵 $\\boldsymbol{A}$ 的第 1,2 行得矩阵 $\\boldsymbol{B}^{-1}$，选项 (C) 正确.\n现举例说明选项 (A)，(B)，(D) 不正确.\n当 $\\boldsymbol{A}=\\begin{pmatrix}1&2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$，$\\boldsymbol{B}=\\begin{pmatrix}-2&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$，满足 $\\boldsymbol{AB}=\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$.\n互换 $\\boldsymbol{A}^{-1}=\\begin{pmatrix}1&-2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ 的第 1,2 行得矩阵 $\\begin{pmatrix}0&1&0\\\\1&-2&0\\\\0&0&1\\end{pmatrix}\\neq\\boldsymbol{B}$，从而选项 (A) 不正确.\n互换 $\\boldsymbol{A}^{-1}=\\begin{pmatrix}1&-2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ 的第 1,2 列得矩阵 $\\begin{pmatrix}-2&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}\\neq\\boldsymbol{B}^{-1}=\\begin{pmatrix}0&1&0\\\\1&2&0\\\\0&0&1\\end{pmatrix}$，从而选项 (B) 不正确.\n互换矩阵 $\\boldsymbol{A}=\\begin{pmatrix}1&2&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ 的第 1,2 列得矩阵 $\\begin{pmatrix}2&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}\\neq\\boldsymbol{B}^{-1}=\\begin{pmatrix}0&1&0\\\\1&2&0\\\\0&0&1\\end{pmatrix}$，从而选项 (D) 不正确.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0366"
   },
@@ -8699,7 +8699,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $\\boldsymbol{Q}=\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&0&1\\end{pmatrix}$，则由题设知，$\\boldsymbol{C}=\\boldsymbol{P}^{\\mathrm{T}}\\boldsymbol{A}\\boldsymbol{Q}$. 容易验证：$(\\boldsymbol{P}^{\\mathrm{T}})^{-1}=\\boldsymbol{Q}$. 故 $\\boldsymbol{C}=\\boldsymbol{P}^{\\mathrm{T}}\\boldsymbol{A}(\\boldsymbol{P}^{\\mathrm{T}})^{-1}$.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0367"
   },
@@ -8731,7 +8731,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $\\boldsymbol{A}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}$，$\\boldsymbol{B}=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ 时，矩阵 $\\boldsymbol{A}$ 不能经初等行变换化为矩阵 $\\boldsymbol{B}$，也不存在可逆矩阵 $\\boldsymbol{P}$，使得 $\\boldsymbol{PA}=\\boldsymbol{B}$，从而选项 (A)，(C) 不正确.\n当 $\\boldsymbol{A}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}$，$\\boldsymbol{B}=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\1&0&0\\end{pmatrix}$ 时，矩阵 $\\boldsymbol{A}$ 不能经初等列变换化为矩阵 $\\boldsymbol{B}$，也不存在可逆矩阵 $\\boldsymbol{Q}$，使得 $\\boldsymbol{AQ}=\\boldsymbol{B}$，从而选项 (B) 不正确.\n若 $r(\\boldsymbol{A})=3$，则 $\\boldsymbol{A}$ 为可逆矩阵，由于 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 等价，$\\boldsymbol{B}$ 也为可逆矩阵，从而 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 均可通过初等列变换化为单位矩阵，故 $\\boldsymbol{A}$ 可经初等列变换化为矩阵 $\\boldsymbol{B}$，从而选项 (D) 正确.\n【注】注意当矩阵 $\\boldsymbol{A}$ 与矩阵 $\\boldsymbol{B}$ 等价时，存在可逆矩阵 $\\boldsymbol{P},\\boldsymbol{Q}$，使得 $\\boldsymbol{PAQ}=\\boldsymbol{B}$，此时 $\\boldsymbol{A}$ 经初等行变换与初等列变换可以化为矩阵 $\\boldsymbol{B}$.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0368"
   },
@@ -8763,7 +8763,7 @@ export const questionsMathExercise = [
     ],
     "explain": "记 $\\boldsymbol{E}_{ij}(k)$ 为将单位矩阵 $\\boldsymbol{E}$ 的第 $j$ 行的 $k$ 倍加到第 $i$ 行（或第 $i$ 列的 $k$ 倍加到第 $j$ 列）得到的初等矩阵，则 $[\\boldsymbol{E}_{ij}(k)]^{-1}=\\boldsymbol{E}_{ij}(-k)$.\n由题意知，$\\boldsymbol{B}=\\boldsymbol{E}_{21}(2)\\boldsymbol{A}$，$\\boldsymbol{D}=\\boldsymbol{C}\\boldsymbol{E}_{31}(-3)$，故\n$$\\boldsymbol{A}=[\\boldsymbol{E}_{21}(2)]^{-1}\\boldsymbol{B}=\\boldsymbol{E}_{21}(-2)\\boldsymbol{B},\\boldsymbol{C}=\\boldsymbol{D}[\\boldsymbol{E}_{31}(-3)]^{-1}=\\boldsymbol{D}\\boldsymbol{E}_{31}(3).$$\n于是，\n$$\\boldsymbol{AC}=\\boldsymbol{E}_{21}(-2)\\boldsymbol{BD}\\boldsymbol{E}_{31}(3)=\\begin{pmatrix}1&0&0\\\\-2&1&0\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&3\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&1&0\\\\3&0&1\\end{pmatrix}=\\begin{pmatrix}1&0&0\\\\-2&2&0\\\\0&0&3\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&1&0\\\\3&0&1\\end{pmatrix}=\\begin{pmatrix}1&0&0\\\\-2&2&0\\\\9&0&3\\end{pmatrix}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0369"
   },
@@ -8795,7 +8795,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\boldsymbol{AB}=\\boldsymbol{O}$，知 $r(\\boldsymbol{A})+r(\\boldsymbol{B})\\leqslant3$. 又 $r(\\boldsymbol{A})>0$，\n$$\\boldsymbol{B}=\\begin{pmatrix}1&-1&1\\\\2a&1-a&2a\\\\a&-a&a^{2}-2\\end{pmatrix}\\to\\begin{pmatrix}1&-1&1\\\\0&a+1&0\\\\0&0&(a+1)(a-2)\\end{pmatrix},$$\n故当 $a=-1$ 时，$r(\\boldsymbol{B})=1$，$r(\\boldsymbol{A})=1$ 或 $r(\\boldsymbol{A})=2$，因此选项 (A)，(C) 不正确；当 $a=2$ 时，$r(\\boldsymbol{B})=2$，必有 $r(\\boldsymbol{A})=1$，因此选项 (D) 正确，选项 (B) 不正确.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0370"
   },
@@ -8827,7 +8827,7 @@ export const questionsMathExercise = [
     ],
     "explain": "显然 $r(\\boldsymbol{C})=1$，且\n$$\\boldsymbol{B}=\\begin{pmatrix}1&2&2\\\\2&1&1\\\\-2&-1&a\\end{pmatrix}\\to\\begin{pmatrix}1&2&2\\\\0&-3&-3\\\\0&3&a+4\\end{pmatrix}\\to\\begin{pmatrix}1&2&2\\\\0&1&1\\\\0&0&a+1\\end{pmatrix},$$\n当 $a\\neq-1$ 时，有 $r(\\boldsymbol{B})=3$，即 $\\boldsymbol{B}$ 可逆，因为 $\\boldsymbol{AB}=\\boldsymbol{C}$，故 $r(\\boldsymbol{A})=r(\\boldsymbol{AB})=r(\\boldsymbol{C})=1$. 故应选 (C).\n因为 (C) 成立，所以 (D) 显然不成立. (A)，(B) 也不成立，可举反例如下.\n当 $a=-1$ 时，可取 $\\boldsymbol{A}=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}$，有 $\\boldsymbol{AB}=\\boldsymbol{C}$，此时 $r(\\boldsymbol{A})=1$；也可取 $\\boldsymbol{A}=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&1&1\\end{pmatrix}$，也有 $\\boldsymbol{AB}=\\boldsymbol{C}$，此时 $r(\\boldsymbol{A})=2$.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0371"
   },
@@ -8847,7 +8847,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0372"
   },
@@ -8867,7 +8867,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0373"
   },
@@ -8887,7 +8887,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0374"
   },
@@ -8907,7 +8907,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0375"
   },
@@ -8939,7 +8939,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由\n$$\\begin{vmatrix}a_{12} & a_{14}\\\\ a_{32} & a_{34}\\end{vmatrix}\\neq 0,$$\n知 $r(A)\\geqslant 2$. 但\n$$\\begin{vmatrix}a_{11} & a_{12} & a_{13}\\\\ a_{21} & a_{22} & a_{23}\\\\ a_{31} & a_{32} & a_{33}\\end{vmatrix}=0,$$\n不能得出 $r(A)<3$, 也就得不出 $r(A)=2$, 故①错误.\n由（*）知 $\\begin{bmatrix}a_{12}\\\\ a_{32}\\end{bmatrix},\\begin{bmatrix}a_{14}\\\\ a_{34}\\end{bmatrix}$ 线性无关, 增加分量的 $\\boldsymbol{\\alpha}_2=\\begin{bmatrix}a_{12}\\\\ a_{22}\\\\ a_{32}\\end{bmatrix},\\boldsymbol{\\alpha}_4=\\begin{bmatrix}a_{14}\\\\ a_{24}\\\\ a_{34}\\end{bmatrix}$ 仍线性无关, 故②正确.\n由（**）知向量 $[a_{11},a_{12},a_{13}],[a_{21},a_{22},a_{23}],[a_{31},a_{32},a_{33}]$ 线性相关, 但不能保证增加分量得到的 $\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3$ 线性相关, 故③错误.\n由（**）知 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性相关, 故④正确.\n故应选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x0376"
   },
@@ -8971,7 +8971,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由于向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性无关, 且向量 $\\boldsymbol{\\beta}_2$ 不能由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性表示, 因此向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\beta}_2$ 线性无关, 故向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\beta}_2$ 线性无关, 应选(D).\n【注】当向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\beta}_1$ 线性相关时, 向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\beta}_1$ 可能线性相关, 也可能线性无关, 例如当 $\\boldsymbol{\\beta}_1=\\boldsymbol{0}$ 时是线性相关的, 当 $\\boldsymbol{\\beta}_1=\\boldsymbol{\\alpha}_3$ 时是线性无关的.",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0377"
   },
@@ -9003,7 +9003,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】令 $A=[x_1,x_2,x_3]$, 则向量组 $x_1,x_2,x_3$ 线性无关 $\\Leftrightarrow r(A)=3$. 对 $A$ 作初等行变换, 得\n$$A=\\begin{bmatrix}1 & 1 & -1\\\\ 2 & k & -3\\\\ 2 & -1 & 1\\\\ -4 & -4 & k+6\\end{bmatrix}\\to\\begin{bmatrix}1 & 1 & -1\\\\ 0 & k-2 & -1\\\\ 0 & -3 & 3\\\\ 0 & 0 & k+2\\end{bmatrix}\\to\\begin{bmatrix}1 & 1 & -1\\\\ 0 & 1 & -1\\\\ 0 & 0 & k-3\\\\ 0 & 0 & k+2\\end{bmatrix}.$$\n因为 $k-3$ 与 $k+2$ 不同时为 0, 所以对任意常数 $k$, 都有 $r(A)=3$, 向量组 $x_1,x_2,x_3$ 线性无关. 应选(A).",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0378"
   },
@@ -9035,7 +9035,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】令 $A=[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3]$, 则向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性无关 $\\Leftrightarrow r(A)=3$. 对 $A$ 作初等行变换, 得\n$$A=\\begin{bmatrix}1 & 1 & -1\\\\ 1 & k & -3\\\\ 0 & -2 & 2\\\\ -2 & 0 & k+4\\end{bmatrix}\\to\\begin{bmatrix}1 & 1 & -1\\\\ 0 & k-1 & -2\\\\ 0 & 1 & -1\\\\ 0 & 2 & k+2\\end{bmatrix}\\to\\begin{bmatrix}1 & 1 & -1\\\\ 0 & 1 & -1\\\\ 0 & 0 & k-3\\\\ 0 & 0 & k+4\\end{bmatrix}.$$\n注意到 $k-3$ 与 $k+4$ 显然不可能同时为 0, 所以对任意常数 $k$, 恒有 $r(A)=3$, 向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性无关.",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0379"
   },
@@ -9067,7 +9067,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】$[\\boldsymbol{\\alpha}+k\\boldsymbol{\\beta},\\boldsymbol{\\beta}+k\\boldsymbol{\\gamma},\\boldsymbol{\\alpha}-\\boldsymbol{\\gamma}]=[\\boldsymbol{\\alpha},\\boldsymbol{\\beta},\\boldsymbol{\\gamma}]\\begin{bmatrix}1 & 0 & 1\\\\ k & 1 & 0\\\\ 0 & k & -1\\end{bmatrix}.$\n设\n$$A=\\begin{bmatrix}1 & 0 & 1\\\\ k & 1 & 0\\\\ 0 & k & -1\\end{bmatrix},$$\n则 $|A|=k^2-1$.\n当向量组 $\\boldsymbol{\\alpha}+k\\boldsymbol{\\beta},\\boldsymbol{\\beta}+k\\boldsymbol{\\gamma},\\boldsymbol{\\alpha}-\\boldsymbol{\\gamma}$ 线性无关时, $|A|=k^2-1\\neq 0$, 即 $k\\neq\\pm 1$, 所以 $k\\neq 1$ 是向量组 $\\boldsymbol{\\alpha}+k\\boldsymbol{\\beta},\\boldsymbol{\\beta}+k\\boldsymbol{\\gamma},\\boldsymbol{\\alpha}-\\boldsymbol{\\gamma}$ 线性无关的必要条件.\n当 $k\\neq 1$ 但 $k=-1$ 时, $|A|=0$, 向量组 $\\boldsymbol{\\alpha}+k\\boldsymbol{\\beta},\\boldsymbol{\\beta}+k\\boldsymbol{\\gamma},\\boldsymbol{\\alpha}-\\boldsymbol{\\gamma}$ 线性相关, 所以 $k\\neq 1$ 不是向量组 $\\boldsymbol{\\alpha}+k\\boldsymbol{\\beta},\\boldsymbol{\\beta}+k\\boldsymbol{\\gamma},\\boldsymbol{\\alpha}-\\boldsymbol{\\gamma}$ 线性无关的充分条件.\n故正确选项为(C).",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0380"
   },
@@ -9099,7 +9099,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】因为向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性相关, 所以向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 的秩 $r([\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3])\\leqslant 2$. 又因为\n$$[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3]=\\begin{bmatrix}1 & 2 & 0\\\\ 0 & 1 & a\\\\ 2 & a & 5\\\\ a & 4 & -6\\end{bmatrix}\\to\\begin{bmatrix}1 & 2 & 0\\\\ 0 & 1 & a\\\\ 0 & a-4 & 5\\\\ 0 & 4-2a & -6\\end{bmatrix},$$\n所以当 $\\dfrac{1}{a-4}=\\dfrac{a}{5}$ 且 $\\dfrac{1}{4-2a}=\\dfrac{a}{-6}$, 即 $a=-1$ 时, 上述矩阵的秩为 2, 这时向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性相关.\n故正确选项为(A).",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0381"
   },
@@ -9131,7 +9131,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】$\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\cdots,\\boldsymbol{\\alpha}_s$ 线性无关, $\\boldsymbol{\\beta}=k_1\\boldsymbol{\\alpha}_1+k_2\\boldsymbol{\\alpha}_2+\\cdots+k_s\\boldsymbol{\\alpha}_s$, 其中 $k_1,k_2,\\cdots,k_s$ 全不为零, 则 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\cdots,\\boldsymbol{\\alpha}_s,\\boldsymbol{\\beta}$ 这 $s+1$ 个向量中任取 $s$ 个向量均线性无关, 故向量组 $\\boldsymbol{\\alpha}_1,\\cdots,\\boldsymbol{\\alpha}_{i-1},\\boldsymbol{\\beta},\\boldsymbol{\\alpha}_{i+1},\\cdots,\\boldsymbol{\\alpha}_s$ 线性无关.\n可用反证法, 证明如下：已知 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\cdots,\\boldsymbol{\\alpha}_s$ 线性无关, 故 $\\boldsymbol{\\alpha}_1,\\cdots,\\boldsymbol{\\alpha}_{i-1},\\boldsymbol{\\alpha}_{i+1},\\cdots,\\boldsymbol{\\alpha}_s$ 线性无关, 若 $\\boldsymbol{\\alpha}_1,\\cdots,\\boldsymbol{\\alpha}_{i-1},\\boldsymbol{\\alpha}_{i+1},\\cdots,\\boldsymbol{\\alpha}_s,\\boldsymbol{\\beta}$ 线性相关, 则 $\\boldsymbol{\\beta}=\\lambda_1\\boldsymbol{\\alpha}_1+\\cdots+\\lambda_{i-1}\\boldsymbol{\\alpha}_{i-1}+\\lambda_{i+1}\\boldsymbol{\\alpha}_{i+1}+\\cdots+\\lambda_s\\boldsymbol{\\alpha}_s$, 这和“$\\boldsymbol{\\beta}=k_1\\boldsymbol{\\alpha}_1+k_2\\boldsymbol{\\alpha}_2+\\cdots+k_s\\boldsymbol{\\alpha}_s$, 其中 $k_1,\\cdots,k_s$ 全不为零”矛盾.\n故应选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0382"
   },
@@ -9163,7 +9163,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】$[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3\\mid\\boldsymbol{\\alpha}_4]=\\begin{bmatrix}1 & 2 & a & 0\\\\ 1 & a & 3 & 2\\\\ 2 & 4 & 6 & 2a\\end{bmatrix}\\to\\begin{bmatrix}1 & 2 & a & 0\\\\ 0 & a-2 & 3-a & 2\\\\ 0 & 0 & 6-2a & 2a\\end{bmatrix},$\n故当 $a=3$ 时, 向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4$ 秩是 3, 向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 的秩是 2, 即向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4$ 与向量组 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 不等价.\n故正确选项为(B).",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0383"
   },
@@ -9195,7 +9195,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】两个向量组等价的充要条件是\n$$r([\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3])=r([\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3\\mid\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3])=r([\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3]).$$\n对矩阵 $[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3\\mid\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3]$ 作初等行变换, 有\n$$\\begin{bmatrix}1 & 3 & 9 & 0 & 3 & 1\\\\ 2 & 0 & 6 & 1 & a & 1\\\\ -3 & -3 & -15 & -1 & 1 & b\\end{bmatrix}\\to\\begin{bmatrix}1 & 3 & 9 & 0 & 3 & 1\\\\ 0 & -6 & -12 & 1 & a-6 & -1\\\\ 0 & 6 & 12 & -1 & 10 & b+3\\end{bmatrix}$$\n$$\\to\\begin{bmatrix}1 & 3 & 9 & 0 & 3 & 1\\\\ 0 & -6 & -12 & 1 & a-6 & -1\\\\ 0 & 0 & 0 & 0 & a+4 & b+2\\end{bmatrix},$$\n可见当 $a=-4, b=-2$ 时, $r([\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3])=r([\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3\\mid\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3])=r([\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3])=2$, 两个向量组等价.",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0384"
   },
@@ -9227,7 +9227,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】因为 $\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3$ 为正交向量组, 所以可借助施密特正交化方法解题.\n$$\\boldsymbol{\\beta}_1=\\boldsymbol{\\alpha}_1=\\begin{bmatrix}1\\\\ 1\\\\ 0\\end{bmatrix},\\boldsymbol{\\beta}_2=\\boldsymbol{\\alpha}_2-\\frac{(\\boldsymbol{\\alpha}_2,\\boldsymbol{\\beta}_1)}{(\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_1)}\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_3=\\boldsymbol{\\alpha}_3-\\frac{(\\boldsymbol{\\alpha}_3,\\boldsymbol{\\beta}_1)}{(\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_1)}\\boldsymbol{\\beta}_1-\\frac{(\\boldsymbol{\\alpha}_3,\\boldsymbol{\\beta}_2)}{(\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_2)}\\boldsymbol{\\beta}_2,$$\n即 $k_1=\\dfrac{(\\boldsymbol{\\alpha}_2,\\boldsymbol{\\beta}_1)}{(\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_1)}=\\dfrac{1}{2}$, 将 $k_1=\\dfrac{1}{2}$ 代入, 可得 $\\boldsymbol{\\beta}_2=\\boldsymbol{\\alpha}_2-\\dfrac{1}{2}\\boldsymbol{\\beta}_1=\\begin{bmatrix}\\dfrac{1}{2}\\\\[2mm]-\\dfrac{1}{2}\\\\[2mm]1\\end{bmatrix}$, 故\n$$k_2=\\frac{(\\boldsymbol{\\alpha}_3,\\boldsymbol{\\beta}_1)}{(\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_1)}=-\\frac{1}{2},k_3=\\frac{(\\boldsymbol{\\alpha}_3,\\boldsymbol{\\beta}_2)}{(\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_2)}=-\\frac{1}{3}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0385"
   },
@@ -9247,7 +9247,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0386"
   },
@@ -9267,7 +9267,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x0387"
   },
@@ -9664,7 +9664,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$A\\xi_1=\\xi_1$，$A\\xi_2=-\\xi_2$，两式的两端均在左边乘 $A$，得\n$$A^2\\xi_1=A\\xi_1=\\xi_1, A^2\\xi_2=A(-\\xi_2)=-A\\xi_2=\\xi_2,$$\n故有 $A^2\\xi_1+A^2\\xi_2=A^2(\\xi_1+\\xi_2)=\\xi_1+\\xi_2$，故(D)成立，应选(D).\n对于(A)，若 $k=0$，$k\\xi_1=0$，零向量不是 $A$ 的特征向量.\n对于(B)，$A(\\xi_1+\\xi_2)=\\xi_1-\\xi_2\\neq 0(\\xi_1+\\xi_2)$，则 $\\xi_1+\\xi_2$ 不是 $A$ 对应 $\\lambda=0$ 的特征向量.\n对于(C)，$A(\\xi_1-\\xi_2)=\\xi_1+\\xi_2\\neq 2(\\xi_1-\\xi_2)$，则 $\\xi_1-\\xi_2$ 不是 $A$ 对应 $\\lambda=2$ 的特征向量.",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-018",
     "source": "original",
     "id": "q-math-x0401"
   },
@@ -10237,7 +10237,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0424"
   },
@@ -10269,7 +10269,7 @@ export const questionsMathExercise = [
     ],
     "explain": "记二次型 $f(x_1, x_2, x_3)$ 的矩阵为 $\\boldsymbol{A}$. 由于 $f(x_1, x_2, x_3)$ 经正交变换可化为标准形 $f = 5y_1^2 - y_2^2 - y_3^2$，因此 $\\boldsymbol{A}$ 的特征值为 $5, -1, -1$. 于是，$\\operatorname{tr}(\\boldsymbol{A}) = 3a = 5 + (-1) + (-1) = 3$，故 $a = 1$. 应选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0425"
   },
@@ -10288,7 +10288,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0426"
   },
@@ -10307,7 +10307,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0427"
   },
@@ -10339,7 +10339,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\boldsymbol{A}$ 是实对称矩阵，$\\boldsymbol{B}$ 是对角矩阵，若 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 相似，则必有 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 合同. 因\n$$|\\lambda \\boldsymbol{E} - \\boldsymbol{A}| = \\begin{vmatrix} \\lambda & 0 & 0 & -1 \\\\ 0 & \\lambda & -1 & 0 \\\\ 0 & -1 & \\lambda & 0 \\\\ -1 & 0 & 0 & \\lambda \\end{vmatrix} = \\begin{vmatrix} \\lambda - 1 & 0 & 0 & -1 \\\\ 0 & \\lambda - 1 & -1 & 0 \\\\ 0 & -1 + \\lambda & \\lambda & 0 \\\\ -1 + \\lambda & 0 & 0 & \\lambda \\end{vmatrix}$$\n$$= \\begin{vmatrix} \\lambda - 1 & 0 & 0 & -1 \\\\ 0 & \\lambda - 1 & -1 & 0 \\\\ 0 & 0 & \\lambda + 1 & 0 \\\\ 0 & 0 & 0 & \\lambda + 1 \\end{vmatrix} \\\\ = (\\lambda - 1)^2 (\\lambda + 1)^2,$$\n则 $\\boldsymbol{A}$ 有特征值 $\\lambda_1 = 1$（二重），$\\lambda_2 = -1$（二重），故 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 相似且合同.\n故应选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0428"
   },
@@ -10371,7 +10371,7 @@ export const questionsMathExercise = [
     ],
     "explain": "记互换单位矩阵 $\\boldsymbol{E}$ 的第 $i$ 行(列)与第 $j$ 行(列)所得的初等矩阵为 $\\boldsymbol{E}_{ij}$，有 $\\boldsymbol{E}_{ij} \\boldsymbol{A} \\boldsymbol{E}_{ij} - \\boldsymbol{C}$. 由于 $\\boldsymbol{E}_{ij}^{\\mathrm T} = \\boldsymbol{E}_{ij}^{-1} = \\boldsymbol{E}_{ij}$，故 $\\boldsymbol{A}$ 与 $\\boldsymbol{C}$ 等价、相似且合同.\n应选(A).",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0429"
   },
@@ -10403,7 +10403,7 @@ export const questionsMathExercise = [
     ],
     "explain": "正定矩阵的必要条件是 $a_{ii} > 0 \\ (i = 1, 2, \\cdots, n)$ 及行列式大于 0，可借此排除选项.\n矩阵 $\\boldsymbol{A}$ 中 $a_{33} = 0$，矩阵 $\\boldsymbol{C}$ 中 $c_{33} = -1$，故均不正定，排除.\n$$|\\boldsymbol{D}| = \\begin{vmatrix} 1 & 2 & -1 \\\\ 2 & 5 & -3 \\\\ -1 & -3 & 2 \\end{vmatrix} = \\begin{vmatrix} 1 & 0 & 0 \\\\ 2 & 1 & -1 \\\\ -1 & -1 & 1 \\end{vmatrix} = 0,$$\n故 $\\boldsymbol{D}$ 也不正定.\n对于 $\\boldsymbol{B} = \\begin{bmatrix} 2 & -1 & 1 \\\\ -1 & 2 & 2 \\\\ 1 & 2 & 5 \\end{bmatrix}$，其顺序主子式\n$$2 > 0,$$\n$$\\begin{vmatrix} 2 & -1 \\\\ -1 & 2 \\end{vmatrix} = 3 > 0,$$\n$$|\\boldsymbol{B}| = \\begin{vmatrix} 2 & -1 & 1 \\\\ -1 & 2 & 2 \\\\ 1 & 2 & 5 \\end{vmatrix} = \\begin{vmatrix} 0 & -1 & 0 \\\\ 3 & 2 & 4 \\\\ 5 & 2 & 7 \\end{vmatrix} = 1 > 0,$$\n故 $\\boldsymbol{B}$ 是正定矩阵，应选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0430"
   },
@@ -10422,7 +10422,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0431"
   },
@@ -10441,7 +10441,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0432"
   },
@@ -10473,7 +10473,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $|\\lambda E-A|=\\begin{vmatrix}\\lambda+3&0&0\\\\0&\\lambda+1&-2\\\\0&-2&\\lambda-2\\end{vmatrix}=(\\lambda+3)(\\lambda+2)(\\lambda-3)$，故矩阵 $A$ 的特征值为 $-3,-2,3$. 由于 $|\\lambda E-B|=\\begin{vmatrix}\\lambda&-3&0\\\\-3&\\lambda&0\\\\0&0&\\lambda-k\\end{vmatrix}=(\\lambda+3)(\\lambda-3)(\\lambda-k)$，故矩阵 $B$ 的特征值为 $-3,k,3$. 由于 $A$ 与 $B$ 合同但不相似，故 $A$ 与 $B$ 的正、负特征值的个数分别相同，但 $A$ 与 $B$ 的特征值不全相同. 因此，$k<0$ 且 $k\\neq -2$.",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0433"
   },
@@ -10505,7 +10505,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为 $r(A)=2$，所以 $\\lambda_1=0$ 是 $A$ 的特征值，又 $A$ 的各行元素之和均为 2，所以\n$$A\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}=\\begin{pmatrix}2\\\\2\\\\2\\end{pmatrix}=2\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix},$$\n即 $\\lambda_2=2$ 是 $A$ 的一个特征值. 又 $A$ 的主对角线元素之和为 5，所以 $\\lambda_1+\\lambda_2+\\lambda_3=5$，解得 $\\lambda_3=3$.\n设正交矩阵 $Q$ 使 $Q^{\\mathrm{T}}AQ=\\begin{pmatrix}\\lambda_1&0&0\\\\0&\\lambda_2&0\\\\0&0&\\lambda_3\\end{pmatrix}$. 令 $x=Qy$，其中 $y=\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}$，且满足\n$$y_1^2+y_2^2+y_3^2=x_1^2+x_2^2+x_3^2=1,$$\n所以\n$$\\begin{aligned}f(x_1,x_2,x_3)&=x^{\\mathrm{T}}Ax=[y_1,y_2,y_3]\\begin{pmatrix}\\lambda_1&0&0\\\\0&\\lambda_2&0\\\\0&0&\\lambda_3\\end{pmatrix}\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}=\\lambda_1y_1^2+\\lambda_2y_2^2+\\lambda_3y_3^2\\\\&\\leqslant\\lambda_3(y_1^2+y_2^2+y_3^2)=3.\\end{aligned}$$\n当 $y_1=y_2=0$，$y_3=1$ 时，$x_1^2+x_2^2+x_3^2=1$，且上述等号成立，故二次型 $f(x_1,x_2,x_3)$ 满足条件 $x_1^2+x_2^2+x_3^2=1$ 的最大值为 3.",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0434"
   },
@@ -10524,7 +10524,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0435"
   },
@@ -10556,7 +10556,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$Q=[\\boldsymbol{\\alpha}+\\boldsymbol{\\beta},2\\boldsymbol{\\alpha}]=[\\boldsymbol{\\alpha},\\boldsymbol{\\beta}]\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}=P\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}$，故\n$$\\begin{aligned}Q^{\\mathrm{T}}AQ&=\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}^{\\mathrm{T}}P^{\\mathrm{T}}AP\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}\\\\&=\\begin{pmatrix}1&1\\\\2&0\\end{pmatrix}\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}\\\\&=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}.\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0436"
   },
@@ -10575,7 +10575,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0437"
   },
@@ -10594,7 +10594,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0438"
   },
@@ -10613,7 +10613,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0439"
   },
@@ -10645,7 +10645,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知二次型 $f$ 的矩阵为 $A=\\begin{bmatrix}1&-1&0\\\\-1&1&0\\\\0&0&2\\end{bmatrix}$。由于\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-1&1&0\\\\1&\\lambda-1&0\\\\0&0&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-2)^{2},$$\n故 $A$ 的特征值为 $2,2,0$，从而 $A^{2}$ 的特征值为 $4,4,0$。由于 $A$ 为实对称矩阵，故 $A^{2}$ 也为实对称矩阵，从而存在正交矩阵 $Q$，使得\n$$Q^{-1}A^{2}Q=Q^{\\mathrm{T}}A^{2}Q=\\begin{bmatrix}4&0&0\\\\0&4&0\\\\0&0&0\\end{bmatrix},$$\n即 $A^{2}$ 与 $\\begin{bmatrix}4&0&0\\\\0&4&0\\\\0&0&0\\end{bmatrix}$ 既相似又合同。\n应选(B)。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0440"
   },
@@ -10677,7 +10677,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一　对于选项(A)，存在 $x_{1}=[1,1,1,1]^{\\mathrm{T}}$，使得 $f_{1}(x_{1})=0$，$f_{1}$ 不正定。\n对于选项(B)，存在 $x_{2}=[1,-1,1,-1]^{\\mathrm{T}}$，使得 $f_{2}(x_{2})=0$，$f_{2}$ 不正定。\n对于选项(C)，存在 $x_{3}=[1,1,-1,-1]^{\\mathrm{T}}$，使得 $f_{3}(x_{3})=0$，$f_{3}$ 不正定。\n由排除法，知应选(D)。\n方法二　对于选项(D)，\n$$f_{4}(x_{1},x_{2},x_{3},x_{4})=(x_{1}-x_{2})^{2}+(x_{2}+x_{3})^{2}+(x_{3}+x_{4})^{2}+(x_{4}+x_{1})^{2},$$\n令\n$$\\begin{cases}y_{1}=x_{1}-x_{2},\\\\y_{2}=x_{2}+x_{3},\\\\y_{3}=x_{3}+x_{4},\\\\y_{4}=x_{4}+x_{1},\\end{cases}$$\n即\n$$y=\\begin{bmatrix}1&-1&0&0\\\\0&1&1&0\\\\0&0&1&1\\\\1&0&0&1\\end{bmatrix}x=Cx,$$\n其中\n$$|C|=\\begin{vmatrix}1&-1&0&0\\\\0&1&1&0\\\\0&0&1&1\\\\1&0&0&1\\end{vmatrix}=\\begin{vmatrix}1&0&0&0\\\\0&1&1&0\\\\0&0&1&1\\\\1&1&0&1\\end{vmatrix}=\\begin{vmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{vmatrix}=2\\neq 0.$$\n故 $x=C^{-1}y$ 是可逆线性变换，则由 $f_{4}\\xlongequal{x=C^{-1}y}y_{1}^{2}+y_{2}^{2}+y_{3}^{2}+y_{4}^{2}$，知 $f_{4}$ 是正定二次型。\n方法三　$f_{4}(x_{1},x_{2},x_{3},x_{4})=(x_{1}-x_{2})^{2}+(x_{2}+x_{3})^{2}+(x_{3}+x_{4})^{2}+(x_{4}+x_{1})^{2}$\n$$=[x_{1}-x_{2},x_{2}+x_{3},x_{3}+x_{4},x_{4}+x_{1}]\\begin{bmatrix}x_{1}-x_{2}\\\\x_{2}+x_{3}\\\\x_{3}+x_{4}\\\\x_{4}+x_{1}\\end{bmatrix}$$\n$$=[x_{1},x_{2},x_{3},x_{4}]\\begin{bmatrix}1&0&0&1\\\\-1&1&0&0\\\\0&1&1&0\\\\0&0&1&1\\end{bmatrix}\\begin{bmatrix}1&-1&0&0\\\\0&1&1&0\\\\0&0&1&1\\\\1&0&0&1\\end{bmatrix}\\begin{bmatrix}x_{1}\\\\x_{2}\\\\x_{3}\\\\x_{4}\\end{bmatrix}$$\n$$=x^{\\mathrm{T}}D^{\\mathrm{T}}Dx=x^{\\mathrm{T}}Ax,$$\n其中 $A=D^{\\mathrm{T}}D$，$|D|=\\begin{vmatrix}1&-1&0&0\\\\0&1&1&0\\\\0&0&1&1\\\\1&0&0&1\\end{vmatrix}=1+(-1)^{5}\\begin{vmatrix}-1&0&0\\\\1&1&0\\\\0&1&1\\end{vmatrix}=2\\neq 0$，所以 $D$ 是可逆矩阵。故知 $A=D^{\\mathrm{T}}D$ 是正定矩阵，$f_{4}$ 是正定二次型。\n方法四　写出各二次型对应的矩阵，用顺序主子式是否都大于零来判别。\n【注】要说明二次型不正定，只需找到 $x\\neq 0$，使得 $f(x)\\leqslant 0$ 即可；要说明二次型正定，则应给出证明（利用二次型正定的定义或充分必要条件）。\n有人认为：四个选项均是正的平方和，作变换均可化为 $y_{1}^{2}+y_{2}^{2}+y_{3}^{2}+y_{4}^{2}$，从而认为四个选项都正确。你认为呢？这里作的变换是可逆线性变换吗？注意，选项(D)中平方和，并非配方法中的平方和，但所作变换确是可逆线性变换。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0441"
   },
@@ -10696,7 +10696,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0442"
   },
@@ -10715,7 +10715,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0443"
   },
@@ -10734,7 +10734,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0444"
   },
@@ -10766,7 +10766,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $\\begin{cases}x_{1}=y_{1}+y_{2},\\\\x_{2}=y_{1}-y_{2},\\\\x_{3}=y_{3},\\end{cases}$ 则\n$$f=-2y_{1}^{2}+2y_{2}^{2}+4y_{1}y_{3}-8y_{2}y_{3}\\\\=-2(y_{1}-y_{3})^{2}+2(y_{2}-2y_{3})^{2}-6y_{3}^{2},$$\n再令 $\\begin{cases}z_{1}=y_{1}-y_{3},\\\\z_{2}=y_{2}-2y_{3},\\\\z_{3}=y_{3},\\end{cases}$ 则\n$$f=-2z_{1}^{2}+2z_{2}^{2}-6z_{3}^{2}=0,$$\n且作的两次变换均为可逆线性变换，故 $z_{2}^{2}=z_{1}^{2}+3z_{3}^{2}$ 为锥面。\n【注】本题新意在于命制成 $f=0$，而以往真题一般命制成 $f=1$。若考生不注意，可能错选(C)。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0445"
   },
@@ -10785,7 +10785,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0446"
   },
@@ -10817,7 +10817,7 @@ export const questionsMathExercise = [
     ],
     "explain": "对于正确选项(A)，可证明如下：\n由于\n$$A = A\\Omega = A(B \\cup \\overline{B}) = AB \\cup A\\overline{B},$$\n$$B = B\\Omega = B(A \\cup \\overline{A}) = AB \\cup \\overline{A}B,$$\n故\n$$P(A)P(B) = [P(AB) + P(A\\overline{B})][P(AB) + P(\\overline{A}B)]$$\n$$= [P(AB) + P(A\\overline{B}) + P(\\overline{A}B)]P(AB) + P(\\overline{A}B)P(A\\overline{B})$$\n$$\\geqslant [P(AB) + P(A\\overline{B}) + P(\\overline{A}B)]P(AB) = P(A \\cup B)P(AB).$$\n对于选项(B)，(C)，(D)，可取反例排除：\n设 $\\Omega = \\{\\omega_1, \\omega_2, \\omega_3, \\omega_4, \\omega_5, \\omega_6\\}$，$A = \\{\\omega_1, \\omega_2\\}$，$B = \\{\\omega_2, \\omega_3, \\omega_4\\}$，且 $P(\\omega_1) = P(\\omega_2) = \\cdots = P(\\omega_6) = \\frac{1}{6}$，则\n$$P(A) = \\frac{1}{3}, P(B) = \\frac{1}{2}, P(A \\cup B) = \\frac{2}{3}, P(AB) = \\frac{1}{6},$$\n于是\n$$P(A) + P(B) = \\frac{5}{6} > 2 \\times \\frac{1}{6} = 2P(AB),$$\n$$P(A) + P(AB) = \\frac{1}{2} < \\frac{2}{3} = P(A \\cup B),$$\n$$P(A) + P(B) = \\frac{5}{6} > \\frac{2}{3} \\times \\frac{1}{6} = P(A \\cup B)P(AB).$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x0447"
   },
@@ -10849,7 +10849,7 @@ export const questionsMathExercise = [
     ],
     "explain": "充分性：\n由 $P(A) = P(\\overline{A})$，知 $P(A) = 1 - P(A)$，得 $P(A) = \\frac{1}{2}$，故\n$$P(A) = \\frac{1}{2} = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{4} + [P(A)]^2.$$\n必要性：\n由 $P(A) = \\frac{1}{4} + [P(A)]^2$，解得 $P(A) = \\frac{1}{2}$，故 $P(A) = P(\\overline{A}) = \\frac{1}{2}$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0448"
   },
@@ -10881,7 +10881,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设 $A = \\{\\text{向上走}\\}$，则 $\\overline{A} = \\{\\text{向右走}\\}$，又设\n$$B = \\{\\text{走到}(3,2)\\}, \\quad B_0 = \\{\\text{按向右, 向上, 向右, 向上, 向右的方式走到}(3,2)\\},$$\n从而有\n$$P(A) = p, P(\\overline{A}) = 1 - p,$$\n$$P(B) = C_5^2 p^2 (1 - p)^3, \\quad P(B_0) = (1 - p)p(1 - p)p(1 - p),$$\n且 $B_0 \\subset B$，故 $B \\cap B_0 = B_0$. 于是\n$$P(B_0 \\mid B) = \\frac{P(BB_0)}{P(B)} = \\frac{P(B_0)}{P(B)} = \\frac{1}{C_5^2} = \\frac{1}{10}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0449"
   },
@@ -10913,7 +10913,7 @@ export const questionsMathExercise = [
     ],
     "explain": "把“甲、乙两个篮球队比赛”视为随机试验 $E$，其基本事件空间为 $\\Omega = \\{\\omega_1, \\omega_2, \\omega_3\\}$，其中 $\\omega_1 = \\{\\text{甲胜}\\}$，$\\omega_2 = \\{\\text{乙胜}\\}$，$\\omega_3 = \\{\\text{平局}\\}$.\n事件 $A = \\{\\text{甲胜而乙负}\\} = \\{\\omega_1\\}$，因此 $\\overline{A} = \\{\\omega_2, \\omega_3\\}$，即表示“$\\{\\text{乙胜或平局}\\} = B_4$”. 于是选项(D)正确.\n【注】选项中事件 $B_1, B_2, B_3, B_4$ 可以通过基本事件分别表示为\n$$B_1 = \\{\\omega_2\\}, B_2 = \\{\\omega_3\\}, B_3 = \\{\\omega_1, \\omega_3\\}, B_4 = \\{\\omega_2, \\omega_3\\}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0450"
   },
@@ -10933,7 +10933,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0451"
   },
@@ -10965,7 +10965,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$P(\\overline{A} \\mid \\overline{B}) = 1 - P(A \\mid \\overline{B}) = 1 - \\frac{P(A\\overline{B})}{P(\\overline{B})} = 1 - \\frac{P(A - B)}{P(\\overline{B})} = 1 - 0 = 1$，所以应选(D).\n由 $P(A - B) = 0$ 得不出 $A - B = \\varnothing$，也就得不出 $A \\subset B$，即选项(A)不正确.\n由选项(B)得 $P(A) > P(B)$，也就有 $P(A) > P(AB)$，这与题设条件 $P(A - B) = P(A) - P(AB) = 0$ 矛盾，故选项(B)也不正确.\n对于选项(C)，由 $P(\\overline{B} \\mid \\overline{A}) = \\frac{P(\\overline{A}\\,\\overline{B})}{P(\\overline{A})} = 0$，得 $P(\\overline{A}\\,\\overline{B}) = 0$. 而实际上，\n$$P(\\overline{A}\\,\\overline{B}) = 1 - P(A \\cup B) = 1 - [P(B) + P(A - B)] = 1 - P(B) \\neq 0,$$\n故选项(C)也不正确.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0452"
   },
@@ -10997,7 +10997,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【分析】本题采用直选法比较简便.\n【解析】方法一　直选法. 由 $\\overline{A+B} \\supset C$，可见 $A + B \\subset \\overline{C}$，所以选项(C)正确.\n方法二　排除法. 容易证明选项(A)，(B)和(D)不正确. 事实上，设 $A = B$，由 $\\overline{A} = \\overline{A+B} \\supset C$，可见\n$$\\overline{A} + \\overline{B} = \\overline{A} \\supset C, \\quad AB = \\overline{\\overline{A} + \\overline{B}} = A \\subset \\overline{C},$$\n因此选项(A)和(D)都不正确. 其次由条件 $\\overline{A+B} \\supset C$，可见\n$$\\overline{AB} = \\overline{A} + \\overline{B} \\supset C,$$\n所以选项(B)不正确. 于是选项(C)正确.\n【注】该题可以用概率的语言表述. 对于任意事件 $A, B, C$，若 $\\overline{A+B} \\supset C$，则（　）.\n(A) $P(\\overline{A} + \\overline{B}) > P(\\overline{C})$　　(B) $P(\\overline{A}\\,\\overline{B}) > P(\\overline{C})$\n(C) $P(A + B) < P(\\overline{C})$　　(D) $P(AB) < P(C)$\n那么，利用上面的分析容易得到选项(C)正确.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0453"
   },
@@ -11017,7 +11017,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0454"
   },
@@ -11049,7 +11049,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设 $A_k$ 表示事件“第 $k$ 次取到白球”（$k = 1, 2$），则所求概率为\n$$P[A_1A_2 \\mid (A_1 \\cup \\overline{A}_1A_2)] = \\frac{P(A_1A_2)}{P(A_1 \\cup \\overline{A}_1A_2)} = \\frac{P(A_1A_2)}{P(A_1) + P(\\overline{A}_1A_2)}$$\n$$= \\frac{\\dfrac{C_4^1 C_3^1}{C_{10}^1 C_9^1}}{\\dfrac{C_4^1 C_9^1 + C_6^1 C_4^1}{C_{10}^1 C_9^1}} = \\frac{1}{5}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0455"
   },
@@ -11081,7 +11081,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为 $A, B$ 互不相容，故 $P(ABC) = 0$. 又 $B, C$ 相互独立，故 $P(BC) = P(B)P(C) = \\frac{1}{4}$，所以\n$$P[A \\mid (A \\cup BC)] = \\frac{P(A \\cup ABC)}{P(A \\cup BC)} = \\frac{P(A)}{P(A) + P(BC) - P(ABC)}$$\n$$= \\frac{P(A)}{P(A) + P(B)P(C)} = \\frac{P(A)}{P(A) + \\frac{1}{4}} = \\frac{1}{2},$$\n解得 $P(A) = \\frac{1}{4}$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0456"
   },
@@ -11101,7 +11101,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0457"
   },
@@ -11121,7 +11121,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0458"
   },
@@ -11141,7 +11141,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0459"
   },
@@ -11161,7 +11161,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x0460"
   },
@@ -11193,7 +11193,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意，\n$$P\\{X\\geqslant 1\\}=1-P\\{X=0\\}=1-\\mathrm{C}_n^0\\left(\\frac{1}{3}\\right)^0\\left(\\frac{2}{3}\\right)^n=1-\\left(\\frac{2}{3}\\right)^n=\\frac{5}{9},$$\n故 $n=2$，从而 $Y\\sim B\\left(4,\\dfrac{1}{3}\\right)$.于是，\n$$P\\{Y\\geqslant 1\\}=1-P\\{Y=0\\}=1-\\mathrm{C}_4^0\\left(\\frac{1}{3}\\right)^0\\left(\\frac{2}{3}\\right)^4=1-\\left(\\frac{2}{3}\\right)^4=\\frac{65}{81}.$$\n应选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0461"
   },
@@ -11225,7 +11225,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$\\begin{aligned}\nP\\{Y>1\\}&=P\\{X+|\\;X\\;|>1\\}\\\\\n&=P\\{X+|\\;X\\;|>1,X\\geqslant 0\\}+P\\{X+|\\;X\\;|>1,X<0\\}\\\\\n&=P\\{2X>1,X\\geqslant 0\\}+P\\{0>1,X<0\\}\\\\\n&=P\\left\\{X>\\frac{1}{2},X\\geqslant 0\\right\\}+0\\\\\n&=P\\left\\{X>\\frac{1}{2}\\right\\}=1-\\Phi\\left(\\frac{1}{2}\\right).\n\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0462"
   },
@@ -11257,7 +11257,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设 $Z$ 表示 2 次试验中结果 $A_3$ 发生的次数，则 $Z\\sim B\\left(2,\\dfrac{1}{3}\\right)$.\n又 $X+Y+Z=2$，于是 $X+Y=2-Z$.根据二项分布的性质，知\n$$X+Y=2-Z\\sim B\\left(2,\\frac{2}{3}\\right),$$\n故选(B).\n【注】二项分布的性质：若 $X\\sim B(n,p)$，则 $Y=n-X\\sim B(n,1-p)$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0463"
   },
@@ -11289,7 +11289,7 @@ export const questionsMathExercise = [
     ],
     "explain": "比较概率大小，首先标准化.\n$$p_1=P\\{X\\leqslant\\mu-3\\}=P\\left\\{\\frac{X-\\mu}{3}\\leqslant -1\\right\\}=\\Phi(-1)=1-\\Phi(1),$$\n$$p_2=P\\{Y\\geqslant\\mu+4\\}=P\\left\\{\\frac{Y-\\mu}{2}\\geqslant 2\\right\\}=1-P\\left\\{\\frac{Y-\\mu}{2}<2\\right\\}=1-\\Phi(2),$$\n由于 $\\Phi(x)$ 为单调递增函数，因此对于任何实数 $\\mu$，都有 $p_1>p_2$，应选(C).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0464"
   },
@@ -11321,7 +11321,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设 $X$ 服从正态分布 $N(\\mu,\\sigma^2)$，则\n$$f(x)=\\frac{1}{\\sqrt{2\\pi}\\sigma}\\mathrm{e}^{-\\frac{(x-\\mu)^2}{2\\sigma^2}},\\;-\\infty<x<+\\infty.$$\n$f(x)$ 的驻点在 $x=\\mu$ 处，且 $f(\\mu)=\\dfrac{1}{\\sqrt{2\\pi}\\sigma}$，故 $\\mu=1$ 且 $\\dfrac{1}{\\sqrt{2\\pi}\\sigma}=1$，即 $\\sigma^2=\\dfrac{1}{2\\pi}$，所以选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0465"
   },
@@ -11353,7 +11353,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知 $X$ 的概率密度为 $f(x)=\\begin{cases}1, & 0<x<1,\\\\ 0, & \\text{其他},\\end{cases}$ 由 $0<x<1$，知\n$$y=-\\ln x>0.$$\n由分布函数的定义 $F_Y(y)=P\\{Y\\leqslant y\\}$，知\n当 $y<0$ 时，$F_Y(y)=P\\{Y\\leqslant y\\}=P\\{\\varnothing\\}=0$；\n当 $y\\geqslant 0$ 时，$F_Y(y)=P\\{Y\\leqslant y\\}=P\\{-\\ln X\\leqslant y\\}=P\\{\\ln X\\geqslant -y\\}$\n$$=1-P\\{\\ln X<-y\\}=1-P\\{X<\\mathrm{e}^{-y}\\}=1-\\mathrm{e}^{-y}.$$\n所以 $Y$ 服从参数为 1 的指数分布.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0466"
   },
@@ -11385,7 +11385,7 @@ export const questionsMathExercise = [
     ],
     "explain": "该题要求找出错误的选项，用直选法和排除法都很容易找出.\n方法一　直选法.应熟知，对于正态分布，只有期望为零时，其分布函数在点 $x=0$ 处的值才等于 0.5.由于 $F(x)$ 不是期望为零的正态分布的分布函数，因此 $F(0)\\neq 0.5$，于是选项（C）错误，故选（C）.\n方法二　排除法.容易确定正确的选项.正态分布的概率密度曲线关于其数学期望对称，因此 $f(x)$ 的曲线关于直线 $x=1$ 对称，故选项（A）正确；根据分布函数的定义，$F(x)$ 是 $f(x)$ 在 $(-\\infty,x)$ 上的积分，故选项（B）正确；由于 $X$ 服从正态分布 $N(1,2)$，可见当 $x=E(X)=1$ 时，概率密度 $f(x)$ 取最大值，即\n$$f(1)=\\left.\\frac{1}{\\sqrt{2\\pi}\\sqrt{2}}\\mathrm{e}^{-\\frac{(x-1)^2}{2\\cdot 2}}\\right|_{x=1}=\\frac{1}{2\\sqrt{\\pi}}.$$\n于是选项（A），（B）和（D）都正确，选项（C）错误.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0467"
   },
@@ -11405,7 +11405,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0468"
   },
@@ -11424,7 +11424,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0469"
   },
@@ -11443,7 +11443,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0470"
   },
@@ -11475,7 +11475,7 @@ export const questionsMathExercise = [
     ],
     "explain": "该题宜用排除法，亦可用直选法.\n方法一 排除法.易知，选项(A)，(C)和(D)中的随机变量的可能值都有负数，因此不可能服从二项分布.于是，只有选项(B)正确.\n方法二 直选法.由于二项分布的可能值只能是自然数，只有选项(B)中的随机变量满足此条件，它有0，1，2共3个可能值，因此应该选(B).事实上，通过计算各可能值的概率，容易证明选项(B)的随机变量服从参数为$(2,p)$的二项分布：\n$$P\\left\\{\\frac{X+Y}{2}+1=0\\right\\}=P\\{X=-1,Y=-1\\}=q^2,$$\n$$P\\left\\{\\frac{X+Y}{2}+1=1\\right\\}=P\\{X=-1,Y=1\\}+P\\{X=1,Y=-1\\}=2pq,$$\n$$P\\left\\{\\frac{X+Y}{2}+1=2\\right\\}=P\\{X=1,Y=1\\}=p^2.$$\n于是，选项(B)正确.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x0471"
   },
@@ -11507,7 +11507,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$X\\sim B\\left(1,\\frac{1}{2}\\right)$，即$P\\{X=0\\}=P\\{X=1\\}=\\frac{1}{2}$.可以将事件“$X=0$”和事件“$X=1$”看成完备事件组.\n$$\\begin{aligned}P\\{XY\\leqslant 0\\}&=P\\{XY\\leqslant 0,X=0\\}+P\\{XY\\leqslant 0,X=1\\}\\\\&=P\\{X=0\\}+P\\{Y\\leqslant 0,X=1\\}\\\\&=\\frac{1}{2}+P\\{Y\\leqslant 0\\}P\\{X=1\\}\\\\&=\\frac{1}{2}+\\frac{1}{2}\\times\\frac{1}{2}=\\frac{3}{4}.\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0472"
   },
@@ -11539,7 +11539,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$X\\sim B\\left(1,\\frac{1}{2}\\right)$，即$P\\{X=0\\}=P\\{X=1\\}=\\frac{1}{2}$，可以将事件“$X=0$”和事件“$X=1$”看成完备事件组.\n$$\\begin{aligned}P\\{X+Y\\geqslant 1\\}&=P\\{X+Y\\geqslant 1,X=0\\}+P\\{X+Y\\geqslant 1,X=1\\}\\\\&=\\frac{1}{2}P\\{Y\\geqslant 1\\}+\\frac{1}{2}P\\{Y\\geqslant 0\\}.\\end{aligned}$$\n又由于$Y\\sim E(1)$，故$P\\{Y\\geqslant t\\}=\\int_{t}^{+\\infty}\\mathrm{e}^{-x}\\mathrm{d}x=\\mathrm{e}^{-t},t\\geqslant 0$，所以\n$$P\\{X+Y\\geqslant 1\\}=\\frac{1}{2}\\mathrm{e}^{-1}+\\frac{1}{2}=\\frac{1}{2}(1+\\mathrm{e}^{-1}).$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0473"
   },
@@ -11559,7 +11559,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0474"
   },
@@ -11579,7 +11579,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0475"
   },
@@ -11599,7 +11599,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0476"
   },
@@ -11631,7 +11631,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由$X,Y$相互独立，且均服从正态分布$N\\left(0,\\frac{1}{2}\\right)$，故$X-Y\\sim N(0,1)$.\n当$z\\leqslant 0$时，随机变量$Z$的分布函数为\n$$F(z)=P\\{Z\\leqslant z\\}=0;$$\n当$z>0$时，\n$$\\begin{aligned}F(z)=P\\{Z\\leqslant z\\}&=P\\{|X-Y|\\leqslant z\\}\\\\&=P\\{-z\\leqslant X-Y\\leqslant z\\}\\\\&=\\Phi(z)-\\Phi(-z)\\\\&=2\\Phi(z)-1,\\end{aligned}$$\n其中$\\Phi(z)$为标准正态分布的分布函数.\n综上，$f(z)=F'(z)=\\begin{cases}\\sqrt{\\dfrac{2}{\\pi}}\\mathrm{e}^{-\\frac{z^2}{2}},&z>0,\\\\0,&z\\leqslant 0.\\end{cases}$\n【注】本题还可用排除法，而不必具体求解.\n(A)，(B)选项显然不正确，因为$Z=|X-Y|$非负，而(A)，(B)选项中，$z<0$时，概率不为0.(C)选项不可能，因为不满足$\\int_{-\\infty}^{+\\infty}f(z)\\mathrm{d}z=1$，事实上，\n$$\\int_{0}^{+\\infty}\\frac{1}{\\sqrt{2\\pi}}\\mathrm{e}^{-\\frac{z^2}{2}}\\mathrm{d}z=\\frac{1}{2}\\int_{-\\infty}^{+\\infty}\\frac{1}{\\sqrt{2\\pi}}\\mathrm{e}^{-\\frac{z^2}{2}}\\mathrm{d}z=\\frac{1}{2}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0477"
   },
@@ -11650,7 +11650,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0478"
   },
@@ -11669,7 +11669,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0479"
   },
@@ -11688,7 +11688,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0480"
   },
@@ -11707,7 +11707,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0481"
   },
@@ -11726,7 +11726,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0482"
   },
@@ -11745,7 +11745,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0483"
   },
@@ -11764,7 +11764,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0484"
   },
@@ -11796,7 +11796,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$E(Y)=E(\\max\\{X,1\\})=\\int_{-\\infty}^{+\\infty}\\max\\{x,1\\}f(x)\\mathrm{d}x$,其中\n$$f(x)=\\begin{cases}\\mathrm{e}^{-x}, & x>0,\\\\ 0, & x\\leqslant 0,\\end{cases}$$\n即\n$$E(Y)=\\int_{-\\infty}^{+\\infty}\\max\\{x,1\\}f(x)\\mathrm{d}x=\\int_{0}^{+\\infty}\\max\\{x,1\\}\\mathrm{e}^{-x}\\mathrm{d}x=\\int_{0}^{1}\\mathrm{e}^{-x}\\mathrm{d}x+\\int_{1}^{+\\infty}x\\mathrm{e}^{-x}\\mathrm{d}x=1-\\mathrm{e}^{-1}+2\\mathrm{e}^{-1}=1+\\mathrm{e}^{-1}.$$\n故选(C)。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x0485"
   },
@@ -12299,7 +12299,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x0505"
   },
@@ -12331,7 +12331,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $X_i\\sim U[1,4]$，故 $E(X_i)=\\dfrac{5}{2},D(X_i)=\\dfrac{3}{4}\\ (i=1,2,\\cdots,n,\\cdots)$. 由中心极限定理知\n$$\\lim_{n\\to\\infty}P\\left\\{\\frac{\\sum\\limits_{i=1}^{n}X_i-n\\cdot\\dfrac{5}{2}}{\\sqrt{n}\\cdot\\dfrac{\\sqrt{3}}{2}}\\leqslant t\\right\\}=\\Phi(t),$$\n即\n$$\\lim_{n\\to\\infty}P\\left\\{\\frac{2\\sum\\limits_{i=1}^{n}X_i-5n}{\\sqrt{n}}\\leqslant\\sqrt{3}t\\right\\}=\\Phi(t).$$\n令 $\\sqrt{3}t=x$，则 $t=\\dfrac{x}{\\sqrt{3}}$，从而\n$$\\lim_{n\\to\\infty}P\\left\\{\\frac{2\\sum\\limits_{i=1}^{n}X_i-5n}{\\sqrt{n}}\\leqslant x\\right\\}=\\Phi\\left(\\frac{x}{\\sqrt{3}}\\right).$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x0506"
   },
@@ -12351,7 +12351,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x0507"
   },
@@ -12371,7 +12371,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x0508"
   },
@@ -12391,7 +12391,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x0509"
   },
@@ -12423,7 +12423,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于总体服从正态分布 $N(0,\\sigma^2)$，由 $\\chi^2$ 分布的定义知选项(A)，(B)不成立. 又选项(D)中 $F$ 分布自由度为 $(9,1)$ 与 $\\frac{X_1^2}{Y^2}$ 自由度不相符，所以正确选项为(C).\n\n事实上，由题设知 $\\frac{X_i}{\\sigma}\\sim N(0,1),i=1,2,\\cdots,10$，且相互独立，所以\n$$\\frac{X_1^2}{\\sigma^2}\\sim\\chi^2(1),\\sum_{i=2}^{10}\\left(\\frac{X_i}{\\sigma}\\right)^2=\\frac{9Y^2}{\\sigma^2}\\sim\\chi^2(9),$$\n又 $X_1$ 与 $Y^2$ 相互独立，故 $\\frac{X_1/\\sigma}{\\sqrt{\\left.\\frac{9Y^2}{\\sigma^2}\\right/9}}=\\frac{X_1}{|Y|}\\sim t(9)$，选择(C).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x0510"
   },
@@ -12455,7 +12455,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知 $\\overline{X},\\overline{Y},S_X^2,S_Y^2$ 相互独立，且\n$$\\overline{X}\\sim N\\left(0,\\frac{\\sigma^2}{n}\\right),\\overline{Y}\\sim N\\left(0,\\frac{\\sigma^2}{n}\\right),$$\n$$\\frac{(n-1)S_X^2}{\\sigma^2}\\sim\\chi^2(n-1),\\frac{(n-1)S_Y^2}{\\sigma^2}\\sim\\chi^2(n-1),$$\n由此可知 $\\overline{X}-\\overline{Y}\\sim N\\left(0,\\frac{2\\sigma^2}{n}\\right)$，选项(A)不正确.\n$$\\frac{n-1}{\\sigma^2}(S_X^2+S_Y^2)\\sim\\chi^2(2n-2),$$\n选项(B)不正确.\n$$\\frac{\\sqrt{n}(\\overline{X}-\\overline{Y})/\\sqrt{2}\\sigma}{\\sqrt{\\frac{n-1}{\\sigma^2}(S_X^2+S_Y^2)/2(n-1)}}=\\frac{\\sqrt{n}(\\overline{X}-\\overline{Y})}{\\sqrt{S_X^2+S_Y^2}}\\sim t(2n-2),$$\n选项(C)不正确.\n$$\\frac{\\left.\\frac{(n-1)S_X^2}{\\sigma^2}\\right/(n-1)}{\\left.\\frac{(n-1)S_Y^2}{\\sigma^2}\\right/(n-1)}=\\frac{S_X^2}{S_Y^2}\\sim F(n-1,n-1),$$\n选择(D).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0511"
   },
@@ -12487,7 +12487,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为标准正态随机变量的平方服从自由度为 1 的 $\\chi^2$ 分布，当随机变量 $X$ 和 $Y$ 独立时可以保证选项(A)，(B)，(C)成立，但是题中并未要求随机变量 $X$ 和 $Y$ 独立，所以选项(A)，(B)，(C)未必成立.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0512"
   },
@@ -12519,7 +12519,7 @@ export const questionsMathExercise = [
     ],
     "explain": "根据 $t$ 分布的概念，有 $X=\\frac{X_1}{\\sqrt{Y_1/n}}$，其中 $X_1\\sim N(0,1),Y_1\\sim\\chi^2(n)$，且 $X_1,Y_1$ 相互独立. 而 $X^2=\\frac{X_1^2}{Y_1/n}$，$X_1^2\\sim\\chi^2(1)$，且 $X_1^2$ 与 $Y_1$ 相互独立，根据 $F$ 分布的概念，$X^2\\sim F(1,n)$.\n\n又 $t$ 分布的概率密度为偶函数，$P\\{X>c\\}=\\frac{2}{5}<\\frac{1}{2}$，所以 $c>0$，且 $P\\{X<-c\\}=P\\{X>c\\}$.\n于是\n$$\\begin{aligned}P\\{Y\\leqslant c^2\\}&=P\\{X^2\\leqslant c^2\\}=P\\{-c\\leqslant X\\leqslant c\\}\\\\&=1-P\\{X>c\\}-P\\{X<-c\\}\\\\&=1-\\frac{2}{5}-\\frac{2}{5}=\\frac{1}{5}.\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0513"
   },
@@ -12551,7 +12551,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为 $E(\\overline{X})=E(X)=0,D(\\overline{X})=\\frac{D(X)}{n}=\\frac{1}{n},E(S^2)=D(X)=1$，所以 $E(\\overline{X}^2)=\\frac{1}{n}$. 且\n$$E(Y^2)=E[(\\overline{X}-S)^2]=E(\\overline{X}^2)-2E(\\overline{X}S)+E(S^2)=1+\\frac{1}{n}-2E(\\overline{X}S).$$\n又因 $\\overline{X}$ 与 $S^2$ 相互独立，从而 $\\overline{X}$ 与 $S$ 相互独立，故 $E(\\overline{X}S)=E(\\overline{X})E(S)=0$. 因此\n$$E(Y^2)=1+\\frac{1}{n}.$$\n故选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0514"
   },
@@ -12583,7 +12583,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设 $x_1,x_2,\\cdots,x_n$ 是相应于样本 $X_1,X_2,\\cdots,X_n$ 的观测值，则似然函数为\n$$L(\\sigma)=\\prod_{i=1}^{n}f(x_i;\\sigma)=\\begin{cases}\\dfrac{2^n\\prod\\limits_{i=1}^{n}x_i}{\\sigma^n}\\mathrm{e}^{-\\frac{1}{\\sigma}\\sum\\limits_{i=1}^{n}x_i^2}, & x_i>0(i=1,2,\\cdots,n),\\\\ 0, & \\text{其他},\\end{cases}$$\n当 $x_i>0(i=1,2,\\cdots,n)$ 时，\n$$\\ln L(\\sigma)=n\\ln 2+\\sum_{i=1}^{n}\\ln x_i-n\\ln\\sigma-\\frac{1}{\\sigma}\\sum_{i=1}^{n}x_i^2,$$\n$$\\frac{\\mathrm{d}[\\ln L(\\sigma)]}{\\mathrm{d}\\sigma}=-\\frac{n}{\\sigma}+\\frac{1}{\\sigma^2}\\sum_{i=1}^{n}x_i^2.$$\n令 $\\frac{\\mathrm{d}[\\ln L(\\sigma)]}{\\mathrm{d}\\sigma}=0$，解得 $\\sigma=\\frac{1}{n}\\sum_{i=1}^{n}x_i^2$，因此 $\\sigma$ 的最大似然估计量为 $\\hat{\\sigma}=\\frac{1}{n}\\sum_{i=1}^{n}X_i^2$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0515"
   },
@@ -12603,7 +12603,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0516"
   },
@@ -12623,7 +12623,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0517"
   },
@@ -12643,7 +12643,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0518"
   },
@@ -12662,7 +12662,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0519"
   },
@@ -12681,7 +12681,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0520"
   },
@@ -12700,7 +12700,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0521"
   },
@@ -12719,7 +12719,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0522"
   },
@@ -12738,7 +12738,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0523"
   },
@@ -12770,7 +12770,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为 $E(\\overline{X})=0,E(\\overline{X}^2)=D(\\overline{X})=\\frac{\\sigma^2}{n},E(S^2)=\\sigma^2$，所以\n$$E\\left[\\frac{1}{2}(n\\overline{X}^2+S^2)\\right]=\\frac{1}{2}\\left[E(n\\overline{X}^2)+E(S^2)\\right]=\\sigma^2.$$\n应选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0524"
   },
@@ -12802,7 +12802,7 @@ export const questionsMathExercise = [
     ],
     "explain": "事实上，由于\n$$E\\left[\\frac{1}{n}\\sum_{i=1}^{n}(X_i-\\mu)^2\\right]=\\frac{1}{n}\\sum_{i=1}^{n}E[(X_i-\\mu)^2]=\\frac{1}{n}\\sum_{i=1}^{n}\\sigma^2=\\sigma^2,$$\n可见 (D) 是正确选项。\n\n【注】虽然选项 (B) 中的随机变量的数学期望也等于 $\\sigma^2$，但是由于它含未知参数 $\\mu$，故不是统计量，因此不能做估计量。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0525"
   },
@@ -12834,7 +12834,7 @@ export const questionsMathExercise = [
     ],
     "explain": "该题宜用排除法. 样本方差 $S^2$ 是总体方差 $\\sigma^2$ 的无偏估计量，但样本标准差 $S$ 不是总体标准差 $\\sigma$ 的无偏估计量；未修正的样本标准差是总体标准差 $\\sigma$ 的最大似然估计量，样本标准差 $S$ 不是总体标准差 $\\sigma$ 的最大似然估计量. 关于选项 (D) 只需指出，只有在无偏估计量中讨论最小方差性才有意义，因为如果不要求估计量是无偏的，则可以随意指定任意一个常数 $C$ 做 $\\sigma$ 的估计量，其方差显然等于 0，从而方差最小，故选项 (D) 也不成立，因此只剩下选项 (C) 成立.\n其实，样本标准差 $S$ 是总体标准差 $\\sigma$ 的相合估计量，是熟知的事实，也不难证明.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0526"
   },
@@ -12854,7 +12854,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0527"
   },
@@ -12873,7 +12873,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0528"
   },
@@ -12905,7 +12905,7 @@ export const questionsMathExercise = [
     ],
     "explain": "本题假设检验的假设应为 $H_0:\\mu\\leqslant\\mu_0;H_1:\\mu>\\mu_0$.\n统计量为 $\\dfrac{\\overline{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$，该假设检验为单侧检验.\n由于置信度为 0.90，因此 $\\alpha=0.10$，故拒绝域为\n$$\\overline{x}>\\mu_0+\\frac{\\sigma}{\\sqrt{n}}z_{0.10}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0529"
   },
@@ -12937,7 +12937,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $W_1\\supset W_2$，又显著性水平即为犯第一类错误的概率，也即 $H_0$ 成立时样本落入拒绝域的概率，故 $\\alpha_1>\\alpha_2$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0530"
   },
@@ -12969,7 +12969,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知 $E(\\overline{X})=\\mu, D(\\overline{X})=\\dfrac{1}{2}$，\n$$\\begin{aligned}\n\\beta&=P\\{\\overline{X}\\leqslant 3\\mid\\mu=4\\}=P\\left\\{\\frac{\\overline{X}-4}{\\dfrac{1}{\\sqrt{2}}}\\leqslant\\frac{3-4}{\\dfrac{1}{\\sqrt{2}}}\\right\\}\\\\\n&=\\Phi(-\\sqrt{2})=1-\\Phi(\\sqrt{2}),\\\\\n\\alpha&=P\\{\\overline{X}>3\\mid\\mu=2\\}=P\\left\\{\\frac{\\overline{X}-2}{\\dfrac{1}{\\sqrt{2}}}>\\frac{3-2}{\\dfrac{1}{\\sqrt{2}}}\\right\\}\\\\\n&=1-\\Phi(\\sqrt{2}).\n\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0531"
   },
@@ -12989,7 +12989,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0532"
   },
@@ -13009,7 +13009,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x0533"
   },
@@ -13029,7 +13029,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x0534"
   },
@@ -13049,7 +13049,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0535"
   },
@@ -13069,7 +13069,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0536"
   },
@@ -13088,7 +13088,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0537"
   },
@@ -13108,7 +13108,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0538"
   },
@@ -13127,7 +13127,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0539"
   },
@@ -13159,7 +13159,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设，知 $\\lim\\limits_{x \\to 0}\\dfrac{f(x)}{g(x)} = 1$，\n$$\\lim_{x \\to 0}\\frac{\\int_0^x f(t)(1 - \\cos t)\\,\\mathrm{d}t}{\\int_0^x t^2 g(t)\\,\\mathrm{d}t} = \\lim_{x \\to 0}\\frac{f(x)(1 - \\cos x)}{x^2 g(x)}$$\n$$= \\lim_{x \\to 0}\\frac{f(x)}{g(x)} \\cdot \\frac{\\dfrac{x^2}{2}}{x^2} = \\frac{1}{2}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-003",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0540"
   },
@@ -13243,7 +13243,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-002",
     "source": "original",
     "id": "q-math-x0543"
   },
@@ -13262,7 +13262,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0544"
   },
@@ -13282,7 +13282,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-003",
+    "knowledgeId": "k-math-001",
     "source": "original",
     "id": "q-math-x0545"
   },
@@ -13314,7 +13314,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$f(x) = \\lim_{n \\to \\infty} n^x\\left[\\mathrm{e}^{n\\ln\\left(1 + \\frac{1}{n}\\right)} - \\mathrm{e}\\right]$$\n$$= \\lim_{n \\to \\infty} n^x\\left[\\mathrm{e}^{n\\ln\\left(1 + \\frac{1}{n}\\right) - 1} - 1\\right] \\cdot \\mathrm{e}$$\n$$= \\lim_{n \\to \\infty} n^x\\left\\{\\mathrm{e}^{n\\left[\\frac{1}{n} - \\frac{1}{2n^2} + o\\left(\\frac{1}{n^2}\\right)\\right] - 1} - 1\\right\\} \\cdot \\mathrm{e}$$\n$$= \\lim_{n \\to \\infty} n^x\\left[\\mathrm{e}^{-\\frac{1}{2n} + o\\left(\\frac{1}{n}\\right)} - 1\\right] \\cdot \\mathrm{e}$$\n$$= \\lim_{n \\to \\infty} n^x\\left[-\\frac{1}{2n} + o\\left(\\frac{1}{n}\\right)\\right] \\cdot \\mathrm{e}$$\n$$= \\lim_{n \\to \\infty}\\left[-\\frac{\\mathrm{e}}{2} \\cdot \\frac{1}{n^{1 - x}} + \\mathrm{e} \\cdot n^x \\cdot o\\left(\\frac{1}{n}\\right)\\right]$$\n$$= \\begin{cases} 0, & x < 1, \\\\ -\\dfrac{\\mathrm{e}}{2}, & x = 1, \\\\ -\\infty, & x > 1, \\end{cases}$$\n易知 $f(x)$ 在 $x = 1$ 处左极限存在，右极限不存在.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-003",
     "source": "original",
     "id": "q-math-x0546"
   },
@@ -13333,7 +13333,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0547"
   },
@@ -13353,7 +13353,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0548"
   },
@@ -13372,7 +13372,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0549"
   },
@@ -13391,7 +13391,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0550"
   },
@@ -13411,7 +13411,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0551"
   },
@@ -13443,7 +13443,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $x \\to \\infty$ 时,$f(x)$ 为有界变量,又 $\\lim\\limits_{x \\to \\infty}\\int_0^{\\frac{1}{x}}\\mathrm{e}^{-t^2}\\,\\mathrm{d}t=0$,故原式为 0.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0552"
   },
@@ -13463,7 +13463,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-002",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0553"
   },
@@ -13611,7 +13611,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\lim\\limits_{x \\to 0}\\frac{x^3\\cos\\frac{1}{x}}{3\\sin^2 x}=\\frac{1}{3}\\lim\\limits_{x \\to 0}x\\cos\\frac{1}{x}=0$,知 $3\\sin^2 x+x^3\\cos\\frac{1}{x}\\sim 3\\sin^2 x\\sim 3x^2(x \\to 0)$,故\n$$\\begin{aligned}\\lim_{x \\to 0}\\frac{(3+2\\tan x)^x-3^x}{3\\sin^2 x+x^3\\cos\\frac{1}{x}}&=\\lim_{x \\to 0}\\frac{3^x\\left[\\left(1+\\frac{2}{3}\\tan x\\right)^x-1\\right]}{3x^2}=\\lim_{x \\to 0}\\frac{\\mathrm{e}^{x\\ln\\left(1+\\frac{2}{3}\\tan x\\right)}-1}{3x^2}\\\\&=\\lim_{x \\to 0}\\frac{x\\ln\\left(1+\\frac{2}{3}\\tan x\\right)}{3x^2}=\\lim_{x \\to 0}\\frac{x\\cdot\\frac{2}{3}\\tan x}{3x^2}=\\frac{2}{9},\\end{aligned}$$\n所以当 $x \\to 0$ 时,它们为同阶但非等价无穷小,故选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-002",
     "source": "original",
     "id": "q-math-x0558"
   },
@@ -13643,7 +13643,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $x \\to 0$ 时,\n对于(A)选项,$\\sin x\\sim x,(1+x)^{\\frac{2}{x}}\\to \\mathrm{e}^2$,则有\n$$\\int_0^{\\sin x}(1+t)^{\\frac{2}{t}}\\,\\mathrm{d}t\\sim\\int_0^x \\mathrm{e}^2\\,\\mathrm{d}t=\\mathrm{e}^2 x;$$\n对于(B)选项,$\\ln(1+x^2)\\sim x^2,\\sqrt{\\cos^3 x}\\to 1$,则有\n$$\\int_0^{\\ln(1+x^2)}\\sqrt{\\cos^3 t}\\,\\mathrm{d}t\\sim\\int_0^{x^2}1\\,\\mathrm{d}t=x^2;$$\n对于(C)选项,$\\mathrm{e}^{\\cos x}-\\mathrm{e}^{\\sin x}\\to \\mathrm{e}-1$,则有\n$$\\int_0^x\\left(\\mathrm{e}^{\\cos t}-\\mathrm{e}^{\\sin t}\\right)\\mathrm{d}t\\sim\\int_0^x(\\mathrm{e}-1)\\,\\mathrm{d}t=(\\mathrm{e}-1)x;$$\n对于(D)选项,$x-\\tan x\\sim-\\frac{1}{3}x^3,\\arctan x\\sim x$,则有\n$$\\int_0^{x-\\tan x}\\arctan t\\,\\mathrm{d}t\\sim\\int_0^{-\\frac{1}{3}x^3}t\\,\\mathrm{d}t=\\frac{1}{18}x^6.$$\n综上,阶数最高的是(D)选项.\n【注】① 讨论(A),(B),(C)选项用到如下结论:\n若 $\\lim\\limits_{x \\to 0}f(x)=A\\neq 0,\\lim\\limits_{x \\to 0}h(x)=0$,且在 $x \\to 0$ 时,$h(x)\\neq 0$,则当 $x \\to 0$ 时,\n$$\\int_0^{h(x)}f(t)\\,\\mathrm{d}t\\sim Ah(x).$$\n② 讨论(D)选项用到如下结论:\n当 $x \\to 0$ 时,$f(x)\\sim ax^m,g(x)\\sim bx^n,ab\\neq 0,m,n$ 为正整数,则当 $x \\to 0$ 时,\n$$\\int_0^{g(x)}f(t)\\,\\mathrm{d}t\\sim\\int_0^{bx^n}at^m\\,\\mathrm{d}t.$$",
     "subject": "math",
-    "knowledgeId": "k-math-002",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0559"
   },
@@ -13747,7 +13747,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$\\begin{aligned}\\lim_{x \\to 0}\\frac{x-\\ln(x+\\sqrt{1+x^2})}{ax^b}&=\\lim_{x \\to 0}\\frac{1-\\frac{1}{\\sqrt{1+x^2}}}{abx^{b-1}}=\\lim_{x \\to 0}\\frac{\\sqrt{1+x^2}-1}{abx^{b-1}\\cdot\\sqrt{1+x^2}}\\\\&=\\lim_{x \\to 0}\\frac{\\frac{1}{2}x^2}{abx^{b-1}}=1,\\end{aligned}$$\n所以 $b-1=2,ab=\\frac{1}{2}$,于是 $a=\\frac{1}{6},b=3$.\n【注】由本题可知,当 $x \\to 0$ 时,$\\ln(x+\\sqrt{1+x^2})=x-\\frac{1}{6}x^3+o(x^3)$.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-002",
     "source": "original",
     "id": "q-math-x0563"
   },
@@ -13779,7 +13779,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $\\lim\\limits_{x \\to 0}\\frac{\\arcsin x-x}{ax^b}=\\lim\\limits_{x \\to 0}\\frac{x+\\frac{1}{6}x^3+o(x^3)-x}{ax^b}=1$,得 $a=\\frac{1}{6},b=3$.",
     "subject": "math",
-    "knowledgeId": "k-math-002",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0564"
   },
@@ -13798,7 +13798,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-002",
     "source": "original",
     "id": "q-math-x0565"
   },
@@ -13830,7 +13830,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由在 $x=0$ 处,满足 $\\sqrt{\\frac{1+x}{1-x}}=a+bx+cx^2+\\cdots$,知 $\\sqrt{1+x}=\\sqrt{1-x}(a+bx+cx^2+\\cdots)$.\n由 $\\lim\\limits_{x \\to 0}\\sqrt{1+x}=\\lim\\limits_{x \\to 0}\\sqrt{1-x}\\cdot a$,可得 $a=1$. 又\n$$(1+x)^{\\frac{1}{2}}=1+\\frac{1}{2}x+\\frac{\\frac{1}{2}\\left(\\frac{1}{2}-1\\right)}{2}x^2+\\cdots,$$\n$$(1-x)^{\\frac{1}{2}}=1-\\frac{1}{2}x+\\frac{\\frac{1}{2}\\left(\\frac{1}{2}-1\\right)}{2}x^2+\\cdots,$$\n故\n$$\\begin{aligned}1+\\frac{1}{2}x-\\frac{1}{8}x^2+\\cdots&=\\left(1-\\frac{1}{2}x-\\frac{1}{8}x^2+\\cdots\\right)(1+bx+cx^2+\\cdots)\\\\&=1+bx+cx^2-\\frac{1}{2}x-\\frac{b}{2}x^2-\\frac{1}{8}x^2+\\cdots\\\\&=1+\\left(b-\\frac{1}{2}\\right)x+\\left(c-\\frac{b}{2}-\\frac{1}{8}\\right)x^2+\\cdots,\\end{aligned}$$\n解得 $b=1,c=\\frac{1}{2}$.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0566"
   },
@@ -13849,7 +13849,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0567"
   },
@@ -13868,7 +13868,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0568"
   },
@@ -13900,7 +13900,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由于$\\lim_{x \\to 1}\\frac{f(x)}{\\mathrm{e}^{x-1}-1}=1$，分母极限为 0，则分子极限也为 0，因此$\\lim_{x \\to 1}f(x)=0$.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0569"
   },
@@ -13932,7 +13932,7 @@ export const questionsMathExercise = [
     ],
     "explain": "函数$g(x)=\\mathrm{e}^{\\sqrt{x^2-2x+1}}=\\mathrm{e}^{|x-1|}$的定义域是$(-\\infty,+\\infty)$，利用“初等函数在其定义区间上是连续的”这一结论可得$g(x)$在$x=1$处连续，故排除选项(A)和(B).\n又因为\n$$g_{+}'(1)=\\lim_{x \\to 1^{+}}\\frac{g(x)-g(1)}{x-1}=\\lim_{x \\to 1^{+}}\\frac{\\mathrm{e}^{|x-1|}-1}{x-1}=\\lim_{x \\to 1^{+}}\\frac{|x-1|}{x-1}=1,$$\n$$g_{-}'(1)=\\lim_{x \\to 1^{-}}\\frac{g(x)-g(1)}{x-1}=\\lim_{x \\to 1^{-}}\\frac{\\mathrm{e}^{|x-1|}-1}{x-1}=\\lim_{x \\to 1^{-}}\\frac{|x-1|}{x-1}=-1,$$\n所以$g_{+}'(1)\\neq g_{-}'(1)$，即$g(x)$在$x=1$处不可导，故排除选项(C).\n综上，正确选项为(D).",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0570"
   },
@@ -13951,7 +13951,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-003",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0571"
   },
@@ -13983,7 +13983,7 @@ export const questionsMathExercise = [
     ],
     "explain": "对于(A)选项，令$f(x)\\equiv 0$，则对任意$g(x)$，有$y\\equiv 0$，即$y$在$x_0$处连续.\n对于(B)选项，由于$\\lim\\limits_{x \\to x_0}y=\\lim\\limits_{x \\to x_0}[f(x)+g(x)]$，又$\\lim\\limits_{x \\to x_0}f(x)=f(x_0)$，而$\\lim\\limits_{x \\to x_0}g(x)\\neq g(x_0)$，从而$\\lim\\limits_{x \\to x_0}y\\neq y(x_0)$，故在$x_0$处$y=f(x)+g(x)$不连续.\n对于(C)选项，令$u=f(x)\\equiv u_0$，则$y=g[f(x)]\\equiv g(u_0)$，因而$y=g[f(x)]$在$x_0$处连续.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-003",
     "source": "original",
     "id": "q-math-x0572"
   },
@@ -14002,7 +14002,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-003",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0573"
   },
@@ -14034,7 +14034,7 @@ export const questionsMathExercise = [
     ],
     "explain": "将$\\cos x$在$x=0$处泰勒展开，可得$f(x)=\\dfrac{x}{1-\\dfrac{1}{2}x^2+\\dfrac{1}{24}x^4-\\cdots}$，列出除法竖式并计算，得\n$$\\begin{array}{r} x+\\frac{1}{2}x^3+\\cdots \\\\ 1-\\frac{1}{2}x^2+\\frac{1}{24}x^4-\\cdots\\ \\big)\\overline{\\ x\\ } \\\\ \\underline{\\ x-\\frac{1}{2}x^3+\\frac{1}{24}x^5-\\cdots\\ } \\\\ \\frac{1}{2}x^3-\\frac{1}{24}x^5+\\cdots \\\\ \\underline{\\ \\frac{1}{2}x^3-\\frac{1}{4}x^5+\\cdots\\ } \\\\ \\frac{5}{24}x^5-\\cdots \\end{array}$$\n所以$a=1,b=0,c=\\dfrac{1}{2}$.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-003",
     "source": "original",
     "id": "q-math-x0574"
   },
@@ -14066,7 +14066,7 @@ export const questionsMathExercise = [
     ],
     "explain": "显然函数$f(x)$的间断点为$x=-1,x=0,x=1$.\n因为\n$$\\lim_{x \\to (-1)^{-}}f(x)=\\lim_{x \\to (-1)^{-}}\\frac{\\ln(-x)}{x^2-1}=\\lim_{x \\to (-1)^{-}}\\frac{1}{x-1}\\cdot\\frac{\\ln[1-(x+1)]}{x+1}=\\frac{1}{2},$$\n$$\\lim_{x \\to (-1)^{+}}f(x)=\\lim_{x \\to (-1)^{+}}\\frac{-\\ln(-x)}{x^2-1}=-\\lim_{x \\to (-1)^{+}}\\frac{1}{x-1}\\cdot\\frac{\\ln[1-(x+1)]}{x+1}=-\\frac{1}{2},$$\n所以$x=-1$为$f(x)$的跳跃间断点；同理可得$x=1$为$f(x)$的跳跃间断点.\n由$\\lim\\limits_{x \\to 0}f(x)=-\\infty$，得$x=0$为$f(x)$的无穷间断点.\n故$f(x)$有两个跳跃间断点，一个无穷间断点.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0575"
   },
@@ -14098,7 +14098,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $f(x)=x^{\\frac{1}{x}}$，知 $f'(x)=\\dfrac{x^{\\frac{1}{x}}}{x^{2}}(1-\\ln x)$，于是当 $x>\\mathrm{e}$ 时，$f'(x)<0$，从而知在 $(\\mathrm{e},+\\infty)$ 内 $f(x)$ 单减，取 $x=n+3>\\mathrm{e}$，即知 $\\{a_n\\}$ 为一单减数列，从而选项（B）正确，选项（A），（C）皆不正确. 选项(D)也不正确. 事实上，因为 $\\lim\\limits_{x\\to+\\infty}x^{\\frac{1}{x}}=1$，所以 $\\lim\\limits_{n\\to\\infty}(n+3)^{\\frac{1}{n+3}}=1$，故知 $\\{a_n\\}$ 为一有界数列.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-006",
     "source": "original",
     "id": "q-math-x0576"
   },
@@ -14130,7 +14130,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $\\sqrt{x}=t$，则 $x=t^2$，所以 $t^2=\\tan t\\ (t\\geqslant 0)$，其图像如图所示.【图】直角坐标系中画出曲线 $x=\\tan t$ 与 $x=t^2$，在 $t=\\frac{\\pi}{2},\\frac{3\\pi}{2},\\frac{5\\pi}{2},\\cdots$ 处 $x=\\tan t$ 有垂直渐近线（虚线标出），两曲线在每一区间内相交.\\n于是\\n$$\\pi<\\sqrt{a_1}=t_1<\\frac{3\\pi}{2},$$\\n$$2\\pi<\\sqrt{a_2}=t_2<\\frac{5\\pi}{2},$$\\n……\\n$$n\\pi<\\sqrt{a_n}=t_n<n\\pi+\\frac{\\pi}{2},$$\\n$$(n+1)\\pi<\\sqrt{a_{n+1}}=t_{n+1}<(n+1)\\pi+\\frac{\\pi}{2},$$\\n则\\n$$\\frac{\\pi}{2}<\\sqrt{a_{n+1}}-\\sqrt{a_n}<\\frac{3\\pi}{2},$$\\n又\\n$$\\tan(\\sqrt{a_{n+1}}-\\sqrt{a_n})=\\frac{\\tan\\sqrt{a_{n+1}}-\\tan\\sqrt{a_n}}{1+\\tan\\sqrt{a_{n+1}}\\tan\\sqrt{a_n}}=\\frac{a_{n+1}-a_n}{1+a_{n+1}\\cdot a_n}=\\frac{(\\sqrt{a_{n+1}}-\\sqrt{a_n})(\\sqrt{a_{n+1}}+\\sqrt{a_n})}{1+a_{n+1}\\cdot a_n}.$$\\n由于 $\\sqrt{a_n}>n\\pi$，则当 $n\\to\\infty$ 时，$\\sqrt{a_n}\\to+\\infty$，即 $\\dfrac{1}{\\sqrt{a_n}}\\to 0^{+}$，因此\\n$$\\lim_{n\\to\\infty}\\frac{\\sqrt{a_{n+1}}+\\sqrt{a_n}}{1+a_{n+1}\\cdot a_n}=\\lim_{n\\to\\infty}\\frac{\\dfrac{1}{\\sqrt{a_n}}+\\dfrac{1}{\\sqrt{a_{n+1}}}}{\\dfrac{1}{\\sqrt{a_n\\cdot a_{n+1}}}+\\sqrt{a_n\\cdot a_{n+1}}}=0,$$\\n所以 $\\lim\\limits_{n\\to\\infty}\\tan(\\sqrt{a_{n+1}}-\\sqrt{a_n})=0$，则 $\\lim\\limits_{n\\to\\infty}(\\sqrt{a_{n+1}}-\\sqrt{a_n})=\\pi$.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0577"
   },
@@ -14162,7 +14162,7 @@ export const questionsMathExercise = [
     ],
     "explain": "正项数列 $\\{a_n\\}$ 单调增加，则 $\\lim\\limits_{n\\to\\infty}a_n=+\\infty$ 或 $\\lim\\limits_{n\\to\\infty}a_n=a$.\\n对于选项（A），$(1+x)^{\\frac{1}{x}}\\ (x>0)$ 的图像如图（a）所示.【图】曲线自 $x=0$ 处的空心点（纵坐标约 2.7）单调下降，趋于水平渐近线.\\n当 $(1+a_n)^{\\frac{1}{a_n}}\\to 1$ 时，$a_n\\to+\\infty$，故 $\\{a_n\\}$ 发散.\\n对于选项（B），$\\left(1+\\dfrac{1}{x}\\right)^{x}\\ (x>0)$ 的图像如图（b）所示.【图】曲线自纵坐标 1 处单调上升，趋于水平渐近线.\\n当 $\\left(1+\\dfrac{1}{a_n}\\right)^{a_n}\\to \\mathrm{e}$ 时，$a_n\\to+\\infty$，故 $\\{a_n\\}$ 发散.\\n对于选项（C），$x\\ln x\\ (x>0)$ 的图像如图（c）所示.【图】曲线在 $(0,1)$ 内位于 $x$ 轴下方且有极小值点，在 $x=1$ 处与 $x$ 轴相交后上升.\\n当 $a_n\\ln a_n\\to 0$ 时，$a_n\\to 0^{+}$ 或 $a_n\\to 1$，由于 $a_n>0$ 且单调增加，故 $a_n\\to 1^{-}$，$a_n<1$，即数列 $\\{a_n\\}$ 有上界，故 $\\{a_n\\}$ 收敛.\\n对于选项（D），$\\dfrac{\\ln x}{x}\\ (x>0)$ 的图像如图（d）所示.【图】曲线在 $x=1$ 处与 $x$ 轴相交，先上升后下降并趋于 0.\\n当 $\\dfrac{\\ln a_n}{a_n}\\to 0$ 时，$a_n\\to 1^{-}$ 或 $a_n\\to+\\infty$，故 $\\{a_n\\}$ 可能收敛，也可能发散.\\n【注】此题命制新颖，着重考查概念和性质，对考生区分度高.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0578"
   },
@@ -14181,7 +14181,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0579"
   },
@@ -14200,7 +14200,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0580"
   },
@@ -14219,7 +14219,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0581"
   },
@@ -14238,7 +14238,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0582"
   },
@@ -14257,7 +14257,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0583"
   },
@@ -14289,7 +14289,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$a_n=\\int_0^1 x^n\\sqrt{1-x^2}\\,\\mathrm{d}x\\xlongequal{x=\\sin t}\\int_0^{\\frac{\\pi}{2}}\\sin^n t\\cdot\\cos^2 t\\,\\mathrm{d}t=\\int_0^{\\frac{\\pi}{2}}\\sin^n t(1-\\sin^2 t)\\,\\mathrm{d}t=b_n-b_{n+2}$.\\n又 $b_{n+2}=\\dfrac{n+1}{n+2}b_n$，则 $\\lim\\limits_{n\\to\\infty}\\left[\\dfrac{(n+1)a_n}{b_n}\\right]^n=\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{n+1}{n+2}\\right)^n=\\mathrm{e}^{\\lim\\limits_{n\\to\\infty}\\frac{-n}{n+2}}=\\mathrm{e}^{-1}$. 选（C）.",
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0584"
   },
@@ -14308,7 +14308,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0585"
   },
@@ -14327,7 +14327,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0586"
   },
@@ -14346,7 +14346,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0587"
   },
@@ -14365,7 +14365,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0588"
   },
@@ -14384,7 +14384,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0589"
   },
@@ -14403,7 +14403,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0590"
   },
@@ -14435,7 +14435,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$f(x)=(\\mathrm{e}^x-1)\\left|x^3-x^2+x\\right|=\\left(\\mathrm{e}^x-1\\right)|x|\\left|x^2-x+1\\right|.$\n显然 $\\mathrm{e}^x-1$ 处处可导，而对任意的 $x$ 都有 $x^2-x+1>0$，即 $\\left|x^2-x+1\\right|=x^2-x+1$ 也处处可导，对于 $|x|$，除在 $x=0$ 处以外，处处可导，现考虑 $f(x)$ 在 $x=0$ 处是否可导，因\n$$\\lim_{x \\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x \\to 0}\\frac{\\left(\\mathrm{e}^x-1\\right)|x|\\left(x^2-x+1\\right)}{x}=\\lim_{x \\to 0}\\frac{\\mathrm{e}^x-1}{x} \\lim_{x \\to 0}|x| \\lim_{x \\to 0}\\left(x^2-x+1\\right)=0,$$\n故 $f(x)$ 在 $x=0$ 处可导，且 $f'(0)=0$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-022",
     "source": "original",
     "id": "q-math-x0591"
   },
@@ -15063,7 +15063,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0617"
   },
@@ -15083,7 +15083,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0618"
   },
@@ -15102,7 +15102,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0619"
   },
@@ -15121,7 +15121,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0620"
   },
@@ -15141,7 +15141,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0621"
   },
@@ -15161,7 +15161,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0622"
   },
@@ -15181,7 +15181,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0623"
   },
@@ -15201,7 +15201,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0624"
   },
@@ -15221,7 +15221,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0625"
   },
@@ -15241,7 +15241,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0626"
   },
@@ -15261,7 +15261,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0627"
   },
@@ -15281,7 +15281,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0628"
   },
@@ -15301,7 +15301,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0629"
   },
@@ -15333,7 +15333,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$f(x)=\\frac{x^2}{1-x^2}=-1+\\frac{1}{1-x^2}=-1+\\frac{1}{2}\\left(\\frac{1}{1-x}+\\frac{1}{1+x}\\right)，$$\n故\n$$f^{(2n)}(x)=\\frac{1}{2}(2n)!(-1)^n\\left[\\frac{(-1)^{2n}}{(1-x)^{2n+1}}+\\frac{1}{(1+x)^{2n+1}}\\right]，$$\n从而 $f^{(2n)}(0)=(2n)!$.\n故应选（C）.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0630"
   },
@@ -15365,7 +15365,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $(|x|)'=\\dfrac{|x|}{x}\\ (x \\neq 0)$，故当 $x \\neq 0$ 时，\n$$f'(x)=|x|\\left(\\frac{\\sin^2x}{x}+\\sin 2x\\right),$$\n$$f''(x)=|x|\\left(\\frac{2\\sin 2x}{x}+2\\cos 2x\\right).$$\n于是，\n$$f'(0)=\\lim\\limits_{x \\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim\\limits_{x \\to 0}\\frac{|x|\\sin^2x}{x}=\\lim\\limits_{x \\to 0}|x|x=0,$$\n$$f''(0)=\\lim\\limits_{x \\to 0}\\frac{f'(x)-f'(0)}{x-0}=\\lim\\limits_{x \\to 0}\\frac{|x|\\left(\\dfrac{\\sin^2x}{x}+\\sin 2x\\right)}{x}=\\lim\\limits_{x \\to 0}|x|\\left(\\frac{\\sin^2x}{x^2}+\\frac{\\sin 2x}{x}\\right)=0,$$\n而\n$$\\lim\\limits_{x \\to 0^+}\\frac{f''(x)-f''(0)}{x-0}=\\lim\\limits_{x \\to 0^+}\\frac{x\\left(\\dfrac{2\\sin 2x}{x}+2\\cos 2x\\right)}{x}=\\lim\\limits_{x \\to 0^+}\\left(\\frac{2\\sin 2x}{x}+2\\cos 2x\\right)=6,$$\n$$\\lim\\limits_{x \\to 0^-}\\frac{f''(x)-f''(0)}{x-0}=\\lim\\limits_{x \\to 0^-}\\frac{-x\\left(\\dfrac{2\\sin 2x}{x}+2\\cos 2x\\right)}{x}=\\lim\\limits_{x \\to 0^-}\\left(-\\frac{2\\sin 2x}{x}-2\\cos 2x\\right)=-6,$$\n故 $f'''(0)$ 不存在. 因此，使 $f^{(n)}(0)$ 存在的阶数 $n$ 的最大值为 2.\n应选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0631"
   },
@@ -15397,7 +15397,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $x>0$ 时，$f(x)=3x^2+x^3$，从而\n$$f'(x)=6x+3x^2，f''(x)=6+6x，f'''(x)=6；$$\n当 $x<0$ 时，$f(x)=3x^2-x^3$，从而\n$$f'(x)=6x-3x^2，f''(x)=6-6x，f'''(x)=-6,$$\n所以\n$$f_+'(0)=f_-'(0)=0,$$\n故\n$$f'(0)=0.$$\n由于\n$$f_+''(0)=f_-''(0)=6,$$\n故\n$$f''(0)=6.$$\n因为\n$$f_+'''(0)=6，f_-'''(0)=-6,$$\n所以 $f'''(0)$ 不存在.\n从而 $n=2$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0632"
   },
@@ -15429,7 +15429,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意知,当 $x=0$ 时,$3f(1)=0$,故 $f(1)=0$.\n$$\\lim_{x \\to 0}\\frac{f(1+x)+2f(1-x)}{x}=\\lim_{x \\to 0}\\frac{\\int_{0}^{x}(1+t)^{\\frac{1}{t}}\\mathrm{d}t+\\sin^2 x}{x}=\\mathrm{e},$$\n又\n$$\\lim_{x \\to 0}\\frac{f(1+x)+2f(1-x)}{x}=\\lim_{x \\to 0}\\frac{f(1+x)-f(1)}{x}-\\lim_{x \\to 0}\\frac{2f(1-x)-2f(1)}{-x}$$\n$$=f'(1)-2f'(1)=-f'(1),$$\n故 $f'(1)=-\\mathrm{e}$,所以 $f(x)$ 在 $x=1$ 处的切线方程为 $y=-\\mathrm{e}x+\\mathrm{e}$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-023",
     "source": "original",
     "id": "q-math-x0633"
   },
@@ -15449,7 +15449,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0634"
   },
@@ -15481,7 +15481,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为 $f(a)$ 是最小值,所以 $f(x)\\geqslant f(a),x\\in(a,b]$,又 $f'_+(a)$ 存在,故\n$$f'_+(a)=\\lim_{x \\to a^+}\\frac{f(x)-f(a)}{x-a}\\geqslant 0.$$\n因为 $f(b)$ 是最大值,所以 $f(x)\\leqslant f(b),x\\in[a,b)$,又 $f'_-(b)$ 存在,故\n$$f'_-(b)=\\lim_{x \\to b^-}\\frac{f(x)-f(b)}{x-b}\\geqslant 0.$$\n【注】(1) 本题考查可导函数在端点处取最值的必要条件,总结如下:\n设 $f(x)$ 在 $[a,b]$ 上可导,则 $f(x)$ 在 $[a,b]$ 上必存在最大(小)值,且\n① 若 $f(x)$ 在 $x=a$ 处取 $[a,b]$ 上的最大(小)值,则 $f'_+(a)\\leqslant 0(\\geqslant 0)$;\n② 若 $f(x)$ 在 $x=b$ 处取 $[a,b]$ 上的最大(小)值,则 $f'_-(b)\\geqslant 0(\\leqslant 0)$.\n(2) 若 $f(x)$ 在 $[a,b]$ 上可导,且在点 $x=c\\in(a,b)$ 处取最小或最大值,则必有 $f'(c)=0$,此为费马定理.\n(3) 在考研中,要习惯函数 $f(x)$ 的“升阶”或“降阶”. 若本题命制成 $F(x)=\\int_{a}^{x}f(t)\\mathrm{d}t$,$x\\in[a,b]$,此谓“升阶”. 则 $F(x)$ 是 $f(x)$ 在 $[a,b]$ 上的一个原函数,于是\n① 若 $f(x)$ 在 $[a,b]$ 上可导,且当 $f(x)$ 在 $x=a$ 处取得最大(小)值时,有 $F''_+(a)\\leqslant 0(\\geqslant 0)$;\n② 若 $f(x)$ 在 $[a,b]$ 上可导,且当 $f(x)$ 在 $x=b$ 处取得最大(小)值时,有 $F''_-(b)\\geqslant 0(\\leqslant 0)$;\n③ 若 $f(x)$ 在 $[a,b]$ 上可导,且当 $f(x)$ 在 $x=c\\in(a,b)$ 处取得最大或最小值时,有 $F''(c)=0$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0635"
   },
@@ -15513,7 +15513,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意知 $f(-1)=0$,$f'(-1)=\\lim_{x \\to -1}\\dfrac{f(x)-f(-1)}{x+1}=\\lim_{x \\to -1}\\dfrac{f(x)}{x+1}=1>0$. 于是存在 $\\delta>0$,当 $x\\in(-1-\\delta,-1)$ 时,有 $f(x)<0$;当 $x\\in(-1,-1+\\delta)$ 时,有 $f(x)>0$. 又 $x=-1$ 是 $f(x)$ 在 $(-\\infty,0)$ 上的唯一零点,故 $f(x)$ 在 $(-1,0)$ 上为正,在 $(-\\infty,-1)$ 上为负.\n又 $f(x)$ 为奇函数,知在 $(-1,0)$ 和 $(1,+\\infty)$ 上 $f(x)$ 为正,故由 $\\left[\\int_{0}^{x}f(t)\\mathrm{d}t\\right]'=f(x)$,得 $\\int_{0}^{x}f(t)\\mathrm{d}t$ 的严格单调增区间为 $(-1,0)$ 和 $(1,+\\infty)$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0636"
   },
@@ -15533,7 +15533,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0637"
   },
@@ -15552,7 +15552,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0638"
   },
@@ -15584,7 +15584,7 @@ export const questionsMathExercise = [
     ],
     "explain": "依题设,$f(x)$ 的定义域为 $(0,1)$,于是\n$$f(x)=\\int_{0}^{1}|t(t-x)|\\,\\mathrm{d}t=\\int_{0}^{x}(tx-t^2)\\mathrm{d}t-\\int_{x}^{1}(tx-t^2)\\mathrm{d}t=\\frac{1}{3}x^3-\\frac{x}{2}+\\frac{1}{3},$$\n可得\n$$f'(x)=x^2-\\frac{1}{2}=\\left(x-\\frac{\\sqrt{2}}{2}\\right)\\left(x+\\frac{\\sqrt{2}}{2}\\right),$$\n从而知 $f(x)$ 的单调增区间为 $\\left(\\dfrac{\\sqrt{2}}{2},1\\right)$,单调减区间为 $\\left(0,\\dfrac{\\sqrt{2}}{2}\\right)$.\n又由 $f''(x)=2x>0,x\\in(0,1)$,知曲线 $y=f(x)$ 在 $(0,1)$ 内是凹的.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0639"
   },
@@ -15603,7 +15603,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0640"
   },
@@ -15635,7 +15635,7 @@ export const questionsMathExercise = [
     ],
     "explain": "(A) 选项,取 $f(x)=x^2$,$f(0)=0$,$f'(0)=0$,而 $x=0$ 是极小值点,错误.\n(B) 选项,取 $f(x)=x^3$,$f'(0)=0$,$f''(0)=0$,但 $x=0$ 不是极值点,错误.\n(C) 选项,由 $f'(0)>0$ 不能决定任何区间的单调性,错误.\n(D) 选项,由 $f''(0)=\\lim_{x \\to 0}\\dfrac{f'(x)-f'(0)}{x-0}=\\lim_{x \\to 0}\\dfrac{f'(x)}{x}>0$,则存在 $\\delta>0$,当 $x\\in(-\\delta,0)$ 时,$f'(x)<0$,故 $f(x)$ 在 $(-\\delta,0)$ 内单调递减,正确.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0641"
   },
@@ -15667,7 +15667,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意,$\\lim_{x \\to 0}\\mathrm{e}^{f(x)}=1$,$\\lim_{x \\to 0}f(x)=0=f(0)$.\n又当 $x \\to 0$ 时,$x-\\ln(1+x)\\sim\\dfrac{1}{2}x^2$,故\n$$\\lim_{x \\to 0}\\frac{\\mathrm{e}^{f(x)}-1}{\\dfrac{1}{2}x^2}=\\lim_{x \\to 0}\\frac{f(x)}{\\dfrac{1}{2}x^2}=\\lim_{x \\to 0}\\dfrac{\\dfrac{f(x)-f(0)}{x-0}}{\\dfrac{1}{2}x}=1,$$\n即 $f'(0)=0$. 又 $\\dfrac{f(x)}{\\dfrac{1}{2}x^2}=1+\\alpha$,其中 $\\lim_{x \\to 0}\\alpha=0$,则 $f(x)=\\dfrac{1}{2}x^2+o(x^2)$,故 $f(x)$ 在 $x=0$ 处的 2 次泰勒多项式为 $\\dfrac{1}{2}x^2$.\n显然 $f(0)=0$ 是极小值,$(0,f(0))$ 不是拐点,故选 (B).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0642"
   },
@@ -15699,7 +15699,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $h(x)=\\mathrm{e}^x f(x)$,则 $h'(x)=\\mathrm{e}^x[f(x)+f'(x)]$,由于 $f'(x)$ 在 $[0,1]$ 上单调增加,则 $f'(x)\\geqslant f'(0)=0$,故 $f(x)$ 单调增加,则 $f(x)\\geqslant f(0)=0$. 故 $h'(x)\\geqslant 0$,即 $\\mathrm{e}^x f(x)$ 在 $[0,1]$ 上单调增加.\n令 $g(x)=\\dfrac{f(x)}{\\mathrm{e}^x}$,则 $g'(x)=\\dfrac{f'(x)\\mathrm{e}^x-f(x)\\mathrm{e}^x}{\\mathrm{e}^{2x}}=\\dfrac{f'(x)-f(x)}{\\mathrm{e}^x}$. 由拉格朗日中值定理,得 $f(x)-f(0)=f'(\\xi)x$,其中 $0<\\xi<x\\leqslant 1$.\n故\n$$g'(x)=\\frac{f'(x)-f'(\\xi)\\cdot x}{\\mathrm{e}^x},$$\n又 $f'(x)$ 在 $[0,1]$ 上单调增加,则 $f'(x)\\geqslant f'(\\xi)\\geqslant 0$,故当 $0\\leqslant x\\leqslant 1$ 时,$xf'(\\xi)\\leqslant xf'(x)\\leqslant f'(x)$,所以 $g'(x)\\geqslant 0$,即 $\\dfrac{f(x)}{\\mathrm{e}^x}$ 在 $[0,1]$ 上单调增加.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0643"
   },
@@ -15731,7 +15731,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $f'(x_0)=0$ 可知,$x=x_0$ 是函数 $f(x)$ 的驻点,将 $x=x_0$ 代人已知式,得\n$$f''(x_0)=\\frac{1-\\mathrm{e}^{-x_0}}{x_0}.$$\n当 $x_0>0$ 时,$\\mathrm{e}^{-x_0}<1$;当 $x_0<0$ 时,$\\mathrm{e}^{-x_0}>1$.\n所以 $f''(x_0)>0$,对一切 $x_0(x_0\\neq 0)$ 成立.\n故函数在 $x=x_0$ 处取得极小值,极小值为 $f(x_0)$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0644"
   },
@@ -15763,7 +15763,7 @@ export const questionsMathExercise = [
     ],
     "explain": "等式两边对 $x$ 求导,有\n$$\\mathrm{e}^{\\frac{y^2}{2}}\\cdot y'=\\frac{2}{3}(\\sqrt{x}-2)\\cdot\\frac{1}{2\\sqrt{x}},$$\n$$y'=\\frac{1}{3\\sqrt{x}}(\\sqrt{x}-2)\\mathrm{e}^{\\frac{y^2}{2}}.$$\n令 $y'=0$,得唯一驻点 $x=4$. 当 $0<x<4$ 时,$y'<0$;当 $x>4$ 时,$y'>0$.\n故 $x=4$ 为极小值点. 当 $x=4$ 时,由等式可知,$y(4)=0$,故极小值为 0.\n由题易知 $x>0$,故 $x=0$ 为端点,因为在端点处不讨论是否为极值点,所以选项 (C), (D) 均不对.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0645"
   },
@@ -15795,7 +15795,7 @@ export const questionsMathExercise = [
     ],
     "explain": "充分性. 由柯西中值定理,有\n$$\\frac{f(x)-f(a)}{g(x)-g(a)}=\\frac{f'(\\xi)}{g'(\\xi)},\\xi\\in(a,x).$$\n因 $\\dfrac{f'(x)}{g'(x)}$ 在区间 $(a,b)$ 内严格单调递增,则 $\\dfrac{f'(\\xi)}{g'(\\xi)}<\\dfrac{f'(x)}{g'(x)}$,即\n$$f'(x)>g'(x)\\frac{f'(\\xi)}{g'(\\xi)}=g'(x)\\frac{f(x)-f(a)}{g(x)-g(a)},$$\n因此\n$$f'(x)[g(x)-g(a)]>g'(x)[f(x)-f(a)],$$\n于是\n$$\\left[\\frac{f(x)-f(a)}{g(x)-g(a)}\\right]'=\\frac{f'(x)[g(x)-g(a)]-g'(x)[f(x)-f(a)]}{[g(x)-g(a)]^2}>0,$$\n所以 $\\dfrac{f(x)-f(a)}{g(x)-g(a)}$ 在区间 $(a,b)$ 内严格单调递增.\n必要性. 令 $f(x)=\\begin{cases}x^2,&-1\\leqslant x<0,\\\\0,&0\\leqslant x\\leqslant 1,\\end{cases}$ $g(x)=x$,则\n$$h(x)=\\frac{f(x)-f(-1)}{g(x)-g(-1)}=\\begin{cases}\\dfrac{x^2-1}{x+1}=x-1,&-1<x<0,\\\\[2mm]\\dfrac{0-1}{x+1}=-\\dfrac{1}{x+1},&0\\leqslant x<1,\\end{cases}$$\n于是\n$$h'(x)=\\begin{cases}1,&-1<x<0,\\\\[1mm]\\dfrac{1}{(x+1)^2},&0\\leqslant x<1,\\end{cases}$$\n其中\n$$h'_+(0)=\\lim_{x \\to 0^+}\\frac{h(x)-h(0)}{x}=\\lim_{x \\to 0^+}\\frac{-\\dfrac{1}{x+1}+1}{x}=1,$$\n$$h'_-(0)=\\lim_{x \\to 0^-}\\frac{h(x)-h(0)}{x}=\\lim_{x \\to 0^-}\\frac{x-1+1}{x}=1.$$\n于是 $\\dfrac{f(x)-f(-1)}{g(x)-g(-1)}$ 在 $(-1,1)$ 内严格单调递增,但 $\\dfrac{f'(x)}{g'(x)}=\\begin{cases}2x,&-1<x<0,\\\\0,&0\\leqslant x<1,\\end{cases}$ 其在 $(-1,1)$ 内非严格单调递增,故必要性不成立.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0646"
   },
@@ -15827,7 +15827,7 @@ export const questionsMathExercise = [
     ],
     "explain": "① $\\lim_{x \\to 0^-}(5x-3)\\mathrm{e}^{\\frac{1}{x}}=-\\infty$,故 $x=0$ 是一条铅直渐近线.\n② $\\lim_{x \\to \\infty}(5x-3)\\mathrm{e}^{\\frac{1}{x}}$ 不存在,故无水平渐近线.\n③ 斜渐近线.\n$$a = \\lim_{x \\to \\infty} \\frac{5x - 3}{x}\\mathrm{e}^{-\\frac{1}{x}} = 5,$$\n$$b = \\lim_{x \\to \\infty}[(5x - 3)\\mathrm{e}^{-\\frac{1}{x}} - 5x] = \\lim_{x \\to \\infty}[(5x - 3) - 5x\\mathrm{e}^{\\frac{1}{x}}] \\cdot \\mathrm{e}^{-\\frac{1}{x}} = \\lim_{x \\to \\infty}[5x(1 - \\mathrm{e}^{\\frac{1}{x}}) - 3] = \\lim_{x \\to \\infty}\\left[\\frac{5(1 - \\mathrm{e}^{\\frac{1}{x}})}{\\frac{1}{x}} - 3\\right] = -8,$$\n所以斜渐近线为 $y = 5x - 8$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0647"
   },
@@ -15859,7 +15859,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】① $\\lim_{x \\to +\\infty}\\frac{\\sqrt{x^2 - x + 1}}{\\mathrm{e}^x - 1} = \\lim_{x \\to +\\infty}\\frac{x\\sqrt{1 - \\frac{1}{x} + \\frac{1}{x^2}}}{\\mathrm{e}^x - 1} = 0$，故 $y = 0$ 为水平渐近线.\n② $\\lim_{x \\to 0}\\frac{\\sqrt{x^2 - x + 1}}{\\mathrm{e}^x - 1} = \\infty$，所以 $x = 0$ 为铅直渐近线.\n③ $$a = \\lim_{x \\to -\\infty}\\frac{y(x)}{x} = \\lim_{x \\to -\\infty}\\frac{-x\\sqrt{1 - \\frac{1}{x} + \\frac{1}{x^2}}}{x(\\mathrm{e}^x - 1)} = 1,$$\n$$b = \\lim_{x \\to -\\infty}[y(x) - ax] = \\lim_{x \\to -\\infty}\\left(\\frac{\\sqrt{x^2 - x + 1}}{\\mathrm{e}^x - 1} - x\\right) = \\lim_{x \\to -\\infty}\\frac{(-x)\\sqrt{1 - \\frac{1}{x} + \\frac{1}{x^2}} + (-x)(\\mathrm{e}^x - 1)}{\\mathrm{e}^x - 1} \\xlongequal{\\frac{1}{x} = t} \\lim_{t \\to 0^-}\\frac{\\sqrt{1 - t + t^2} + \\mathrm{e}^{\\frac{1}{t}} - 1}{t} = \\lim_{t \\to 0^-}\\left[\\frac{\\frac{1}{2}(t^2 - t)}{t} + \\frac{\\mathrm{e}^{\\frac{1}{t}}}{t}\\right] = -\\frac{1}{2}.$$\n所以有斜渐近线 $y = x - \\frac{1}{2}$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0648"
   },
@@ -15891,7 +15891,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】$\\begin{cases} x = r\\cos\\theta = \\frac{\\cos\\theta}{3\\theta - \\pi}, \\\\ y = r\\sin\\theta = \\frac{\\sin\\theta}{3\\theta - \\pi}, \\end{cases}$ 当 $x \\to \\infty$ 时，$\\theta \\to \\frac{\\pi}{3}$，\n$$a = \\lim_{x \\to \\infty}\\frac{y}{x} = \\lim_{\\theta \\to \\frac{\\pi}{3}}\\tan\\theta = \\sqrt{3},$$\n$$b = \\lim_{x \\to \\infty}(y - \\sqrt{3}x) = \\lim_{\\theta \\to \\frac{\\pi}{3}}\\frac{\\sin\\theta - \\sqrt{3}\\cos\\theta}{3\\theta - \\pi} = \\lim_{\\theta \\to \\frac{\\pi}{3}}\\frac{\\cos\\theta + \\sqrt{3}\\sin\\theta}{3} = \\frac{2}{3},$$\n故所求斜渐近线为 $y = \\sqrt{3}x + \\frac{2}{3}$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0649"
   },
@@ -15911,7 +15911,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0650"
   },
@@ -15930,7 +15930,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0651"
   },
@@ -15949,7 +15949,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0652"
   },
@@ -15981,7 +15981,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】拐点与二阶导数有关，而题中给出的是 $f'(x)$ 的图形，所以要由 $f'(x)$ 推出 $f''(x)$ 的大致图形，以此分析曲线 $y = f(x)$ 的拐点个数. 为叙述方便，重新画图并注以字母，如图所示.【图】直角坐标系中画有 $f'(x)$ 的曲线：曲线自左向右先下降后上升，在 $x = x_1$ 处取极小值并标注 $x_1$，随后上升，在 $x = 0$ 附近取极大值（标注原点 $O$），之后下降，在 $x = x_2$ 处标注 $x_2$ 并继续下降.\n在 $x_1$ 处，$f'(x_1) = [f'(x)]'\\Big|_{x = x_1} = 0$，且在 $x = x_1$ 的左侧邻域，$f''(x) = [f'(x)]' < 0$，右侧邻域 $f''(x) = [f'(x)]' > 0$，所以点 $(x_1, f(x_1))$ 是一个拐点. 类似地，在 $x = 0$ 的左侧邻域 $f''(x) = [f'(x)]' > 0$，右侧邻域 $f''(x) = [f'(x)]' < 0$，点 $(0, f(0))$ 也是一个拐点. 在 $x = x_2$ 的左右两侧均有 $f''(x) = [f'(x)]' < 0$，$f''(x)$ 不变号. 故曲线 $y = f(x)$ 只有两个拐点：$(x_1, f(x_1))$ 与 $(0, f(0))$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0653"
   },
@@ -16000,7 +16000,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0654"
   },
@@ -16020,7 +16020,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0655"
   },
@@ -16052,7 +16052,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由题图可知，$f'(1) = f'(3) = 0$，即函数 $f(x)$ 在区间 $(0, 4)$ 内有两个驻点 $x = 1$ 和 $x = 3$，故 $f(x)$ 在 $[0, 4]$ 上的最大值和最小值只能在 $f(0), f(1), f(3), f(4)$ 中取得.\n由 $f(0) = 1$，有\n$$f(1) = f(0) + \\int_{0}^{1}f'(x)\\,\\mathrm{d}x = 1 + (-3) = -2,$$\n$$f(3) = f(1) + \\int_{1}^{3}f'(x)\\,\\mathrm{d}x = -2 + 4 = 2,$$\n$$f(4) = f(3) + \\int_{3}^{4}f'(x)\\,\\mathrm{d}x = 2 + (-2) = 0.$$\n故最大值为 $f(3) = 2$，最小值为 $f(1) = -2$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0656"
   },
@@ -16072,7 +16072,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0657"
   },
@@ -16104,7 +16104,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】曲线方程的一阶导和二阶导分别为\n$$y' = \\mathrm{e}^{-\\frac{x^2}{2}} - x^2\\mathrm{e}^{-\\frac{x^2}{2}},$$\n$$y'' = -3x\\mathrm{e}^{-\\frac{x^2}{2}} + x^3\\mathrm{e}^{-\\frac{x^2}{2}},$$\n令 $y'' = 0$，得 $x = 0$，$x = \\sqrt{3}$，$x = -\\sqrt{3}$. 列表如下.\n$x$：$(-\\infty, -\\sqrt{3})$，$(-\\sqrt{3}, 0)$，$(0, \\sqrt{3})$，$(\\sqrt{3}, +\\infty)$；\n$y''$：$-$，$+$，$-$，$+$.\n又 $y(-\\sqrt{3}) = -\\sqrt{3}\\mathrm{e}^{-\\frac{3}{2}}$，$y(0) = 0$，$y(\\sqrt{3}) = \\sqrt{3}\\mathrm{e}^{-\\frac{3}{2}}$，所以曲线 $y = x\\mathrm{e}^{-\\frac{x^2}{2}}$ 的拐点为 $(-\\sqrt{3}, -\\sqrt{3}\\mathrm{e}^{-\\frac{3}{2}})$，$(0, 0)$，$(\\sqrt{3}, \\sqrt{3}\\mathrm{e}^{-\\frac{3}{2}})$，故拐点个数为 3.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0658"
   },
@@ -16136,7 +16136,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】对 $y = \\mathrm{e}^x + x^5$ 两边关于 $x$ 求导，得\n$$y' = \\mathrm{e}^x + 5x^4,$$\n由于 $y' > 0$ 恒成立，故 $y$ 无极值点. 对 $y' = \\mathrm{e}^x + 5x^4$ 两边关于 $x$ 求导，得\n$$y'' = \\mathrm{e}^x + 20x^3,$$\n故 $\\lim_{x \\to -\\infty}y'' = -\\infty$，$\\lim_{x \\to +\\infty}y'' = +\\infty$.\n继续对 $y'' = \\mathrm{e}^x + 20x^3$ 两边关于 $x$ 求导，得\n$$y''' = \\mathrm{e}^x + 60x^2,$$\n由于 $y''' > 0$ 恒成立，故 $y''$ 在 $(-\\infty, +\\infty)$ 上单调递增，即 $y'' = 0$ 在 $(-\\infty, +\\infty)$ 上存在唯一实根，记为 $x_0$. 当 $x < x_0$ 时，$y'' < 0$；当 $x > x_0$ 时 $y'' > 0$. 故 $(x_0, y(x_0))$ 是曲线 $y = \\mathrm{e}^x + x^5$ 的唯一拐点.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0659"
   },
@@ -16168,7 +16168,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】$$\\lim_{x \\to \\infty}\\frac{y}{x} = \\lim_{x \\to \\infty}\\ln\\left(2 + \\frac{1}{x - 1}\\right) = \\ln 2,$$\n$$\\lim_{x \\to \\infty}(y - x\\ln 2) = \\lim_{x \\to \\infty}\\left[x\\ln\\left(2 + \\frac{1}{x - 1}\\right) - x\\ln 2\\right] = \\lim_{x \\to \\infty}x\\left[\\ln\\left(2 + \\frac{1}{x - 1}\\right) - \\ln 2\\right] = \\lim_{x \\to \\infty}x\\ln\\left[1 + \\frac{1}{2(x - 1)}\\right] = \\lim_{x \\to \\infty}x \\cdot \\frac{1}{2(x - 1)} = \\frac{1}{2}.$$\n故曲线的斜渐近线方程为 $y = x\\ln 2 + \\frac{1}{2}$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0660"
   },
@@ -16188,7 +16188,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0661"
   },
@@ -16207,7 +16207,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0662"
   },
@@ -16227,7 +16227,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0663"
   },
@@ -16259,7 +16259,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由于 $y' = -x\\sin x$，因此 $y'$ 在区间 $\\left(-\\frac{\\pi}{2}, 2\\pi\\right)$ 内的零点为 $0$ 和 $\\pi$. 当 $-\\frac{\\pi}{2} < x < 0$ 时，$y' < 0$；当 $0 < x < \\pi$ 时，$y' < 0$；当 $\\pi < x < 2\\pi$ 时，$y' > 0$. 所以 $x = 0$ 不是函数的极值点，$x = \\pi$ 是函数的极值点，选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0664"
   },
@@ -16279,7 +16279,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0665"
   },
@@ -16298,7 +16298,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0666"
   },
@@ -16317,7 +16317,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0667"
   },
@@ -16336,7 +16336,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0668"
   },
@@ -16355,7 +16355,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0669"
   },
@@ -16387,7 +16387,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由\n$$\\lim_{x \\to 0}\\frac{\\ln\\left[f(x+2)+\\mathrm{e}^{x^{2}}\\right]}{1-\\cos x}=\\lim_{x \\to 0}\\frac{f(x+2)+\\mathrm{e}^{x^{2}}-1}{\\dfrac{1}{2}x^{2}}=2\\lim_{x \\to 0}\\frac{f(x+2)}{x^{2}}+2=4,$$\n可得 $\\lim\\limits_{x \\to 0}\\dfrac{f(x+2)}{x^{2}}=1$，因此 $f(2)=0$.\n$$f'(2)=\\lim_{x \\to 0}\\frac{f(x+2)-f(2)}{x}=\\lim_{x \\to 0}\\frac{f(x+2)}{x}=\\lim_{x \\to 0}\\frac{f(x+2)}{x^{2}} \\cdot x=0,$$\n故 $x=2$ 为 $f(x)$ 的驻点，且在 $x=0$ 的某去心邻域内有 $\\dfrac{f(x+2)}{x^{2}}>0$，即 $f(x+2)>0=f(2)$，也即 $x=2$ 为极小值点. 故选(C).",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0670"
   },
@@ -16419,7 +16419,7 @@ export const questionsMathExercise = [
     ],
     "explain": "依题意，可得\n$$f(x)=\\begin{cases}\\dfrac{1}{1-x}+\\dfrac{1}{1+a-x}, & x<0,\\\\ \\dfrac{1}{1+x}+\\dfrac{1}{1+a-x}, & 0 \\leqslant x<a,\\\\ \\dfrac{1}{1+x}+\\dfrac{1}{1+x-a}, & x \\geqslant a,\\end{cases}$$\n$$f'(x)=\\begin{cases}\\dfrac{1}{(1-x)^{2}}+\\dfrac{1}{(1+a-x)^{2}}, & x<0,\\\\ -\\dfrac{1}{(1+x)^{2}}+\\dfrac{1}{(1+a-x)^{2}}, & 0<x<a,\\\\ \\dfrac{-1}{(1+x)^{2}}+\\dfrac{-1}{(1+x-a)^{2}}, & x>a.\\end{cases}$$\n故 $f(x)$ 在 $(-\\infty,0)$ 上单调递增，在 $(a,+\\infty)$ 上单调递减，因此最大值总在 $[0,a]$ 中.\n令 $f'(x)=0$，有 $1+x=1+a-x$，得 $x=\\dfrac{a}{2}$，比较 $f(0)=f(a)=\\dfrac{2+a}{1+a}$，$f\\left(\\dfrac{a}{2}\\right)=\\dfrac{4}{2+a}$，于是 $\\left[f(x)\\right]_{\\max}=\\dfrac{2+a}{1+a}$.",
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0671"
   },
@@ -16439,7 +16439,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0672"
   },
@@ -16459,7 +16459,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0673"
   },
@@ -16479,7 +16479,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0674"
   },
@@ -16499,7 +16499,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0675"
   },
@@ -16531,7 +16531,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $f(x)=f(-x)$，因此 $f(x)$ 是偶函数，又由于 $f(x)$ 有 4 个不同的零点，故在 $(0,+\\infty)$ 上 $f(x)$ 有 2 个不同的零点．\n当 $a=0$ 时，$f(x)=-bx^2$，不符合题意，故 $a\\neq 0$．\n当 $x\\in(0,+\\infty)$ 时，将 $a\\left(\\ln|x|+\\frac{3}{2}\\right)-bx^2=0$ 化为 $\\ln x+\\frac{3}{2}-\\frac{b}{a}x^2=0$．\n记 $k=\\frac{b}{a}$．令 $g(x)=\\ln x+\\frac{3}{2}-kx^2$，$x\\in(0,+\\infty)$，故 $g(x)$ 在 $(0,+\\infty)$ 上有 2 个不同的零点．\n由于 $$g'(x)=\\frac{1}{x}-2kx=\\frac{1-2kx^2}{x},$$ 当 $k\\leqslant 0$ 时，$g'(x)>0$，故 $g(x)$ 单调递增，不可能有 2 个不同的零点，故 $k>0$．令 $g'(x)=0$，得 $x=\\sqrt{\\frac{1}{2k}}$．当 $0<x<\\sqrt{\\frac{1}{2k}}$ 时，$g'(x)>0$，$g(x)$ 单调递增；当 $x>\\sqrt{\\frac{1}{2k}}$ 时，$g'(x)<0$，$g(x)$ 单调递减．\n又 $\\lim_{x\\to 0^+}g(x)=-\\infty$，$\\lim_{x\\to+\\infty}g(x)=-\\infty$，故要使 $g(x)$ 在 $(0,+\\infty)$ 上有 2 个不同的零点，则需令 $g\\left(\\sqrt{\\frac{1}{2k}}\\right)>0$，解得 $0<k<\\frac{\\mathrm{e}^2}{2}$，故 $0<\\frac{b}{a}<\\frac{\\mathrm{e}^2}{2}$．",
     "subject": "math",
-    "knowledgeId": "k-math-005",
+    "knowledgeId": "k-math-024",
     "source": "original",
     "id": "q-math-x0676"
   },
@@ -17181,7 +17181,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-005",
     "source": "original",
     "id": "q-math-x0704"
   },
@@ -17200,7 +17200,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-004",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0705"
   },
@@ -17220,7 +17220,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0706"
   },
@@ -17495,7 +17495,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $a<1$ 时，取充分小的正数 $\\varepsilon$，使得 $a+\\varepsilon<1$，由于\n\n$$\\lim_{x\\to 0^+}x^{a+\\varepsilon}\\frac{\\ln x}{x^a}=\\lim_{x\\to 0^+}x^{\\varepsilon}\\ln x=\\lim_{x\\to 0^+}\\frac{\\ln x}{x^{-\\varepsilon}}=\\lim_{x\\to 0^+}\\frac{\\frac{1}{x}}{-\\varepsilon x^{-\\varepsilon-1}}=\\lim_{x\\to 0^+}\\left(-\\frac{1}{\\varepsilon}x^{\\varepsilon}\\right)=0,$$\n\n故当 $x\\to 0^+$ 时，$\\frac{1}{x^{a+\\varepsilon}}$ 是比 $\\frac{\\ln x}{x^a}$ 高阶的无穷大量，因为当 $a+\\varepsilon<1$ 时，$\\int_{0}^{1}\\frac{1}{x^{a+\\varepsilon}}\\,\\mathrm{d}x$ 收敛，于是根据比较判别法的极限形式知，$\\int_{0}^{1}\\frac{\\ln x}{x^a}\\,\\mathrm{d}x$ 收敛，选项(B)正确；\n\n当 $a\\geqslant 1$ 时，由于 $\\lim_{x\\to 0^+}x^a\\frac{\\ln x}{x^a}=\\infty$，故当 $x\\to 0^+$ 时，$\\frac{1}{x^a}$ 是比 $\\frac{\\ln x}{x^a}$ 低阶的无穷大量，因为当 $a\\geqslant 1$ 时，$\\int_{0}^{1}\\frac{1}{x^a}\\,\\mathrm{d}x$ 发散，于是根据比较判别法的极限形式知，$\\int_{0}^{1}\\frac{\\ln x}{x^a}\\,\\mathrm{d}x$ 发散.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0715"
   },
@@ -17527,7 +17527,7 @@ export const questionsMathExercise = [
     ],
     "explain": "只傍盯着 $x\\to+\\infty$ 看，又由于 $a>b>0$，因此原积分与 $\\int_{1}^{+\\infty}\\frac{1}{x^a}\\,\\mathrm{d}x$ 同敛散，则 $a>1$.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0716"
   },
@@ -17591,7 +17591,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$\\int_{0}^{2}\\frac{1}{|\\ln x|^a}\\,\\mathrm{d}x\\xlongequal{\\ln x=t}\\int_{-\\infty}^{\\ln 2}\\frac{\\mathrm{e}^t}{|t|^a}\\,\\mathrm{d}t,$$\n\n其奇点为 $-\\infty,0$，为混合型反常积分.\n\n因此拆分原式为\n\n$$\\underbrace{\\int_{-\\infty}^{-1}\\frac{\\mathrm{e}^t}{|t|^a}\\,\\mathrm{d}t}_{I_1}+\\underbrace{\\int_{-1}^{0}\\frac{\\mathrm{e}^t}{|t|^a}\\,\\mathrm{d}t}_{I_2}+\\underbrace{\\int_{0}^{\\ln 2}\\frac{\\mathrm{e}^t}{|t|^a}\\,\\mathrm{d}t}_{I_3}.$$\n\n对于 $I_1$：盯着 $t\\to-\\infty$ 看，当 $a<0$ 时，$\\mathrm{e}^t\\to 0^+$ 且速度远远快于 $|t|^a\\to 0^+$，因此 $I_1$ 收敛；当 $a\\geqslant 0$ 时，显然 $I_1$ 收敛.\n\n对于 $I_2$：盯着 $t\\to 0^-$ 看，$\\dfrac{\\mathrm{e}^t}{|t|^a}\\sim\\dfrac{1}{|t|^a}$，于是 $a<1$ 时，$I_2$ 收敛.\n\n对于 $I_3$：盯着 $t\\to 0^+$ 看，$\\dfrac{\\mathrm{e}^t}{|t|^a}\\sim\\dfrac{1}{|t|^a}=\\dfrac{1}{t^a}$，于是 $a<1$ 时，$I_3$ 收敛.\n\n综上，$a$ 的取值范围为 $a<1$.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0718"
   },
@@ -17643,7 +17643,7 @@ export const questionsMathExercise = [
     ],
     "explain": "对于(A) 选项，$$\\int_{0}^{+\\infty}\\frac{\\mathrm{e}^{-x}}{\\sqrt{x}}\\,\\mathrm{d}x=\\int_{0}^{1}\\frac{\\mathrm{e}^{-x}}{\\sqrt{x}}\\,\\mathrm{d}x+\\int_{1}^{+\\infty}\\frac{\\mathrm{e}^{-x}}{\\sqrt{x}}\\,\\mathrm{d}x.$$\n\n因为 $\\lim_{x\\to 0^+}(x-0)^{\\frac{1}{2}}\\dfrac{\\mathrm{e}^{-x}}{\\sqrt{x}}=\\lim_{x\\to 0^+}\\mathrm{e}^{-x}=1$，其中 $\\dfrac{1}{2}<1$，则 $\\int_{0}^{1}\\dfrac{\\mathrm{e}^{-x}}{\\sqrt{x}}\\,\\mathrm{d}x$ 收敛；\n\n因为 $\\lim_{x\\to+\\infty}x^{\\frac{3}{2}}\\dfrac{\\mathrm{e}^{-x}}{\\sqrt{x}}=\\lim_{x\\to+\\infty}\\dfrac{x}{\\mathrm{e}^x}=0$，其中 $\\dfrac{3}{2}>1$，则 $\\int_{1}^{+\\infty}\\dfrac{\\mathrm{e}^{-x}}{\\sqrt{x}}\\,\\mathrm{d}x$ 收敛.\n\n综上，$\\int_{0}^{+\\infty}\\dfrac{\\mathrm{e}^{-x}}{\\sqrt{x}}\\,\\mathrm{d}x$ 收敛.\n\n对于(B) 选项，$\\lim_{x\\to+\\infty}x^2\\cdot x^2\\mathrm{e}^{-x^2}=\\lim_{x\\to+\\infty}\\dfrac{x^4}{\\mathrm{e}^{x^2}}=0$，其中 $2>1$，所以 $\\int_{0}^{+\\infty}x^2\\mathrm{e}^{-x^2}\\,\\mathrm{d}x$ 收敛.\n\n对于(C) 选项，$\\int_{0}^{+\\infty}\\dfrac{\\mathrm{d}x}{x\\ln^2 x}=\\int_{0}^{\\frac{1}{2}}\\dfrac{\\mathrm{d}x}{x\\ln^2 x}+\\int_{\\frac{1}{2}}^{1}\\dfrac{\\mathrm{d}x}{x\\ln^2 x}+\\int_{1}^{2}\\dfrac{\\mathrm{d}x}{x\\ln^2 x}+\\int_{2}^{+\\infty}\\dfrac{\\mathrm{d}x}{x\\ln^2 x}$. 而 $\\int_{\\frac{1}{2}}^{1}\\dfrac{\\mathrm{d}x}{x\\ln^2 x}=-\\dfrac{1}{\\ln x}\\Big|_{\\frac{1}{2}}^{1}$，所以 $\\int_{0}^{+\\infty}\\dfrac{\\mathrm{d}x}{x\\ln^2 x}$ 发散.\n\n对于(D) 选项，$\\int_{0}^{+\\infty}\\dfrac{\\mathrm{d}x}{(x+2)\\ln^2(x+2)}=\\int_{0}^{+\\infty}\\dfrac{\\mathrm{d}\\left[\\ln(x+2)\\right]}{\\ln^2(x+2)}=-\\dfrac{1}{\\ln(x+2)}\\Bigg|_{0}^{+\\infty}=\\dfrac{1}{\\ln 2}$，显然收敛.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0720"
   },
@@ -17675,7 +17675,7 @@ export const questionsMathExercise = [
     ],
     "explain": "对于(A) 选项，因为 $\\lim_{x\\to 1^+}(x-1)^{\\frac{1}{2}}\\dfrac{1}{\\sqrt{x^2-1}}=\\lim_{x\\to 1^+}\\dfrac{1}{\\sqrt{x+1}}=\\dfrac{1}{\\sqrt{2}}$，$\\lim_{x\\to+\\infty}x\\dfrac{1}{\\sqrt{x^2-1}}=1$，\n\n所以反常积分 $\\int_{1}^{2}\\dfrac{1}{\\sqrt{x^2-1}}\\,\\mathrm{d}x$ 收敛，反常积分 $\\int_{2}^{+\\infty}\\dfrac{1}{\\sqrt{x^2-1}}\\,\\mathrm{d}x$ 发散，从而反常积分 $\\int_{1}^{+\\infty}\\dfrac{1}{\\sqrt{x^2-1}}\\,\\mathrm{d}x$ 发散.\n\n对于(B) 选项，因为 $\\lim_{x\\to 1^+}(x-1)^{\\frac{1}{2}}\\dfrac{1}{\\sqrt{x(x-1)}}=\\lim_{x\\to 1^+}\\dfrac{1}{\\sqrt{x}}=1$，$\\lim_{x\\to+\\infty}x\\dfrac{1}{\\sqrt{x(x-1)}}=1$，所以反常\n积分$\\int_1^2\\frac{\\mathrm{d}x}{\\sqrt{x(x-1)}}$收敛，反常积分$\\int_2^{+\\infty}\\frac{\\mathrm{d}x}{\\sqrt{x(x-1)}}$发散，从而反常积分$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{\\sqrt{x(x-1)}}$发散。对于(C)选项，$$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x^2\\sqrt{x^2-1}}=\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x^3\\sqrt{1-\\frac{1}{x^2}}}=\\frac{1}{2}\\int_1^{+\\infty}\\frac{1}{\\sqrt{1-\\frac{1}{x^2}}}\\,\\mathrm{d}\\left(1-\\frac{1}{x^2}\\right)=\\sqrt{1-\\frac{1}{x^2}}\\Bigg|_1^{+\\infty}=1,$$从而反常积分$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x^2\\sqrt{x^2-1}}$收敛。对于(D)选项，$\\lim\\limits_{x\\to 1^+}(x-1)\\cdot\\frac{1}{x(x^2-1)}=\\lim\\limits_{x\\to 1^+}\\frac{1}{x(x+1)}=\\frac{1}{2}$，$\\lim\\limits_{x\\to+\\infty}x^3\\cdot\\frac{1}{x(x^2-1)}=1$，所以反常积分$\\int_1^2\\frac{\\mathrm{d}x}{x(x^2-1)}$发散，反常积分$\\int_2^{+\\infty}\\frac{\\mathrm{d}x}{x(x^2-1)}$收敛，从而反常积分$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x(x^2-1)}$发散。",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0721"
   },
@@ -17694,7 +17694,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0722"
   },
@@ -17765,7 +17765,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-008",
     "source": "original",
     "id": "q-math-x0725"
   },
@@ -17784,7 +17784,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0726"
   },
@@ -17823,7 +17823,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0728"
   },
@@ -17863,7 +17863,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0730"
   },
@@ -17883,7 +17883,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0731"
   },
@@ -17902,7 +17902,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0732"
   },
@@ -17934,7 +17934,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $g(x)$ 是过点 $\\left(-\\frac{1}{2},0\\right)$ 和 $(0,1)$ 的直线，可得 $g(x)=2x+1$，故\n$$\\begin{aligned}\\int_{0}^{2}f[g(x)]\\mathrm{d}x&=\\int_{0}^{2}f(2x+1)\\mathrm{d}x\\xlongequal{2x+1=t}\\int_{1}^{5}f(t)\\,\\mathrm{d}\\left(\\frac{t-1}{2}\\right)\\\\&=\\frac{1}{2}\\int_{1}^{5}f(t)\\mathrm{d}t=\\frac{1}{2}\\cdot 2\\int_{0}^{2}f(t)\\mathrm{d}t=1.\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0733"
   },
@@ -17954,7 +17954,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0734"
   },
@@ -17974,7 +17974,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0735"
   },
@@ -17993,7 +17993,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0736"
   },
@@ -18012,7 +18012,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0737"
   },
@@ -18031,7 +18031,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0738"
   },
@@ -18050,7 +18050,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0739"
   },
@@ -18069,7 +18069,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0740"
   },
@@ -18088,7 +18088,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0741"
   },
@@ -18108,7 +18108,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0742"
   },
@@ -18140,7 +18140,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $0<x\\leqslant 1$ 时，\n$$\\begin{aligned}f(x)&=\\left.y\\ln\\sqrt{x^2+y^2}\\,\\right|_{y=0}^{y=1}-\\int_{0}^{1}y\\cdot\\frac{1}{\\sqrt{x^2+y^2}}\\cdot\\frac{2y}{2\\sqrt{x^2+y^2}}\\,\\mathrm{d}y\\\\&=\\ln\\sqrt{x^2+1}-\\int_{0}^{1}\\frac{y^2}{x^2+y^2}\\,\\mathrm{d}y\\\\&=\\ln\\sqrt{x^2+1}-\\int_{0}^{1}\\frac{x^2+y^2-x^2}{x^2+y^2}\\,\\mathrm{d}y\\\\&=\\ln\\sqrt{x^2+1}-1+\\int_{0}^{1}\\frac{x^2}{x^2+y^2}\\,\\mathrm{d}y\\\\&=\\ln\\sqrt{x^2+1}-1+x\\int_{0}^{1}\\frac{1}{1+\\left(\\dfrac{y}{x}\\right)^2}\\,\\mathrm{d}\\left(\\frac{y}{x}\\right)\\\\&=\\ln\\sqrt{x^2+1}-1+x\\arctan\\frac{1}{x},\n\\end{aligned}$$\n又 $f(0)=\\int_{0}^{1}\\ln y\\,\\mathrm{d}y=-1$，故\n$$f_{+}'(0)=\\lim_{x\\to 0^+}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0^+}\\frac{\\ln\\sqrt{x^2+1}-1+x\\arctan\\dfrac{1}{x}+1}{x}$$\n$$\\begin{aligned}&=\\lim_{x\\to 0^+}\\frac{\\ln\\sqrt{x^2+1}}{x}+\\lim_{x\\to 0^+}\\arctan\\frac{1}{x}\\\\&=\\lim_{x\\to 0^+}\\frac{\\sqrt{x^2+1}-1}{x}+\\frac{\\pi}{2}=0+\\frac{\\pi}{2}=\\frac{\\pi}{2}.\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0743"
   },
@@ -18159,7 +18159,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0744"
   },
@@ -18178,7 +18178,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0745"
   },
@@ -18197,7 +18197,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0746"
   },
@@ -18217,7 +18217,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0747"
   },
@@ -18236,7 +18236,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0748"
   },
@@ -18255,7 +18255,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0749"
   },
@@ -18287,7 +18287,7 @@ export const questionsMathExercise = [
     ],
     "explain": "可利用分部积分法直接计算积分，因为 $\\lim\\limits_{x\\to+\\infty}\\mathrm{e}^{-x}\\sin x=\\lim\\limits_{x\\to+\\infty}\\mathrm{e}^{-x}\\cos x=0$，有 $$I=\\int_{-\\frac{\\pi}{2}}^{+\\infty}\\mathrm{e}^{-x}\\cos x\\,\\mathrm{d}x=\\int_{-\\frac{\\pi}{2}}^{+\\infty}\\mathrm{e}^{-x}\\mathrm{d}(\\sin x)=\\mathrm{e}^{-x}\\sin x\\Big|_{-\\frac{\\pi}{2}}^{+\\infty}+\\int_{-\\frac{\\pi}{2}}^{+\\infty}\\sin x\\cdot\\mathrm{e}^{-x}\\,\\mathrm{d}x=0-\\mathrm{e}^{\\frac{\\pi}{2}}\\cdot(-1)-\\int_{-\\frac{\\pi}{2}}^{+\\infty}\\mathrm{e}^{-x}\\mathrm{d}(\\cos x)=\\mathrm{e}^{\\frac{\\pi}{2}}-\\mathrm{e}^{-x}\\cos x\\Big|_{-\\frac{\\pi}{2}}^{+\\infty}-\\int_{-\\frac{\\pi}{2}}^{+\\infty}\\cos x\\cdot\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\mathrm{e}^{\\frac{\\pi}{2}}-I,$$得 $I=\\dfrac{1}{2}\\mathrm{e}^{\\frac{\\pi}{2}}>0$，故选(A).",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0750"
   },
@@ -18319,7 +18319,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$I=\\int_{-\\infty}^{+\\infty}f(t-x)g(t)\\mathrm{d}t=\\int_{0}^{1}f(t-x)\\mathrm{d}t \\xrightarrow{t-x=u} \\int_{-x}^{1-x}f(u)\\mathrm{d}u.$当 $-x>1$，即 $x<-1$ 时，$I=0$；当 $-x+1<0$，即 $x>1$ 时，$I=0$；当 $0\\leqslant -x\\leqslant 1$，即 $-1\\leqslant x\\leqslant 0$ 时，$I=\\int_{-x}^{1}u\\,\\mathrm{d}u=\\dfrac{1-x^{2}}{2}$；当 $0\\leqslant -x+1<1$，即 $0<x\\leqslant 1$ 时，$I=\\int_{0}^{-x+1}u\\,\\mathrm{d}u=\\dfrac{(1-x)^{2}}{2}$.故 $$\\int_{-\\infty}^{+\\infty}f(t-x)g(t)\\mathrm{d}t=\\begin{cases}\\dfrac{1-x^{2}}{2}, & -1\\leqslant x\\leqslant 0,\\\\[2mm]\\dfrac{(1-x)^{2}}{2}, & 0<x\\leqslant 1,\\\\[2mm]0, & |x|>1.\\end{cases}$$",
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-009",
     "source": "original",
     "id": "q-math-x0751"
   },
@@ -18339,7 +18339,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-007",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0752"
   },
@@ -18359,7 +18359,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-026",
     "source": "original",
     "id": "q-math-x0753"
   },
@@ -18379,7 +18379,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0754"
   },
@@ -18399,7 +18399,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0755"
   },
@@ -18418,7 +18418,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0756"
   },
@@ -18438,7 +18438,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0757"
   },
@@ -18457,7 +18457,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0758"
   },
@@ -18476,7 +18476,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0759"
   },
@@ -18495,7 +18495,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0760"
   },
@@ -18514,7 +18514,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0761"
   },
@@ -18534,7 +18534,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0762"
   },
@@ -18553,7 +18553,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0763"
   },
@@ -18572,7 +18572,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0764"
   },
@@ -18592,7 +18592,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0765"
   },
@@ -18612,7 +18612,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0766"
   },
@@ -18632,7 +18632,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0767"
   },
@@ -18652,7 +18652,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0768"
   },
@@ -18672,7 +18672,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0769"
   },
@@ -18691,7 +18691,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0770"
   },
@@ -18710,7 +18710,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0771"
   },
@@ -18729,7 +18729,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0772"
   },
@@ -18748,7 +18748,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0773"
   },
@@ -18767,7 +18767,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0774"
   },
@@ -18786,7 +18786,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0775"
   },
@@ -18805,7 +18805,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0776"
   },
@@ -18824,7 +18824,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0777"
   },
@@ -18843,7 +18843,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0778"
   },
@@ -18875,7 +18875,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由泰勒公式知，对任意的 $x \\in [-1,1]$，有\n$$f(x) = f(0) + f'(0)x + \\frac{f''(\\xi)}{2}x^2（\\xi 介于 0 与 x 之间）.$$\n因为 $f''(x) > 0$，$f(0) = -1$，所以\n$$f(x) > -1 + f'(0)x（x \\neq 0）,$$\n从而\n$$\\int_{-1}^{1} f(x)\\mathrm{d}x > \\int_{-1}^{1} \\left[-1 + f'(0)x\\right]\\mathrm{d}x = -2.$$",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-027",
     "source": "original",
     "id": "q-math-x0779"
   },
@@ -18894,7 +18894,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0780"
   },
@@ -18926,7 +18926,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $F(x) = f(x) - x - 1$，$x \\in [0,1)$，则 $F'(x) = f'(x) - 1 \\leqslant 0$. 又 $F(0) = 0$，故 $F(x) < F(0) = 0（0 < x < 1）$，则 $f(x) < x + 1（0 < x < 1）$. 同理，可得当 $0 < x < 1$ 时，$f(x) > 1 - x$，$f(x) > x$，$f(x) < 2 - x$，所以曲线 $f(x)$ 在 $y = x$，$y = x + 1$，$y = -x + 1$，$y = -x + 2$ 所围正方形内，如图所示.\n【图】平面直角坐标系中，单位正方形 $ABCO$（顶点 $O$ 为原点，$C$ 在 $x$ 轴上），其内一条曲线 $f(x)$ 连接 $(0,1)$ 与 $(1,1)$，图中标出 $S_1$（正方形）与 $S_2$（三角形 $ABE$）、$S_3$ 等区域.\n由图可知，正方形 $ABCO$ 面积 $S_1 = 1$，三角形 $ABE$ 面积 $S_2 = \\frac{1}{4} = S_3$（三角形 $ABD$ 面积）. 故\n$$S_1 - S_3 < \\int_{0}^{1} f(x)\\,\\mathrm{d}x < S_1 + S_2,$$\n即\n$$\\frac{3}{4} < \\int_{0}^{1} f(x)\\,\\mathrm{d}x < \\frac{5}{4}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0781"
   },
@@ -18945,7 +18945,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0782"
   },
@@ -18964,7 +18964,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0783"
   },
@@ -18983,7 +18983,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0784"
   },
@@ -19002,7 +19002,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0785"
   },
@@ -19021,7 +19021,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0786"
   },
@@ -19040,7 +19040,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0787"
   },
@@ -19072,7 +19072,7 @@ export const questionsMathExercise = [
     ],
     "explain": "如图所示. 以水面上某一点为原点，铅直向下的方向为 $x$ 轴正向，建立平面直角坐标系，选取 $x$ 为积分变量，设三角形薄板与水面相平的那条边的长为 $a$，相应的高为 $h$，重力加速度为 $g$，水的密度为 $\\rho$，则\n$$F_1 = \\int_{0}^{h} \\rho g x\\, \\frac{a}{h}(h - x)\\,\\mathrm{d}x = \\frac{\\rho g a}{h}\\int_{0}^{h} (hx - x^2)\\,\\mathrm{d}x = \\frac{1}{6}\\rho g a h^2,$$\n$$F_2 = \\int_{0}^{h} \\rho g x\\, \\frac{a}{h}x\\,\\mathrm{d}x = \\frac{\\rho g a}{h}\\int_{0}^{h} x^2\\,\\mathrm{d}x = \\frac{1}{3}\\rho g a h^2.$$\n故 $F_2 = 2F_1$. 应选 (C).\n【图】两组坐标系图：(a) 倒三角形薄板顶点朝下，$y$ 轴沿水面，$x$ 轴铅直向下，标出窄条 $x$ 与 $x+\\mathrm{d}x$；(b) 正三角形薄板底边在水面的坐标系图，同样标出 $x$ 与 $x+\\mathrm{d}x$ 的窄条.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-028",
     "source": "original",
     "id": "q-math-x0788"
   },
@@ -19091,7 +19091,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0789"
   },
@@ -19110,7 +19110,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0790"
   },
@@ -19142,7 +19142,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设，密度函数 $\\rho(x,y) = k\\sqrt{x^2 + y^2}\\,(k > 0)$，设重心坐标为 $\\left(\\overline{x}, \\overline{y}\\right)$，$D = \\{(x,y) \\mid x^2 + y^2 \\leqslant a^2, y \\geqslant 0\\}$，由对称性知 $\\overline{x} = 0$，$\\overline{y} = \\frac{M_x}{M}$.\n其中，\n$$M_x = \\iint_{D} k y\\sqrt{x^2 + y^2}\\,\\mathrm{d}x\\mathrm{d}y = k\\int_{0}^{\\pi}\\mathrm{d}\\theta\\int_{0}^{a} r\\sin\\theta \\cdot r \\cdot r\\,\\mathrm{d}r = \\frac{1}{2}ka^4,$$\n$$M = \\iint_{D} k\\sqrt{x^2 + y^2}\\,\\mathrm{d}x\\mathrm{d}y = k\\int_{0}^{\\pi}\\mathrm{d}\\theta\\int_{0}^{a} r^2\\,\\mathrm{d}r = \\frac{1}{3}k\\pi a^3,$$\n故 $\\overline{y} = \\frac{M_x}{M} = \\frac{3a}{2\\pi}$.\n因此，重心坐标 $\\left(\\overline{x}, \\overline{y}\\right) = \\left(0, \\frac{3a}{2\\pi}\\right)$.",
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0791"
   },
@@ -19162,7 +19162,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-008",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0792"
   },
@@ -19194,7 +19194,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\lim_{\\Delta x \\to 0}\\frac{f(\\Delta x,0)-f(0,0)}{\\Delta x}=\\lim_{\\Delta x \\to 0}\\frac{|\\Delta x|}{\\Delta x}$ 不存在，故 $f_x'(0,0)$ 不存在；\n$\\lim_{\\Delta y \\to 0}\\frac{f(0,\\Delta y)-f(0,0)}{\\Delta y}=\\lim_{\\Delta y \\to 0}\\frac{\\Delta y|\\Delta y|}{\\Delta y}=0$，故 $f_y'(0,0)$ 存在.",
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-025",
     "source": "original",
     "id": "q-math-x0793"
   },
@@ -19712,7 +19712,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-011",
+    "knowledgeId": "k-math-010",
     "source": "original",
     "id": "q-math-x0815"
   },
@@ -19744,7 +19744,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $\\begin{cases}f'_x=2x+y=0,\\\\ f'_y=x=0,\\end{cases}$ 得 $\\begin{cases}x=0,\\\\ y=0,\\end{cases}$ 知点 $(0,0)$ 是驻点.\n又 $A=f''_{xx}(0,0)=2$，$B=f''_{xy}(0,0)=1$，$C=f''_{yy}(0,0)=0$，得\n$$AC-B^2=-1<0,$$\n从而知点 $(0,0)$ 不是极值点. 应选(C).",
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0816"
   },
@@ -19763,7 +19763,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-011",
+    "knowledgeId": "k-math-010",
     "source": "original",
     "id": "q-math-x0817"
   },
@@ -19801,7 +19801,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0819"
   },
@@ -19839,7 +19839,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0821"
   },
@@ -19858,7 +19858,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-011",
+    "knowledgeId": "k-math-010",
     "source": "original",
     "id": "q-math-x0822"
   },
@@ -19877,7 +19877,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0823"
   },
@@ -19896,7 +19896,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-011",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0824"
   },
@@ -19934,7 +19934,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0826"
   },
@@ -19953,7 +19953,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0827"
   },
@@ -19972,7 +19972,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0828"
   },
@@ -20004,7 +20004,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设 $\\mathrm{d}z=(3x^2-3)\\mathrm{d}x+(6y-6)\\mathrm{d}y$，知 $f_x'(x,y)=3x^2-3$，$f_y'(x,y)=6y-6$. 从而\n$$f_{xx}''(x,y)=6x,f_{xy}''(x,y)=0,f_{yy}''(x,y)=6.$$\n由 $\\begin{cases}f_x'(x,y)=0,\\\\f_y'(x,y)=0,\\end{cases}$ 解得驻点为 $(1,1),(-1,1)$.\n在驻点 $(1,1)$ 处，$A=f_{xx}''(1,1)=6$，$B=f_{xy}''(1,1)=0$，$C=f_{yy}''(1,1)=6$. 由于 $AC-B^2=36>0$，且 $A>0$，因此 $f(1,1)$ 是极小值.\n在驻点 $(-1,1)$ 处，$A=f_{xx}''(-1,1)=-6$，$B=f_{xy}''(-1,1)=0$，$C=f_{yy}''(-1,1)=6$. 由于 $AC-B^2=-36<0$，因此 $f(-1,1)$ 不是极值.\n应选(A).",
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0829"
   },
@@ -20196,7 +20196,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题，复合函数 $z=f[xy,f(x,y)]$ 的复合结构图为\n【图】链式结构图：$z$ 由两个中间变量合成，其一为 $xy$（标记 1，分别依赖于 $x$ 和 $y$），另一为 $f(x,y)$（标记 2，其内部又以 $x$、$y$ 为第 1、2 号中间变量）。\n$$\\frac{\\partial z}{\\partial x}=f_1'[xy,f(x,y)]\\cdot y+f_2'[xy,f(x,y)]\\cdot f_1(x,y),$$\n$$\\frac{\\partial^2 z}{\\partial x\\partial y}=\\{f_{11}''[xy,f(x,y)]\\cdot x+f_{12}''[xy,f(x,y)]\\cdot f_2(x,y)\\}y+f_1'[xy,f(x,y)]+$$\n$$\\{f_{21}''[xy,f(x,y)]x+f_{22}''[xy,f(x,y)]\\cdot f_2(x,y)\\}f_1(x,y)+$$\n$$f_2'[xy,f(x,y)]\\cdot f_{12}''(x,y),$$\n由于 $f(1,1)=1$ 是极值，故 $f_1'(1,1)=f_2'(1,1)=0$，于是\n$$\\frac{\\partial^2 z}{\\partial x\\partial y}\\bigg|_{(1,1)}=f_{11}''(1,1)=f_{xx}''(1,1).$$",
     "subject": "math",
-    "knowledgeId": "k-math-011",
+    "knowledgeId": "k-math-010",
     "source": "original",
     "id": "q-math-x0835"
   },
@@ -20215,7 +20215,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0836"
   },
@@ -20336,7 +20336,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0841"
   },
@@ -20374,7 +20374,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-010",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0843"
   },
@@ -20413,7 +20413,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-011",
     "source": "original",
     "id": "q-math-x0845"
   },
@@ -21285,7 +21285,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-012",
     "source": "original",
     "id": "q-math-x0886"
   },
@@ -21356,7 +21356,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$y'+ay=f(x)$ 的通解为 $y(x)=\\mathrm{e}^{-ax}\\left[\\int_{0}^{x}\\mathrm{e}^{at}f(t)\\mathrm{d}t+C\\right]$，$C$ 为任意常数。\n当 $a>0$ 时，\n$$\\lim_{x \\to +\\infty}y(x)=\\lim_{x \\to +\\infty}\\frac{\\int_{0}^{x}\\mathrm{e}^{at}f(t)\\mathrm{d}t+C}{\\mathrm{e}^{ax}}\\xlongequal{\\text{洛必达法则}}\\lim_{x \\to +\\infty}\\frac{\\mathrm{e}^{ax}f(x)}{a\\mathrm{e}^{ax}}=\\lim_{x \\to +\\infty}\\frac{f(x)}{a}=\\frac{b}{a}.$$\n当 $a<0$ 时，在通解公式中令 $C=-\\int_{0}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t$，则\n$$y_0(x)=\\mathrm{e}^{-ax}\\left[\\int_{0}^{x}\\mathrm{e}^{at}f(t)\\mathrm{d}t-\\int_{0}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t\\right]$$\n$$=-\\mathrm{e}^{-ax}\\int_{x}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t,$$\n$$\\lim_{x \\to +\\infty}y_0(x)=-\\lim_{x \\to +\\infty}\\frac{\\int_{x}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t}{\\mathrm{e}^{ax}}\\xlongequal{\\text{洛必达法则}}\\lim_{x \\to +\\infty}\\frac{-\\mathrm{e}^{ax}f(x)}{a\\mathrm{e}^{ax}}=\\lim_{x \\to +\\infty}\\frac{f(x)}{a}=\\frac{b}{a}.$$\n若 $C\\neq-\\int_{0}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t$，令 $C=-\\int_{0}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t+k,k\\neq0$，则\n$$y(x)=\\frac{-\\int_{x}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t+k}{\\mathrm{e}^{ax}},$$\n$$\\lim_{x \\to +\\infty}y(x)\\xlongequal{(\\ast)}\\lim_{x \\to +\\infty}\\frac{-\\int_{x}^{+\\infty}\\mathrm{e}^{at}f(t)\\mathrm{d}t}{\\mathrm{e}^{ax}}+\\lim_{x \\to +\\infty}\\frac{k}{\\mathrm{e}^{ax}}=\\frac{b}{a}+\\infty=\\infty.$$\n综上所述，当 $a>0$ 时，任意解均满足 $\\lim\\limits_{x \\to +\\infty}y(x)=\\dfrac{b}{a}$；\n当 $a<0$ 时，只有一个解 $y_0(x)$ 满足 $\\lim\\limits_{x \\to +\\infty}y(x)=\\dfrac{b}{a}$。选(A)。\n【注】($\\ast$) 处不可以直接使用洛必达法则，因为极限不是“$\\dfrac{0}{0}$”型。",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0889"
   },
@@ -21388,7 +21388,7 @@ export const questionsMathExercise = [
     ],
     "explain": "微分方程 $y''+ay'+by=0$ 的特征方程为 $r^2+ar+b=0$，其判别式 $\\Delta=a^2-4b$。\n当 $\\Delta>0$ 时，特征方程有两个不同的解，设为 $r_1,r_2$，则\n$$y=C_1\\mathrm{e}^{r_1x}+C_2\\mathrm{e}^{r_2x}(C_1,C_2\\text{ 为任意常数}).$$\n当且仅当 $C_1=C_2=0$ 时，$y$ 才具有周期性；\n当 $\\Delta=0$ 时，特征方程有两个相同的解，设为 $r_1=r_2=r$，则\n$$y=(C_1+C_2x)\\mathrm{e}^{rx}(C_1,C_2\\text{ 为任意常数}).$$\n当且仅当 $C_1=C_2=0$ 时，$y$ 才具有周期性；\n当 $\\Delta<0$ 时，设特征方程的解为 $r_1=\\alpha+\\beta\\mathrm{i},r_2=\\alpha-\\beta\\mathrm{i}$，则\n$$y=\\mathrm{e}^{\\alpha x}(C_1\\cos \\beta x+C_2\\sin \\beta x),$$\n当 $\\alpha=0$ 时，$y$ 才具有周期性. 由 $r_1+r_2=-a=0$ 得 $a=0$. 又 $\\Delta=a^2-4b<0$，故 $b>0$.\n综上，当 $a=0,b>0$ 时，$y''+ay'+by=0$ 的解在 $(-\\infty,+\\infty)$ 上均具有周期性.",
     "subject": "math",
-    "knowledgeId": "k-math-016",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0890"
   },
@@ -21408,7 +21408,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0891"
   },
@@ -21472,7 +21472,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设得 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{xy}{1+x^2}$，分离变量得 $\\dfrac{\\mathrm{d}y}{y}=\\dfrac{x}{1+x^2}\\mathrm{d}x$，两边积分得\n$$\\ln|y|=\\frac{1}{2}\\ln(1+x^2)+\\ln C_1,$$\n即 $y=\\pm C_1\\sqrt{1+x^2}=C\\sqrt{1+x^2}$. 由于 $y(0)=1$，故 $C=1$，即 $y=\\sqrt{1+x^2}$. 于是有 $y'=\\dfrac{x}{\\sqrt{1+x^2}}$，故\n$$y'(1)=\\frac{\\sqrt{2}}{2}.$$\n应选(A).",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0893"
   },
@@ -21492,7 +21492,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0894"
   },
@@ -21551,7 +21551,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0897"
   },
@@ -21570,7 +21570,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0898"
   },
@@ -21590,7 +21590,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0899"
   },
@@ -21628,7 +21628,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0901"
   },
@@ -21738,7 +21738,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0906"
   },
@@ -21789,7 +21789,7 @@ export const questionsMathExercise = [
     ],
     "explain": "原方程可以写成 $y''+4y=\\frac{1}{2}-\\frac{1}{2}\\cos 2x$. 对应齐次方程的特征方程为 $r^2+4=0$，得 $r_{1,2}=\\pm 2\\mathrm{i}$，故由待定系数法可知该方程有形如选项(D)的特解.",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0908"
   },
@@ -21808,7 +21808,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0909"
   },
@@ -21827,7 +21827,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0910"
   },
@@ -21847,7 +21847,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0911"
   },
@@ -21867,7 +21867,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0912"
   },
@@ -21919,7 +21919,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由一个特解为 $\\cos x$，知特征方程有共轭复根 $\\pm \\mathrm{i}$，其特征方程含因式 $r^2+1$；由一个特解为 $\\mathrm{e}^{2x}$，知特征方程有单实根 2，其特征方程含因式 $r-2$，则特征方程为 $(r^2+1)(r-2)=0$，整理得 $r^3-2r^2+r-2=0$，故该三阶常系数齐次线性微分方程为 $y'''-2y''+y'-2y=0$.",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0914"
   },
@@ -21951,7 +21951,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知，所求微分方程的特征根为 $r_1=r_2=1$，$r_{3,4}=1\\pm \\mathrm{i}$，从而特征方程为\n$$(r-1)^2\\left[r-(1+\\mathrm{i})\\right]\\left[r-(1-\\mathrm{i})\\right]=0,$$\n即 $r^4-4r^3+7r^2-6r+2=0$，故所求微分方程为\n$$y^{(4)}-4y'''+7y''-6y'+2y=0.$$\n应选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0915"
   },
@@ -21970,7 +21970,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0916"
   },
@@ -21990,7 +21990,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0917"
   },
@@ -22009,7 +22009,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0918"
   },
@@ -22029,7 +22029,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0919"
   },
@@ -22049,7 +22049,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0920"
   },
@@ -22081,7 +22081,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知，微分方程的特征方程为 $(r-1)^2(r+2)=0$，即 $r^3-3r+2=0$. 故所求微分方程为 $y'''-3y'+2y=0$.\n应选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0921"
   },
@@ -22100,7 +22100,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-016",
     "source": "original",
     "id": "q-math-x0922"
   },
@@ -22132,7 +22132,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意得\n$$y=\\mathrm{e}^{-\\int x\\mathrm{d}x}\\left(\\int \\mathrm{e}^{\\frac{x^2}{2}}\\mathrm{e}^{\\int x\\mathrm{d}x}\\mathrm{d}x+C\\right)=\\mathrm{e}^{-\\frac{1}{2}x^2}\\left(\\int \\mathrm{e}^{\\frac{x^2}{2}}\\cdot\\mathrm{e}^{\\frac{1}{2}x^2}\\mathrm{d}x+C\\right)=x\\mathrm{e}^{-\\frac{1}{2}x^2}+C\\mathrm{e}^{-\\frac{1}{2}x^2}.$$\n由 $y(0)=0$，得 $C=0$，所以\n$$y(x)=x\\mathrm{e}^{-\\frac{1}{2}x^2},$$\n$$y'(x)=(1-x^2)\\mathrm{e}^{-\\frac{1}{2}x^2},$$\n$$y''(x)=(-3x+x^3)\\mathrm{e}^{-\\frac{1}{2}x^2}.$$\n令 $y''(x)=0$，得\n$$x_1=0,\\;x_2=\\sqrt{3},\\;x_3=-\\sqrt{3},$$\n$y''(x)$ 在这 3 点两侧都异号，故拐点有 3 个.",
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0923"
   },
@@ -22242,7 +22242,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0928"
   },
@@ -22261,7 +22261,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0929"
   },
@@ -22281,7 +22281,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0930"
   },
@@ -22301,7 +22301,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0931"
   },
@@ -22321,7 +22321,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0932"
   },
@@ -22340,7 +22340,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0933"
   },
@@ -22359,7 +22359,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0934"
   },
@@ -22378,7 +22378,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0935"
   },
@@ -22397,7 +22397,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-016",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0936"
   },
@@ -22417,7 +22417,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-015",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0937"
   },
@@ -22449,7 +22449,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $\\left(\\frac{an}{2n+b}\\right)^n=\\left[\\frac{n}{n+\\frac{b}{2}}\\right]^n\\cdot\\left(\\frac{a}{2}\\right)^n$，有 $\\lim\\limits_{n\\to\\infty}\\left[\\frac{n}{n+\\frac{b}{2}}\\right]^n=\\mathrm{e}^{-\\frac{b}{2}}$. 由于 $a>0$，$b>0$，根据比较判别法的极限形式，知 $\\sum_{n=1}^{\\infty}\\left(\\frac{an}{2n+b}\\right)^n$ 与 $\\sum_{n=1}^{\\infty}\\frac{1}{\\mathrm{e}^{\\frac{b}{2}}}\\left(\\frac{a}{2}\\right)^n$ 有相同的敛散性，又当 $a\\geqslant 2$ 时，级数 $\\sum_{n=1}^{\\infty}\\frac{1}{\\mathrm{e}^{\\frac{b}{2}}}\\left(\\frac{a}{2}\\right)^n$ 发散，即原级数发散，所以选（C）。",
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-032",
     "source": "original",
     "id": "q-math-x0938"
   },
@@ -22666,7 +22666,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0946"
   },
@@ -22685,7 +22685,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0947"
   },
@@ -22736,7 +22736,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设幂级数 $\\sum_{n=1}^{\\infty}a_n(x+2)^n$ 的收敛半径为 $R$，则幂级数 $\\sum_{n=1}^{\\infty}a_n(x+2)^n$ 的收敛区间为 $(-2-R，-2+R)$，故幂级数 $\\sum_{n=1}^{\\infty}na_n(x+2)^n$ 的收敛区间也为 $(-2-R，-2+R)$. 因为数项级数 $\\sum_{n=1}^{\\infty}a_n$ 条件收敛，所以幂级数 $\\sum_{n=1}^{\\infty}a_n(x+2)^n$ 在 $x=-1$ 处条件收敛，从而 $R=1$. 于是幂级数 $\\sum_{n=1}^{\\infty}na_n(x+2)^n$ 的收敛区间为 $(-3，-1)$. 由于 $-\\sqrt{2}\\in(-3，-1)$，故幂级数 $\\sum_{n=1}^{\\infty}na_n(x+2)^n$ 在 $x=-\\sqrt{2}$ 处绝对收敛.",
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0949"
   },
@@ -22838,7 +22838,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0953"
   },
@@ -22914,7 +22914,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0957"
   },
@@ -22972,7 +22972,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0960"
   },
@@ -23029,7 +23029,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0963"
   },
@@ -23048,7 +23048,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0964"
   },
@@ -23067,7 +23067,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0965"
   },
@@ -23106,7 +23106,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0967"
   },
@@ -23185,7 +23185,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-013",
     "source": "original",
     "id": "q-math-x0971"
   },
@@ -23204,7 +23204,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-014",
     "source": "original",
     "id": "q-math-x0972"
   },
@@ -23314,7 +23314,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-033",
     "source": "original",
     "id": "q-math-x0977"
   },
@@ -23353,7 +23353,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-013",
+    "knowledgeId": "k-math-033",
     "source": "original",
     "id": "q-math-x0979"
   },
@@ -23372,7 +23372,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-014",
+    "knowledgeId": "k-math-033",
     "source": "original",
     "id": "q-math-x0980"
   },
@@ -23404,7 +23404,7 @@ export const questionsMathExercise = [
     ],
     "explain": "曲线 $y=y(x)$ 上任一点 $P(x,y)$ 处的切线方向为 $(\\mathrm{d}x,\\mathrm{d}y)$，且 $f(x,y)$ 变化率最大的方向为\n$$\\mathbf{grad}\\ f=\\frac{\\partial f}{\\partial x}\\boldsymbol{i}+\\frac{\\partial f}{\\partial y}\\boldsymbol{j}=\\mathrm{e}^{-(x^2+2y^2)}\\cdot(-2x\\boldsymbol{i}-4y\\boldsymbol{j}).$$\n由题意得，$\\frac{\\mathrm{d}x}{-2x}=\\frac{\\mathrm{d}y}{-4y}$，则 $\\ln|y|=\\ln C_1+\\ln x^2$，解得 $y=Cx^2$. 又 $y(1)=2$，即 $C=2$，于是 $y=2x^2$.",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-033",
     "source": "original",
     "id": "q-math-x0981"
   },
@@ -23423,7 +23423,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0982"
   },
@@ -23443,7 +23443,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0983"
   },
@@ -23463,7 +23463,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0984"
   },
@@ -23482,7 +23482,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0985"
   },
@@ -23502,7 +23502,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0986"
   },
@@ -23522,7 +23522,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0987"
   },
@@ -23554,7 +23554,7 @@ export const questionsMathExercise = [
     ],
     "explain": "函数 $f(u,v)$ 在点 $(1,2)$ 处的方向导数的最大值应等于 $f(u,v)$ 在点 $(1,2)$ 处梯度的模，即\n$$\\sqrt{\\left(\\frac{\\partial f}{\\partial u}\\Big|_{\\substack{u=1\\\\ v=2}}\\right)^2+\\left(\\frac{\\partial f}{\\partial v}\\Big|_{\\substack{u=1\\\\ v=2}}\\right)^2}.$$ 为此，先计算偏导数 $\\frac{\\partial f}{\\partial u}\\Big|_{\\substack{u=1\\\\ v=2}}$ 和 $\\frac{\\partial f}{\\partial v}\\Big|_{\\substack{u=1\\\\ v=2}}$.\n令 $x-y=u$，$x+\\mathrm{e}^y=v$，则当 $u=1$，$v=2$ 时，有 $x-y=1$，$x+\\mathrm{e}^y=2$，解得 $x=1$，$y=0$.\n$f(x-y,x+\\mathrm{e}^y)=x^2-y^2$ 两边分别对 $x$，$y$ 求偏导数，得\n$$\\frac{\\partial f}{\\partial u}+\\frac{\\partial f}{\\partial v}=2x,-\\frac{\\partial f}{\\partial u}+\\frac{\\partial f}{\\partial v}\\mathrm{e}^y=-2y,$$\n将 $x=1$，$y=0$ 代入上式，可解得 $\\frac{\\partial f}{\\partial u}\\Big|_{\\substack{u=1\\\\ v=2}}=\\frac{\\partial f}{\\partial v}\\Big|_{\\substack{u=1\\\\ v=2}}=1$.\n因此，$f(u,v)$ 在点 $(1,2)$ 处的方向导数的最大值等于 $\\sqrt{2}$. 故选 (B).",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0988"
   },
@@ -23574,7 +23574,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0989"
   },
@@ -23594,7 +23594,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0990"
   },
@@ -23614,7 +23614,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0991"
   },
@@ -23646,7 +23646,7 @@ export const questionsMathExercise = [
     ],
     "explain": "当 $y=0$ 时，\n$$\\lim_{x\\to 0}f(x,0)=\\lim_{x\\to 0}x^2=0=f(0,0);$$\n当 $y\\neq 0$ 时，\n$$\\lim_{(x,y)\\to(0,0)}f(x,y)=\\lim_{(x,y)\\to(0,0)}xy=0=f(0,0),$$\n所以 $f(x,y)$ 在原点处连续，①正确.\n设 $\\boldsymbol{l}=(\\cos\\theta,\\sin\\theta)$，由方向导数的定义，\n$$\\frac{\\partial[f(x,y)]}{\\partial \\boldsymbol{l}}\\Big|_{(0,0)}=\\lim_{t\\to 0^{+}}\\frac{f(t\\cos\\theta,t\\sin\\theta)-f(0,0)}{t}=\\lim_{t\\to 0^{+}}\\frac{f(t\\cos\\theta,t\\sin\\theta)}{t}.$$\n无论代入哪个表达式，都有 $\\frac{\\partial[f(x,y)]}{\\partial \\boldsymbol{l}}\\Big|_{(0,0)}=0$，所以②正确.\n由②，特别地，$\\frac{\\partial[f(x,y)]}{\\partial x}\\Big|_{(0,0)}=\\frac{\\partial[f(x,y)]}{\\partial y}\\Big|_{(0,0)}=0$，则\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-\\frac{\\partial[f(x,y)]}{\\partial x}\\Big|_{(0,0)}\\cdot x-\\frac{\\partial[f(x,y)]}{\\partial y}\\Big|_{(0,0)}\\cdot y}{\\sqrt{x^2+y^2}}$$\n$$=\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)}{\\sqrt{x^2+y^2}}.$$\n当 $y=0$ 时，\n$$\\lim_{x\\to 0}\\frac{f(x,0)}{\\sqrt{x^2+0}}=\\lim_{x\\to 0}\\frac{x^2}{\\sqrt{x^2}}=0;$$\n当 $y\\neq 0$ 时，\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)}{\\sqrt{x^2+y^2}}=\\lim_{(x,y)\\to(0,0)}\\frac{xy}{\\sqrt{x^2+y^2}}=0.$$\n所以总有\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-\\frac{\\partial[f(x,y)]}{\\partial x}\\Big|_{(0,0)}\\cdot x-\\frac{\\partial[f(x,y)]}{\\partial y}\\Big|_{(0,0)}\\cdot y}{\\sqrt{x^2+y^2}}=0,$$\n因而 $f(x,y)$ 在原点处可微且 $\\mathrm{d}[f(x,y)]\\big|_{(0,0)}=0$，所以③正确.",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0992"
   },
@@ -23678,7 +23678,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\mathbf{grad}\\ f\\big|_{P_0}\\cdot\\overrightarrow{P_0P}=\\left(\\frac{\\partial f}{\\partial x}\\Big|_{P_0},\\frac{\\partial f}{\\partial y}\\Big|_{P_0}\\right)\\begin{pmatrix}x-x_0\\\\y-y_0\\end{pmatrix}=\\frac{\\partial f}{\\partial x}\\Big|_{P_0}\\cdot(x-x_0)+\\frac{\\partial f}{\\partial y}\\Big|_{P_0}\\cdot(y-y_0),$\n$$\\big|\\overrightarrow{P_0P}\\big|=\\sqrt{(x-x_0)^2+(y-y_0)^2},$$\n又由于 $f(x,y)$ 在点 $(x_0,y_0)$ 处可微，于是有\n$$\\lim_{P\\to P_0}\\frac{f(x,y)-f(x_0,y_0)-\\mathbf{grad}\\ f\\big|_{P_0}\\cdot\\overrightarrow{P_0P}}{\\big|\\overrightarrow{P_0P}\\big|}=0.$$",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0993"
   },
@@ -23697,7 +23697,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0994"
   },
@@ -23716,7 +23716,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0995"
   },
@@ -23736,7 +23736,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-029",
     "source": "original",
     "id": "q-math-x0996"
   },
@@ -23756,7 +23756,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-030",
     "source": "original",
     "id": "q-math-x0997"
   },
@@ -23788,7 +23788,7 @@ export const questionsMathExercise = [
     ],
     "explain": "记 $L$ 所围的封闭区域为 $D$，则由格林公式，得\n$$I=\\oint_{L}4y\\,\\mathrm{d}x+(x+y)^2\\,\\mathrm{d}y=2\\iint_{D}(x+y-2)\\,\\mathrm{d}x\\,\\mathrm{d}y,$$\n$$J=\\oint_{L}4x\\,\\mathrm{d}x+(x+y)^2\\,\\mathrm{d}y=2\\iint_{D}(x+y)\\,\\mathrm{d}x\\,\\mathrm{d}y,$$\n$$K=\\oint_{L}4xy\\,\\mathrm{d}x+(x+y)^2\\,\\mathrm{d}y=2\\iint_{D}(y-x)\\,\\mathrm{d}x\\,\\mathrm{d}y.$$\n由于积分区域 $D$ 介于两直线 $x+y=0$ 与 $x+y=2$ 之间，故在 $D$ 上（除点 $(0,0)$ 与 $(1,1)$ 外）有 $0<x+y<2$，因而 $I<0$，$J>0$. 由于积分区域 $D$ 关于直线 $y=x$ 对称，因此\n$$K=\\iint_{D}(y-x)\\,\\mathrm{d}x\\,\\mathrm{d}y+\\iint_{D}(x-y)\\,\\mathrm{d}x\\,\\mathrm{d}y=0.$$\n于是，$I<K<J$.",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0998"
   },
@@ -23808,7 +23808,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x0999"
   },
@@ -23828,7 +23828,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1000"
   },
@@ -23848,7 +23848,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1001"
   },
@@ -23867,7 +23867,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1002"
   },
@@ -23887,7 +23887,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1003"
   },
@@ -23906,7 +23906,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1004"
   },
@@ -23925,7 +23925,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1005"
   },
@@ -23944,7 +23944,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1006"
   },
@@ -23964,7 +23964,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1007"
   },
@@ -23984,7 +23984,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1008"
   },
@@ -24004,7 +24004,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1009"
   },
@@ -24024,7 +24024,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1010"
   },
@@ -24043,7 +24043,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1011"
   },
@@ -24062,7 +24062,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1012"
   },
@@ -24082,7 +24082,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1013"
   },
@@ -24102,7 +24102,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1014"
   },
@@ -24121,7 +24121,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1015"
   },
@@ -24140,7 +24140,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1016"
   },
@@ -24159,7 +24159,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-030",
     "source": "original",
     "id": "q-math-x1017"
   },
@@ -24178,7 +24178,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1018"
   },
@@ -24197,7 +24197,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1019"
   },
@@ -24216,7 +24216,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1020"
   },
@@ -24248,7 +24248,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由轮换对称性，有\n$$I_1=\\iint\\limits_{\\Sigma}x^2\\,\\mathrm{d}S=\\iint\\limits_{\\Sigma}y^2\\,\\mathrm{d}S=\\frac{1}{2}\\iint\\limits_{\\Sigma}(x^2+y^2)\\,\\mathrm{d}S=\\frac{1}{2}\\iint\\limits_{\\Sigma}\\mathrm{d}S$$\n$$=\\frac{1}{2}\\times 2\\pi\\times 1\\times 2=2\\pi.$$\n如图所示，把 $\\Sigma$ 分为前后两侧：$\\Sigma=\\Sigma_1+\\Sigma_2$，其中 $\\Sigma_1:x=\\sqrt{1-y^2},(y,z)\\in D_{zx}$（前侧），$\\Sigma_2:x=-\\sqrt{1-y^2},(y,z)\\in D_{zx}$（后侧），$D_{zx}=\\{(y,z)\\mid -1\\leqslant y\\leqslant 1,0\\leqslant z\\leqslant 2\\}$.\n【图】圆柱面 $x^2+y^2=1$（$0\\leqslant z\\leqslant 2$）的示意图，标注 $z$ 轴、$y$ 轴、$x$ 轴、原点 $O$ 及曲面标注 $x^2+y^2=1$。\n在两个曲面上都有\n$$\\mathrm{d}S=\\sqrt{1+\\left(\\frac{\\partial x}{\\partial y}\\right)^2+\\left(\\frac{\\partial x}{\\partial z}\\right)^2}\\,\\mathrm{d}y\\mathrm{d}z=\\sqrt{1+\\left(\\frac{\\mp y}{\\sqrt{1-y^2}}\\right)^2+0}\\,\\mathrm{d}y\\mathrm{d}z=\\frac{1}{\\sqrt{1-y^2}}\\,\\mathrm{d}y\\mathrm{d}z，$$\n于是\n$$I_2=\\iint\\limits_{\\Sigma}z^2\\,\\mathrm{d}S=\\iint\\limits_{\\Sigma_1}z^2\\,\\mathrm{d}S+\\iint\\limits_{\\Sigma_2}z^2\\,\\mathrm{d}S$$\n$$=\\iint\\limits_{D_{zx}}\\frac{z^2}{\\sqrt{1-y^2}}\\,\\mathrm{d}y\\mathrm{d}z+\\iint\\limits_{D_{zx}}\\frac{z^2}{\\sqrt{1-y^2}}\\,\\mathrm{d}y\\mathrm{d}z=2\\iint\\limits_{D_{zx}}\\frac{z^2}{\\sqrt{1-y^2}}\\,\\mathrm{d}y\\mathrm{d}z$$\n$$=2\\int_{-1}^{1}\\frac{\\mathrm{d}y}{\\sqrt{1-y^2}}\\int_{0}^{2}z^2\\,\\mathrm{d}z=\\frac{16\\pi}{3}.$$\n由于 $\\Sigma_1$ 和 $\\Sigma_2$ 的方向相反，因此\n$$\\iint\\limits_{\\Sigma}z^2\\,\\mathrm{d}y\\mathrm{d}z=\\iint\\limits_{\\Sigma_1}z^2\\,\\mathrm{d}y\\mathrm{d}z+\\iint\\limits_{\\Sigma_2}z^2\\,\\mathrm{d}y\\mathrm{d}z=\\iint\\limits_{D_{zx}}z^2\\,\\mathrm{d}y\\mathrm{d}z+\\left(-\\iint\\limits_{D_{zx}}z^2\\,\\mathrm{d}y\\mathrm{d}z\\right)=0，$$\n$$\\iint\\limits_{\\Sigma}x^2\\,\\mathrm{d}y\\mathrm{d}z=\\iint\\limits_{\\Sigma_1}(1-y^2)\\,\\mathrm{d}y\\mathrm{d}z+\\iint\\limits_{\\Sigma_2}(1-y^2)\\,\\mathrm{d}y\\mathrm{d}z=0，$$\n故 $I_3=\\iint\\limits_{\\Sigma}(z^2+x^2)\\,\\mathrm{d}y\\mathrm{d}z=0$，因此 $I_2>I_1>I_3$.",
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1021"
   },
@@ -24267,7 +24267,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1022"
   },
@@ -24287,7 +24287,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1023"
   },
@@ -24306,7 +24306,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-012",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1024"
   },
@@ -24326,7 +24326,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-031",
     "source": "original",
     "id": "q-math-x1025"
   },
@@ -24506,7 +24506,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-017",
     "source": "original",
     "id": "q-math-x1033"
   },
@@ -24526,7 +24526,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-017",
     "source": "original",
     "id": "q-math-x1034"
   },
@@ -24546,7 +24546,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-001",
+    "knowledgeId": "k-math-017",
     "source": "original",
     "id": "q-math-x1035"
   },
@@ -24598,7 +24598,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1037"
   },
@@ -24618,7 +24618,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1038"
   },
@@ -24638,7 +24638,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1039"
   },
@@ -24658,7 +24658,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1040"
   },
@@ -24690,7 +24690,7 @@ export const questionsMathExercise = [
     ],
     "explain": "选项(A) 显然成立，因 $(A+E)(A-E)=A^2-E=(A-E)(A+E)$. 将选项(B) 等号两边左、右各乘 $A+E$，即得选项(A). 选项(C) 等号两边左、右各乘 $A+E$，且 $|A+E|\\neq0$，消去，也是选项(A). 故选项(A)，(B)，(C) 等式均成立，由排除法，应选(D).\n选项(D) 不成立，因矩阵乘法不一定能满足交换律，举出反例，如取\n$$A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},$$\n则\n$$A+E=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},A-E=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix},$$\n而\n$$(A+E)^{\\mathrm{T}}(A-E)=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}=\\begin{pmatrix}-1&1\\\\-1&0\\end{pmatrix},$$\n$$(A-E)(A+E)^{\\mathrm{T}}=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}=\\begin{pmatrix}0&1\\\\-1&-1\\end{pmatrix},$$\n故 $(A+E)^{\\mathrm{T}}(A-E)\\neq(A-E)(A+E)^{\\mathrm{T}}$，选项(D) 不成立.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1041"
   },
@@ -24722,7 +24722,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为 $A^2\\boldsymbol{\\alpha}+A\\boldsymbol{\\alpha}-2\\boldsymbol{\\alpha}=0$，故 $A^2\\boldsymbol{\\alpha}=2\\boldsymbol{\\alpha}-A\\boldsymbol{\\alpha}$.\n由 $AP=PB$，得 $A[\\boldsymbol{\\alpha},A\\boldsymbol{\\alpha}]=[A\\boldsymbol{\\alpha},A^2\\boldsymbol{\\alpha}]=[\\boldsymbol{\\alpha},A\\boldsymbol{\\alpha}]\\begin{pmatrix}0&2\\\\1&-1\\end{pmatrix}=PB$，故 $B=\\begin{pmatrix}0&2\\\\1&-1\\end{pmatrix}$.\n【注】设 $P=[\\boldsymbol{\\alpha},A\\boldsymbol{\\alpha}]$ 不可逆，则存在 $k\\,(k$ 为常数$)$，使 $A\\boldsymbol{\\alpha}=k\\boldsymbol{\\alpha}$，与 $\\boldsymbol{\\alpha}$ 不是 $A$ 的特征向量矛盾，故 $P$ 可逆.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1042"
   },
@@ -24741,7 +24741,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1043"
   },
@@ -24760,7 +24760,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1044"
   },
@@ -24779,7 +24779,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1045"
   },
@@ -24798,7 +24798,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1046"
   },
@@ -24830,7 +24830,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $\\boldsymbol{\\alpha}_1=[1,1,1]^{\\mathrm{T}}$，$\\boldsymbol{\\alpha}_2=[1,2,1]^{\\mathrm{T}}$，观察 $\\begin{pmatrix}1&1&1\\\\1&2&1\\\\1&1&1\\end{pmatrix}$ 与 $\\begin{pmatrix}1&1\\\\1&2\\\\1&1\\end{pmatrix}$，可记为 $[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_1]$ 与 $[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2]$，故 $[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_1]=[\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2]\\begin{pmatrix}1&0&1\\\\0&1&0\\end{pmatrix}$，即可得 $A=\\begin{pmatrix}1&0&1\\\\0&1&0\\end{pmatrix}$.\n【注】这是考查向量组的极大线性无关组及表示的题.\n若考生设 $A=\\begin{pmatrix}a_{11}&a_{12}&a_{13}\\\\a_{21}&a_{22}&a_{23}\\end{pmatrix}$，则有\n$$\\begin{cases}a_{11}+a_{21}=1,\\\\a_{11}+2a_{21}=1,\\\\a_{11}+a_{21}=1,\\end{cases}\\begin{cases}a_{12}+a_{22}=1,\\\\a_{12}+2a_{22}=2,\\\\a_{12}+a_{22}=1,\\end{cases}\\begin{cases}a_{13}+a_{23}=1,\\\\a_{13}+2a_{23}=1,\\\\a_{13}+a_{23}=1,\\end{cases}$$\n解得 $A=\\begin{pmatrix}1&0&1\\\\0&1&0\\end{pmatrix}$. 此方法显然比较复杂.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1047"
   },
@@ -24862,7 +24862,7 @@ export const questionsMathExercise = [
     ],
     "explain": "已知 $A$ 是 3 阶非零矩阵，则 $A \\neq O$，故 $r(A) \\geqslant 1$. 又 $A \\neq E$，则 $A-E \\neq O$，故 $r(A-E) \\geqslant 1$. 由 $A^2 = A$，得 $A(A-E) = O$，故 $r(A) + r(A-E) \\leqslant 3$，又\n$$r(A) + r(A-E) = r(A) + r(E-A) \\geqslant r(A+E-A) = r(E) = 3,$$\n故 $r(A) + r(A-E) = 3$. 所以 $r(A)$ 和 $r(A-E)$ 一个是 1，另一个是 2，但不知道哪一个是 1，故 (A)，(B)，(C) 均是错误的，正确选项是 (D).",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-034",
     "source": "original",
     "id": "q-math-x1048"
   },
@@ -24894,7 +24894,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $[A \\ \\ AB] \\to [A \\ \\ O]$，得 $r([A \\ \\ AB]) = r(A)$，(A) 正确.\n由 $[AB^{\\mathrm{T}} \\ \\ AB^{\\mathrm{T}}B] \\to [AB^{\\mathrm{T}} \\ \\ O]$，得 $r([AB^{\\mathrm{T}} \\ \\ AB^{\\mathrm{T}}B]) = r(AB^{\\mathrm{T}})$，(B) 正确.\n由 $\\begin{bmatrix} BA \\\\ B^{\\mathrm{T}}BA \\end{bmatrix} \\to \\begin{bmatrix} BA \\\\ O \\end{bmatrix}$，得 $r\\left(\\begin{bmatrix} BA \\\\ B^{\\mathrm{T}}BA \\end{bmatrix}\\right) = r(BA)$，但不一定有 $r(BA) = r(AB^{\\mathrm{T}})$，故 (C) 不正确.\n由 $\\begin{bmatrix} A^{\\mathrm{T}}A \\\\ B^{\\mathrm{T}}A \\end{bmatrix} \\xrightarrow{(*)} \\begin{bmatrix} A \\\\ B^{\\mathrm{T}}A \\end{bmatrix} \\to \\begin{bmatrix} A \\\\ O \\end{bmatrix}$，得 $r\\left(\\begin{bmatrix} A^{\\mathrm{T}}A \\\\ B^{\\mathrm{T}}A \\end{bmatrix}\\right) = r(A)$，(D) 正确.\n【注】(*) 处是因为 $A^{\\mathrm{T}}Ax = 0$，$Ax = 0$ 为同解方程组，则对应的行向量组等价，故可直接替换.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-035",
     "source": "original",
     "id": "q-math-x1049"
   },
@@ -24926,7 +24926,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\begin{bmatrix} O & A \\\\ A^{\\mathrm{T}} & E \\end{bmatrix} \\xrightarrow{\\text{第 2 行左边乘}(-A)\\text{，加至第 1 行}} \\begin{bmatrix} -AA^{\\mathrm{T}} & O \\\\ A^{\\mathrm{T}} & E \\end{bmatrix} \\xrightarrow{\\text{第 2 列右边乘}(-A^{\\mathrm{T}})\\text{，加至第 1 列}} \\begin{bmatrix} -AA^{\\mathrm{T}} & O \\\\ O & E \\end{bmatrix}$，故 $r_1 = r(-AA^{\\mathrm{T}}) + n$.\n$\\begin{bmatrix} O & A^{\\mathrm{T}}A \\\\ A^{\\mathrm{T}} & E \\end{bmatrix} \\xrightarrow{\\text{第 2 行左边乘}(-A^{\\mathrm{T}}A)\\text{，加至第 1 行}} \\begin{bmatrix} -A^{\\mathrm{T}}AA^{\\mathrm{T}} & O \\\\ A^{\\mathrm{T}} & E \\end{bmatrix} \\xrightarrow{\\text{第 2 列右边乘}(-A^{\\mathrm{T}})\\text{，加至第 1 列}} \\begin{bmatrix} -A^{\\mathrm{T}}AA^{\\mathrm{T}} & O \\\\ O & E \\end{bmatrix}$，故 $r_2 = r(-A^{\\mathrm{T}}AA^{\\mathrm{T}}) + n$.\n$\\begin{bmatrix} A^{\\mathrm{T}} & E \\\\ A^{\\mathrm{T}}AA^{\\mathrm{T}} & A^{\\mathrm{T}}A \\end{bmatrix} \\xrightarrow{\\text{第 2 列右边乘}(-A^{\\mathrm{T}})\\text{，加至第 1 列}} \\begin{bmatrix} O & E \\\\ O & A^{\\mathrm{T}}A \\end{bmatrix} \\xrightarrow{\\text{第 1 行左边乘}(-A^{\\mathrm{T}}A)\\text{，加至第 2 行}} \\begin{bmatrix} O & E \\\\ O & O \\end{bmatrix}$，故 $r_3 = n$.\n因为\n$$r(A^{\\mathrm{T}}) \\geqslant r(A^{\\mathrm{T}}AA^{\\mathrm{T}}) \\geqslant r(A^{\\mathrm{T}}AA^{\\mathrm{T}}A) = r\\left[(A^{\\mathrm{T}}A)^{\\mathrm{T}}(A^{\\mathrm{T}}A)\\right] = r(A^{\\mathrm{T}}A) = r(A^{\\mathrm{T}}),$$\n故 $r(-AA^{\\mathrm{T}}) = r(-A^{\\mathrm{T}}A) = r(-A^{\\mathrm{T}}AA^{\\mathrm{T}}) \\geqslant 0$，故 $r_1 = r_2 \\geqslant r_3$.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-035",
     "source": "original",
     "id": "q-math-x1050"
   },
@@ -24958,7 +24958,7 @@ export const questionsMathExercise = [
     ],
     "explain": "对于 $\\begin{bmatrix} O & A \\\\ BC & E \\end{bmatrix}$，将分块矩阵的第 2 行左边乘 $(-A)$ 加至第 1 行，即\n$$\\begin{bmatrix} E & -A \\\\ O & E \\end{bmatrix}\\begin{bmatrix} O & A \\\\ BC & E \\end{bmatrix} = \\begin{bmatrix} -ABC & O \\\\ BC & E \\end{bmatrix} = \\begin{bmatrix} O & O \\\\ BC & E \\end{bmatrix},$$\n其秩 $r_1 = n$；\n对于 $\\begin{bmatrix} AB & C \\\\ O & E \\end{bmatrix}$，将分块矩阵的第 2 行左边乘 $(-C)$ 加至第 1 行，即\n$$\\begin{bmatrix} E & -C \\\\ O & E \\end{bmatrix}\\begin{bmatrix} AB & C \\\\ O & E \\end{bmatrix} = \\begin{bmatrix} AB & O \\\\ O & E \\end{bmatrix},$$\n其秩 $r_2 = r(AB) + n$；\n对于 $\\begin{bmatrix} E & AB \\\\ AB & O \\end{bmatrix}$，先将分块矩阵第 1 行左边乘 $(-AB)$ 加至第 2 行，即\n$$\\begin{bmatrix} E & O \\\\ -AB & E \\end{bmatrix}\\begin{bmatrix} E & AB \\\\ AB & O \\end{bmatrix} = \\begin{bmatrix} E & AB \\\\ O & -ABAB \\end{bmatrix},$$\n再将分块矩阵第 1 列右边乘 $(-AB)$ 加至第 2 列，即\n$$\\begin{bmatrix} E & AB \\\\ O & -ABAB \\end{bmatrix}\\begin{bmatrix} E & -AB \\\\ O & E \\end{bmatrix} = \\begin{bmatrix} E & O \\\\ O & -ABAB \\end{bmatrix},$$\n其秩 $r_3 = r(-ABAB) + n$.\n由于\n$$r(AB) \\geqslant r(-ABAB) \\geqslant 0,$$\n因此 $r_2 \\geqslant r_3 \\geqslant r_1$，故选 (B).",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-035",
     "source": "original",
     "id": "q-math-x1051"
   },
@@ -24990,7 +24990,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\begin{bmatrix} O & AB \\\\ B & BC \\end{bmatrix} \\xrightarrow{\\text{第 1 列右边乘}(-C)\\text{，加至第 2 列}} \\begin{bmatrix} O & AB \\\\ B & O \\end{bmatrix}$，故 $r_1 = r(B) + r(AB)$；\n$\\begin{bmatrix} B & BC \\\\ AB & O \\end{bmatrix} \\xrightarrow{\\text{第 1 行左边乘}(-A)\\text{，加至第 2 行}} \\begin{bmatrix} B & BC \\\\ O & -ABC \\end{bmatrix} \\xrightarrow{\\text{第 1 列右边乘}(-C)\\text{，加至第 2 列}} \\begin{bmatrix} B & O \\\\ O & -ABC \\end{bmatrix}$，故 $r_2 = r(B) + r(-ABC) = r(B) + r(ABC)$；\n$\\begin{bmatrix} BA & BAC \\\\ O & B \\end{bmatrix} \\xrightarrow{\\text{第 1 列右边乘}(-C)\\text{，加至第 2 列}} \\begin{bmatrix} BA & O \\\\ O & B \\end{bmatrix}$，故 $r_3 = r(B) + r(BA)$.\n由于 $r(ABC) \\leqslant r(AB)$，则有 $r_2 \\leqslant r_1$，又 $r(AB) \\leqslant r(BA)$，则有 $r_1 \\leqslant r_3$，故 $r_2 \\leqslant r_1 \\leqslant r_3$.",
     "subject": "math",
-    "knowledgeId": "k-math-017",
+    "knowledgeId": "k-math-035",
     "source": "original",
     "id": "q-math-x1052"
   },
@@ -25022,7 +25022,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于矩阵 $A$ 不可逆，$A_{12}\\neq 0$，因此矩阵 $A$ 的秩为 3，故 $A^*$ 的秩为 1，则 $A^*x=0$ 的通解由 3 个线性无关的解向量构成. 又 $A^*A=|A|E=O$，于是\n$$A^*[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]=[A^*\\alpha_1,A^*\\alpha_2,A^*\\alpha_3,A^*\\alpha_4]=[0,0,0,0],$$\n即 $\\alpha_i\\ (i=1,2,3,4)$ 为方程组 $A^*x=0$ 的解. 由 $A_{12}\\neq 0$ 知，向量组 $\\alpha_1,\\alpha_3,\\alpha_4$ 线性无关，所以方程组 $A^*x=0$ 的通解为 $k_1\\alpha_1+k_2\\alpha_3+k_3\\alpha_4$，应选 (C).\n【注】注意 $A_{12}\\neq 0$，表明 4 阶矩阵 $A$ 中有 3 阶非零子式，同时要注意如果矩阵有 $r$ 阶非零子式，则这 $r$ 阶子式所在的列向量组与行向量组均线性无关.",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-035",
     "source": "original",
     "id": "q-math-x1053"
   },
@@ -25309,7 +25309,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1064"
   },
@@ -25328,7 +25328,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1065"
   },
@@ -25360,7 +25360,7 @@ export const questionsMathExercise = [
     ],
     "explain": "若 $r(B)=2$，即 $r\\left(\\begin{bmatrix}A&\\boldsymbol{\\beta}\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}&1\\end{bmatrix}\\right)=2$. 又 $2=r(A)\\leqslant r\\left(\\begin{bmatrix}A\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}\\end{bmatrix}\\right)\\leqslant r\\left(\\begin{bmatrix}A&\\boldsymbol{\\beta}\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}&1\\end{bmatrix}\\right)=2$，于是 $r\\left(\\begin{bmatrix}A\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}\\end{bmatrix}\\right)=2=r\\left(\\begin{bmatrix}A&\\boldsymbol{\\beta}\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}&1\\end{bmatrix}\\right)$，即 $\\begin{cases}Ax=\\boldsymbol{\\beta},\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}x=1\\end{cases}$ 有解.\n反过来，若 $\\begin{cases}Ax=\\boldsymbol{\\beta},\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}x=1\\end{cases}$ 有解，即 $r\\left(\\begin{bmatrix}A&\\boldsymbol{\\beta}\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}&1\\end{bmatrix}\\right)=r\\left(\\begin{bmatrix}A\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}\\end{bmatrix}\\right)$，且 $r([A\\mid\\boldsymbol{\\beta}])=r(A)=2$，但 $r\\left(\\begin{bmatrix}A\\\\\\boldsymbol{\\alpha}^{\\mathrm{T}}\\end{bmatrix}\\right)$ 并不一定等于 $r\\left(\\begin{bmatrix}A\\\\\\boldsymbol{\\beta}^{\\mathrm{T}}\\end{bmatrix}\\right)=r\\left(\\begin{bmatrix}A^{\\mathrm{T}}\\\\\\boldsymbol{\\beta}^{\\mathrm{T}}\\end{bmatrix}\\right)=r([A\\mid\\boldsymbol{\\beta}])=2$，故为充分非必要条件.",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1066"
   },
@@ -25379,7 +25379,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1067"
   },
@@ -25411,7 +25411,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $x_1+x_2+x_3=0$，解得\n$$\\boldsymbol{\\xi}_1=\\begin{pmatrix}-1\\\\0\\\\1\\end{pmatrix},\\boldsymbol{\\xi}_2=\\begin{pmatrix}-1\\\\1\\\\0\\end{pmatrix},$$\n故其为 $V$ 的一个基.",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1068"
   },
@@ -25431,7 +25431,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1069"
   },
@@ -25463,7 +25463,7 @@ export const questionsMathExercise = [
     ],
     "explain": "根据向量空间的两基之间的变换关系式，得\n$$[\\boldsymbol{\\beta}_1-\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_2+\\boldsymbol{\\beta}_3,\\boldsymbol{\\beta}_3-\\boldsymbol{\\beta}_1]=[\\boldsymbol{\\beta}_1,2\\boldsymbol{\\beta}_2,3\\boldsymbol{\\beta}_3]\\begin{bmatrix}1&0&-1\\\\-\\dfrac{1}{2}&\\dfrac{1}{2}&0\\\\0&\\dfrac{1}{3}&\\dfrac{1}{3}\\end{bmatrix},$$\n故(B) 为正确选项.",
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1070"
   },
@@ -25483,7 +25483,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-018",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1071"
   },
@@ -25515,7 +25515,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$，知矩阵 $A$ 可相似对角化，因而其相似变换矩阵 $P$ 的列向量 $\\alpha_1$，$\\alpha_2$，$\\alpha_3$ 分别是 $A$ 的属于特征值 $\\lambda_1=1$，$\\lambda_2=1$，$\\lambda_3=2$ 的特征向量. 由于 $\\lambda_1=\\lambda_2=1$ 是 $A$ 的二重特征值，因而 $\\alpha_1+\\alpha_2$ 仍是 $A$ 的属于特征值 1 的特征向量，即 $A(\\alpha_1+\\alpha_2)=\\alpha_1+\\alpha_2$，从而有\n$$Q^{-1}AQ=[\\alpha_1+\\alpha_2,\\alpha_2,\\alpha_3]^{-1}A[\\alpha_1+\\alpha_2,\\alpha_2,\\alpha_3]=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}.$$\n应选(B).",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-036",
     "source": "original",
     "id": "q-math-x1072"
   },
@@ -26295,7 +26295,7 @@ export const questionsMathExercise = [
     ],
     "explain": "设 $\\lambda$ 为 $A$ 的特征值，则 $\\lambda^2+2\\lambda-3=0$，从而 $\\lambda=1$ 或 $\\lambda=-3$。又 $A$ 为实对称方阵，故 $A$ 可相似对角化。又 $r(E-A)=1$，故 1 为 $A$ 的二重特征值，从而 $A$ 的全部特征值为 $1,1,-3$。于是，二次型 $f(x_1,x_2,x_3)=x^{\\mathrm{T}}Ax$ 的规范形为 $z_1^2+z_2^2-z_3^2$。\n应选(B)。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1104"
   },
@@ -26327,7 +26327,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一　令 $\\begin{cases}y_1=x_2+x_3,\\\\y_2=x_2-x_3,\\\\y_3=x_1,\\end{cases}$ 则\n$$\\begin{aligned}f(x_1,x_2,x_3)&=y_3y_1-3\\cdot\\frac{y_1+y_2}{2}\\cdot\\frac{y_1-y_2}{2}\\\\&=-\\frac{3}{4}(y_1^2-y_2^2)+y_1y_3\\\\&=\\frac{3}{4}y_2^2-\\frac{3}{4}\\left(y_1^2-\\frac{4}{3}y_1y_3\\right)\\\\&=\\frac{3}{4}y_2^2-\\frac{3}{4}\\left(y_1-\\frac{2}{3}y_3\\right)^2+\\frac{1}{3}y_3^2,\\end{aligned}$$\n令 $\\begin{cases}z_1=\\dfrac{\\sqrt{3}}{2}y_2,\\\\[1ex]z_2=\\dfrac{1}{\\sqrt{3}}y_3,\\\\[1ex]z_3=\\dfrac{\\sqrt{3}}{2}\\left(y_1-\\dfrac{2}{3}y_3\\right),\\end{cases}$ 则 $f=z_1^2+z_2^2-z_3^2$。\n方法二　二次型的矩阵为\n$$A=\\begin{pmatrix}0&\\dfrac{1}{2}&\\dfrac{1}{2}\\\\[1ex]\\dfrac{1}{2}&0&-\\dfrac{3}{2}\\\\[1ex]\\dfrac{1}{2}&-\\dfrac{3}{2}&0\\end{pmatrix},$$\n由 $|\\lambda E-A|=0$ 得\n$$\\left(\\lambda-\\frac{3}{2}\\right)\\left(\\lambda^2+\\frac{3}{2}\\lambda-\\frac{1}{2}\\right)=0,$$\n可知 $\\lambda_1>0,\\lambda_2>0,\\lambda_3<0$，即正惯性指数为 2，负惯性指数为 1，故 $f=z_1^2+z_2^2-z_3^2$。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1105"
   },
@@ -26359,7 +26359,7 @@ export const questionsMathExercise = [
     ],
     "explain": "作线性变换 $\\begin{cases}y_1=x_1+3x_2+ax_3,\\\\y_2=x_1+5x_2+bx_3,\\\\y_3=x_3,\\end{cases}$ 其中 $\\begin{vmatrix}1&3&a\\\\1&5&b\\\\0&0&1\\end{vmatrix}\\neq 0$，故为可逆线性变换，则 $f=y_1y_2$。\n再作可逆线性变换 $\\begin{cases}y_1=z_1+z_2,\\\\y_2=z_1-z_2,\\\\y_3=z_3,\\end{cases}$ 则 $f=z_1^2-z_2^2$，所以 $f$ 的正惯性指数 $p=1$，故 $p$ 与 $a,b$ 均无关。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1106"
   },
@@ -26379,7 +26379,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1107"
   },
@@ -26399,7 +26399,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1108"
   },
@@ -26419,7 +26419,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1109"
   },
@@ -26439,7 +26439,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1110"
   },
@@ -26459,7 +26459,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1111"
   },
@@ -26478,7 +26478,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1112"
   },
@@ -26497,7 +26497,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1113"
   },
@@ -26516,7 +26516,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1114"
   },
@@ -26535,7 +26535,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1115"
   },
@@ -26554,7 +26554,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1116"
   },
@@ -26573,7 +26573,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1117"
   },
@@ -26605,7 +26605,7 @@ export const questionsMathExercise = [
     ],
     "explain": "记 $\\Lambda=\\begin{bmatrix}1&0&0\\\\0&2&0\\\\0&0&a\\end{bmatrix}$，由题意可知，$Q^{-1}AQ=\\Lambda$，则\n$$Q^{-1}A^{*}Q=\\Lambda^{*}=|\\Lambda|\\Lambda^{-1}=\\begin{bmatrix}1&0&0\\\\0&\\frac{1}{2}&0\\\\0&0&\\frac{1}{a}\\end{bmatrix}=\\Lambda^{-1},$$\n即\n$$|\\Lambda|=\\begin{vmatrix}1&0&0\\\\0&2&0\\\\0&0&a\\end{vmatrix}=1,$$\n解得 $a=\\frac{1}{2}$。\n于是 $f(x_1,x_2,x_3)$ 正定，即对任意 $x\\neq 0$，$f(x_1,x_2,x_3)>0$。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1118"
   },
@@ -26637,7 +26637,7 @@ export const questionsMathExercise = [
     ],
     "explain": "二次型 $f(x_1,x_2,x_3)$ 的矩阵为 $A=\\begin{bmatrix}1&a&a\\\\a&1&a\\\\a&a&1\\end{bmatrix}$。\n$A$ 的 $k\\ (1<k\\leqslant 3)$ 阶顺序主子式为\n$$A_2=\\begin{vmatrix}1&a\\\\a&1\\end{vmatrix}=1-a^2,$$\n$$A_3=\\begin{vmatrix}1&a&a\\\\a&1&a\\\\a&a&1\\end{vmatrix}=(1-a)^2(1+2a).$$\n由于二次型 $f(x_1,x_2,x_3)$ 正定的充要条件为 $A$ 的各阶顺序主子式 $A_k\\ (1\\leqslant k\\leqslant 3)$ 全都大于零，又 $A_1=1$，故\n$$A_k>0\\Leftrightarrow 1-a^2>0\\ \\text{且}\\ (1-a)^2(1+2a)>0\\Leftrightarrow -\\frac{1}{2}<a<1.$$\n因此二次型 $f(x_1,x_2,x_3)$ 正定的充要条件为 $-\\frac{1}{2}<a<1$。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1119"
   },
@@ -26669,7 +26669,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一　$f(x_1,x_2,x_3)$ 已是平方和，故 $f(x_1,x_2,x_3)\\geqslant 0$。\n$$f(x_1,x_2,x_3)=0\\Leftrightarrow\\begin{cases}x_1+2x_2+x_3=0,\\\\ -x_1+(a-4)x_2+2x_3=0,\\\\ 2x_1+x_2+ax_3=0,\\end{cases}\\qquad (*)$$\n方程组 $(*)$ 的系数行列式\n$$\\begin{vmatrix}1&2&1\\\\-1&a-4&2\\\\2&1&a\\end{vmatrix}=\\begin{vmatrix}1&2&1\\\\0&a-2&3\\\\0&-3&a-2\\end{vmatrix}=(a-2)^2+9>0,$$\n对任意实数 $a$ 成立，故对任意实数 $a$，$(*)$ 有唯一零解。故对任意的 $x\\neq 0$，有 $f(x_1,x_2,x_3)=x^{\\mathrm{T}}Ax>0$，$f$ 正定，应选 (D)。\n方法二　因为\n$$f(x_1,x_2,x_3)=[x_1+2x_2+x_3,\\ -x_1+(a-4)x_2+2x_3,\\ 2x_1+x_2+ax_3]\\begin{bmatrix}x_1+2x_2+x_3\\\\-x_1+(a-4)x_2+2x_3\\\\2x_1+x_2+ax_3\\end{bmatrix}$$\n$$=[x_1,x_2,x_3]\\begin{bmatrix}1&-1&2\\\\2&a-4&1\\\\1&2&a\\end{bmatrix}\\begin{bmatrix}1&2&1\\\\-1&a-4&2\\\\2&1&a\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}=x^{\\mathrm{T}}B^{\\mathrm{T}}Bx=x^{\\mathrm{T}}Ax,$$\n其中 $A=B^{\\mathrm{T}}B$，且 $|B|=\\begin{vmatrix}1&2&1\\\\-1&a-4&2\\\\2&1&a\\end{vmatrix}=\\begin{vmatrix}1&2&1\\\\0&a-2&3\\\\0&-3&a-2\\end{vmatrix}=(a-2)^2+9>0$，其中 $a$ 为任意实数，故对任意实数 $a$，$B$ 是可逆矩阵，从而 $A$ 是正定矩阵，即对任意实数 $a$，$f(x_1,x_2,x_3)$ 正定，应选 (D)。\n【注】本题直接写出二次型对应的矩阵，利用全体顺序主子式大于零来判别是困难的。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1120"
   },
@@ -26688,7 +26688,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1121"
   },
@@ -26720,7 +26720,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\boldsymbol{A}^{\\mathrm{T}}\\boldsymbol{A}$ 正定 $\\Leftrightarrow \\boldsymbol{A}$ 为可逆矩阵。易知 (A)，(B)，(C) 选项均为 $\\boldsymbol{A}$ 为可逆矩阵的充要条件。而 (D) 选项，$\\boldsymbol{A}$ 与 $n$ 阶单位矩阵 $\\boldsymbol{E}$ 相似可以得到 $\\boldsymbol{A}^{\\mathrm{T}}\\boldsymbol{A}$ 正定，但 $\\boldsymbol{A}^{\\mathrm{T}}\\boldsymbol{A}$ 正定只能得到 $\\boldsymbol{A}^{\\mathrm{T}}\\boldsymbol{A}$ 与 $\\boldsymbol{E}$ 合同，推不出 $\\boldsymbol{A}$ 与 $\\boldsymbol{E}$ 相似。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1122"
   },
@@ -26752,7 +26752,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一 令 $\\begin{cases} y_1 = x_2 + x_3, \\\\ y_2 = x_2 - x_3, \\\\ y_3 = x_1, \\end{cases}$ 则\n$$f(x_1, x_2, x_3) = y_3 y_1 - 3 \\cdot \\frac{y_1 + y_2}{2} \\cdot \\frac{y_1 - y_2}{2}$$\n$$= -\\frac{3}{4}(y_1^2 - y_2^2) + y_1 y_3$$\n$$= \\frac{3}{4}y_2^2 - \\frac{3}{4}\\left(y_1^2 - \\frac{4}{3}y_1 y_3\\right)$$\n$$= \\frac{3}{4}y_2^2 - \\frac{3}{4}\\left(y_1 - \\frac{2}{3}y_3\\right)^2 + \\frac{1}{3}y_3^2 = 1,$$\n令 $\\begin{cases} z_1 = \\dfrac{\\sqrt{3}}{2}y_2, \\\\ z_2 = \\dfrac{1}{\\sqrt{3}}y_3, \\\\ z_3 = \\dfrac{\\sqrt{3}}{2}\\left(y_1 - \\dfrac{2}{3}y_3\\right), \\end{cases}$ 则 $f = z_1^2 + z_2^2 - z_3^2 = 1$，且作的两次变换均为可逆线性变换。\n故 $f(x_1, x_2, x_3) = x_1 x_2 + x_1 x_3 - 3x_2 x_3 = 1$ 表示的是单叶双曲面。\n方法二 二次型 $f(x_1, x_2, x_3) = x_1 x_2 + x_1 x_3 - 3x_2 x_3$ 的矩阵为 $\\boldsymbol{A} = \\begin{pmatrix} 0 & \\dfrac{1}{2} & \\dfrac{1}{2} \\\\ \\dfrac{1}{2} & 0 & -\\dfrac{3}{2} \\\\ \\dfrac{1}{2} & -\\dfrac{3}{2} & 0 \\end{pmatrix}$，由\n$$|\\lambda \\boldsymbol{E} - \\boldsymbol{A}| = \\begin{vmatrix} \\lambda & -\\dfrac{1}{2} & -\\dfrac{1}{2} \\\\ -\\dfrac{1}{2} & \\lambda & \\dfrac{3}{2} \\\\ -\\dfrac{1}{2} & \\dfrac{3}{2} & \\lambda \\end{vmatrix} = 0,$$\n得 $\\boldsymbol{A}$ 的特征值为 $\\lambda_1 = \\dfrac{3}{2}$，$\\lambda_2 = \\dfrac{-3 + \\sqrt{17}}{4}$，$\\lambda_3 = \\dfrac{-3 - \\sqrt{17}}{4}$，即 $\\lambda_1 > 0$，$\\lambda_2 > 0$，$\\lambda_3 < 0$，故 $f = \\dfrac{3}{2}y_1^2 + \\dfrac{-3 + \\sqrt{17}}{4}y_2^2 + \\dfrac{-3 - \\sqrt{17}}{4}y_3^2 = 1$，表示的是单叶双曲面。",
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1123"
   },
@@ -26771,7 +26771,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1124"
   },
@@ -26790,7 +26790,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1125"
   },
@@ -26810,7 +26810,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-019",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1126"
   },
@@ -26842,7 +26842,7 @@ export const questionsMathExercise = [
     ],
     "explain": "选项(A)，$P(A\\mid B)=\\frac{P(AB)}{P(B)}>P(A)$，即 $P(AB)>P(A)P(B)$，所以\n$$P(\\bar A\\mid \\bar B)=\\frac{P(\\bar A\\bar B)}{P(\\bar B)}=\\frac{1-P(A)-P(B)+P(AB)}{1-P(B)}\n>\\frac{1-P(A)-P(B)+P(A)P(B)}{1-P(B)}\n=\\frac{1-P(B)-P(A)[1-P(B)]}{1-P(B)}=1-P(A)=P(\\bar A),$$\n故选项(A)正确.\n选项(B)，由 $P(A\\mid B)=P(A)$ 知，$A,B$ 相互独立，故选项(B) 正确.\n选项(C)，$P(A\\mid B)>P(A\\mid\\bar B)$，即 $\\frac{P(AB)}{P(B)}>\\frac{P(A)-P(AB)}{1-P(B)}$，可得 $P(AB)-P(AB)P(B)>P(A)P(B)-P(B)P(AB)$，故 $P(AB)>P(A)P(B)$，因此 $P(A\\mid B)=\\frac{P(AB)}{P(B)}>P(A)$，故选项(C) 正确.\n选项(D)，$P(A\\mid A\\cup B)=\\frac{P[A(A\\cup B)]}{P(A\\cup B)}=\\frac{P(A)}{P(A\\cup B)}=\\frac{P(A)}{P(A)+P(B)-P(AB)}$，\n$$P(\\bar A\\mid A\\cup B)=\\frac{P[\\bar A(A\\cup B)]}{P(A\\cup B)}=\\frac{P(\\bar A B)}{P(A\\cup B)}=\\frac{P(B)-P(AB)}{P(A)+P(B)-P(AB)},$$\n则有 $P(A)>P(B)-P(AB)$，不能说明 $P(A)>P(B)$ 一定成立，故选项(D) 不正确. 故选(D).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-037",
     "source": "original",
     "id": "q-math-x1127"
   },
@@ -26874,7 +26874,7 @@ export const questionsMathExercise = [
     ],
     "explain": "对于选项(A)，由 $P(AB)>P(A)P(B)$，则 $P(A)-P(AB)<P(A)-P(A)P(B)$，即 $P(A\\bar B)<P(A)P(\\bar B)$，故选项(A) 错误.\n对于选项(B)，由\n$$P(A)=1-P(\\bar A),P(B)=1-P(\\bar B),$$\n$$P(AB)=1-P(\\overline{AB})=1-P(\\bar A\\cup\\bar B)=1-P(\\bar A)-P(\\bar B)+P(\\bar A\\bar B).$$\n结合 $P(AB)>P(A)P(B)$，有\n$$1-P(\\bar A)-P(\\bar B)+P(\\bar A\\bar B)>[1-P(\\bar A)][1-P(\\bar B)],$$\n即 $P(\\bar A\\bar B)>P(\\bar A)P(\\bar B)$，以上过程可逆，故选项(B) 正确.\n对于选项(C)，由 $P(AB)>P(A)P(B)$，有\n$$P(AB)-P(A)P(AB)>P(A)P(B)-P(A)P(AB),$$\n即\n$$\\frac{P(AB)}{P(A)}>\\frac{P(B)-P(AB)}{1-P(A)}=\\frac{P(\\bar A B)}{P(\\bar A)},$$\n也即 $P(B\\mid\\bar A)<P(B\\mid A)$，故选项(C) 错误.\n对于选项(D)，由 $P(AB)>P(A)P(B)$，有\n$$P(AB)-P(B)P(AB)>P(A)P(B)-P(B)P(AB),$$\n即\n$$\\frac{P(AB)}{P(B)}>\\frac{P(A)-P(AB)}{1-P(B)}=\\frac{P(A\\bar B)}{P(\\bar B)},$$\n也即 $P(A\\mid\\bar B)<P(A\\mid B)$，故选项(D) 错误.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x1128"
   },
@@ -26906,7 +26906,7 @@ export const questionsMathExercise = [
     ],
     "explain": "① 不正确. 例如，袋中有 2 个球，1 个白球，1 个黑球，先后有放回地取两次，每次取一个球.\n记 $A=\\{\\text{第一次取到白球}\\}$，$B=\\{\\text{两次取到不同颜色的球}\\}$，$C=\\{\\text{第一次取到黑球}\\}$，则样本空间为 $\\{\\text{白}，\\text{白}\\}$，$\\{\\text{白}，\\text{黑}\\}$，$\\{\\text{黑}，\\text{白}\\}$，$\\{\\text{黑}，\\text{黑}\\}$. 故\n$$P(A)=\\frac{1}{2},P(B)=\\frac{1}{2},P(C)=\\frac{1}{2},$$\n$$P(AB)=\\frac{1}{4},P(AC)=0,P(BC)=\\frac{1}{4},$$\n$$P(A)P(B)=P(AB),P(B)P(C)=P(BC),$$\n但 $P(A)P(C)\\neq P(AC)$，故 $A,C$ 不相互独立.\n② 不正确. 承接①，题设不变，$A,B$ 不变，令 $C=\\{\\text{第一次取到白球}，\\text{第二次取到黑球}\\}$，$D=\\{\\text{第一次取到黑球}，\\text{第二次取到白球}\\}$，则 $C\\subset A,D\\subset B$，且 $P(C)=\\frac{1}{4},P(D)=\\frac{1}{4},P(CD)=0$，$P(C)P(D)\\neq P(CD)$，故 $C,D$ 不相互独立.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x1129"
   },
@@ -26926,7 +26926,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x1130"
   },
@@ -26945,7 +26945,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x1131"
   },
@@ -26977,7 +26977,7 @@ export const questionsMathExercise = [
     ],
     "explain": "① 和 ③ 分别是几何分布与指数分布的无记忆性，正确.\n对于②，\n$$P\\{X\\geqslant 2n\\mid X\\geqslant n\\}=\\frac{P\\{X\\geqslant 2n,X\\geqslant n\\}}{P\\{X\\geqslant n\\}}=\\frac{P\\{X\\geqslant 2n\\}}{P\\{X\\geqslant n\\}}=\\frac{1-P\\{X<2n\\}}{1-P\\{X<n\\}}$$\n$$=\\frac{1-\\left[\\frac{1}{1\\cdot 2}+\\frac{1}{2\\cdot 3}+\\cdots+\\frac{1}{(2n-1)\\cdot 2n}\\right]}{1-\\left[\\frac{1}{1\\cdot 2}+\\frac{1}{2\\cdot 3}+\\cdots+\\frac{1}{(n-1)\\cdot n}\\right]}$$\n$$=\\frac{1-\\left(1-\\frac{1}{2}+\\frac{1}{2}-\\frac{1}{3}+\\cdots+\\frac{1}{2n-1}-\\frac{1}{2n}\\right)}{1-\\left(1-\\frac{1}{2}+\\frac{1}{2}-\\frac{1}{3}+\\cdots+\\frac{1}{n-1}-\\frac{1}{n}\\right)}=\\frac{1-\\left(1-\\frac{1}{2n}\\right)}{1-\\left(1-\\frac{1}{n}\\right)}=\\frac{1}{2},$$\n正确.\n对于④，\n$$P\\{X\\geqslant 2t\\mid X\\geqslant t\\}=\\frac{P\\{X\\geqslant 2t,X\\geqslant t\\}}{P\\{X\\geqslant t\\}}=\\frac{P\\{X\\geqslant 2t\\}}{P\\{X\\geqslant t\\}}=\\frac{\\int_{2t}^{+\\infty}\\frac{1}{x^2}\\mathrm{d}x}{\\int_{t}^{+\\infty}\\frac{1}{x^2}\\mathrm{d}x}=\\frac{-\\frac{1}{x}\\Big|_{2t}^{+\\infty}}{-\\frac{1}{x}\\Big|_{t}^{+\\infty}}=\\frac{1}{2},$$\n正确.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-038",
     "source": "original",
     "id": "q-math-x1132"
   },
@@ -27009,7 +27009,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题设知，$P\\{X=k\\}=\\frac{\\lambda^k\\mathrm{e}^{-\\lambda}}{k!},k=0,1,2,\\cdots$，则\n$$\\begin{aligned}\np_2-p_3&=\\sum_{k=0}^{\\infty}\\frac{\\lambda^{2k}\\mathrm{e}^{-\\lambda}}{(2k)!}-\\sum_{k=0}^{\\infty}\\frac{\\lambda^{2k+1}\\mathrm{e}^{-\\lambda}}{(2k+1)!}\\\\\n&=\\left(1-\\frac{\\lambda}{1!}+\\frac{\\lambda^2}{2!}-\\frac{\\lambda^3}{3!}+\\cdots\\right)\\mathrm{e}^{-\\lambda}\\\\\n&=\\sum_{n=0}^{\\infty}\\frac{(-\\lambda)^n}{n!}\\mathrm{e}^{-\\lambda}=\\mathrm{e}^{-2\\lambda}>0,\n\\end{aligned}$$\n故 $p_2>p_3$. 又显然 $p_1=\\sum\\limits_{k=0}^{\\infty}\\dfrac{\\lambda^k\\mathrm{e}^{-\\lambda}}{k!}>p_2$，故 $p_1>p_2>p_3$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1133"
   },
@@ -27041,7 +27041,7 @@ export const questionsMathExercise = [
     ],
     "explain": "若 $X$ 服从正态分布 $N(\\mu,\\sigma^2)$，则\n$$f(x)=\\frac{1}{\\sqrt{2\\pi}\\sigma}\\mathrm{e}^{-\\frac{(x-\\mu)^2}{2\\sigma^2}},x\\in\\mathbf{R},$$\n故\n$$f_{\\max}=f(\\mu)=\\frac{1}{\\sqrt{2\\pi}\\sigma}.$$\n选项(A)，$f_{1\\max}(x)=\\dfrac{1}{\\sqrt{2\\pi}}<1$；选项(B)，$f_{2\\max}(x)=\\dfrac{1}{\\sqrt{2\\pi}\\sqrt{2}}<1$；选项(C)，$f_{3\\min}(x)<1$，$f_{3\\max}(x)>1$；选项(D)，$f_{4\\max}(x)=\\dfrac{1}{2}<1$. 故选(C).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1134"
   },
@@ -27060,7 +27060,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1135"
   },
@@ -27092,7 +27092,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$$P\\{Y=k\\}=P\\{[X+1]=k\\}=P\\{[X]+1=k\\}\\\\=P\\{[X]=k-1\\}=P\\{k-1\\leqslant X<k\\}\\\\=\\int_{k-1}^{k}\\mathrm{e}^{-x}\\mathrm{d}x=\\mathrm{e}^{1-k}-\\mathrm{e}^{-k}=\\mathrm{e}^{1-k}(1-\\mathrm{e}^{-1})\\\\=(\\mathrm{e}^{-1})^{k-1}(1-\\mathrm{e}^{-1}),k=1,2,\\cdots.$$故 $Y\\sim G(1-\\mathrm{e}^{-1})$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1136"
   },
@@ -27112,7 +27112,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1137"
   },
@@ -27131,7 +27131,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1138"
   },
@@ -27150,7 +27150,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1139"
   },
@@ -27182,7 +27182,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意知 $a>1$，再由概率分布的归一性，有 $\\sum\\limits_{k=1}^{\\infty}\\frac{1}{a^k}=\\frac{\\frac{1}{a}}{1-\\frac{1}{a}}=\\frac{1}{a-1}=1$，得 $a=2$。又 $P\\{X>Y\\}+P\\{X=Y\\}+P\\{X<Y\\}=1$，且显然 $P\\{X>Y\\}=P\\{X<Y\\}$，由\n$$P\\{X=Y\\}=\\sum_{k=1}^{\\infty}P\\{X=k,Y=k\\}=\\sum_{k=1}^{\\infty}\\frac{1}{2^k}\\cdot\\frac{1}{2^k}=\\sum_{k=1}^{\\infty}\\frac{1}{4^k}=\\frac{\\frac{1}{4}}{1-\\frac{1}{4}}=\\frac{1}{3},$$\n故\n$$P\\{X>Y\\}=\\frac{1}{2}(1-P\\{X=Y\\})=\\frac{1}{3}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-039",
     "source": "original",
     "id": "q-math-x1140"
   },
@@ -27214,7 +27214,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由于 $X\\sim U(-2,4)$，因此 $X$ 的概率密度为 $f(x)=\\begin{cases}\\frac{1}{6}, & -2<x<4,\\\\ 0, & \\text{其他}.\\end{cases}$ 又随机变量 $X$，$Y$ 相互独立，故\n$$\\begin{aligned}P\\{XY>2\\}&=P\\{Y=-2\\}P\\{XY>2\\,|\\,Y=-2\\}+P\\{Y=2\\}P\\{XY>2\\,|\\,Y=2\\}\\\\&=P\\{Y=-2\\}P\\{X<-1\\}+P\\{Y=2\\}P\\{X>1\\}\\\\&=\\frac{3}{4}\\int_{-2}^{-1}\\frac{1}{6}\\mathrm{d}x+\\frac{1}{4}\\int_{1}^{4}\\frac{1}{6}\\mathrm{d}x=\\frac{3}{4}\\times\\frac{1}{6}+\\frac{1}{4}\\times\\frac{3}{6}=\\frac{1}{4}.\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1141"
   },
@@ -27246,7 +27246,7 @@ export const questionsMathExercise = [
     ],
     "explain": "题设二次型 $g(x_1,x_2,x_3)$ 对应的矩阵为\n$$A=\\begin{pmatrix}1&1&X\\\\1&2&0\\\\X&0&Y\\end{pmatrix}.$$\\n注意到 $A$ 的顺序主子式：$\\Delta_1=1>0$，$\\Delta_2=\\begin{vmatrix}1&1\\\\1&2\\end{vmatrix}=1>0$，$\\Delta_3=|A|$，故若要 $A$ 正定，当且仅当\n$$|A|=\\begin{vmatrix}1&1&X\\\\1&2&0\\\\X&0&Y\\end{vmatrix}=Y-2X^2>0.$$\\n故 $g(x_1,x_2,x_3)$ 正定的概率为\n$$P\\{Y-2X^2>0\\}=\\int_{-1}^{1}\\mathrm{d}x\\int_{2x^2}^{2}\\frac{1}{4}\\mathrm{d}y=\\frac{2}{3}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1142"
   },
@@ -27266,7 +27266,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1143"
   },
@@ -27286,7 +27286,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1144"
   },
@@ -27305,7 +27305,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1145"
   },
@@ -27337,7 +27337,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意得，$X_i \\sim N(0,1)$，$i=1,2$，则\n$$f_{X_i}(x)=\\frac{1}{\\sqrt{2\\pi}}\\mathrm{e}^{-\\frac{1}{2}x^2}.$$\n因为 $X_1,X_2$ 是来自标准正态总体 $X$ 的简单随机样本，所以 $X_1,X_2$ 相互独立，且均服从标准正态分布，故 $(X_1,X_2)$ 服从二维正态分布，即 $(X_1,X_2)\\sim N(0,0;1,1;0)$，其概率密度为\n$$f(x_1,x_2)=\\frac{1}{2\\pi}\\mathrm{e}^{-\\frac{x_1^2+x_2^2}{2}}.$$\n利用卷积公式可得\n$$\\begin{aligned}f_Y(y)&=\\int_{-\\infty}^{+\\infty}|x_2|f(x_2y,x_2)\\mathrm{d}(x_2)\\xrightarrow{x_2\\text{ 记为 }x}\\int_{-\\infty}^{+\\infty}|x|f(xy,x)\\mathrm{d}x\\\\&=2\\int_0^{+\\infty}x\\cdot\\frac{1}{2\\pi}\\mathrm{e}^{-\\frac{1}{2}(y^2+1)x^2}\\mathrm{d}x\\\\&=\\frac{1}{\\pi}\\int_0^{+\\infty}\\mathrm{e}^{-\\frac{1}{2}(y^2+1)x^2}\\mathrm{d}\\left(\\frac{1}{2}x^2\\right)\\\\&=\\frac{1}{\\pi(1+y^2)}.\\end{aligned}$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1146"
   },
@@ -27369,7 +27369,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一　$F_Y(y)=P\\{Y\\leqslant y\\}=P\\{2X_1X_2-X_2\\leqslant y\\}$\n$$\\begin{aligned}&=P\\{2X_1X_2-X_2\\leqslant y\\mid X_1=1\\}\\cdot P\\{X_1=1\\}+\\\\&\\quad P\\{2X_1X_2-X_2\\leqslant y\\mid X_1=0\\}\\cdot P\\{X_1=0\\}\\\\&=\\frac{1}{2}P\\{X_2\\leqslant y\\}+\\frac{1}{2}P\\{X_2\\geqslant -y\\}=P\\{X_2\\leqslant y\\}=\\Phi(y).\\end{aligned}$$\n方法二　当 $x+y\\geqslant 0$ 时，\n$$\\begin{aligned}F_{X_2,Y}(x,y)&=P\\{X_2\\leqslant x,Y\\leqslant y\\}\\\\&=P\\{X_2\\leqslant x,2X_1X_2-X_2\\leqslant y\\}\\\\&=P\\{X_1=1\\}P\\{X_2\\leqslant x,2X_1X_2-X_2\\leqslant y\\mid X_1=1\\}+\\\\&\\quad P\\{X_1=0\\}P\\{X_2\\leqslant x,2X_1X_2-X_2\\leqslant y\\mid X_1=0\\}\\\\&=\\frac{1}{2}(P\\{X_2\\leqslant x,X_2\\leqslant y\\}+P\\{X_2\\leqslant x,-X_2\\leqslant y\\})\\\\&=\\frac{1}{2}[\\Phi(\\min\\{x,y\\})+\\Phi(x)-\\Phi(-y)]\\\\&=\\frac{1}{2}[\\Phi(\\min\\{x,y\\})+\\Phi(x)-1+\\Phi(y)],\\end{aligned}$$\n故 $F_Y(y)=\\lim\\limits_{x\\to+\\infty}F_{X_2,Y}(x,y)=\\frac{1}{2}[\\Phi(y)+1-1+\\Phi(y)]=\\Phi(y)$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1147"
   },
@@ -27401,7 +27401,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $W=\\min\\{X,Y\\}$，则 $W\\sim E(2\\lambda)$.\n由 $Z+W=X+Y$ 知，$E(Z)+E(W)=E(X)+E(Y)$，于是 $E(Z)=E(X)+E(Y)-E(W)=\\frac{3}{2\\lambda}$，而选项 (A)，(C)，(D) 中的期望均不为 $\\frac{3}{2\\lambda}$，排除，对于选项 (B)，有 $E\\left(\\frac{2X+Y}{2}\\right)=\\frac{3}{2\\lambda}$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1148"
   },
@@ -27433,7 +27433,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一　显然，$F(X)\\sim U(0,1)$.\n令 $\\begin{cases}u=\\dfrac{y}{x+y},\\\\v=y,\\end{cases}$ 则有 $\\begin{cases}x=\\dfrac{v}{u}-v,\\\\y=v,\\end{cases}$ $J=\\dfrac{\\partial(x,y)}{\\partial(u,v)}=\\begin{vmatrix}-\\dfrac{v}{u^2}&\\dfrac{1}{u}-1\\\\0&1\\end{vmatrix}=-\\dfrac{v}{u^2}$.\n由题意知，随机变量 $X,Y$ 的联合概率密度为 $f(x,y)=\\begin{cases}\\lambda^2\\mathrm{e}^{-\\lambda(x+y)},&x>0,y>0,\\\\0,&\\text{其他},\\end{cases}$ 则有\n$$f_{U,V}(u,v)=f\\left(\\frac{v}{u}-v,v\\right)\\cdot\\left|-\\frac{v}{u^2}\\right|=\\begin{cases}\\lambda^2\\mathrm{e}^{-\\lambda\\frac{v}{u}}\\cdot\\dfrac{v}{u^2},&\\dfrac{v}{u}>v>0,\\\\0,&\\text{其他},\\end{cases}$$\n$$f_U(u)=\\begin{cases}\\displaystyle\\int_0^{+\\infty}\\lambda^2\\mathrm{e}^{-\\lambda\\frac{v}{u}}\\frac{v}{u^2}\\mathrm{d}v,&0<u<1,\\\\0,&\\text{其他}\\end{cases}=\\begin{cases}1,&0<u<1,\\\\0,&\\text{其他}.\\end{cases}$$\n方法二　分布函数法.\n记 $Z=\\dfrac{Y}{X+Y}$，$Z$ 的分布函数为 $F_Z(z)$，则由分布函数法可知：\n当 $z\\leqslant 0$ 时，$F_Z(z)=0$；\n当 $z\\geqslant 1$ 时，$F_Z(z)=1$；\n当 $0<z<1$ 时，有\n$$\\begin{aligned}F_Z(z)&=P\\left\\{\\frac{Y}{X+Y}\\leqslant z\\right\\}\\\\&=\\int_0^{+\\infty}\\mathrm{d}x\\int_0^{\\frac{zx}{1-z}}\\lambda^2\\mathrm{e}^{-\\lambda(x+y)}\\mathrm{d}y=\\int_0^{+\\infty}\\lambda\\mathrm{e}^{-\\lambda x}(1-\\mathrm{e}^{-\\frac{zx}{1-z}})\\mathrm{d}x\\\\&=\\int_0^{+\\infty}\\lambda\\mathrm{e}^{-\\lambda x}\\mathrm{d}x-\\int_0^{+\\infty}\\lambda\\mathrm{e}^{-\\frac{\\lambda x}{1-z}}\\mathrm{d}x=z.\\end{aligned}$$\n故\n$$f_Z(z)=F_Z'(z)=\\begin{cases}1,&0<z<1,\\\\0,&\\text{其他}.\\end{cases}$$\n【注】事实上，(A)，(B)，(C) 的随机变量的取值均可能超过 1，故它们均不可能服从 $U[0,1]$．据此，本题即可选 (D)，但这种角度很少有考生考虑到.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1149"
   },
@@ -27452,7 +27452,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1150"
   },
@@ -27471,7 +27471,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1151"
   },
@@ -27490,7 +27490,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1152"
   },
@@ -27509,7 +27509,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1153"
   },
@@ -27528,7 +27528,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1154"
   },
@@ -27547,7 +27547,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1155"
   },
@@ -27566,7 +27566,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1156"
   },
@@ -27598,7 +27598,7 @@ export const questionsMathExercise = [
     ],
     "explain": "令 $X_i=\\begin{cases}1,&第\\,i\\,个盒子中没有红球,\\\\0,&第\\,i\\,个盒子中有红球,\\end{cases}i=1,2,3$,于是\n$$P\\{X_i=1\\}=P\\{第\\,i\\,个盒子中什么球都没有\\}+P\\{第\\,i\\,个盒子中只有1个白球\\}=\\frac{2^3}{3^3}+\\frac{\\mathrm{C}_1^1\\cdot 2^2}{3^3}=\\frac{4}{9},$$\n故 $$E(X)=\\sum_{i=1}^{3}E(X_i)=3\\cdot\\frac{4}{9}=\\frac{4}{3}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-040",
     "source": "original",
     "id": "q-math-x1157"
   },
@@ -28148,7 +28148,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x1180"
   },
@@ -28180,7 +28180,7 @@ export const questionsMathExercise = [
     ],
     "explain": "依题意知，$P\\{X=k\\}=\\dfrac{\\mathrm{e}^{-1}}{k!},P\\{X\\leqslant 1\\}=P\\{X=0\\}+P\\{X=1\\}=2\\mathrm{e}^{-1}$.\n于是 $\\dfrac{\\nu_n(1)}{n}$ 为事件 $\\{X\\leqslant 1\\}$ 在 $n$ 个观测值中出现的频率，$P\\{X\\leqslant 1\\}$ 为事件 $\\{X\\leqslant 1\\}$ 发生的概率. 由伯努利大数定律，知\n$$\\frac{\\nu_n(1)}{n}\\xrightarrow{P}P\\{X\\leqslant 1\\}=2\\mathrm{e}^{-1}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x1181"
   },
@@ -28212,7 +28212,7 @@ export const questionsMathExercise = [
     ],
     "explain": "因为 $X \\sim B\\left(1, \\frac{1}{2}\\right)$, $X_1, X_2, X_3$ 为来自总体 $X$ 的简单随机样本, 所以 $\\sum_{i=1}^{3} X_i \\sim B\\left(3, \\frac{1}{2}\\right)$. 于是\n$$P\\left\\{\\overline{X} > \\frac{1}{3}\\right\\} = P\\left\\{\\sum_{i=1}^{3} X_i > 1\\right\\} = 1 - P\\left\\{\\sum_{i=1}^{3} X_i = 0\\right\\} - P\\left\\{\\sum_{i=1}^{3} X_i = 1\\right\\}$$\n$$= 1 - C_3^0\\left(\\frac{1}{2}\\right)^0\\left(\\frac{1}{2}\\right)^3 - C_3^1\\left(\\frac{1}{2}\\right)^1\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{2}.$$\n应选 (B).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-041",
     "source": "original",
     "id": "q-math-x1182"
   },
@@ -28244,7 +28244,7 @@ export const questionsMathExercise = [
     ],
     "explain": "依题意可知, $X_1^2 + X_2^2$ 与 $X_3^2 + X_4^2$ 相互独立且都服从自由度为 2 的 $\\chi^2$ 分布, 因此 $Y = \\frac{X_1^2 + X_2^2}{X_3^2 + X_4^2} = \\dfrac{\\dfrac{X_1^2 + X_2^2}{2}}{\\dfrac{X_3^2 + X_4^2}{2}} \\sim F(2,2)$. 因为 $P\\{Y > y_α\\} = α$, 即 $y_α = F_α(2,2)$, 又\n$$1 - α = 1 - P\\{Y > y_α\\} = P\\{Y \\leqslant y_α\\} = P\\{Y < y_α\\} = P\\left\\{\\frac{1}{Y} > \\frac{1}{y_α}\\right\\},$$\n而 $\\dfrac{1}{Y} \\sim F(2,2)$, 所以 $\\dfrac{1}{y_α} = F_{1-α}(2,2)$, 又由 $y_α = F_α(2,2)$, 知 $y_{1-α} = F_{1-α}(2,2)$, 于是 $y_{1-α} = \\dfrac{1}{y_α}$, 即 $y_α y_{1-α} = 1$.\n故应选 (A).",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x1183"
   },
@@ -28276,7 +28276,7 @@ export const questionsMathExercise = [
     ],
     "explain": "依题意可知 $E(\\overline{X}) = 0$, $E(S^2) = 1$, 且 $\\overline{X}, S^2$ 相互独立. 所以\n$$E(T) = E[(\\overline{X}+1)(S^2+1)] = E(\\overline{X}+1)E(S^2+1) = 1 · (1+1) = 2.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x1184"
   },
@@ -28308,7 +28308,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由 $t$ 分布形式可知\n$$\\frac{X_1 - 1}{\\left|1 - X_2\\right|} = \\dfrac{\\dfrac{X_1 - 1}{1}}{\\sqrt{\\left(\\dfrac{X_2 - 1}{1}\\right)^2 / 1}} \\sim t(1).$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x1185"
   },
@@ -28340,7 +28340,7 @@ export const questionsMathExercise = [
     ],
     "explain": "方法一　因为 $X \\sim N(0,4)$, 所以 $\\dfrac{1}{2}X \\sim N(0,1)$, $\\dfrac{1}{2}X_i \\sim N(0,1)$ $(i = 1, 2, \\cdots, n)$, 从而 $\\dfrac{1}{2\\sqrt{n}}\\sum_{i=1}^{n} X_i \\sim N(0,1)$. 于是,\n$$\\left(\\frac{1}{2\\sqrt{n}}\\sum_{i=1}^{n} X_i\\right)^2 = \\frac{1}{4n}\\left(\\sum_{i=1}^{n} X_i\\right)^2 \\sim \\chi^2(1),$$\n$$\\sum_{i=1}^{n}\\left(\\frac{1}{2}X_i\\right)^2 = \\frac{1}{4}\\sum_{i=1}^{n} X_i^2 \\sim \\chi^2(n),$$\n$$\\frac{\\dfrac{1}{2}X_n}{\\sqrt{\\dfrac{\\dfrac{1}{4}\\sum_{i=1}^{n-1} X_i^2}{n-1}}} = \\frac{\\sqrt{n-1}X_n}{\\sqrt{\\sum_{i=1}^{n-1} X_i^2}} \\sim t(n-1).$$\n因此, 选项 (A), (B), (C) 均不正确.\n方法二　因为 $X \\sim N(0,4)$, 所以 $\\dfrac{1}{2}X \\sim N(0,1)$, $\\dfrac{1}{2}X_i \\sim N(0,1)$ $(i = 1, 2, \\cdots, n)$, 从而 $\\left(\\dfrac{1}{2}X_1\\right)^2 = \\dfrac{1}{4}X_1^2 \\sim \\chi^2(1)$, $\\sum_{i=2}^{n}\\left(\\dfrac{1}{2}X_i\\right)^2 = \\dfrac{1}{4}\\sum_{i=2}^{n} X_i^2 \\sim \\chi^2(n-1)$. 于是,\n$$\\frac{(n-1)X_1^2}{\\sum_{i=2}^{n} X_i^2} = \\dfrac{\\dfrac{1}{4}X_1^2}{\\dfrac{\\dfrac{1}{4}\\sum_{i=2}^{n} X_i^2}{n-1}} \\sim F(1, n-1).$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x1186"
   },
@@ -28372,7 +28372,7 @@ export const questionsMathExercise = [
     ],
     "explain": "由题意知, $f(x,y) = \\dfrac{1}{2\\pi · 1 · 2}\\mathrm{e}^{-\\frac{1}{2}\\left[x^2 + \\left(\\frac{y-1}{2}\\right)^2\\right]}$, 故 $(X,Y) \\sim N(0,1;1,2^2;0)$, 于是 $X \\sim N(0,1)$, $Y \\sim N(1,2^2)$, 且 $X, Y$ 相互独立, 则\n$$X^2 \\sim \\chi^2(1), \\quad \\frac{(Y-1)^2}{2^2} \\sim \\chi^2(1),$$\n故 $\\dfrac{4X^2}{(Y-1)^2} \\sim F(1,1)$.",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x1187"
   },
@@ -28391,7 +28391,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x1188"
   },
@@ -28411,7 +28411,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-042",
     "source": "original",
     "id": "q-math-x1189"
   },
@@ -28431,7 +28431,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1190"
   },
@@ -28463,7 +28463,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$\\mu_1=E(X)=\\int_{-\\infty}^{+\\infty}xf(x;\\theta)\\mathrm{d}x=\\int_{0}^{+\\infty}\\frac{x^2}{\\theta}\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\mathrm{d}x=-\\int_{0}^{+\\infty}x\\mathrm{d}(\\mathrm{e}^{-\\frac{x^2}{2\\theta}})$\n$$=-x\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\Big|_{0}^{+\\infty}+\\int_{0}^{+\\infty}\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\mathrm{d}x=\\int_{0}^{+\\infty}\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\mathrm{d}x=\\frac{\\sqrt{2\\theta\\pi}}{2},$$\n$$\\overline{X}=\\frac{1}{n}\\sum_{i=1}^{n}X_i,$$\n令 $\\mu_1=\\overline{X}$，即 $\\frac{\\sqrt{2\\theta\\pi}}{2}=\\frac{1}{n}\\sum_{i=1}^{n}X_i$，解得 $\\theta$ 的矩估计量为 $\\hat{\\theta}_M=\\frac{2}{\\pi}\\overline{X}^2$．\n$$E(X^2)=\\int_{0}^{+\\infty}x^2\\cdot\\frac{x}{\\theta}\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\mathrm{d}x=-\\int_{0}^{+\\infty}x^2\\mathrm{d}(\\mathrm{e}^{-\\frac{x^2}{2\\theta}})$$\n$$=-x^2\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\Big|_{0}^{+\\infty}-2\\theta\\int_{0}^{+\\infty}\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\mathrm{d}\\left(\\frac{-x^2}{2\\theta}\\right)$$\n$$=-2\\theta\\mathrm{e}^{-\\frac{x^2}{2\\theta}}\\Big|_{0}^{+\\infty}=2\\theta,$$\n故 $$E(\\hat{\\theta}_M)=\\frac{2}{\\pi}E(\\overline{X}^2)=\\frac{2}{\\pi}\\{D(\\overline{X})+[E(\\overline{X})]^2\\}=\\frac{2}{\\pi}\\left\\{\\frac{1}{n}D(X)+[E(X)]^2\\right\\}$$\n$$=\\frac{2}{\\pi}\\left\\{\\frac{1}{n}E(X^2)-\\frac{1}{n}[E(X)]^2+[E(X)]^2\\right\\}$$\n$$=\\frac{2}{\\pi}\\left(\\frac{2\\theta}{n}-\\frac{\\theta\\pi}{2n}+\\frac{\\theta\\pi}{2}\\right).$$\n设 $x_1, x_2, \\cdots, x_n$ 为样本值，则似然函数为\n$$L(\\theta)=\\begin{cases}\\dfrac{\\prod\\limits_{i=1}^{n}x_i}{\\theta^n}\\mathrm{e}^{-\\frac{\\sum\\limits_{i=1}^{n}x_i^2}{2\\theta}}, & x_i>0(i=1,2,\\cdots,n),\\\\0, & \\text{其他},\\end{cases}$$\n当 $x_i>0(i=1,2,\\cdots,n)$ 时，取对数得 $\\ln L(\\theta)=\\ln\\prod_{i=1}^{n}x_i-n\\ln\\theta-\\frac{\\sum\\limits_{i=1}^{n}x_i^2}{2\\theta}$，令\n$$\\frac{\\mathrm{d}[\\ln L(\\theta)]}{\\mathrm{d}\\theta}=-\\frac{n}{\\theta}+\\frac{\\sum\\limits_{i=1}^{n}x_i^2}{2\\theta^2}=0,$$\n解得 $\\theta=\\frac{\\sum\\limits_{i=1}^{n}x_i^2}{2n}$，故 $\\theta$ 的最大似然估计量为 $\\hat{\\theta}_L=\\frac{\\sum\\limits_{i=1}^{n}X_i^2}{2n}$．\n$$E(\\hat{\\theta}_L)=\\frac{1}{2n}E\\left(\\sum_{i=1}^{n}X_i^2\\right)=\\frac{1}{2}E(X^2)=\\frac{1}{2}\\cdot 2\\theta=\\theta.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1191"
   },
@@ -28483,7 +28483,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1192"
   },
@@ -28502,7 +28502,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1193"
   },
@@ -28521,7 +28521,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1194"
   },
@@ -28540,7 +28540,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1195"
   },
@@ -28559,7 +28559,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1196"
   },
@@ -28578,7 +28578,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1197"
   },
@@ -28610,7 +28610,7 @@ export const questionsMathExercise = [
     ],
     "explain": "【解析】由于 $X\\sim U[-\\theta,\\theta]$，因此 $X$ 的概率密度为 $f(x;\\theta)=\\begin{cases}\\dfrac{1}{2\\theta}, & -\\theta\\leqslant x\\leqslant \\theta,\\\\0, & \\text{其他},\\end{cases}$ 似然函数为\n$$L(\\theta)=\\prod_{i=1}^{n}f(x_{i};\\theta)=\\begin{cases}\\left(\\dfrac{1}{2\\theta}\\right)^{n}, & -\\theta\\leqslant x_{1},x_{2},\\cdots,x_{n}\\leqslant \\theta,\\\\0, & \\text{其他}.\\end{cases}$$\n显然 $L(\\theta)$ 关于 $\\theta$ 单调减少，由于 $-\\theta\\leqslant x_{1},x_{2},\\cdots,x_{n}\\leqslant \\theta$ 等价于 $\\left|x_{1}\\right|,\\left|x_{2}\\right|,\\cdots,\\left|x_{n}\\right|\\leqslant \\theta$，即 $\\theta\\geqslant \\max\\limits_{1\\leqslant i\\leqslant n}\\left\\{\\left|x_{i}\\right|\\right\\}$．因此，$\\theta$ 取满足条件 $-\\theta\\leqslant x_{1},x_{2},\\cdots,x_{n}\\leqslant \\theta$ 的最小值时，$L(\\theta)$ 取最大值，故 $\\theta$ 的最大似然估计量为 $\\hat{\\theta}=\\max\\limits_{1\\leqslant i\\leqslant n}\\left\\{\\left|X_{i}\\right|\\right\\}$．",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1198"
   },
@@ -28630,7 +28630,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1199"
   },
@@ -28649,7 +28649,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1200"
   },
@@ -28668,7 +28668,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1201"
   },
@@ -28687,7 +28687,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1202"
   },
@@ -28706,7 +28706,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1203"
   },
@@ -28725,7 +28725,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1204"
   },
@@ -28744,7 +28744,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1205"
   },
@@ -28763,7 +28763,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1206"
   },
@@ -28782,7 +28782,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1207"
   },
@@ -28801,7 +28801,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1208"
   },
@@ -28833,7 +28833,7 @@ export const questionsMathExercise = [
     ],
     "explain": "记 $\\mathrm{e}^{-2\\lambda}$ 的无偏估计量为 $g(X_1)$，则有 $E[g(X_1)]=\\mathrm{e}^{-2\\lambda}$，即 $$\\sum_{k=0}^{\\infty}g(k)\\cdot\\frac{\\lambda^k}{k!}\\mathrm{e}^{-\\lambda}=\\mathrm{e}^{-2\\lambda},$$ 得 $\\sum_{k=0}^{\\infty}g(k)\\dfrac{\\lambda^k}{k!}=\\mathrm{e}^{-\\lambda}=\\sum_{k=0}^{\\infty}(-1)^k\\dfrac{\\lambda^k}{k!}$，则 $g(k)=(-1)^k$。 于是 $g(X_1)=(-1)^{X_1}$，$g(3)=-1$，故无偏估计量为 $(-1)^{X_1}$，无偏估计值为 $-1$。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1209"
   },
@@ -28865,7 +28865,7 @@ export const questionsMathExercise = [
     ],
     "explain": "有效的前提是无偏，故 $$E(\\hat{\\theta})=aE(\\hat{\\theta}_1)+bE(\\hat{\\theta}_2)=a\\theta+b\\theta=\\theta,$$ 得 $a+b=1$，排除 (A)，(D) 选项。 方法一 $D(\\hat{\\theta})=a^2D(\\hat{\\theta}_1)+b^2D(\\hat{\\theta}_2)=(a^2+2b^2)D(\\hat{\\theta}_1)=\\left[a^2+2(1-a)^2\\right]D(\\hat{\\theta}_1)$，令 $f(a)=a^2+2(1-a)^2$，则 $f'(a)=2a-4(1-a)$，令 $f'(a)=0$，解得 $a=\\dfrac{2}{3}$，又 $f''\\left(\\dfrac{2}{3}\\right)=6>0$，故 $a=\\dfrac{2}{3}$ 为 $f(a)$ 的极小值点，即最小值点，此时 $f_{\\min}=f\\left(\\dfrac{2}{3}\\right)$，故当 $a=\\dfrac{2}{3},b=\\dfrac{1}{3}$ 时，$\\hat{\\theta}$ 最有效。 方法二 (B) 选项，$D(\\hat{\\theta})=D\\left(\\dfrac{2}{3}\\hat{\\theta}_1+\\dfrac{1}{3}\\hat{\\theta}_2\\right)=\\dfrac{4}{9}D(\\hat{\\theta}_1)+\\dfrac{1}{9}D(\\hat{\\theta}_2)=\\dfrac{2}{3}D(\\hat{\\theta}_1)$； (C) 选项，$D(\\hat{\\theta})=D\\left(\\dfrac{1}{3}\\hat{\\theta}_1+\\dfrac{2}{3}\\hat{\\theta}_2\\right)=\\dfrac{1}{9}D(\\hat{\\theta}_1)+\\dfrac{4}{9}D(\\hat{\\theta}_2)=D(\\hat{\\theta}_1)$。 故 (B) 选项使得 $\\hat{\\theta}$ 最有效。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1210"
   },
@@ -28897,7 +28897,7 @@ export const questionsMathExercise = [
     ],
     "explain": "正态总体下，在 $\\sigma^2$ 已知时，关于 $\\mu$ 的置信度 $1-\\alpha$ 的置信区间为 $$\\left(\\overline{X}-\\frac{\\sigma}{\\sqrt{n}}z_{\\frac{\\alpha}{2}},\\overline{X}+\\frac{\\sigma}{\\sqrt{n}}z_{\\frac{\\alpha}{2}}\\right).$$ 于是置信区间长度 $L=2\\dfrac{\\sigma}{\\sqrt{n}}z_{\\frac{\\alpha}{2}}$，则 $$E(L)=2\\,\\frac{\\sigma}{\\sqrt{n}}\\cdot z_{\\frac{\\alpha}{2}}=2\\cdot\\frac{2}{3}\\cdot z_{0.025}=\\frac{4}{3}z_{0.025}.$$",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1211"
   },
@@ -28929,7 +28929,7 @@ export const questionsMathExercise = [
     ],
     "explain": "假设检验犯第二类错误的概率为 $H_0$ 为假时却接受 $H_0$，即在 $\\mu>10$ 的情况下，接受 $H_0$ 的概率，由题意知 $$P\\{\\overline{X}\\leqslant 20\\mid\\mu=20.5\\}=P\\left\\{\\frac{\\overline{X}-\\mu}{\\sigma/\\sqrt{n}}\\leqslant\\frac{20-20.5}{\\sigma/5}\\right\\}=1-\\Phi\\left(\\frac{1}{2}\\right)=\\Phi\\left(-\\frac{1}{2}\\right),$$ 有 $\\dfrac{-\\dfrac{1}{2}}{\\sigma/5}=-\\dfrac{1}{2}$，则 $\\sigma=5$。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1212"
   },
@@ -28961,7 +28961,7 @@ export const questionsMathExercise = [
     ],
     "explain": "要检验的是 $X$ 的均值是否大于 $Y$ 的均值，即 $\\mu_1>\\mu_2$。 假设检验要求原假设中含等号，以便在原假设成立时，统计量有一个确定的分布。选项 (C) 和 (D) 中的 $H_0$ 不含等号，故不能选作原假设。选项 (B) 也不能选，因为它是 $\\mu_1<\\mu_2$ 或 $\\mu_1\\geqslant\\mu_2$，而需要检验的是 $\\mu_1>\\mu_2$，即选 (A)。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1213"
   },
@@ -28993,7 +28993,7 @@ export const questionsMathExercise = [
     ],
     "explain": "可以完全决定总体分布的假设称为简单假设，否则称为复合假设。 方法一 直接法。泊松分布完全决定于其唯一分布参数 $\\lambda>0$，并且其数学期望和方差都等于分布参数 $\\lambda$。由选项 (D) 知 $\\lambda=3$，即总体 $X$ 服从参数为 $\\lambda=3$ 的泊松分布。于是，选项 (D) 正确。 方法二 排除法。选项 (A) 只给出数学期望的值，但是另一个参数——方差仍然是未知的；二项分布取决于 $n$（试验的次数）和 $p$（试验成功的概率），而选项 (C) 只给出了 $np(1-p)=5$，显然不能唯一决定分布参数 $n$ 和 $p$。因此选项 (A) 和 (C) 中的假设都不是简单假设。最后，虽然指数分布完全取决于唯一分布参数 $\\lambda$，但是由选项 (B) 仅知道 $E(X)=\\lambda^{-1}>1$，即 $0<\\lambda<1$，不能完全决定总体的分布，因此选项 (B) 中的假设也不是简单假设。于是，(A)，(B) 和 (C) 都是错误选项，从而 (D) 是唯一正确选项。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1214"
   },
@@ -29025,7 +29025,7 @@ export const questionsMathExercise = [
     ],
     "explain": "$X_{(n)}\\sim F_{(n)}(x)=[F(x)]^n=\\begin{cases}0, & x<0,\\\\ \\left(\\dfrac{x}{\\theta}\\right)^n, & 0\\leqslant x<\\theta,\\\\ 1, & x\\geqslant\\theta,\\end{cases}$ 故 $\\alpha(\\theta)=P\\{X_{(n)}\\leqslant a\\mid\\theta\\geqslant 2\\}=\\left(\\dfrac{a}{\\theta}\\right)^n$，$\\theta\\geqslant 2$，$\\alpha_{\\max}=\\alpha(2)=\\left(\\dfrac{a}{2}\\right)^n=\\left(\\dfrac{1}{3}\\right)^n$，于是 $a=\\dfrac{2}{3}$。",
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1215"
   },
@@ -29044,7 +29044,7 @@ export const questionsMathExercise = [
       }
     ],
     "subject": "math",
-    "knowledgeId": "k-math-020",
+    "knowledgeId": "k-math-043",
     "source": "original",
     "id": "q-math-x1216"
   }

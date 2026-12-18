@@ -27,7 +27,7 @@ export const knowledgeCo = [
   },
   {
     id: 'k-co-003', subject: 'co', chapterId: 'co-ch2', gid: 'CO-2.1-01',
-    title: '总线结构与仲裁', difficulty: 2, tags: ['总线', '仲裁'],
+    title: '总线结构、仲裁与定时', difficulty: 2, tags: ['总线', '仲裁'],
     summary: '总线是共享传输通路，分数据/地址/控制线；多主设备争用需仲裁。',
     points: [
       '同步总线按时钟约定，异步总线用握手信号。',
@@ -274,7 +274,7 @@ export const knowledgeCo = [
   },
   {
     id: 'k-co-022', subject: 'co', chapterId: 'co-ch8', gid: 'CO-8.2-01',
-    title: '磁盘参数与 RAID', difficulty: 2, tags: ['磁盘', 'RAID'],
+    title: '磁盘参数、SSD 与 RAID', difficulty: 2, tags: ['磁盘', 'RAID'],
     summary: '磁盘容量、平均存取时间由寻道、旋转延迟、传输时间组成；RAID 用冗余换可靠性。',
     points: [
       '平均旋转延迟 = 半圈时间 = `60/(2r)` 秒，r 为转速（转/分）。',
@@ -284,5 +284,31 @@ export const knowledgeCo = [
     pitfalls: ['把平均旋转延迟算成一整圈。'],
     bookRefs: [{ bookId: 'book-co-tang', chapterId: 'co-ch8', page: 352, confidence: 'approx' }],
     related: ['k-os-021'], estMin: 14
+  },
+  {
+    id: 'k-co-023', subject: 'co', chapterId: 'co-ch6-3', gid: 'CO-6.3-01',
+    title: '程序的机器级代码表示', difficulty: 3, tags: ['汇编', '寻址', '栈帧'],
+    summary: '汇编指令、寄存器与寻址方式在机器级的表示，函数调用中的栈帧、参数传递与返回。',
+    points: [
+      '常见指令 mov/add/sub/cmp/test/jmp 等；AT&T 与 Intel 两种书写的源、目的操作数顺序相反，读题先确认格式。',
+      'call 把返回地址压栈再跳转，ret 弹出返回地址；栈向低地址增长时 push 先减栈指针再存。',
+      '参数可通过寄存器或栈传递，局部变量在栈帧中分配；循环与条件分支常编译为 cmp 加条件跳转。'
+    ],
+    pitfalls: ['忽略 call 压入返回地址对栈指针的影响，或混淆小端存储下多字节整数的字节顺序。'],
+    bookRefs: [{ bookId: 'book-co-tang', chapterId: 'co-ch6-3', page: 275, confidence: 'approx' }],
+    related: ['k-co-015', 'k-co-017'], estMin: 20
+  },
+  {
+    id: 'k-co-024', subject: 'co', chapterId: 'co-ch7-3', gid: 'CO-7.3-01',
+    title: '多处理器与并行体系结构', difficulty: 2, tags: ['多核', 'SIMD', '并行'],
+    summary: '多核与多处理器组织、SIMD 向量指令、硬件多线程与并行加速比分析。',
+    points: [
+      'Flynn 分类分为 SISD、SIMD、MISD、MIMD；向量机与 GPU 都属于数据级并行。',
+      '多核处理器共享主存时需要处理缓存一致性；超线程让单个物理核维护多套寄存器与 PC 以提高利用率。',
+      'Amdahl 定律：可并行比例 P、N 个处理器时加速比上限为 1/((1−P)+P/N)。'
+    ],
+    pitfalls: ['把主频提升等同于并行加速比，或忽略不可并行部分对加速比的封顶。'],
+    bookRefs: [{ bookId: 'book-co-tang', chapterId: 'co-ch7-3', page: 315, confidence: 'approx' }],
+    related: ['k-co-017', 'k-co-019'], estMin: 15
   }
 ]

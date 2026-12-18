@@ -36,7 +36,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0102",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -68,7 +68,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0103",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -196,7 +196,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0107",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -228,7 +228,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0108",
     "subject": "pol",
-    "knowledgeId": "k-pol-013",
+    "knowledgeId": "k-pol-026",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -260,7 +260,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0109",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-031",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -292,7 +292,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0110",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -324,7 +324,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0111",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -356,7 +356,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0112",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -388,7 +388,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0113",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -420,7 +420,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0114",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -484,7 +484,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0116",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -516,7 +516,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0117",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -549,7 +549,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0118",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -719,7 +719,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0123",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -753,7 +753,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0124",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-028",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -788,7 +788,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0125",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -822,7 +822,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0126",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-032",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -857,7 +857,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0127",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -891,7 +891,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0128",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -924,7 +924,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0129",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -958,7 +958,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0130",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -991,7 +991,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0131",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -1060,7 +1060,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0133",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -1117,7 +1117,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0135",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -1140,7 +1140,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0136",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -1163,7 +1163,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0137",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -1186,7 +1186,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0138",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -1241,7 +1241,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0202",
     "subject": "pol",
-    "knowledgeId": "k-pol-004",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1401,7 +1401,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0207",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1433,7 +1433,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0208",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1465,7 +1465,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0209",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-030",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1497,7 +1497,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0210",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1529,7 +1529,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0211",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1561,7 +1561,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0212",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1689,7 +1689,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0216",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -1721,7 +1721,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0217",
     "subject": "pol",
-    "knowledgeId": "k-pol-004",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -1754,7 +1754,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0218",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -1889,7 +1889,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0222",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-025",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -1924,7 +1924,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0223",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-033",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -1958,7 +1958,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0224",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-014",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -1993,7 +1993,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0225",
     "subject": "pol",
-    "knowledgeId": "k-pol-013",
+    "knowledgeId": "k-pol-030",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2027,7 +2027,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0226",
     "subject": "pol",
-    "knowledgeId": "k-pol-016",
+    "knowledgeId": "k-pol-029",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2062,7 +2062,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0227",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2096,7 +2096,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0228",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2129,7 +2129,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0229",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2196,7 +2196,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0231",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2265,7 +2265,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0233",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2299,7 +2299,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0234",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -2322,7 +2322,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0235",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -2345,7 +2345,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0236",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -2368,7 +2368,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0237",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -2391,7 +2391,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0238",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -2414,7 +2414,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0301",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2446,7 +2446,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0302",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2606,7 +2606,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0307",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-014",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2638,7 +2638,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0308",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2670,7 +2670,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0309",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-031",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2734,7 +2734,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0311",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2766,7 +2766,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0312",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2798,7 +2798,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0313",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2894,7 +2894,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0316",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -2926,7 +2926,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0317",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -2959,7 +2959,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0318",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3093,7 +3093,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0322",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-014",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3127,7 +3127,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0323",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-030",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3161,7 +3161,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0324",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-028",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3196,7 +3196,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0325",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-029",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3230,7 +3230,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0326",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-026",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3296,7 +3296,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0328",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3330,7 +3330,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0329",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3363,7 +3363,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0330",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3397,7 +3397,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0331",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3466,7 +3466,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0333",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -3500,7 +3500,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0334",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-001",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -3523,7 +3523,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0335",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-033",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -3546,7 +3546,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0336",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -3569,7 +3569,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0337",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -3592,7 +3592,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0338",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -3647,7 +3647,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0402",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -3679,7 +3679,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0403",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-003",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -3775,7 +3775,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0406",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-030",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -3839,7 +3839,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0408",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-029",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -3871,7 +3871,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0409",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -3903,7 +3903,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0410",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -3935,7 +3935,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0411",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -3967,7 +3967,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0412",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -4031,7 +4031,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0414",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -4095,7 +4095,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0416",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -4127,7 +4127,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0417",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4260,7 +4260,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0421",
     "subject": "pol",
-    "knowledgeId": "k-pol-009",
+    "knowledgeId": "k-pol-005",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4328,7 +4328,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0423",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4362,7 +4362,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0424",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4397,7 +4397,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0425",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-029",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4465,7 +4465,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0427",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4498,7 +4498,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0428",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4532,7 +4532,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0429",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4565,7 +4565,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0430",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-036",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4599,7 +4599,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0431",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4667,7 +4667,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0433",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -4701,7 +4701,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0434",
     "subject": "pol",
-    "knowledgeId": "k-pol-006",
+    "knowledgeId": "k-pol-004",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -4724,7 +4724,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0435",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -4747,7 +4747,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0436",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -4770,7 +4770,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0437",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -4793,7 +4793,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0438",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -4816,7 +4816,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0501",
     "subject": "pol",
-    "knowledgeId": "k-pol-001",
+    "knowledgeId": "k-pol-002",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -4848,7 +4848,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0502",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -4880,7 +4880,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0503",
     "subject": "pol",
-    "knowledgeId": "k-pol-007",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -4912,7 +4912,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0504",
     "subject": "pol",
-    "knowledgeId": "k-pol-009",
+    "knowledgeId": "k-pol-005",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5008,7 +5008,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0507",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5040,7 +5040,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0508",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-032",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5072,7 +5072,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0509",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-014",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5104,7 +5104,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0510",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5136,7 +5136,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0511",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5168,7 +5168,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0512",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5200,7 +5200,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0513",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5232,7 +5232,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0514",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5296,7 +5296,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0516",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -5328,7 +5328,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0517",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5361,7 +5361,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0518",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5495,7 +5495,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0522",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5530,7 +5530,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0523",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5565,7 +5565,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0524",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-012",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5599,7 +5599,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0525",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-029",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5633,7 +5633,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0526",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-025",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5667,7 +5667,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0527",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5700,7 +5700,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0528",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5734,7 +5734,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0529",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5768,7 +5768,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0530",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5802,7 +5802,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0531",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5870,7 +5870,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0533",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -5904,7 +5904,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0534",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-003",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -5927,7 +5927,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0535",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -5950,7 +5950,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0536",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -5973,7 +5973,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0537",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-036",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -5996,7 +5996,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0538",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -6019,7 +6019,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0601",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6083,7 +6083,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0603",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-003",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6147,7 +6147,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0605",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-025",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6179,7 +6179,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0606",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-014",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6211,7 +6211,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0607",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-012",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6243,7 +6243,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0608",
     "subject": "pol",
-    "knowledgeId": "k-pol-013",
+    "knowledgeId": "k-pol-028",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6275,7 +6275,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0609",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-030",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6339,7 +6339,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0611",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6371,7 +6371,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0612",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6403,7 +6403,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0613",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6435,7 +6435,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0614",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6499,7 +6499,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0616",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -6597,7 +6597,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0619",
     "subject": "pol",
-    "knowledgeId": "k-pol-004",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6698,7 +6698,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0622",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-027",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6733,7 +6733,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0623",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-030",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6767,7 +6767,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0624",
     "subject": "pol",
-    "knowledgeId": "k-pol-013",
+    "knowledgeId": "k-pol-026",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6801,7 +6801,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0625",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-031",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6835,7 +6835,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0626",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-011",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6869,7 +6869,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0627",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6902,7 +6902,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0628",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6936,7 +6936,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0629",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -6970,7 +6970,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0630",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -7003,7 +7003,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0631",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -7036,7 +7036,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0632",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -7071,7 +7071,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0633",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -7128,7 +7128,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0635",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -7151,7 +7151,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0636",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -7174,7 +7174,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0637",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -7197,7 +7197,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0638",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -7316,7 +7316,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0704",
     "subject": "pol",
-    "knowledgeId": "k-pol-009",
+    "knowledgeId": "k-pol-006",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7348,7 +7348,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0705",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-025",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7412,7 +7412,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0707",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-013",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7444,7 +7444,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0708",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7476,7 +7476,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0709",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-028",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7508,7 +7508,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0710",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7540,7 +7540,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0711",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7572,7 +7572,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0712",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7604,7 +7604,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0713",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7636,7 +7636,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0714",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7700,7 +7700,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0716",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -7798,7 +7798,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0719",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-004",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -7865,7 +7865,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0721",
     "subject": "pol",
-    "knowledgeId": "k-pol-009",
+    "knowledgeId": "k-pol-003",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -7931,7 +7931,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0723",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -7965,7 +7965,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0724",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-029",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8000,7 +8000,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0725",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8034,7 +8034,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0726",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8068,7 +8068,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0727",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8101,7 +8101,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0728",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8135,7 +8135,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0729",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8169,7 +8169,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0730",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8203,7 +8203,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0731",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8271,7 +8271,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0733",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8328,7 +8328,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0735",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -8351,7 +8351,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0736",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -8374,7 +8374,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0737",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-036",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -8397,7 +8397,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0738",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -8420,7 +8420,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0801",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8452,7 +8452,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0802",
     "subject": "pol",
-    "knowledgeId": "k-pol-004",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8484,7 +8484,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0803",
     "subject": "pol",
-    "knowledgeId": "k-pol-004",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8612,7 +8612,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0807",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-029",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8644,7 +8644,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0808",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-014",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8676,7 +8676,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0809",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8740,7 +8740,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0811",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8804,7 +8804,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0813",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8836,7 +8836,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0814",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8900,7 +8900,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0816",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -8932,7 +8932,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0817",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -8965,7 +8965,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0818",
     "subject": "pol",
-    "knowledgeId": "k-pol-001",
+    "knowledgeId": "k-pol-003",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9065,7 +9065,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0821",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-009",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9132,7 +9132,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0823",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-033",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9166,7 +9166,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0824",
     "subject": "pol",
-    "knowledgeId": "k-pol-016",
+    "knowledgeId": "k-pol-028",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9201,7 +9201,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0825",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-031",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9269,7 +9269,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0827",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9302,7 +9302,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0828",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9336,7 +9336,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0829",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9370,7 +9370,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0830",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9404,7 +9404,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0831",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9472,7 +9472,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0833",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -9529,7 +9529,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0835",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -9552,7 +9552,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0836",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -9575,7 +9575,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0837",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -9598,7 +9598,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0838",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -9685,7 +9685,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0903",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -9749,7 +9749,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0905",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-025",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -9781,7 +9781,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0906",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-025",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -9813,7 +9813,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0907",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-030",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -9845,7 +9845,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0908",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -9909,7 +9909,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0910",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -9941,7 +9941,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0911",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -9973,7 +9973,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0912",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -10005,7 +10005,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0913",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -10037,7 +10037,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0914",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -10069,7 +10069,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0915",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -10101,7 +10101,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0916",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -10133,7 +10133,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0917",
     "subject": "pol",
-    "knowledgeId": "k-pol-004",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10166,7 +10166,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0918",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10267,7 +10267,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0921",
     "subject": "pol",
-    "knowledgeId": "k-pol-009",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10301,7 +10301,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0922",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10335,7 +10335,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0923",
     "subject": "pol",
-    "knowledgeId": "k-pol-016",
+    "knowledgeId": "k-pol-027",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10370,7 +10370,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0924",
     "subject": "pol",
-    "knowledgeId": "k-pol-013",
+    "knowledgeId": "k-pol-028",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10405,7 +10405,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0925",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-031",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10440,7 +10440,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0926",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-026",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10474,7 +10474,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0927",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10507,7 +10507,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0928",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10541,7 +10541,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0929",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10575,7 +10575,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0930",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10608,7 +10608,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0931",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10677,7 +10677,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0933",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -10734,7 +10734,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0935",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -10757,7 +10757,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0936",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -10780,7 +10780,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0937",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-036",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -10803,7 +10803,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x0938",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -10826,7 +10826,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1001",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -10922,7 +10922,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1004",
     "subject": "pol",
-    "knowledgeId": "k-pol-007",
+    "knowledgeId": "k-pol-006",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -10986,7 +10986,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1006",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-014",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11050,7 +11050,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1008",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-033",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11082,7 +11082,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1009",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-012",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11114,7 +11114,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1010",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11146,7 +11146,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1011",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11178,7 +11178,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1012",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11210,7 +11210,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1013",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11306,7 +11306,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1016",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -11338,7 +11338,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1017",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11371,7 +11371,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1018",
     "subject": "pol",
-    "knowledgeId": "k-pol-001",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11405,7 +11405,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1019",
     "subject": "pol",
-    "knowledgeId": "k-pol-006",
+    "knowledgeId": "k-pol-004",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11540,7 +11540,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1023",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11575,7 +11575,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1024",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-030",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11610,7 +11610,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1025",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-032",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11645,7 +11645,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1026",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-026",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11679,7 +11679,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1027",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11712,7 +11712,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1028",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11746,7 +11746,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1029",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11814,7 +11814,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1031",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11882,7 +11882,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1033",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -11939,7 +11939,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1035",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-028",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -11962,7 +11962,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1036",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -11985,7 +11985,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1037",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -12008,7 +12008,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1038",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -12031,7 +12031,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1101",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12223,7 +12223,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1107",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-028",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12255,7 +12255,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1108",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-031",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12287,7 +12287,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1109",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12319,7 +12319,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1110",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12351,7 +12351,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1111",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12383,7 +12383,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1112",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12415,7 +12415,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1113",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12447,7 +12447,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1114",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-036",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12511,7 +12511,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1116",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -12543,7 +12543,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1117",
     "subject": "pol",
-    "knowledgeId": "k-pol-001",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12576,7 +12576,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1118",
     "subject": "pol",
-    "knowledgeId": "k-pol-006",
+    "knowledgeId": "k-pol-004",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12610,7 +12610,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1119",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12746,7 +12746,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1123",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-013",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12780,7 +12780,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1124",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-028",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12815,7 +12815,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1125",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-031",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12849,7 +12849,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1126",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-026",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12884,7 +12884,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1127",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12918,7 +12918,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1128",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12951,7 +12951,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1129",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -12985,7 +12985,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1130",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-036",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -13018,7 +13018,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1131",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -13087,7 +13087,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1133",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -13144,7 +13144,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1135",
     "subject": "pol",
-    "knowledgeId": "k-pol-013",
+    "knowledgeId": "k-pol-029",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -13167,7 +13167,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1136",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-023",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -13190,7 +13190,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1137",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-034",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -13213,7 +13213,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1138",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -13236,7 +13236,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1201",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-001",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13364,7 +13364,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1205",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-010",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13396,7 +13396,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1206",
     "subject": "pol",
-    "knowledgeId": "k-pol-012",
+    "knowledgeId": "k-pol-014",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13428,7 +13428,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1207",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13492,7 +13492,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1209",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-033",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13524,7 +13524,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1210",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13556,7 +13556,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1211",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13588,7 +13588,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1212",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13652,7 +13652,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1214",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13716,7 +13716,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1216",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "single",
     "score": 1,
     "difficulty": 2,
@@ -13782,7 +13782,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1218",
     "subject": "pol",
-    "knowledgeId": "k-pol-004",
+    "knowledgeId": "k-pol-001",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -13849,7 +13849,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1220",
     "subject": "pol",
-    "knowledgeId": "k-pol-007",
+    "knowledgeId": "k-pol-003",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -13883,7 +13883,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1221",
     "subject": "pol",
-    "knowledgeId": "k-pol-005",
+    "knowledgeId": "k-pol-003",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -13950,7 +13950,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1223",
     "subject": "pol",
-    "knowledgeId": "k-pol-014",
+    "knowledgeId": "k-pol-027",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -13985,7 +13985,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1224",
     "subject": "pol",
-    "knowledgeId": "k-pol-015",
+    "knowledgeId": "k-pol-032",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -14054,7 +14054,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1226",
     "subject": "pol",
-    "knowledgeId": "k-pol-013",
+    "knowledgeId": "k-pol-026",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -14089,7 +14089,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1227",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-021",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -14122,7 +14122,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1228",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -14156,7 +14156,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1229",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-022",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -14224,7 +14224,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1231",
     "subject": "pol",
-    "knowledgeId": "k-pol-019",
+    "knowledgeId": "k-pol-037",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -14292,7 +14292,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1233",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "multiple",
     "score": 2,
     "difficulty": 3,
@@ -14326,7 +14326,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1234",
     "subject": "pol",
-    "knowledgeId": "k-pol-003",
+    "knowledgeId": "k-pol-002",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -14372,7 +14372,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1236",
     "subject": "pol",
-    "knowledgeId": "k-pol-017",
+    "knowledgeId": "k-pol-024",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -14395,7 +14395,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1237",
     "subject": "pol",
-    "knowledgeId": "k-pol-018",
+    "knowledgeId": "k-pol-035",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,
@@ -14418,7 +14418,7 @@ export const questionsPolExercise = [
   {
     "id": "q-pol-x1238",
     "subject": "pol",
-    "knowledgeId": "k-pol-020",
+    "knowledgeId": "k-pol-038",
     "type": "subjective",
     "subtype": "essay",
     "score": 10,

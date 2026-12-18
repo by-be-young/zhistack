@@ -261,7 +261,7 @@ export const knowledgeDs = [
   },
   {
     id: 'k-ds-021', subject: 'ds', chapterId: 'ds-ch8', gid: 'DS-8.1-02',
-    title: '快速排序与划分', difficulty: 3, tags: ['快排', '划分'],
+    title: '交换排序：冒泡与快速排序', difficulty: 3, tags: ['快排', '划分'],
     summary: '选枢轴划分成两段递归排序，平均 O(n log n)，最坏 O(n²)，不稳定。',
     points: [
       '一趟划分把枢轴放到最终位置，左边不大于它、右边不小于它。',
@@ -274,7 +274,7 @@ export const knowledgeDs = [
   },
   {
     id: 'k-ds-022', subject: 'ds', chapterId: 'ds-ch8', gid: 'DS-8.2-01',
-    title: '堆排序与堆的调整', difficulty: 3, tags: ['堆', '选择排序'],
+    title: '选择排序与堆排序', difficulty: 3, tags: ['堆', '选择排序'],
     summary: '用大根堆反复取堆顶，建堆 O(n)、每次调整 O(log n)，总体 O(n log n)，不稳定。',
     points: [
       '结点 i 的孩子为 2i、2i+1（从 1 编号），从 ⌊n/2⌋ 开始向下调整建堆。',
@@ -323,5 +323,57 @@ export const knowledgeDs = [
     pitfalls: ['把递归调用次数直接当作时间复杂度，忽略每层工作量。'],
     bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch1', page: 12, confidence: 'approx' }],
     related: ['k-ds-001', 'k-ds-023'], estMin: 14
+  },
+  {
+    id: 'k-ds-026', subject: 'ds', chapterId: 'ds-ch3-3', gid: 'DS-3.4-01',
+    title: '数组的存储与特殊矩阵压缩', difficulty: 2, tags: ['数组', '矩阵压缩', '行优先'],
+    summary: '多维数组按行优先或列优先映射到一维地址空间，特殊矩阵通过压缩存储去掉重复或零元素。',
+    points: [
+      '二维数组 A[m][n] 行优先：LOC(i,j)=LOC(0,0)+(i×n+j)×L；列优先：LOC(0,0)+(j×m+i)×L。',
+      '对称矩阵只存下三角 n(n+1)/2 个元素；三对角矩阵第 i 行仅 3 个非零元，下标按行累加。',
+      '稀疏矩阵可用三元组表或十字链表存储；数组支持下标随机访问，适合查表与矩阵运算。'
+    ],
+    pitfalls: ['行优先与列优先公式记混，或下标从 0 还是从 1 开始不统一导致少算一行。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch3-3', page: 62, confidence: 'approx' }],
+    related: ['k-ds-002', 'k-ds-001'], estMin: 15
+  },
+  {
+    id: 'k-ds-027', subject: 'ds', chapterId: 'ds-ch7-3', gid: 'DS-7.4-01',
+    title: 'B 树与 B+ 树', difficulty: 3, tags: ['B树', 'B+树', '多路查找'],
+    summary: '面向外存的多路平衡查找树：B 树内部结点存关键字与子树指针，B+ 树只在叶结点存数据并用链表串联。',
+    points: [
+      'm 阶 B 树每个结点至多 m 棵子树、m−1 个关键字；非根结点至少 ⌈m/2⌉ 棵子树；插入满结点时分裂并上提中间关键字。',
+      'B 树高度约为 log_⌈m/2⌉ n，查找路径上的结点数决定磁盘 I/O 次数；删除不足时向兄弟借关键字或合并。',
+      'B+ 树非叶结点只做索引，n 个关键字对应 n 棵子树；叶结点有序相连，支持顺序扫描与范围查询。'
+    ],
+    pitfalls: ['把 B 树的「阶」当成了关键字数，或忽略根结点可以只有 2 棵子树。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch7-3', page: 228, confidence: 'approx' }],
+    related: ['k-ds-017', 'k-ds-018'], estMin: 25
+  },
+  {
+    id: 'k-ds-028', subject: 'ds', chapterId: 'ds-ch6-4', gid: 'DS-6.0-01',
+    title: '图的基本概念与性质', difficulty: 1, tags: ['图', '度', '连通性'],
+    summary: '图的顶点集与边集、度与握手定理、路径与连通性等基本术语，是图存储与图算法分析的前提。',
+    points: [
+      '无向图所有顶点度数之和等于 2|E|，奇度顶点个数必为偶数；有向图入度之和等于出度之和等于 |E|。',
+      'n 个顶点的无向完全图有 n(n−1)/2 条边，有向完全图有 n(n−1) 条弧；n 个顶点的连通图至少有 n−1 条边。',
+      '连通图的生成树含 n−1 条边；无环的有向图称为 DAG，存在拓扑序列是其判别特征。'
+    ],
+    pitfalls: ['混淆连通与强连通，或把有向图的入度和出度当成无向图的度来代入握手定理。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch6-4', page: 150, confidence: 'approx' }],
+    related: ['k-ds-012', 'k-ds-013'], estMin: 12
+  },
+  {
+    id: 'k-ds-030', subject: 'ds', chapterId: 'ds-ch8-4', gid: 'DS-8.4-01',
+    title: '排序算法的比较与选择', difficulty: 2, tags: ['排序', '复杂度', '稳定性'],
+    summary: '从时间复杂度、空间复杂度、稳定性与适用场景四个维度比较各内部排序，并据此选型。',
+    points: [
+      '基于比较的排序最坏下界为 Ω(n log n)；堆排序与归并排序最坏 O(n log n)，快排平均 O(n log n)、最坏 O(n²)。',
+      '稳定排序：插入、冒泡、归并、基数；不稳定排序：希尔、快速、选择、堆排序。',
+      '选型：基本有序用插入或带剪枝的快排；要求稳定用归并；空间紧张用堆排；n 大且元素范围小时用计数或基数排序。'
+    ],
+    pitfalls: ['只看平均时间选快排而忽略已排序输入会退化为 O(n²)。'],
+    bookRefs: [{ bookId: 'book-ds-yan', chapterId: 'ds-ch8-4', page: 270, confidence: 'approx' }],
+    related: ['k-ds-020', 'k-ds-021', 'k-ds-023'], estMin: 18
   }
 ]

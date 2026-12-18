@@ -17,6 +17,7 @@ const q = ref(route.query.q || '')
 const subject = ref(route.query.subject || '')
 const difficulty = ref(route.query.difficulty || '')
 const masteryFilter = ref(route.query.mastery || '')
+const sort = ref(['weak', 'questions'].includes(route.query.sort) ? route.query.sort : '')
 const searchInput = ref(null)
 const RECENT_KEY = 'zhizhan.search.recent'
 const recent = ref([])
@@ -142,12 +143,37 @@ const groups = computed(() => {
     if (meta.level !== 'untrained') g.covered++
   }
   const list = [...map.values()]
+  const byGid = (a, b) => a.k.gid.localeCompare(b.k.gid, undefined, { numeric: true })
+  const LEVEL_RANK = { weak: 0, untrained: 1, review: 2, firm: 3 }
+  const searching = Boolean(q.value.trim())
   for (const g of list) {
-    g.items.sort((a, b) => (b.score - a.score) || a.k.gid.localeCompare(b.k.gid, undefined, { numeric: true }))
+    if (searching) {
+      g.items.sort((a, b) => (b.score - a.score) || byGid(a, b))
+    } else if (sort.value === 'weak') {
+      g.items.sort((a, b) => {
+        const ra = LEVEL_RANK[a.meta.level]
+        const rb = LEVEL_RANK[b.meta.level]
+        if (ra !== rb) return ra - rb
+        const ma = a.meta.mastery == null ? 999 : a.meta.mastery
+        const mb = b.meta.mastery == null ? 999 : b.meta.mastery
+        return (ma - mb) || byGid(a, b)
+      })
+    } else if (sort.value === 'questions') {
+      g.items.sort((a, b) => (qCount(b.k) - qCount(a.k)) || byGid(a, b))
+    } else {
+      g.items.sort(byGid)
+    }
+    g.qTotal = g.items.reduce((sum, x) => sum + qCount(x.k), 0)
     g.firmPct = g.total ? Math.round((g.firm / g.total) * 100) : 0
     g.coveredPct = g.total ? Math.round((g.covered / g.total) * 100) : 0
   }
-  list.sort((a, b) => a.order - b.order)
+  if (!searching && sort.value === 'weak') {
+    list.sort((a, b) => (b.weak - a.weak) || (a.coveredPct - b.coveredPct) || a.firmPct - b.firmPct || a.order - b.order)
+  } else if (!searching && sort.value === 'questions') {
+    list.sort((a, b) => (b.qTotal - a.qTotal) || a.order - b.order)
+  } else {
+    list.sort((a, b) => a.order - b.order)
+  }
   return list
 })
 
@@ -231,12 +257,13 @@ watch(q, value => {
   const word = String(value || '').trim()
   if (word.length >= 2) recentTimer = setTimeout(() => rememberSearch(word), 1200)
 })
-watch([q, subject, difficulty, masteryFilter], () => {
+watch([q, subject, difficulty, masteryFilter, sort], () => {
   router.replace({ query: {
     ...(q.value ? { q: q.value } : {}),
     ...(subject.value ? { subject: subject.value } : {}),
     ...(difficulty.value ? { difficulty: difficulty.value } : {}),
-    ...(masteryFilter.value ? { mastery: masteryFilter.value } : {})
+    ...(masteryFilter.value ? { mastery: masteryFilter.value } : {}),
+    ...(sort.value ? { sort: sort.value } : {})
   } })
 })
 
@@ -368,6 +395,15 @@ onBeforeUnmount(() => {
         <span class="list-count">共 {{ results.length }} 条 · {{ groups.length }} 章</span>
       </div>
       <div class="list-ops">
+        <label class="sort-box" title="排序方式">
+          <AppIcon name="filter" :size="13" />
+          <select v-model="sort" aria-label="排序方式">
+            <option value="">教材顺序</option>
+            <option value="weak">薄弱优先</option>
+            <option value="questions">题多优先</option>
+          </select>
+          <AppIcon name="chevron-down" :size="12" class="sort-chev" />
+        </label>
         <button v-if="hasFilter" type="button" class="btn btn-text btn-sm" @click="clearAll">清空筛选</button>
         <button v-if="groups.length" type="button" class="btn btn-text btn-sm" @click="toggleAll">{{ allOpen ? '全部收起' : '全部展开' }}</button>
       </div>
@@ -430,7 +466,7 @@ onBeforeUnmount(() => {
                     <mark v-if="s.hit">{{ s.text }}</mark><span v-else>{{ s.text }}</span>
                   </template>
                 </h3>
-                <div v-if="q.trim()" class="k-sum small muted">
+                <div class="k-sum small muted">
                   <template v-for="(s, i) in segs(r.k.summary)" :key="i">
                     <mark v-if="s.hit">{{ s.text }}</mark><span v-else>{{ s.text }}</span>
                   </template>
@@ -541,7 +577,23 @@ body:not(.ink-pen-lock) .sub-tile:hover { border-color: color-mix(in srgb, var(-
 .list-title-wrap { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .list-title { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.3; letter-spacing: 0; }
 .list-count { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); }
-.list-ops { display: flex; align-items: center; gap: 4px; }
+.list-ops { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.sort-box {
+  position: relative; display: inline-flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 24px 0 10px; margin-right: 4px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg-1); color: var(--text-3); font-size: 12px;
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.sort-box:hover, .sort-box:focus-within { border-color: var(--line-strong); color: var(--text); }
+.sort-box:focus-within { border-color: var(--mint); }
+.sort-box select {
+  appearance: none; -webkit-appearance: none;
+  border: 0; outline: none; background: transparent; cursor: pointer;
+  font: inherit; color: var(--text-2); padding: 0;
+}
+.sort-box select option { color: var(--text); background: var(--bg-1); }
+.sort-chev { position: absolute; right: 8px; pointer-events: none; color: var(--text-3); }
 .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: -4px; }
 .seg { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .v-sep { width: 1px; height: 18px; background: var(--line); }

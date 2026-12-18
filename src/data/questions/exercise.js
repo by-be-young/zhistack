@@ -35,7 +35,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0002",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-018",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下针对一个假设 CPU 的程序段，该 CPU 有三个用户寄存器 R1、R2 和 R3。\n\n| 指令 | 操作 | 指令大小（字） |\n| --- | --- | --- |\n| MOV R1,5000 | R1 ← Memory[5000] | 2 |\n| MOV R2, (R1) | R2 ← Memory[(R1)] | 1 |\n| ADD R2, R3 | R2 ← R2 + R3 | 1 |\n| MOV 6000, R2 | Memory[6000] ← R2 | 2 |\n| HALT | 机器停止 | 1 |\n\n假设内存是按字节寻址的，机器字长为 32 位，并且程序从内存地址 1000（十进制）开始加载。如果在执行 HALT 指令后 CPU 因中断而停止，堆栈中保存的返回地址（十进制）将是（ ）。",
@@ -66,7 +66,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0003",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-018",
     "type": "single",
     "difficulty": 2,
     "stem": "继续上一题的题目内容，假设：\n\n- 寄存器与内存之间的数据传输：3 个时钟周期\n- 两个操作数均在寄存器中的加法运算：1 个时钟周期\n- 指令获取和解码：每字 2 个时钟周期\n\n执行该程序所需的总时钟周期数是（ ）。",
@@ -97,7 +97,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0004",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "某处理器控制存储器中存储的微指令宽度为 26 位。每条微指令被划分为三个字段：13 位的微操作字段、下一个地址字段（X）和 MUX 选择字段（Y）。MUX 的输入中有 8 个状态位。X 和 Y 字段各有多少位？控制存储器的容量是多少字？",
@@ -128,7 +128,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0005",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下针对假设处理器的汇编语言程序。A、B 和 C 是 8 位寄存器。各种指令的含义如注释所示。\n\n```\nMOV B, #0\t    ; B ← 0\nMOV C, #8\t    ; C ← 8\nZ :\n    CMP C, #0\t; 比较C与0\n    JZX\t        ; 如果零标志被设置则跳转到X\n    SUB C, #1\t; C ← C - 1\n    RRC A, #1\t; 通过进位向右旋转A一位。因此：\n              \t; 若A的初始值和进位标志分别为a7...a0和c0，\n              \t; 执行此指令后它们的值将变为c0a7...a1和a0。\n    JC Y\t    ; 如果进位标志被设置则跳转到Y\n    JMP Z\t    ; 跳转到Z\nY :\n    ADD B, #1\t; B ← B + 1\n    JMP Z\t    ; 跳转到Z\nX :\n```\n当程序执行结束时，变量 B 中的含义是（ ）。",
@@ -159,7 +159,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0006",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "继续考虑上一题的汇编代码，在位置 X 插入以下哪条指令可以确保程序执行后寄存器 A 的值与其初始值相同？（ ）",
@@ -190,7 +190,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0007",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "使用 INTR 线进行设备中断的设备在（ ）时将 CALL 指令放在数据总线上\nA) 活动期间\nB) HOLD 活动期间\nC) READY 活动期间\nD) 以上都不是",
@@ -221,7 +221,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0008",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-017",
     "type": "single",
     "difficulty": 2,
     "stem": "在 8086 中，以下哪项会修改程序计数器？（ ）",
@@ -283,7 +283,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0010",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-017",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个处理器没有堆栈指针寄存器（Stack Pointer），以下哪项陈述是正确的（ ）？",
@@ -314,7 +314,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0011",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "处理器需要软件中断来（ ）",
@@ -345,7 +345,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0012",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 CPU 具有两种模式：特权模式和非特权模式。为了将模式从特权模式切换到非特权模式（ ）",
@@ -407,7 +407,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0014",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "下图给出了微程序控制单元的一般配置。图中块 B 和块 C 分别是什么？（ ）",
@@ -444,7 +444,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0015",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "在 8086 中，指令 JNBE 的跳转条件是（ ）？",
@@ -475,7 +475,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0016",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "以下指令序列在退出循环前会循环多少次？\n\n```\nA1:  MOV AL, 00H\n     INC AL\n     JNZ A1\n```",
@@ -506,7 +506,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0017",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "执行以下指令后，寄存器 ax（16 位）中的十六进制值是什么？\n\n```\nmov al, 15\nmov ah, 15\nxor al, al\nmov cl, 3\nshr ax, cl\n```\n（ ）",
@@ -537,7 +537,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0018",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "执行以下程序后，PORT1 的输出结果是什么？ （ ）\n\n```\nMVI B, 82H\nMOV A, B\nMOV C, A\nMVI D, 37H\nOUT PORT1\nHLT\n```",
@@ -568,7 +568,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0019",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "当微处理器（8086）在实模式下运行时，已知代码段寄存器 CS=1000 和指令指针 IP=E000，求下一条被执行指令的内存地址（ ）。",
@@ -599,7 +599,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0020",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "某微处理器需要 4.5 微秒来响应中断。假设三个中断 I1、I2 和 I3 在被识别后需要以下执行时间：\ni. I1 需要 25 微秒\nii. I2 需要 35 微秒\niii. I3 需要 20 微秒\n\nI1 具有最高优先级，I3 具有最低优先级。假设 I3 可能与其他中断同时发生或不同时发生，其执行时间的可能范围是多少？（ ）",
@@ -630,7 +630,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0021",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-017",
     "type": "single",
     "difficulty": 2,
     "stem": "8086 CPU 的地址空间是（ ）",
@@ -661,7 +661,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0022",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "TRAP 是 INTEL 8086 中可用的中断之一。以下关于 TRAP 的陈述中，哪一个是正确的？（ ）",
@@ -692,7 +692,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0023",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-003",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个 32 位微处理器，其外部数据总线为 16 位，由 8 mhz 的输入时钟驱动。假设该微处理器的总线周期最短持续时间为四个输入时钟周期。那么，该微处理器的最大数据传输速率是多少？（ ）",
@@ -723,7 +723,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0024",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "以下循环将执行多少次？（ ）\n\n```\nLXI B, 0007 H\nLOP : DCX B\n      MOV A, B\n      ORA C\n      JNZ LOP\n```",
@@ -754,7 +754,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0025",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下陈述：\n\nI. 链式连接（Daisy chaining）用于分配中断处理的优先级。\n\nII. 当设备触发向量中断时，CPU 会通过轮询来识别中断源。\n\nIII. 在轮询中，CPU 会定期检查状态位以判断是否有设备需要其注意。\n\nIV. 在 DMA 期间，CPU 和 DMA 控制器可以同时作为总线主控设备。\n\n以上陈述中哪些是正确的？",
@@ -785,7 +785,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0026",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-018",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下数据通路图。假设有一条指令：R0 ← R1 + R2，其在给定数据通路上的执行步骤如下（假设 PC 已适当递增）。下标 r 和 w 分别表示读和写操作：\n\n\n- R2r, TEMP1r, ALUadd, TEMP2w\n- R1r, TEMP1w\n- PCr, MARw, MEMr\n- TEMP2r, R0w\n- MDRr, IRw\n\n以下哪一项是上述步骤的正确执行顺序？（ ）",
@@ -822,7 +822,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0027",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-003",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个由 8 个内存模块组成的主存系统，这些模块连接到一条字宽的系统总线上。当发出写请求时，总线会被数据、地址和控制信号占用 100 纳秒（ns）。在随后的 500 ns 内，被寻址的内存模块会执行一个周期以接收并存储数据。不同内存模块的（内部）操作可以在时间上重叠，但任何时刻只能有一个请求在总线上。在 1 毫秒内可以发起的最大存储次数（每次存储一个字）是（  ）",
@@ -853,7 +853,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0028",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "对于一个具有单个中断请求线和单个中断授权线的 CPU，以下哪一项是正确的？（ ）",
@@ -884,7 +884,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0029",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-018",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下简单非流水线 CPU 的数据通路。寄存器 A、B、A1、A2、MDR、总线和 ALU 均为 8 位宽。SP 和 MAR 为 16 位寄存器。MUX 为 8×(2:1) 选择器，DEMUX 为 8×(1:2) 分配器。每次内存操作需要 2 个 CPU 时钟周期，并使用 MAR（内存地址寄存器）和 MDR（内存数据寄存器）。SP 可以本地递减。\n\nCPU 指令“push r”（其中 r=A 或 B）的规范为：\nM[SP] ← r\nSP ← SP – 1\n\n\n执行“push r”指令需要多少个 CPU 时钟周期？（ ）",
@@ -921,7 +921,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0030",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 CPU 仅有三条指令 I1、I2 和 I3，在时间步长 T1-T5 中使用如下信号：\n\n```\nT1: Ain, Bout, Cin\nT2: PCout, Bin\nT3: Zout, Ain\nT4: Bin, Cout\nT5: End\n```\nI1\n```\nT1: Cin, Bout, Din\nT2: Aout, Bin\nT3: Zout, Ain\nT4: Bin, Cout\nT5: End\n```\nI2\n```\nT1: Din, Aout\nT2: Ain, Bout\nT3: Zout, Ain\nT4: Dout, Ain\nT5: End\n```\nI3\n以下哪项逻辑函数将生成信号 Ain 的硬连线控制？（ ）",
@@ -952,7 +952,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0031",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "一个硬连线 CPU 在各个时间步长 T1 到 T5 中使用 10 个控制信号 S1 到 S10 来实现 4 条指令 I1 到 I4，如下所示。以下哪一对表达式分别表示生成控制信号 S5 和 S10 的电路？\n\n|  | T1 | T2 | T3 | T4 | T5 |\n| --- | --- | --- | --- | --- | --- |\n| I1 | S1, S3, S5 | S2, S4, S6 | S1, S7 | S10 | S3, S8 |\n| I2 | S1, S3, S5 | S8, S9, S10 | S5, S6, S7 | S6 | S10 |\n| I3 | S1, S3, S5 | S7, S8, S10 | S2, S6, S9 | S10 | S1, S3 |\n| I4 | S1, S3, S5 | S2, S6, S7 | S5, S10 | S6, S9 | S10 |\n\n（(Ij+Ik)Tn 表示如果正在执行的指令是 Ij 或 Ik，则应在时间步长 Tn 生成控制信号）",
@@ -983,7 +983,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0032",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "某处理器的指令集有 125 个信号，这些信号可以分为 5 组互斥信号：\n\n第 1 组：20 个信号，\n第 2 组：70 个信号，\n第 3 组：2 个信号，\n第 4 组：10 个信号，\n第 5 组：23 个信号。\n\n使用垂直微编程相比水平微编程可节省多少控制字的位数？（ ）",
@@ -1014,7 +1014,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0033",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个 CPU，其中所有指令需要 7 个时钟周期才能完成执行。该指令集包含 140 条指令。发现控制单元需要生成 125 个控制信号。在设计水平微程序控制单元时，分支控制逻辑使用单地址字段格式。控制字和控制地址寄存器的最小尺寸是多少？（ ）",
@@ -1045,7 +1045,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0034",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "将以下 CPU 配置按操作速度从高到低排序：硬布线控制、垂直微编程、水平微编程（ ）",
@@ -1076,7 +1076,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0035",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-001",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是正确的？（ ）",
@@ -1107,7 +1107,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0036",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-001",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪台超级计算机是最快的超级计算机（ ）？",
@@ -1138,7 +1138,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0037",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-024",
     "type": "single",
     "difficulty": 2,
     "stem": "根据 Amdahl 定律，如果程序的 5% 是顺序执行的，其余部分理想并行，使用无限进程数时能获得多少加速比？（ ）",
@@ -1169,7 +1169,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0038",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-001",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是正确的陈述？（ ）",
@@ -1200,7 +1200,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0039",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "若高速缓存的访问时间为 30 纳秒，主存储器的访问时间为 150 纳秒，则 CPU 的平均访问时间是多少？（假设命中率为 80%）（ ）",
@@ -1231,7 +1231,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0040",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-004",
     "type": "single",
     "difficulty": 2,
     "stem": "要提供 256K 字节的内存容量，需要多少个 32K×1 的 RAM 芯片？（ ）",
@@ -1262,7 +1262,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0041",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "用于存储屏蔽中断所需位的寄存器是（ ）。",
@@ -1324,7 +1324,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0043",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-024",
     "type": "single",
     "difficulty": 2,
     "stem": "在并行化的情况下，Amdahl 定律指出，如果 P 是程序中可以并行化的比例，而 (1 - P) 是无法并行化的比例，那么使用 N 个处理器所能达到的最大加速比是（ ）。",
@@ -1386,7 +1386,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0045",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-003",
     "type": "single",
     "difficulty": 2,
     "stem": "将外围设备连接到总线的设备被称为（ ）",
@@ -1417,7 +1417,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0046",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-017",
     "type": "single",
     "difficulty": 2,
     "stem": "内存地址寄存器（MAR）（ ）",
@@ -1448,7 +1448,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0047",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-011",
     "type": "single",
     "difficulty": 2,
     "stem": "在大端系统（Big-Endian）中，计算机存储数据的方式是（ ）：",
@@ -1510,7 +1510,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0049",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-016",
     "type": "single",
     "difficulty": 2,
     "stem": "CISC 和 RISC 处理器的主要区别在于，RISC 处理器通常：\n（ ）\na) 指令数量更少\nb) 地址模式更少\nc) 寄存器更多\nd) 更容易使用硬连线控制逻辑实现",
@@ -1541,7 +1541,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0050",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-os-015",
     "type": "single",
     "difficulty": 2,
     "stem": "如果一条指令需要i微秒，而页面错误额外需要j微秒，则平均每执行k条指令发生一次页面错误时的有效指令时间是（ ）：",
@@ -1572,7 +1572,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0051",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "一个微程序控制单元需要生成总共 25 个控制信号。假设在任何微指令中，最多有两个控制信号处于激活状态。生成所需控制信号所需的控制字中，最少需要的位数是（ ）。",
@@ -1603,7 +1603,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0052",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-024",
     "type": "single",
     "difficulty": 2,
     "stem": "启用超线程技术的计算机中，包含两个物理四核芯片时，其逻辑 CPU 的数量为（ ）：",
@@ -1634,7 +1634,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0053",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "微程序是（ ）",
@@ -1665,7 +1665,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0054",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-018",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下微操作序列：\n\n```\nMBR ← PC\nMAR ← X\nPC ← Y\nMemory ← MBR\n```\n\n下列哪一项是该序列可能执行的操作？（ ）",
@@ -1696,7 +1696,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0055",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-016",
     "type": "single",
     "difficulty": 2,
     "stem": "在一种**仅支持寄存器作为操作数**的处理器上执行以下代码段。该处理器的每条指令最多可包含两个源操作数和一个目标操作数。假设在此代码段执行完毕后，所有变量都不再使用。\n\n```\nc = a + b;\nd = c * a;\ne = c + a;\nx = c * c;\nif (x > a) {\n   y = a * a;\n}\nelse {\n  d = d * d;\n  e = e * e;\n}\n```\n假设处理器仅有两个通用寄存器，并且编译器唯一允许的优化是代码移动（code motion），即在不改变程序语义的前提下移动指令位置。请问，在编译生成的代码中，最少需要进行多少次存储器溢出（即中间结果需要写入内存）？（ ）",
@@ -1727,7 +1727,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0056",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-016",
     "type": "single",
     "difficulty": 2,
     "stem": "延续上一题的情境，考虑如下代码段在同样的处理器上执行：\n\n```\nc = a + b;\nd = c * a;\ne = c + a;\nx = c * c;\nif (x > a) {\n   y = a * a;\n} else {\n   d = d * d;\n   e = e * e;\n}\n```\n假设处理器的指令集架构只支持寄存器作为操作数，且不允许任何数据写入内存（即无寄存器溢出）。此外，除了寄存器分配优化外，不允许使用其他优化手段（如代码移动）。\n\n请问，为了顺利编译并执行上述代码段而不发生任何内存溢出，处理器至少需要配备多少个通用寄存器？（ ）",
@@ -1789,7 +1789,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0058",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑在具有**load-store 架构**的机器上求解以下表达式树。该机器只能通过**load**和**store**指令访问内存，变量`a`、`b`、`c`、`d`和`e`初始存储在内存中。此表达式树中使用的二元运算符只有在操作数位于寄存器时才能被机器计算。指令的结果仅能存储在寄存器中。如果**中间结果不能存储到内存**，那么计算此表达式所需的最少寄存器数量是多少？（ ）",
@@ -1826,7 +1826,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0059",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-016",
     "type": "single",
     "difficulty": 2,
     "stem": "以下程序使用六个临时变量 a、b、c、d、e、f：\n\n```\na = 1;\nb = 10;\nc = 20;\nd = a + b;\ne = c + d;\nf = c + e;\nb = c + e;\ne = b + f;\nd = 5 + e;\nreturn d + f;\n```\n假设所有操作都从寄存器获取操作数，执行此程序时无需溢出（spilling）所需的最少寄存器数量是多少？",
@@ -1857,7 +1857,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0060",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "当通用处理器执行 RFE（从异常返回）指令时，以下哪项必须为真？\nI. 它必须是陷阱指令\nII. 它必须是特权指令\nIII. 在执行 RFE 指令期间不允许发生异常",
@@ -1950,7 +1950,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0063",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "假设上述问题中的内存是字节可寻址的，且字长为 32 位。如果在执行指令“INC R3”期间发生中断，则被压入堆栈的返回地址是什么？（ ）",
@@ -1981,7 +1981,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0064",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-017",
     "type": "single",
     "difficulty": 2,
     "stem": "某 CPU 的指令长度为 24 位。一个程序从十进制地址 300 处开始执行。以下哪一个是合法的程序计数器值（所有数值均为十进制）（ ）？",
@@ -2074,7 +2074,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0067",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "将表达式`q + r/3 + s – t * 5 + u * v/w`转换为静态单赋值形式（Static Single Assignment）的三地址码时，所需的最少临时变量数量是：（ ）",
@@ -2105,7 +2105,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0068",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个字节可寻址的处理器。假设所有寄存器（包括程序计数器 PC 和程序状态字 PSW）均为 2 字节大小。主存中从内存地址 (0100)₁₆ 开始实现了一个栈，该栈向上增长。栈指针 SP 指向栈顶元素。当前 SP 的值为 (016E)₁₆。\n\nCALL 指令占用两个字（每个字 = 2 字节），第一个字是操作码，第二个字是子程序的起始地址。CALL 指令的执行过程如下：\n\n- 将当前 PC 的值压入栈\n- 将 PSW 寄存器的值压入栈\n- 将子程序的起始地址加载到 PC\n\n在获取 CALL 指令之前的 PC 值为 (5FA0)₁₆。执行 CALL 指令后，SP 的值为：",
@@ -2136,7 +2136,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0069",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-001",
     "type": "single",
     "difficulty": 2,
     "stem": "在 CPU 设计的改进中，浮点运算单元的速度提高了 20%，定点运算单元的速度提高了 10%。如果浮点运算与定点运算的数量比为 2:3，且在原始设计中浮点运算耗时是定点运算的两倍，那么整体加速比是多少？（ ）",
@@ -2260,7 +2260,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0073",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-012",
     "type": "single",
     "difficulty": 2,
     "stem": "一个处理器的程序状态字（PSW）包含进位标志、溢出标志和符号标志。该处理器对以下两个二进制补码数 01001101 和 11101001 执行加法操作。执行完此加法操作后，进位标志、溢出标志和符号标志的状态依次为（ ）：",
@@ -2384,7 +2384,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0077",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "设计一条微指令，要求能够指定：\n\na. 某一类的三个微操作中的**零个或一个**\nb. 另一类的最多六个微操作中的**零个或若干个**\n\n该微指令所需的最少位数是？（ ）",
@@ -2446,7 +2446,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0079",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下汇编代码：\n\n```\n(P1) :\n    BYTE_VALUE DB 150 // 定义一个字节值\n    WORD_VALUE DW 300 // 定义一个字值\n    ADD BYTE_VALUE, 65 // 立即操作数 65 被相加\n    MOV AX, 45H    // 立即常量 45H 被传送到 AX  \n```\n\n```\n(P2) :\n    MY_TABLE TIMES 10 DW 0 // 分配 10 个字（每个 2 字节），初始化为 0\n    MOV EBX, [MY_TABLE] // 将 MY_TABLE 的有效地址存入 EBX\n    MOV [EBX], 110   // MY_TABLE[0] = 110\n    ADD EBX, 2     // EBX = EBX + 2\n    MOV [EBX], 123   // MY_TABLE[1] = 123\n```\n\n以下哪个选项是正确的？（ ）",
@@ -2508,7 +2508,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0081",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下处理器设计特性：\nI. 仅寄存器到寄存器的算术运算\nII. 固定长度的指令格式\nIII. 硬连线控制单元\n\n上述特性中，哪些是 RISC 处理器设计所采用的？（ ）",
@@ -2570,7 +2570,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0083",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下汇编语言程序片段：\n\n```\nmov ax, 0h\nmov cx, 0A h\n\ndoloop :\n    dec ax\n    loop doloop\n```\n在完成`doloop`后，`ax`和`cx`寄存器的值是什么？（ ）",
@@ -2601,7 +2601,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0084",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下汇编程序片段：\n\n```\nstc\nmov al, 11010110b\nmov cl, 2\nrcl al, 3\nrol al, 4\nshr al, cl\nmul cl\n```\n执行上述指令后，目标寄存器`ax`的内容（十六进制表示）和进位标志（CF）的状态是（ ）：",
@@ -2663,7 +2663,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0086",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-021",
     "type": "single",
     "difficulty": 2,
     "stem": "某微指令格式包含一个分为三个子字段 F1、F2、F3 的微操作字段，每个子字段有 7 种不同的微操作；条件字段 CD 用于 4 个状态位；分支字段 BR 有 4 个选项，与地址字段 ADF 配合使用。地址空间为 128 个存储单元。该微指令的长度是（ ）。",
@@ -2725,7 +2725,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0088",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-001",
     "type": "single",
     "difficulty": 2,
     "stem": "如果一台微型计算机以 5 MHz 运行并使用 8 位总线，而新版本以 20 MHz 运行并使用 32 位总线，则可能的最大加速比大约为（ ）：",
@@ -2787,7 +2787,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0090",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-024",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种架构不适合实现 SIMD（ ）？",
@@ -2880,7 +2880,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0093",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-018",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -2905,7 +2905,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0094",
     "subject": "co",
-    "knowledgeId": "k-co-015",
+    "knowledgeId": "k-co-001",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑两个处理器 P1 和 P2 执行相同的指令集。假设在相同条件下，对于相同的输入，运行在 P2 上的程序比运行在 P1 上的程序少花费 25% 的时间，但每条指令的时钟周期数（CPI）增加了 20%。如果 P1 的时钟频率为 1GHz，则 P2 的时钟频率（以 GHz 为单位）是（ ）。",
@@ -2936,7 +2936,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0095",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "访问磁盘数据时，以下哪项是主要耗时部分？（ ）",
@@ -3060,7 +3060,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0099",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "下列磁盘调度策略中，哪种会导致磁头移动量最少？（ ）",
@@ -3091,7 +3091,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0100",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个硬盘，其有 16 个盘面（编号 0-15）、16384 个柱面（编号 0-16383），每个柱面包含 64 个扇区（编号 0-63）。每个扇区的数据存储容量为 512 字节。数据按柱面顺序组织，寻址格式为 <柱面号，盘面号，扇区号> 。一个大小为 42797 KB 的文件存储在该磁盘中，文件起始位置为 <1200, 9, 40>。若文件以连续方式存储，则文件最后一个扇区所在的柱面号是多少？（ ）",
@@ -3122,7 +3122,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0101",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "计算机处理多个中断源，其中与本题相关的包括：\n\n- 来自 CPU 温度传感器的中断（当 CPU 温度过高时触发）\n- 来自鼠标的中断（当鼠标移动或按键按下时触发）\n- 来自键盘的中断（当按键按下或释放时触发）\n- 来自硬盘的中断（当磁盘读取完成时触发）\n\n这些中断中，哪一个会被赋予**最高优先级**？（ ）",
@@ -3153,7 +3153,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0102",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "一个应用程序在启动时加载 100 个库。每个库的加载需要一次磁盘访问。磁盘的随机位置寻道时间为 10 毫秒，磁盘的旋转速度为 6000 转/分钟。如果所有 100 个库都从磁盘上的随机位置加载，加载所有库需要多长时间？（一旦磁头定位到块的起始位置，从磁盘块传输数据的时间可以忽略不计）（ ）",
@@ -3184,7 +3184,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0103",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "当 CPU 采取中断方式进行 I/O 时，下列说法正确的是（ ）",
@@ -3215,7 +3215,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0104",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "对于具有同心圆磁道的磁盘，寻道延迟与寻道距离不成线性比例关系的原因是由于（ ）：",
@@ -3277,7 +3277,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0106",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个磁盘组，包含 16 个盘片，每个盘片有 128 条磁道，每条磁道有 256 个扇区。每个扇区以**按位串行方式**存储 512 字节的数据。该磁盘组的容量以及指定磁盘中特定扇区所需的比特数分别为（ ）。",
@@ -3308,7 +3308,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0107",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个磁盘有 201 个柱面，编号从 0 到 200。某时刻磁头臂位于第 100 号柱面，请求队列中有对柱面 30、85、90、100、105、110、135 和 145 的访问请求。如果使用最短寻道时间优先（SSTF）调度算法，则在处理柱面 90 的请求前，已经处理了（ ）个请求。",
@@ -3370,7 +3370,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0109",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有以下规格的磁盘驱动器：\n\n16 个磁头，每个磁头 512 条磁道，每条磁道 512 个扇区，每个扇区 1KB，转速为 3000 转/分钟。该磁盘以**周期窃取模式**运行，即每当一个字节的数据准备好时，就会被发送到内存；同样，在写入时，磁盘接口会在每个 DMA 周期从内存中读取一个 4 字节的字。内存周期时间为 40 纳秒。DMA 操作期间 CPU 被阻塞的最大百分比是（ ）。",
@@ -3401,7 +3401,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0110",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个一次只能加载和执行单个顺序用户进程的操作系统。该系统使用先来先服务（FCFS）磁盘调度算法。如果将 FCFS 替换为最短寻道时间优先（SSTF）算法（供应商声称其基准测试性能提升 50%），那么用户程序的 I/O 性能预期会提升多少？（ ）",
@@ -3432,7 +3432,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0111",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "一个传输速率为 10 M 字节/秒的硬盘正在通过 DMA 持续向内存传输数据。处理器运行频率为 600 MHz，分别需要 300 和 900 个时钟周期来启动和完成 DMA 传输。如果传输大小为 20 K 字节，则传输操作消耗的处理器时间百分比是多少？（ ）",
@@ -3463,7 +3463,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0112",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-019",
     "type": "single",
     "difficulty": 2,
     "stem": "在固定块大小的文件系统中，使用更大的块大小会导致（ ）：",
@@ -3525,7 +3525,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0114",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-001",
     "type": "single",
     "difficulty": 2,
     "stem": "一块显卡具有 1MB 的板载内存。以下哪种模式是该显卡无法支持的？（ ）",
@@ -3556,7 +3556,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0115",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设磁盘读写头当前位于磁道 45（总磁道范围为 0-255）且向正方向移动。已按顺序接收到以下磁道请求：40、67、11、240、87。使用优化的 C-SCAN 算法处理这些请求的顺序是什么？总寻道距离是多少？",
@@ -3587,7 +3587,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0116",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个有 100 个磁道的磁盘接收到以下磁道访问序列：45, 20, 90, 10, 50, 60, 80, 25, 70。初始时读写头位于第 50 号磁道。当使用最短寻道时间优先（SSTF）算法与扫描（SCAN，电梯）算法（假设 SCAN 算法开始执行时向磁道 100 方向移动）相比，读写头需要额外移动多少个磁道？（ ）",
@@ -3618,7 +3618,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0117",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个磁盘，其寻道时间为 4 毫秒，旋转速度为每分钟 10000 转（RPM）。该磁盘每磁道有 600 个扇区，每个扇区可存储 512 字节数据。假设一个文件存储在该磁盘中，包含 2000 个扇区。假设每次访问扇区都需要一次寻道操作，且访问每个扇区的平均旋转延迟为单次完整旋转所需时间的一半。读取整个文件所需的总时间（以毫秒为单位）是（  ）。",
@@ -3649,7 +3649,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0118",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个典型的磁盘，其转速为每分钟 15000 转（RPM），传输速率为 50 × 10⁶ 字节/秒。如果磁盘的平均寻道时间是平均旋转延迟的两倍，而控制器的传输时间是磁盘传输时间的 10 倍，则读取或写入该磁盘 512 字节扇区的平均时间（以毫秒为单位）为（  ）",
@@ -3680,7 +3680,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0119",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个磁盘队列，请求访问柱面号为 47、38、121、191、87、11、92 和 10 的块。使用 C-LOOK 调度算法。初始时磁头位于柱面 63 号，正在向更高柱面号方向移动。柱面编号范围是 0 到 199。在服务这些请求时产生的总磁头移动量（以柱面数计算）是（ ）。",
@@ -3711,7 +3711,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0120",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "系统调用通常通过以下方式触发（ ）：",
@@ -3742,7 +3742,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0121",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "在分配中断时，以下哪种设备应具有更高的优先级？（ ）",
@@ -3773,7 +3773,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0122",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "软盘的格式化指的是（ ）",
@@ -3804,7 +3804,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0123",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "关于 I/O 重定向的表述正确的是（ ）。",
@@ -3854,7 +3854,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0125",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-023",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是假脱机设备的例子（ ）？",
@@ -3885,7 +3885,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0126",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-005",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -3904,7 +3904,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0127",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有 4 个盘片（编号为 0、1、2 和 3）、200 个柱面（编号为 0、1、…、199）以及每条磁道 256 个扇区（编号为 0、1、…、255）的存储磁盘。磁盘控制器同时接收到以下 6 个形式为 [扇区号，柱面号，盘片号] 的磁盘请求：[120, 72, 2]、[180, 134, 1]、[60, 20, 0]、[212, 86, 3]、[56, 116, 2]、[118, 16, 1]。当前磁头位于第 80 号柱面的第 100 号扇区，并向更高柱面方向移动。将磁头移动 100 个柱面的平均功耗为 20 毫瓦，而每次反转磁头移动方向的功耗为 15 毫瓦。与旋转延迟及磁头在不同盘片间切换相关的功耗可忽略不计。使用最短寻道时间优先（SSTF）磁盘调度算法满足所有上述磁盘请求时的总功耗（单位：毫瓦）是（ ）。\n注：本题为数值型题目。",
@@ -3935,7 +3935,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0128",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "在（ ）磁盘调度算法中，磁头从磁盘一端移动到另一端，在移动过程中处理请求。当磁头到达另一端时，它会立即返回到磁盘的起始位置，且在返回途中不处理任何请求。",
@@ -3966,7 +3966,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0129",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设有六个文件 F1、F2、F3、F4、F5、F6，其对应的大小分别为 150 KB、225 KB、75 KB、60 KB、275 KB 和 65 KB。这些文件需要以优化访问时间的方式存储在顺序设备上。应按照什么顺序存储这些文件？（ ）",
@@ -3997,7 +3997,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0130",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "一个虚拟内存系统使用先进先出（FIFO）页面置换策略，并为进程分配固定数量的页框。考虑以下陈述：\n\nM：增加分配给进程的页框数量有时会增加缺页率\nN：某些程序不表现出局部性原理\n\n以下哪一项是正确的？（ ）",
@@ -4028,7 +4028,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0131",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "一个系统使用 FIFO 页面置换策略，初始时 4 个页框中均无页面。系统首先按某种顺序访问 50 个不同的页面，然后按相反顺序再次访问这 50 个页面。总共会发生多少次缺页中断？（ ）",
@@ -4059,7 +4059,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0132",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有 100 个柱面的磁盘系统。访问柱面的请求序列为：\n\n4, 37, 10, 7, 19, 73, 2, 15, 6, 20\n\n假设磁头当前位于第 50 号柱面，若每移动一个相邻柱面需要 1 毫秒，并采用最短寻道时间优先（SSTF）算法，满足所有请求所需的时间是多少？（ ）",
@@ -4090,7 +4090,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0133",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "一个磁盘盘面有 200 个磁道，待处理的请求按顺序到达：36、69、167、76、42、51、126、12 和 199。\n假设磁头当前位于第 100 号磁道且向 199 号磁道方向移动。如果磁盘访问序列为 126、167、199、12、36、42、51、69 和 76，则使用了哪种磁盘调度策略？（ ）",
@@ -4121,7 +4121,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0134",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-019",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个当前由 50 个块组成的文件。假设文件控制块和索引块已加载到内存中。如果在文件末尾添加一个块（且要添加的块信息已存储在内存中），那么使用索引（单级）分配策略需要多少次磁盘 I/O 操作？（ ）",
@@ -4152,7 +4152,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0135",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-020",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个系统，其中每个文件关联一个 16 位数字。对于每个文件，每个用户应具有读和写的能力。存储每个用户的访问数据需要多少内存？（ ）",
@@ -4183,7 +4183,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0136",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-019",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们有可变长度的逻辑记录，其大小分别为 5 字节、10 字节和 25 字节，而磁盘上的物理块大小为 15 字节。观察到的最大和最小碎片化（以字节为单位）是多少？（ ）",
@@ -4214,7 +4214,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0137",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "一个快速磁盘驱动器以 7200 RPM 速度旋转，每个扇区大小为 512 字节，每磁道包含 160 个扇区。估算该磁盘的持续传输速率（ ）。",
@@ -4245,7 +4245,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0138",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-001",
     "type": "single",
     "difficulty": 2,
     "stem": "用于创建作业队列的特殊软件称为（ ）",
@@ -4276,7 +4276,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0139",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-009",
     "type": "single",
     "difficulty": 2,
     "stem": "下列关于多级反馈队列的说法正确的是（ ）",
@@ -4338,7 +4338,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0141",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "磁盘按顺序收到对柱面 5、25、18、3、39、8 和 35 的访问请求。每次移动一个柱面需要 5ms 的寻道时间。使用最短寻道优先（SSF）算法时，为满足这些请求所需的总寻道时间是多少？假设当最后一个请求到达时，磁头臂位于柱面 20，且所有请求尚未被处理。",
@@ -4369,7 +4369,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0142",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-022",
     "type": "single",
     "difficulty": 2,
     "stem": "某磁盘单元使用位字符串记录其磁道的占用或空闲状态，其中 0 表示空闲，1 表示占用。该字符串的一个 32 位段具有十六进制值 D4FE2003。对应的磁盘部分中被占用磁道的百分比（四舍五入到最接近的百分比）是：（ ）",
@@ -4400,7 +4400,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0143",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "当磁盘驱动器当前正在读取第 20 号柱面时，接收到按顺序访问的柱面请求为 10、22、20、2、40、6 和 38。寻道时间为每柱面 6 毫秒。若采用先来先服务（FCFS）磁盘臂调度算法，则总寻道时间是（ ）：",
@@ -4431,7 +4431,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0144",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下五个磁盘访问请求（请求 ID，柱面号），它们在某一时刻存在于磁盘调度队列中：(P, 155)、(Q, 85)、(R, 110)、(S, 30)、(T, 115)。假设磁头当前位于柱面 100 处，调度器采用最短寻道时间优先（Shortest Seek Time First）算法处理请求。\n\n以下哪一项陈述是**错误的**？",
@@ -4462,7 +4462,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0145",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个使用 B+ 树实现文件索引的数据库，安装在块大小为 4 KB 的磁盘驱动器上。搜索键的大小为 12 字节，树/磁盘指针的大小为 8 字节。假设该数据库包含一百万条记录，并且初始时主存中没有任何 B+ 树节点或记录。假设每条记录可以装入一个磁盘块。检索数据库中任意一条记录所需的最小磁盘访问次数是（ ）。",
@@ -4493,7 +4493,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0146",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "在 UNIX/Linux 操作系统中，当从单线程进程执行时，以下哪一个标准 C 库函数**一定会调用系统调用**？（ ）",
@@ -4524,7 +4524,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0147",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-018",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -4543,7 +4543,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0148",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种 DMA 传输模式和中断处理机制能够实现最高的 I/O 带宽？（ ）",
@@ -4574,7 +4574,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0149",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-011",
     "type": "single",
     "difficulty": 2,
     "stem": "如果一个 2 字节无符号整数在小端序计算机上的数值比大端序计算机上多 255，那么以下哪个选项代表该无符号整数在小端序计算机上的表示？（ ）",
@@ -4636,7 +4636,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0151",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-os-022",
     "type": "single",
     "difficulty": 2,
     "stem": "在计算机系统中，需要存储大小分别为 11050 字节、4990 字节、5170 字节和 12640 字节的四个文件。为了将这些文件存储到磁盘上，可以选择使用 100 字节或 200 字节的磁盘块（不能混合使用不同大小的块）。对于每个用于存储文件的磁盘块，还需要额外存储 4 字节的管理信息。因此，存储一个文件所需的总空间等于文件本身占用的空间加上为其分配的磁盘块所占用的管理信息空间。一个磁盘块只能存储文件的管理信息或文件数据，但不能同时存储两者。分别使用 100 字节和 200 字节磁盘块时，存储这四个文件总共需要多少字节的空间？（ ）",
@@ -4667,7 +4667,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0152",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "DMA 控制器的数据计数寄存器大小为 16 位。处理器需要将一个 29,154 千字节的文件从磁盘传输到主存。内存是按字节寻址的。DMA 控制器至少需要从处理器那里获取系统总线控制权多少次才能完成该文件从磁盘到主存的传输？（  ）",
@@ -4717,7 +4717,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0154",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "关于使用菊花链（daisy chain）方式连接 I/O 设备的方案，以下哪项陈述是正确的？（ ）",
@@ -4748,7 +4748,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0155",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "一个硬盘通过 DMA 控制器连接到 50 MHz 的处理器。假设 DMA 传输的初始设置需要处理器消耗 1000 个时钟周期，且 DMA 传输完成后处理中断需要 500 个时钟周期。该硬盘的传输速率为 2000 KB/s，平均每次传输的数据块大小为 4 KB。如果硬盘始终以 100% 时间进行数据传输，则其占用处理器时间的比例是多少？（ ）",
@@ -4779,7 +4779,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0156",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-005",
     "type": "single",
     "difficulty": 2,
     "stem": "一个宽度为 32 位、容量为 1GB 的主存单元使用 256M×4 位的 DRAM 芯片构建。该 DRAM 芯片的存储单元行数为 2¹⁴。每次刷新操作耗时 50 纳秒，刷新周期为 2 毫秒。主存单元中可用于执行读写操作的时间百分比（四舍五入到最近整数）是（ ）。",
@@ -4810,7 +4810,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0157",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-004",
     "type": "single",
     "difficulty": 2,
     "stem": "如果每个地址空间代表 1 字节的存储空间，那么要访问以 4×6 阵列排列的 RAM 芯片（每个芯片为 8K×4 位），需要多少条地址线？",
@@ -4841,7 +4841,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0158",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "在 DMA 传输方案中，不同于突发模式的传输方式是（ ）",
@@ -4872,7 +4872,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0159",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个支持 DMA 的计算机系统。DMA 模块以固定间隔通过周期窃取的方式，从设备到内存中每次传输一个 8 位字符，每次传输占用一个 CPU 周期。假设处理器频率为 2 MHz。如果 DMA 占用了 0.5% 的处理器周期，则该设备的数据传输速率为（  ）位每秒。",
@@ -4903,7 +4903,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0160",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 DMA 控制器使用周期窃取方式将 32 位字传送到内存。这些字由每秒传输 4800 个字符的设备组装而成（1 字符 = 1 字节）。CPU 平均每秒执行一百万条指令。由于 DMA 传输，CPU 的速度会降低多少？",
@@ -4934,7 +4934,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0161",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-009",
     "type": "single",
     "difficulty": 2,
     "stem": "当外部设备在中断请求中同时提供其地址时，这种中断被称为（ ）",
@@ -4996,7 +4996,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0163",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪一项能够以最高的吞吐量实现硬盘到主存的大容量数据传输？（ ）",
@@ -5027,7 +5027,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0164",
     "subject": "co",
-    "knowledgeId": "k-co-008",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "一个磁盘的存储区域最内圈直径为 10 厘米，最外圈直径为 20 厘米。磁盘的最大存储密度为 1400 位/厘米。磁盘以 4200 转/分钟的速度旋转。计算机的主存具有 64 位字长和 1 微秒的周期时间。如果使用周期窃取方式从磁盘传输数据，则每个字传输过程中被窃取的内存周期百分比为（ ）。",
@@ -5089,7 +5089,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0166",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "十进制数值 0.5 在 IEEE 单精度浮点表示中具有以下特征（ ）：",
@@ -5213,7 +5213,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0170",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在 IEEE 浮点数表示中，十六进制值 0x00000000 对应的是（ ）：",
@@ -5244,7 +5244,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0171",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "一个浮点型变量的值使用 IEEE-754 单精度 32 位浮点格式表示，该格式采用 1 位符号位、8 位偏移指数和 23 位尾数。将十进制值 -14.25 赋给浮点型变量 X 后，X 的十六进制表示是（ ）：",
@@ -5368,7 +5368,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0175",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "以下是一种使用 16 位表示浮点数的方案。\n\n| 位位置 | 15 | 14 &mldr; 9 | 8 &mldr; 0 |\n| --- | --- | --- | --- |\n| 字段： | s | e | m |\n| 含义： | 符号 | 指数 | 尾数 |\n\n设 s、e 和 m 分别为符号位、指数位和尾数位中二进制表示的数值。则该系统中可表示的两个连续实数之间的最大差值是多少？（ ）",
@@ -5399,7 +5399,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0176",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "十进制数值 0.25（ ）",
@@ -5492,7 +5492,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0179",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-012",
     "type": "single",
     "difficulty": 2,
     "stem": "在二进制补码加法中，溢出（overflow）（ ）",
@@ -5554,7 +5554,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0181",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-014",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑数值 A = 2.0 × 10³⁰，B = -2.0 × 10³⁰，C = 1.0，以及在使用 32 位浮点数表示的计算机上执行以下序列操作：\nX := A + B\nY := A + C\nX := X + C\nY := Y + B\n\nX 和 Y 的最终值将是（ ）：",
@@ -5616,7 +5616,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0183",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "一个浮点型变量的值使用 IEEE 754 单精度 32 位浮点格式表示，该格式使用 1 位符号位、8 位偏移指数和 23 位尾数。将十进制值 -25.75 赋给浮点型变量 X。X 的十六进制表示是（ ）。",
@@ -5678,7 +5678,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0185",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在 IEEE 浮点数表示中，十六进制数 0xC0000000 对应的数值是（ ）：",
@@ -5740,7 +5740,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0187",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在标准 IEEE 754 单精度浮点数表示中，有 1 位符号位、23 位小数部分和 8 位指数部分。其十进制数字的精度是多少（ ）？",
@@ -5771,7 +5771,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0188",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑三个寄存器 R1、R2 和 R3，它们存储以 IEEE-754 单精度浮点数格式表示的数值。假设 R1 和 R2 分别包含十六进制表示的值 0x42200000 和 0xC1200000。如果 R3 = R1 / R2，那么 R3 中存储的值是什么？（ ）",
@@ -5802,7 +5802,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0189",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下使用 IEEE 754 单精度浮点数格式（偏移量为 127）表示的数字：\nS : 1 E : 10000001 F : 11110000000000000000000\n其中，S、E 和 F 分别表示浮点数的符号位、指数位和尾数部分。\n\n上述表示对应的十进制数值（保留两位小数）是（  ）。",
@@ -5833,7 +5833,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0190",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-012",
     "type": "single",
     "difficulty": 2,
     "stem": "使用 4 位二进制补码运算时，以下哪些加法操作会导致溢出？（ ）\n\n(i) 1100 + 1100\n(ii) 0011 + 0111\n(iii) 1111 + 0111",
@@ -5957,7 +5957,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0194",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪个数字的 IEEE-754 32 位浮点数表示为`0 10000000 110 0000 0000 0000 0000 0000`？（ ）",
@@ -6081,7 +6081,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0198",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "IEEE-754 双精度格式表示浮点数的长度为（ ）位。",
@@ -6205,7 +6205,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0202",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "十六进制浮点数 C1D00000 的十进制值是多少？（假设为 32 位单精度 IEEE 浮点表示）（ ）",
@@ -6236,7 +6236,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0203",
     "subject": "co",
-    "knowledgeId": "k-co-011",
+    "knowledgeId": "k-co-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个计算机系统，使用 16 位尾数和 8 位指数（均采用二进制补码）存储浮点数。能够存储的最小和最大正数值分别是（ ）。",
@@ -6416,7 +6416,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0209",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-020",
     "type": "single",
     "difficulty": 2,
     "stem": "在流水线处理器中，以下哪项描述是**不正确的**？\n\nI. 旁路技术可以处理所有 RAW 冒险。\nII. 寄存器重命名可以消除所有寄存器相关的 WAR 冒险。\nIII. 动态分支预测可以完全消除控制冒险的惩罚。",
@@ -6447,7 +6447,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0210",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在指令执行流水线中，数据 TLB（Translation Lookaside Buffer）最早可以被访问的时机是（ ）：",
@@ -6633,7 +6633,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0216",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-020",
     "type": "single",
     "difficulty": 2,
     "stem": "一个具有 5 个阶段的流水线 CPU，其阶段顺序如下：\nIF — 从指令存储器中获取指令，\nRD — 指令译码和寄存器读取，\nEX — 执行：ALU 操作用于数据和地址计算，\nMA — 数据存储器访问 - 对于写入访问，使用 RD 阶段读取的寄存器，\nWB — 寄存器写回。\n\n考虑以下指令序列：\n\n```\nI1 : L R0, loc1; R0 <= M[loc1]  \nI2 : A R0, R0; R0 <= R0 + R0  \nI3 : S R2, R0; R2 <= R2 - R0  \n```\n\n假设每个阶段需要一个时钟周期，CPU 使用操作数前递。从 I1 的获取开始，完成上述指令序列需要多少个时钟周期？（ ）",
@@ -6695,7 +6695,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0218",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-020",
     "type": "single",
     "difficulty": 2,
     "stem": "对于一个具有单个 ALU 的流水线 CPU，考虑以下情况：\n\nA. 第 j+1 条指令使用第 j 条指令的结果作为操作数\nB. 条件跳转指令\nC. 第 j 条和第 j+1 条指令需要同时使用 ALU\n\n上述哪一项会导致流水线冒险？（ ）",
@@ -6726,7 +6726,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0219",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-020",
     "type": "single",
     "difficulty": 2,
     "stem": "如果以下情况发生，流水线处理器的性能会受到影响（ ）：",
@@ -6819,7 +6819,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0222",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-020",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下包含五条指令 I1 到 I5 的代码序列。每条指令的格式为：\n`OP Ri, Rj, Rk`\n其中操作`OP`对寄存器 Rj 和 Rk 的内容进行运算，结果存储在寄存器 Ri 中。\n\n```\nI1 : ADD R1, R2, R3\nI2 : MUL R7, R1, R3\nI3 : SUB R4, R1, R5\nI4 : ADD R3, R2, R4\nI5 : MUL R7, R8, R9\n```\n\n考虑以下三个陈述：\nS1: 指令 I2 和 I5 之间存在反向依赖（anti-dependence）。\nS2: 指令 I2 和 I4 之间存在反向依赖。\nS3: 在指令流水线中，反向依赖总是会导致一个或多个停顿（stall）。\n\n上述陈述中哪些是正确的？（ ）",
@@ -7098,7 +7098,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0231",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-024",
     "type": "single",
     "difficulty": 2,
     "stem": "某并行程序在单个 CPU 上执行需要 100 秒。如果该计算中有 20% 的部分是严格顺序执行的，那么理论上该程序在 2 个 CPU 和 4 个 CPU 上运行时的最佳可能耗时分别为（ ）。",
@@ -7129,7 +7129,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0232",
     "subject": "co",
-    "knowledgeId": "k-co-019",
+    "knowledgeId": "k-co-020",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个以 2.5 GHz 运行的非流水线处理器。它需要 5 个时钟周期来完成一条指令。你打算将该处理器改造为 5 级流水线。由于流水线相关的开销，必须将流水线处理器的频率降低到 2 GHz。在给定程序中，假设 30% 是内存指令，60% 是 ALU 指令，其余的是分支指令。5% 的内存指令会因缓存未命中导致每个指令产生 50 个时钟周期的停顿，50% 的分支指令会导致每个指令产生 2 个时钟周期的停顿。假设 ALU 指令的执行没有停顿。对于这个程序，流水线处理器相对于非流水线处理器的速度提升（保留两位小数）是多少？（ ）",
@@ -7160,7 +7160,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0233",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个大小为 2KB（1KB = 2¹⁰ 字节）的组相联高速缓存，其缓存块大小为 64 字节。假设该缓存是字节可寻址的，并使用 32 位地址访问缓存。如果标记字段的宽度为 22 位，则该缓存的关联度（每组中有的 cache 块数量）是（ ）。",
@@ -7191,7 +7191,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0234",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个两级包含式缓存层次结构（L1 和 L2），其中 L2 容量更大。考虑以下两个陈述：\n\n- S1：在采用直写（write through）策略的 L1 缓存中，读缺失不会导致脏行写回 L2。\n- S2：写分配（write allocate）策略必须与直写缓存配合使用，而写回（write back）缓存则不采用写分配策略。\n\n以下哪项陈述是正确的？（ ）",
@@ -7222,7 +7222,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0235",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在 k 路组相联缓存中，缓存被划分为 v 个组，每个组包含 k 个缓存行。同一组内的缓存行按顺序排列，组 s 中的所有行均位于组 (s+1) 的行之前。主存块编号从 0 开始。编号为 j 的主存块必须映射到以下哪个缓存行范围？（ ）",
@@ -7284,7 +7284,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0237",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一台计算机拥有大小为 256 KB、四路组相联、采用写回（Write Back）式的数据缓存，块大小为 32 字节。处理器向缓存控制器发送 32 位地址。每个缓存标签目录项除包含地址标签外，还包含 2 个有效位、1 个修改位和 1 个替换位。\n\n地址的标签（Tag）字段中包含的位数是（ ）：",
@@ -7315,7 +7315,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0238",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑前一问题中给出的数据。数据缓存的元数据部分的大小是（ ）",
@@ -7346,7 +7346,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0239",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 8KB 的直接映射写回式缓存由多个 32 字节大小的块组成。处理器生成 32 位地址。缓存控制器为每个缓存块维护包含以下内容的元数据：\n\n- 1 个有效位\n- 1 个修改位\n- 以及最少需要的位数来标识映射到缓存中的内存块\n\n缓存控制器存储元数据（标签）所需的总内存大小是多少？（ ）",
@@ -7377,7 +7377,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0240",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-005",
     "type": "single",
     "difficulty": 2,
     "stem": "一个容量为 4MB 的主存单元使用 1M×1 位的 DRAM 芯片构建。每个 DRAM 芯片包含 1K 行，每行有 1K 个存储单元。单次刷新操作耗时 100 ns。完成该主存单元所有存储单元的一次刷新操作所需的时间是：",
@@ -7408,7 +7408,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0241",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某计算机系统包含一个 L1 缓存、一个 L2 缓存和主存储单元，连接方式如下图所示。L1 缓存的块大小为 4 字，L2 缓存的块大小为 16 字。L1 缓存、L2 缓存和主存储单元的访问时间分别为 2 ns、20 ns 和 200 ns。当 L1 缓存发生未命中而 L2 缓存命中时，会将一块数据从 L2 缓存转移到 L1 缓存。此次转移需要多长时间（ ）？",
@@ -7445,7 +7445,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0242",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑上一题中的数据。当 L1 缓存和 L2 缓存都发生缺失时，首先会从主存向 L2 缓存传输一个块，然后从 L2 缓存向 L1 缓存传输一个块。这些传输的总耗时是多少？（ ）",
@@ -7507,7 +7507,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0244",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在多级缓存层次结构中，若要使两个缓存层级 L1 和 L2 之间存在包含关系（inclusion），以下哪些条件是必须的？\n\nI. L1 必须是直写（Write Through）缓存\n\nII. L2 必须是直写缓存\n\nIII. L2 的关联度（Associativity）必须大于 L1\n\nIV. L2 缓存至少与 L1 缓存一样大",
@@ -7538,7 +7538,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0245",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一台机器，其数据缓存为 2 路组相联结构，容量为 64 KB，块大小为 16 字节。该缓存使用 32 位虚拟地址进行管理，页面大小为 4 KB。运行在该机器上的程序开始如下：\n\n```\ndouble ARR[1024][1024];\nint i,j;\n\n// 初始化数组 ARR 为 0.0\nfor (i=0; i<1024; i++)\n    for (j=0; j<1024; j++)\n        ARR[i][j] = 0.0;\n```\n`double`类型占用 8 字节。数组`ARR`从虚拟页 0xFF000 的起始位置存储，按行优先顺序排列。缓存初始为空且无预取操作。程序仅对数组`ARR`进行数据内存访问。缓存目录中标签（tag）的总大小是：（ ）",
@@ -7569,7 +7569,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0246",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "该初始化循环的缓存命中率是（ ）",
@@ -7600,7 +7600,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0247",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个由 128 行组成、每行大小为 64 字的四路组相联高速缓存。CPU 生成主存中某个字的 20 位地址。TAG 字段、LINE 字段和 WORD 字段的位数分别为（ ）：",
@@ -7631,7 +7631,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0248",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有216字节字节可寻址主存的机器。假设系统中使用了一个由 32 行、每行 64 字节组成的直接映射数据缓存。一个 50×50 的二维字节数组从内存地址 1100H 开始存储在主存中。假设数据缓存初始为空，整个数组被访问两次。假设两次访问之间缓存内容不变。\n\n总共会发生多少次数据缓存缺失？（ ）",
@@ -7662,7 +7662,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0249",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑上一题中给出的数据。\n\n在第二次访问数组时，以下哪一行数据缓存会被新块替换？（ ）",
@@ -7693,7 +7693,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0250",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个容量为 16 KB 的四路组相联高速缓存存储单元，采用 8 字块大小。字长为 32 位。物理地址空间大小为 4 GB。标记（TAG）字段的位数是（ ）",
@@ -7724,7 +7724,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0251",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在设计计算机的缓存系统时，缓存块（或缓存行）的大小是一个重要参数。以下哪一项陈述在此上下文中是正确的？（ ）",
@@ -7755,7 +7755,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0252",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "如果在保持容量和块大小不变的情况下，将处理器缓存的关联度加倍，以下哪一项**肯定不会受到影响**（ ）？",
@@ -7817,7 +7817,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0254",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑两种缓存组织结构：第一种是 32KB、2 路组相联，块大小为 32 字节；第二种大小相同但采用直接映射方式。两种情况下的地址长度均为 32 位。一个 2 选 1 多路复用器的延迟为 0.6 ns，而 k 位比较器的延迟为 k/10 ns。组相联结构的命中延迟为 h1，直接映射结构的命中延迟为 h2。h1 的值是（ ）。",
@@ -7848,7 +7848,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0255",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某 CPU 具有 32 KB 直接映射缓存，块大小为 128 字节。假设 A 是一个 512×512 的二维数组，每个元素占用 8 字节。考虑以下两个 C 代码段 P1 和 P2：\n\n```\n// P1:\nfor (i = 0; i < 512; i++) {\n    for (j = 0; j < 512; j++) {\n        x += A[i][j];\n    }\n}\n```\n```\n// P2:\nfor (i = 0; i < 512; i++) {\n    for (j = 0; j < 512; j++) {\n        x += A[j][i];\n    }\n}\n```\nP1 和 P2 在相同初始状态下独立执行，即数组 A 不在缓存中，且 i、j、x 均在寄存器中。设 P1 经历的缓存未命中次数为 M1，P2 为 M2。\n\nM1 的值是（ ）：",
@@ -7879,7 +7879,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0256",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某 CPU 具有 32 KB 直接映射缓存，块大小为 128 字节。假设 A 是一个 512×512 的二维数组，每个元素占用 8 字节。考虑以下两个 C 代码段 P1 和 P2：\n\n```\n// P1:\nfor (i = 0; i < 512; i++) {\n    for (j = 0; j < 512; j++) {\n        x += A[i][j];\n    }\n}\n```\n```\n// P2:\nfor (i = 0; i < 512; i++) {\n    for (j = 0; j < 512; j++) {\n        x += A[j][i];\n    }\n}\n```\nP1 和 P2 在相同初始状态下独立执行（即数组 A 不在缓存中，i、j、x 寄存器中）。设 P1 经历的缓存未命中次数为 M1，P2 为 M2。\n\nM1/M2 的比值是：（ ）",
@@ -7910,7 +7910,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0257",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个大小为 32 KB 的直接映射缓存，块大小为 32 字节。CPU 生成 32 位地址。需要多少位用于缓存索引和标记位？（ ）",
@@ -7941,7 +7941,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0258",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一台具有232字节字节可寻址内存的机器，将其划分为大小为 32 字节的块。假设该机器使用一个拥有 512 个缓存行的 2 路组相联缓存。标记字段的位数是（ ）",
@@ -7972,7 +7972,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0259",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "将多个字放入一个缓存块中是为了（ ）",
@@ -8003,7 +8003,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0260",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-os-015",
     "type": "single",
     "difficulty": 2,
     "stem": "交换空间（swap space）位于何处？（ ）",
@@ -8034,7 +8034,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0261",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "假设对于某个处理器，缓存命中的读请求需要 5 ns，缓存未命中的读请求需要 50 ns。运行某程序时观察到 80% 的读请求导致缓存命中。该处理器的平均读取访问时间（单位：ns）为（  ）。",
@@ -8065,7 +8065,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0262",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一台具有 2²⁰ 字节可寻址主存的机器，块大小为 16 字节，采用直接映射缓存且有 2¹² 个缓存行。假设主存中两个连续字节的地址分别为 (E201F)₁₆ 和 (E2020)₁₆。那么主存地址 (E201F)₁₆ 对应的标签（tag）和缓存行地址（以十六进制表示）是什么？（ ）",
@@ -8096,7 +8096,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0263",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有两级高速缓存的系统。一级缓存、二级缓存和主存的访问时间分别为 1ns、10ns 和 500ns。一级缓存和二级缓存的命中率分别为 0.8 和 0.9。忽略缓存内部搜索时间，系统的平均访问时间是多少？（ ）",
@@ -8127,7 +8127,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0264",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-005",
     "type": "single",
     "difficulty": 2,
     "stem": "DRAM 的存储周期时间为 64 ns。它需要每毫秒刷新 100 次，每次刷新需要 100 ns。用于刷新的存储周期时间占多少百分比？（ ）",
@@ -8189,7 +8189,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0266",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某机器的物理地址宽度为 40 位。一个 512 KB 的 8 路组相联高速缓存中，标记字段（tag field）的宽度是（  ）位。",
@@ -8220,7 +8220,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0267",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-os-023",
     "type": "single",
     "difficulty": 2,
     "stem": "一个文件系统使用内存缓存来缓存磁盘块。缓存的缺失率如图所示。从缓存读取一个块的延迟为 1ms，从磁盘读取一个块的延迟为 10ms。假设检查块是否存在于缓存中的成本可以忽略不计。可用的缓存大小以 10MB 的倍数提供。为了确保平均读取延迟低于 6ms，所需的最小缓存大小是（ ）MB。",
@@ -8257,7 +8257,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0268",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个缓存行大小为 64 字节。主存的延迟为 32ns，带宽为 1GB/秒。从主存中获取整个缓存行所需的时间是（ ）：",
@@ -8288,7 +8288,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0269",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某计算机系统包含一级指令缓存（I-cache）、一级数据缓存（D-cache）和二级缓存（L2-cache），其规格如下：主存中一个字的物理地址长度为 30 位。I-cache、D-cache 和 L2-cache 的标记存储器容量分别为（ ）：",
@@ -8319,7 +8319,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0270",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有以下特性的四路组相联映射缓存计算机：主存总容量为 1MB，字长为 1 字节，块大小为 128 字，缓存容量为 8KB。\n\nTAG、SET 和 WORD 字段中的位数分别为（ ）：",
@@ -8350,7 +8350,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0271",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有以下特性的四路组相联映射高速缓存的计算机：主存总量为 1MB，字长为 1 字节，块大小为 128 字，高速缓存大小为 8KB。\n\n当 CPU 访问内存地址 0C795H 时，对应高速缓存行的 TAG 字段内容是（ ）：",
@@ -8381,7 +8381,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0272",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某计算机的主存有 2cm 块，而缓存有 2c 块。若缓存采用每组 2 块的组相联映射方案，则主存块 k 将映射到缓存的哪一组？（ ）",
@@ -8412,7 +8412,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0273",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个数组 A[999]，每个元素占用 4 个字。使用一个 32 字的缓存，并将其划分为 16 字块。以下语句的**缺失率**是多少？假设在缺失的情况下，将读取一个块到缓存中：\n\n```\nfor (i = 0; i < 1000; i++)\n    A[i] = A[i] + 99;\n```",
@@ -8443,7 +8443,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0274",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个容量为 N 字、块大小为 B 字的高速缓存存储单元需要设计。若将其设计为 16 路组相联缓存，标记字段（TAG field）的长度为 10 位。若将该缓存单元改为直接映射缓存，则标记字段的长度为（ ）位。",
@@ -8474,7 +8474,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0275",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在内存层次结构中，不同缓存的读取访问时间和命中率如下所示。主存储器的读取访问时间为 90 ns。假设缓存使用先访问引用字的读取策略和回写策略。假设所有缓存均为直接映射缓存。假设缓存中所有块的脏位始终为 0。在程序执行过程中，60% 的内存读取用于指令获取，40% 用于内存操作数获取。平均数据获取时间与平均指令获取时间的乘积总值是多少？",
@@ -8505,7 +8505,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0276",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个总共有 16 个缓存块的 4 路组相联缓存（初始为空）。主内存包含 256 个块，内存块请求顺序如下：\n\n0, 255, 1, 4, 3, 8, 133, 159, 216, 129, 63, 8, 48, 32, 73, 92, 155.\n\n使用最近最少使用（LRU）页面替换算法时，缓存中发生的命中次数是多少？（ ）",
@@ -8536,7 +8536,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0277",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某处理器的物理地址空间大小为2P字节。字长为2W字节，即每个字的大小为2W字节。高速缓存容量为2N字节。每个高速缓存块的大小为2M字。对于一个 K 路组相联的高速缓存，标记字段（tag field）的长度（以位为单位）是：",
@@ -8567,7 +8567,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0278",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个容量为 16 KB 的两路组相联高速缓存存储单元，使用块大小为 8 字。字长为 32 位。物理地址空间为 4 GB。TAG 和 SET 字段的位数分别为多少？（ ）",
@@ -8598,7 +8598,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0279",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某 CPU 具有 32KB 直接映射高速缓存，块大小为 128 字节。假设 A 是一个 512×512 的二维数组，每个元素占用 8 字节。考虑以下代码段：\n\n```\nfor (i = 0; i < 512; i++) {\n  for (j = 0; j < 512; j++) {\n    x += A[i][j];\n  }\n}\n```\n假设数组按 A[0][0], A[0][1], A[0][2]……顺序存储，则高速缓存缺失次数为（ ）。",
@@ -8691,7 +8691,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0282",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个直接映射的 1MB 高速缓存，其块大小为 256 字节。该高速缓存的访问时间为 3ns，命中率为 94%。在发生高速缓存未命中时，从主存中将第一个字块传送到高速缓存需要 20ns，而每个后续字需要 5ns。字长为 64 位。平均内存访问时间（单位：ns，四舍五入到小数点后一位）是 （ ）。",
@@ -8722,7 +8722,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0283",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "某计算机系统字长为 32 位，具有 16MB 的字节可寻址主存和 64KB、4 路组相联的高速缓存，块大小为 256 字节。考虑以下四个以十六进制表示的物理地址：\nA1 = 0x42C8A4，A2 = 0x546888，A3 = 0x6A289C，A4 = 0x5E4880\n以下哪一项是正确的（ ）？",
@@ -8784,7 +8784,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0285",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "一个硬盘每条磁道有 63 个扇区，每个盘片有 2 个记录面，共有 10 个盘片和 1000 个柱面。扇区的地址表示为三元组 (c, h, s)，其中 c 是柱面号，h 是表面号，s 是扇区号。因此，第 0 个扇区的地址为 (0, 0, 0)，第 1 个扇区为 (0, 0, 1)，依此类推。\n地址<400,16,29>对应的扇区号是（ ）：",
@@ -8815,7 +8815,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0286",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-022",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑上一题给出的数据。第 1039 个扇区的地址是（ ）：",
@@ -8908,7 +8908,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0289",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "设 WB 和 WT 是两种使用 LRU 算法进行缓存块替换的组相联缓存组织。其中，WB 为写回（Write Back）缓存，WT 为写直达（Write Through）缓存。以下哪些陈述是**正确**的？（ ）",
@@ -8939,7 +8939,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0290",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-008",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个非流水线顺序处理器中，给出了一段程序代码，该代码是中断服务例程的一部分，用于将 500 字节的数据从 I/O 设备传输到内存：\n\n- 初始化地址寄存器\n- 将计数器初始化为 500\n- 循环：从设备加载一个字节\n- 将其存储在地址寄存器指定的内存地址\n- 增加地址寄存器\n- 减少计数器\n- 如果计数器≠0，则跳转到循环\n\n假设此程序中的每条语句等效于一条机器指令。若为非加载/存储指令，则执行需要一个时钟周期；加载-存储指令需要两个时钟周期来执行。\n\n系统设计者还提出了另一种使用 DMA 控制器实现相同数据传输的替代方案。DMA 控制器需要 20 个时钟周期进行初始化和其他开销。每个 DMA 传输周期需要两个时钟周期将一个字节的数据从设备传输到内存。\n\n当使用基于 DMA 控制器的设计代替基于中断驱动程序的输入输出时，近似的加速比是多少？（ ）",
@@ -9001,7 +9001,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0292",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-005",
     "type": "single",
     "difficulty": 2,
     "stem": "一个宽度为 32 位、容量为 1GB 的主存储器单元使用 256M×4 位的 DRAM 芯片构建。该 DRAM 芯片中内存单元的行数为 2¹⁴。执行一次刷新操作所需时间为 50 纳秒，刷新周期为 2 毫秒。主存储器单元可用于执行内存读/写操作的时间百分比（四舍五入到最接近的整数）是（ ）。",
@@ -9094,7 +9094,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0295",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-010",
     "type": "single",
     "difficulty": 2,
     "stem": "一个处理器以 1 MIPS 的速度获取指令。使用 DMA 模块从以 9600 bps 传输的设备向 RAM 传输字符。由于 DMA 活动，处理器会减慢多少时间（ ）？",
@@ -9125,7 +9125,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0296",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在（）方法中，字被同时写入高速缓存和主存储器的块中（ ）。",
@@ -9156,7 +9156,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0297",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有 64 个块且块大小为 16 字节的直接映射缓存。字节地址 1206 会映射到哪个块号（ ）？",
@@ -9187,7 +9187,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0298",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个使用高速缓存的层次化存储系统，其高速缓存访问时间为 50 纳秒，主存访问时间为 300 纳秒。75% 的内存请求为读操作，读操作的命中率为 0.8，并采用写直达（write-through）方案。该系统对读和写请求的平均访问时间是多少？（ ）",
@@ -9249,7 +9249,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0300",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-007",
     "type": "single",
     "difficulty": 2,
     "stem": "若某个计算机使用 32 位虚拟地址，页面大小为 4 KB。处理器具有一个可容纳 128 个页表项的转换后备缓冲器（TLB），该 TLB 采用 4 路组相联方式。TLB 标记字段包含多少位？（ ）",
@@ -9280,7 +9280,7 @@ export const questionsExercise = [
   {
     "id": "q-co-x0301",
     "subject": "co",
-    "knowledgeId": "k-co-004",
+    "knowledgeId": "k-co-007",
     "type": "single",
     "difficulty": 2,
     "stem": "某计算机系统实现 40 位虚拟地址，页面大小为 8KB，采用包含 128 项的转换后备缓冲器（TLB），该 TLB 组织为 32 组，每组 4 路。假设 TLB 标记中不存储任何进程 ID。TLB 标记的最小长度（位数）是（ ）？",
@@ -9311,7 +9311,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0302",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-001",
     "type": "single",
     "difficulty": 2,
     "stem": "在包含 n 个整数的已排序数组中，确定某个整数是否出现超过 n/2 次所需的最小比较次数是（ ）：",
@@ -9342,7 +9342,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0303",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-001",
     "type": "single",
     "difficulty": 2,
     "stem": "一个算法对一组键值来自线性有序集合的数据项执行(logN)1/2次查找操作、N次插入操作、(logN)1/2次删除操作和(logN)1/2次减键操作。对于删除操作，会提供指向必须删除记录的指针；对于减键操作，也会提供指向其键值被减少的记录的指针。如果目标是通过考虑所有操作实现最佳的总渐近时间复杂度，那么以下哪种数据结构最适合该算法使用？（ ）",
@@ -9373,7 +9373,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0304",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-001",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含正数和负数的数组。将相同符号的数字分组（即所有正数在一边，所有负数在另一边）的算法最坏情况下的时间复杂度是多少？（ ）",
@@ -9404,7 +9404,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0305",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-001",
     "type": "single",
     "difficulty": 2,
     "stem": "设`A[1...n]`是一个包含`n`个互不相同数字的数组。若`i < j`且`A[i] > A[j]`，则称`(i, j)`为`A`的一个逆序对。在任意`n`个元素的排列中，逆序对的期望数量是多少？（ ）",
@@ -9435,7 +9435,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0306",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个二维数组`A[20][10]`。假设每个内存单元存储`4`个字，数组`A`的基地址为`100`，元素按行优先顺序存储且第一个元素是`A[0][0]`。`A[11][5]`的地址是多少？（ ）",
@@ -9466,7 +9466,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0307",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "数组`A`包含`n`个整数，位于`A[0], A[1]...A[n-1]`。要求将数组元素循环左移`k`位，其中`1 <= k <= (n-1)`。给出一个不完整的算法，在不使用额外数组的情况下以线性时间完成此操作。请通过填充空白处来完善该算法。假设所有变量均已正确声明。\n\n```\nmin = n;\ni = 0;\nwhile(___________){\n    temp = A[i];\n    j = i;\n    while(________){\n        A[j] = ________;\n        j = (j + k) % n;\n        If(j < min) then min = j;\n    }\n    A[(n + i - k) % n] = _________;\n    i = ___________;\n}\n```",
@@ -9497,7 +9497,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0308",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项正确声明了一个数组？（ ）",
@@ -9528,7 +9528,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0309",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "在 C++ 中，一个三维数组声明为`int A[x][y][z]`。假设数组元素按行优先顺序存储且索引从 0 开始。那么，位置`A[p][q][r]`的地址可以计算如下（其中 w 是整数的字长）：（ ）",
@@ -9559,7 +9559,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0310",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "设 A 是一个 n×n 的方阵。考虑以下程序。预期输出是什么？\n\n```\nC = 100\nfor i = 1 to n do\n    for j = 1 to n do\n        {\n            Temp = A[i][j] + C\n            A[i][j] = A[j][i]\n            A[j][i] = Temp - C\n        }\nfor i = 1 to n do\n    for j = 1 to n do\n        Output(A[i][j])\n```",
@@ -9590,7 +9590,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0311",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "程序 P 读取 500 个范围在 [0..100] 的整数，这些整数代表 500 名学生的成绩。然后程序输出每个高于 50 的成绩的出现频率。对于 P 来说，存储这些频率的最佳方式是什么？（ ）",
@@ -9621,7 +9621,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0312",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "以下程序中，调用函数`fun`的正确方式是什么？（ ）\n\n```\n#include <bits/stdc++.h>\n#include <iostream>\nusing namespace std;\n\nvoid fun(char* arr) {\n    int i;\n    unsigned int n = strlen(arr);\n    for (i = 0; i < n; i++)\n        cout << \" \" << arr[i];\n}\n\n// 主程序\nint main() {\n    char arr[] = {'g', 'e', 'e', 'k', 's', 'q', 'u', 'i', 'z'};\n    // 如何在此处调用上述函数以打印字符元素？\n    return 0;\n}\n```",
@@ -9652,7 +9652,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0313",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "设 A 是一个 n x n 的矩阵。考虑以下程序。预期输出是什么？\n\n```\nvoid fun(int A[][N]) {\n    for (int i = 0; i < N; i++)\n        for (int j = i + 1; j < N; j++)\n            swap(A[i][j], A[j][i]);\n}\n```",
@@ -9683,7 +9683,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0314",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是数组的局限性？（ ）",
@@ -9714,7 +9714,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0315",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下程序，该程序基本上在做什么？\n\n```\n#include<bits/stdc++.h>\nusing namespace std;\n\nvoid print(char a[], int n, int ind) {\n    for(int i = ind; i < n + ind; i++)\n        cout << a[(i % n)] << \" \";\n}\n\nint main() {\n    char a[] = {'A','B','C','D','E','F'};\n    int n = sizeof(a)/sizeof(a[0]);\n    print(a, n, 3);\n    return 0;\n}\n```",
@@ -9745,7 +9745,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0316",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "请填写空白以完成程序，实现将数组旋转 d 个元素。\n\n```\n/*Function to left rotate arr[] of size n by d*/\nvoid Rotate(int arr[], int d, int n) {\n    int p = 1;\n    while(_______) {\n        int last = arr[0];\n        for(int i = 0; _______i++) {\n            arr[i] = arr[i+1];\n        }\n        __________\n        p++;\n    }\n}\n```",
@@ -9776,7 +9776,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0317",
     "subject": "ds",
-    "knowledgeId": "k-ds-002",
+    "knowledgeId": "k-ds-026",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下程序。预期输出是什么？\n\n```\nvoid fun(int arr[], int start, int end) {\n    while (start < end) {\n        int temp = arr[start];\n        arr[start] = arr[end];\n        arr[end] = temp;\n        start++;\n        end--;\n    }\n}\n```",
@@ -9838,7 +9838,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0319",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "如果运算符的元数是固定的，那么以下哪种表示法可以用于无需括号解析表达式？（ ）\na) 中缀表示法（表达式树的中序遍历）\nb) 后缀表示法（表达式树的后序遍历）\nc) 前缀表示法（表达式树的先序遍历）",
@@ -10117,7 +10117,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0328",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "对给定的二叉搜索树 T 进行后序遍历，得到以下键值序列：\n\n10, 9, 23, 22, 27, 25, 15, 50, 95, 60, 40, 29\n\n以下哪一组键值序列可能是该树 T 的中序遍历结果？（ ）",
@@ -10179,7 +10179,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0330",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一棵二叉树中的一个节点 X。已知 X 有两个子节点，设 Y 为 X 的中序后继。以下关于 Y 的说法正确的是（ ）？",
@@ -10272,7 +10272,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0333",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "大小为 n 的整数数组可以通过从完全二叉树中索引为 ⌊(n - 1)/2⌋ 的节点开始，依次向上调整每个内部节点的堆结构（直到根节点 0）来转换为堆。这种构造方式所需的时间复杂度是：（ ）",
@@ -10396,7 +10396,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0337",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "已知以下三个序列分别是某二叉树的先序、中序和后序遍历结果，但顺序未知。请从下列选项中选出正确的陈述（ ）。\n\nI. MBCAFHPYK\nII. KAMCBYPFH\nIII. MABCKYFPH",
@@ -10489,7 +10489,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0340",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "一个二叉搜索树包含值 1、2、3、4、5、6、7、8。对该树进行前序遍历并输出值。以下哪项序列是有效的输出？（ ）",
@@ -10582,7 +10582,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0343",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "具有 7 个节点的 AVL 树的最大高度是多少？（假设单个节点的树的高度为 0。）",
@@ -10613,7 +10613,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0344",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪一项是红黑树的正确性质？（ ）",
@@ -10768,7 +10768,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0349",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "具有以下性质的完全二叉树：每个节点的值至少不小于其子节点的值，这种数据结构被称为（ ）",
@@ -10861,7 +10861,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0352",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含 7 个节点的完全二叉树。设 A 表示从根节点开始进行广度优先搜索（BFS）时前 3 个元素的集合，B 表示从根节点开始进行深度优先搜索（DFS）时前 3 个元素的集合。|A−B|的值是（  ）。",
@@ -10892,7 +10892,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0353",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项序列表示给定树的后序遍历序列？（ ）\n\n- a 是根节点，左子节点是 b，右子节点是 e；\n- b 的左子节点是 c，右子节点是 d；\n- e 的左子节点是 f；\n- c 的左子节点是 g。",
@@ -10923,7 +10923,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0354",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "某二叉树的中序遍历和先序遍历结果分别为 d b e a f c g 和 a b d e c f g。该二叉树的后序遍历结果为（ ）：",
@@ -10954,7 +10954,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0355",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个n元素二叉堆的数组表示形式，其中元素存储在数组的索引1到索引n之间。对于存储在数组索引i处的元素（i≤n），其父节点的索引是（ ）：",
@@ -10985,7 +10985,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0356",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-017",
     "type": "single",
     "difficulty": 2,
     "stem": "在对大小为 n 的已排序数组进行递归二分查找时，最坏情况下执行的算术运算次数是多少？（ ）",
@@ -11066,7 +11066,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0359",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "初始包含n个元素的 AVL 树中插入n2个元素时，最坏情况下的时间复杂度是多少？（ ）",
@@ -11097,7 +11097,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0360",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "在包含n⋅2n个元素的平衡二叉搜索树中，最坏情况下查找一个元素的时间复杂度是（ ）",
@@ -11128,7 +11128,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0361",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "任何包含 7 个节点的 AVL 树的最大高度是多少？（假设单个节点的树的高度为 0。）",
@@ -11159,7 +11159,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0362",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -11178,7 +11178,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0363",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是正确的？（ ）",
@@ -11209,7 +11209,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0364",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "以下关于 AVL 树和红黑树的说法中，哪一项是正确的？（ ）",
@@ -11240,7 +11240,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0365",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "给定两个平衡二叉搜索树 B1（包含 n 个元素）和 B2（包含 m 个元素），将它们合并为另一个包含 m+n 个元素的平衡二叉树，已知最佳算法的时间复杂度是多少？（ ）",
@@ -11271,7 +11271,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0366",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "需要一种数据结构来存储一组整数，使得以下每种操作都可以在 O(log n) 时间内完成（其中 n 是集合中元素的数量）：\nI. 删除最小元素\nII. 如果元素不在集合中则插入该元素\n\n以下哪种数据结构可以用于此目的？（ ）",
@@ -11302,7 +11302,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0367",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "假设数字序列 7, 5, 1, 8, 3, 6, 0, 9, 4, 2 按此顺序插入一个初始为空的二叉搜索树中。该二叉搜索树使用自然数的逆序比较规则（即 9 被视为最小值，0 被视为最大值）。最终生成的二叉搜索树的中序遍历结果是（ ）：",
@@ -11333,7 +11333,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0368",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是正确的？（ ）",
@@ -11364,7 +11364,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0369",
     "subject": "ds",
-    "knowledgeId": "k-ds-008",
+    "knowledgeId": "k-ds-018",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪一个是 AVL 树？（ ）\n\n```\n     100\n    /   \\\n   50    200\n  /        \\\n10         300\n```\nA\n```\n     100\n    /   \\\n   50    200\n  /     /   \\\n 10    150   300\n /\n5\n```\nB\n```\n         100\n      /      \\\n     50       200\n    /  \\      /  \\\n  10    60   150  300\n  /            \\    \\\n5              180  400\n```\nC",
@@ -11395,7 +11395,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0370",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个 B+ 树，其中每个节点的最大键数为 5。任何非根节点中最小的键数是多少？( )",
@@ -11426,7 +11426,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0371",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "数据库中更倾向于使用 B+ 树而不是二叉树，因为（ ）",
@@ -11457,7 +11457,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0372",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "从空的 4 阶 B 树开始，通过连续插入 10 个元素，最多可能发生多少次节点分裂操作？（ ）",
@@ -11488,7 +11488,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0373",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "B+ 树中叶节点的阶数是指其最多能容纳的 (value, 数据记录指针) 对的数量。已知磁盘块大小为 1K 字节，数据记录指针长度为 7 字节，值域长度为 9 字节，磁盘块指针长度为 6 字节，问该叶节点的阶数是多少？",
@@ -11519,7 +11519,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0374",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "要在关系 STUDENT 的 Name 属性上建立一个 B+ 树索引。假设所有学生姓名长度为 8 字节，磁盘块大小为 512 字节，索引指针大小为 4 字节。在这种情况下，B+ 树的最佳阶数（即每个节点的指针数量）应选择什么？",
@@ -11550,7 +11550,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0375",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个 B+ 树，其中搜索键长度为 12 字节，块大小为 1024 字节，记录指针长度为 10 字节，块指针长度为 8 字节。该树中每个非叶节点最多可容纳的键数量是（ ）：",
@@ -11581,7 +11581,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0376",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "用于大型数据库表索引的 B 树共有四层（包括根节点）。如果在此索引中插入一个新键，则在此过程中最多可能创建的新节点数为（ ）：",
@@ -11612,7 +11612,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0377",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "以下关于 B/B+ 树的说法中，哪一项是错误的？（ ）",
@@ -11643,7 +11643,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0378",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "在 B+ 树索引中，内部节点的阶数是指其最多可以拥有的子节点数量。已知每个子指针占用 6 字节，搜索字段值占用 14 字节，块大小为 512 字节。问：该内部节点的阶数是多少？（ ）",
@@ -11674,7 +11674,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0379",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "用于大型数据库表索引的 B 树包含根节点在内共有四个层级。若在此索引中插入一个新的键，则在此过程中最多可能新创建的节点数为（ ）",
@@ -11705,7 +11705,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0380",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个包含 100 万条记录的文件中，若使用 B+ 树索引且树的阶数为 100，则最多需要访问多少个节点？（ ）",
@@ -11736,7 +11736,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0381",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "B+ 树被认为是平衡的，因为（ ）",
@@ -11767,7 +11767,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0382",
     "subject": "ds",
-    "knowledgeId": "k-ds-017",
+    "knowledgeId": "k-ds-027",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是正确的？（ ）",
@@ -11860,7 +11860,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0385",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "汉诺塔问题中，n 个圆盘的最优时间递推关系式是（ ）",
@@ -11972,7 +11972,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0389",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "在以下 C 函数中，假设n≥m。\n\n```\nint gcd(n, m) {\n    if (n % m == 0)\n        return m;\n    n = n % m;\n    return gcd(m, n);\n}\n```\n该函数会进行多少次递归调用？",
@@ -12034,7 +12034,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0391",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下两个函数。它们的时间复杂度是多少？\n\n```\nint fun1(int n) {\n    if (n <= 1)\n        return n;\n    return 2 * fun1(n - 1);\n}\n```\n```\nint fun2(int n) {\n    if (n <= 1)\n        return n;\n    return fun2(n - 1) + fun2(n - 1);\n}\n```",
@@ -12065,7 +12065,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0392",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-020",
     "type": "single",
     "difficulty": 2,
     "stem": "当使用二分查找计算待插入数据的位置时，插入排序的最坏情况时间复杂度是多少？（ ）",
@@ -12158,7 +12158,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0395",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下 C 函数：\n\n```\ndouble foo(int n) {\n    int i;\n    double sum;\n    if (n == 0)\n        return 1.0;\n    else {\n        sum = 0.0;\n        for (i = 0; i < n; i++)\n            sum += foo(i);\n        return sum;\n    }\n}\n```\n上述函数的空间复杂度是（ ）：",
@@ -12282,7 +12282,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0399",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们想将存储在数组中的 i 个数重新排列，使得所有负值都出现在正值之前。在最坏情况下所需的最少交换次数是（ ）：",
@@ -12344,7 +12344,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0401",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-011",
     "type": "single",
     "difficulty": 2,
     "stem": "合并五个文件（A 有 10 条记录，B 有 20 条记录，C 有 15 条记录，D 有 5 条记录，E 有 25 条记录）所需的最小记录移动次数是：（ ）",
@@ -12375,7 +12375,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0402",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下 C 函数定义：\n\n```\nint Trial(int a, int b, int c)\n{\n    if ((a >= b) && (c < b)) return b;\n    else if (a >= b) return Trial(a, c, b);\n    else return Trial(b, a, c);\n}\n```\n该函数`Trial`的作用是（ ）：",
@@ -12406,7 +12406,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0403",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-017",
     "type": "single",
     "difficulty": 2,
     "stem": "给定一个大小为 n 的数组 A，其由一个递增序列后紧接一个递减序列组成。使用最优算法判断给定数字 x 是否存在于该数组中，（ ）？",
@@ -12437,7 +12437,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0404",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑递归方程\n\nT(n)=⎩⎨⎧​1,2T(n−1),​当 n=0当 n>0​\n则 T(n) 的大 O 阶是（ ）",
@@ -12499,7 +12499,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0406",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "如果b是分支因子，m是搜索树的最大深度，那么贪婪搜索的空间复杂度是多少？（ ）",
@@ -12530,7 +12530,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0407",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一个递归函数h定义如下：\n\nh(m)=⎩⎨⎧​k, 1, 2h(m−1)+4h(m−2),​当 m=0当 m=1当 m≥2​\n若h(4)=88，则k的值是（ ）。",
@@ -12561,7 +12561,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0408",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "下面 C 函数的时间复杂度是（假设n>0）（ ）\n\n```\nint recursive(int n) {\n     if(n == 1)\n         return (1);\n     else\n         return (recursive(n-1) + recursive(n-1));\n}\n```",
@@ -12623,7 +12623,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0410",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "设T(n)由T(1)=10和T(n+1)=2n+T(n)定义，其中n≥1为整数。以下哪项表示T(n)作为函数的增长阶数？（ ）",
@@ -12654,7 +12654,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0411",
     "subject": "ds",
-    "knowledgeId": "k-ds-001",
+    "knowledgeId": "k-ds-025",
     "type": "single",
     "difficulty": 2,
     "stem": "当以下递归函数被调用时，n=5 的输出是什么？（ ）\n\n```\nint foo(int n) {\n    if (n == 0)\n        return 1;\n    else\n        return n * foo(n - 1);\n}\n```",
@@ -12685,7 +12685,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0412",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "一个简单图的度数序列是将图中所有节点的度数按降序排列得到的序列。以下哪些序列不可能是任何图的度数序列？\n\nI. 7, 6, 5, 4, 4, 3, 2, 1\nII. 6, 6, 6, 6, 3, 3, 2, 2\nIII. 7, 6, 6, 4, 4, 3, 2, 2\nIV. 8, 7, 7, 6, 4, 2, 1, 1",
@@ -12716,7 +12716,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0413",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个无向无权图G。从节点r开始进行广度优先遍历。设d(r,u)和d(r,v)分别为图G中从r到u和v的最短路径长度。如果在广度优先遍历中u比v先被访问，以下哪个陈述是正确的？（ ）",
@@ -12747,7 +12747,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0414",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "给定一个包含n个顶点的集合V={V1​,V2​,…,Vn​}，可以构造出多少个无向图（不一定是连通的）？\n\n（ ）",
@@ -12778,7 +12778,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0415",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "以下关于无向图的陈述中，哪些是正确的？\n\nP: 奇度顶点的数量是偶数\nQ: 所有顶点的度数之和是偶数",
@@ -12809,7 +12809,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0416",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-016",
     "type": "single",
     "difficulty": 2,
     "stem": "在以下哪种情况下，有向无环图（DAG）最为适用？（ ）",
@@ -12840,7 +12840,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0417",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个具有n个顶点的无环无向图中，最多有多少条边？（ ）",
@@ -12902,7 +12902,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0419",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-014",
     "type": "single",
     "difficulty": 2,
     "stem": "对于下文所示的无向带权图，以下哪一序列的边表示使用 Prim 算法构造最小生成树的正确执行过程？",
@@ -12939,7 +12939,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0420",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-014",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有n个顶点和m条边的有向图，其中所有边的权重相同。求该图最小生成树的最佳已知算法的时间复杂度（ ）？",
@@ -12970,7 +12970,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0421",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "设 G 是一个具有 20 个顶点和 8 个连通分量的简单图。如果我们从 G 中删除一个顶点，那么 G 中的连通分量数量应该介于（ ）之间。",
@@ -13001,7 +13001,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0422",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "设图G有 100 个顶点，编号为 1 到 100。若两个顶点i和j满足∣i−j∣=8或∣i−j∣=12，则它们相邻。图G中的连通分量数目是（ ）",
@@ -13032,7 +13032,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0423",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-014",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -13061,7 +13061,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0424",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种数据结构在通过广度优先搜索遍历给定图时非常有用？（ ）",
@@ -13092,7 +13092,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0425",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在下图中，深度优先搜索（DFS）的发现时间戳和完成时间戳以 x/y 的形式表示，其中 x 是发现时间戳，y 是完成时间戳。它显示了以下哪一个深度优先森林？（ ）",
@@ -13154,7 +13154,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0427",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑下图所示的有向图。从顶点 S 到 T 存在多条最短路径。Dijkstra 最短路径算法会报告哪一条？假设在任何迭代中，只有当发现更短的路径时，顶点 v 的最短路径才会被更新。（ ）",
@@ -13191,7 +13191,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0428",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "在无权图上实现 Dijkstra 最短路径算法以使其运行时间为线性时间时，应使用的数据结构是（ ）：",
@@ -13222,7 +13222,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0429",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "从下图的顶点 a 运行 Dijkstra 单源最短路径算法时，计算出正确的最短路径距离到（ ）：",
@@ -13259,7 +13259,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0430",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个无权、无向的连通图中，从节点 S 到其他所有节点的最短路径，按时间复杂度而言最高效的是以下哪种方法？（ ）",
@@ -13290,7 +13290,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0431",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们以顶点 P 为源点，在以下边权有向图上运行 Dijkstra 单源最短路径算法。各节点按照什么顺序被加入到最短路径距离已确定的顶点集合中？",
@@ -13327,7 +13327,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0432",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "Bellman-Ford 单源最短路径算法在 n 个顶点的完全图上的时间复杂度是多少？",
@@ -13358,7 +13358,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0433",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "judge",
     "difficulty": 2,
     "stem": "在带权图中，假设使用最短路径算法正确计算了从源点 s 到目标点 t 的最短路径。以下陈述是否成立？（ ）\n\n如果我们将每条边的权重增加 1，则最短路径始终不变。",
@@ -13371,7 +13371,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0434",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-016",
     "type": "single",
     "difficulty": 2,
     "stem": "在有向无环图（DAG）中，以下哪种算法可以**高效地**计算单源最短路径？（ ）",
@@ -13402,7 +13402,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0435",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -13421,7 +13421,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0436",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "将以下内容进行匹配\n\n| 组 A | 组 B |\n| --- | --- |\n| a) Dijkstra 单源最短路径算法 | p) 动态规划 |\n| b) Bellman Ford 单源最短路径算法 | q) 回溯法 |\n| c) Floyd Warshall 所有点对最短路径算法 | r) 贪心算法 |",
@@ -13452,7 +13452,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0437",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "judge",
     "difficulty": 2,
     "stem": "以下陈述是否有效？在所有边权重均唯一的加权图中（任意两条边的权重不同），从源点到目标点的最短路径总是唯一的（ ）。",
@@ -13465,7 +13465,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0438",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "judge",
     "difficulty": 2,
     "stem": "以下陈述是否有效？给定一个所有边权均为正的图，Dijkstra 算法和 Bellman-Ford 算法生成的最短路径可能不同（ ），但路径权重始终相同。",
@@ -13478,7 +13478,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0439",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "以下关于 Bellman-Ford 最短路径算法的陈述中，哪些是正确的？\n\nP: 如果存在负权环，则总是能检测到。\nQ: 检测是否存在从源点可达的负权环。",
@@ -13509,7 +13509,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0440",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "设G(V,E)是一个具有正边权的无向图。使用二进制堆数据结构实现 Dijkstra 单源最短路径算法的时间复杂度为（ ）：",
@@ -13540,7 +13540,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0441",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "设G(V,E)是一个包含n个顶点的有向图。G中从vi​到vj​的路径是顶点序列(vi​,vi+1​,⋯,vj​)，满足对所有k∈[i,j−1]，(vk​,vk+1​)∈E。简单路径是指路径中不包含重复顶点的路径。\n\n设 A 为一个 n×n 数组，初始化如下。考虑以下算法：\n\n```\nfor i = 1 to n\n   for j = 1 to n\n      for k = 1 to n\n         A[j, k] = max(A[j, k], A[j, i] + A[i, k]);\n```\n在上述算法执行结束后，以下哪项陈述对于所有 j 和 k 必然成立？（ ）",
@@ -13571,7 +13571,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0442",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "设G=(V,E)是一个简单无向图，s是其中的一个特定顶点（称为源点）。对于x∈V，用d(x)表示从s到x在G中的最短距离。从s开始执行广度优先搜索（BFS），得到一棵 BFS 树T。若(u,v)是G的一条不在T中的边，则以下哪一项不可能是d(u)−d(v)的值？（ ）",
@@ -13602,7 +13602,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0443",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "设G是一个有向图，其顶点集是1到100的数字集合。若从顶点i到顶点j存在边，则当且仅当j=i+1或j=3i时成立。从顶点1到顶点100的路径中，最少需要多少条边？（ ）",
@@ -13633,7 +13633,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0444",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含4个顶点的带权无向图，其中边i,j的权重由矩阵W中的元素Wi,j​给出。使得至少存在某对顶点之间的最短路径中包含权重为x的边的最大可能整数值是（ ）。",
@@ -13664,7 +13664,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0445",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有正边权的带权无向图，设uv是图中的一条边。已知从源顶点s到u的最短路径权重为53，从s到v的最短路径权重为65。以下哪一项陈述始终成立？（ ）",
@@ -13695,7 +13695,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0446",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种算法用于解决所有节点对的最短路径问题？（ ）",
@@ -13726,7 +13726,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0447",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种数据结构在使用广度优先搜索遍历给定图时非常有用（ ）？",
@@ -13757,7 +13757,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0448",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-015",
     "type": "single",
     "difficulty": 2,
     "stem": "设G=(V,E)是一个有向加权图，权重函数为w:E→R。对于某个映射f:V→R，对每条边 (u,v)∈E，定义w′(u,v)=w(u,v)+f(u)−f(v)。以下哪个选项能补全下述句子使其成立？“在G中基于w的最短路径，在w′下也是最短路径，（ ）”。",
@@ -13788,7 +13788,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0449",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在给定一个所有边权重相同的有向图中，我们可以使用以下哪种方法高效地找到从给定源点到目标点的最短路径？（ ）",
@@ -13819,7 +13819,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0450",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "图的遍历与树的不同之处在于（ ）。",
@@ -13850,7 +13850,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0451",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "以下算法适用的数据结构是什么？\n\n1. 广度优先搜索\n2. 深度优先搜索\n3. Prim 最小生成树\n4. Kruskal 最小生成树",
@@ -13881,7 +13881,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0452",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "广度优先搜索算法使用队列数据结构实现。访问以下图中节点的一个可能顺序是（ ）。",
@@ -13918,7 +13918,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0453",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "设 G 为一个无向图。考虑对 G 进行深度优先遍历，得到的深度优先搜索树为 T。假设 u 是 G 中的一个顶点，v 是在遍历中访问完 u 之后第一个被访问的新（未访问过）顶点。以下哪项陈述始终成立？",
@@ -13949,7 +13949,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0454",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-016",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种条件足以检测有向图中的环？",
@@ -13980,7 +13980,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0455",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "judge",
     "difficulty": 2,
     "stem": "以下陈述是否正确/错误：如果一个有向图的深度优先搜索（DFS）包含回边，那么该图的任何其他深度优先搜索也会至少包含一条回边。",
@@ -13993,7 +13993,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0456",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-016",
     "type": "single",
     "difficulty": 2,
     "stem": "Make 是一个工具，它通过读取名为 makefiles 的文件自动从源代码构建可执行程序和库。这些文件指定了如何推导目标程序。以下哪种标准图算法被 Make 使用？",
@@ -14024,7 +14024,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0457",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在图中给定两个顶点 s 和 t，以下哪种遍历方式（BFS 和 DFS）可以用来判断是否存在从 s 到 t 的路径？",
@@ -14055,7 +14055,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0458",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "judge",
     "difficulty": 2,
     "stem": "以下陈述是否正确？有向图的深度优先搜索（DFS）总是产生相同数量的树边，即与顶点进行 DFS 的顺序无关。",
@@ -14068,7 +14068,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0459",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -14087,7 +14087,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0460",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑下图所示的有向无环图（DAG），其中顶点集合 V = {1, 2, 3, 4, 5, 6}。以下哪一项**不是**该图的拓扑排序？",
@@ -14124,7 +14124,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0461",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑从源节点 W 开始的无权、连通、无向图中的广度优先搜索（BFS）遍历的树边。由这些树边构成的树 T 是用于计算以下哪一项的数据结构？",
@@ -14155,7 +14155,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0462",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "假设从某个未知顶点开始对下图执行深度优先搜索。假定仅在首先确认顶点尚未被访问过的情况下才进行递归调用。那么可能的最大递归深度（包括初始调用）是（ ）。",
@@ -14192,7 +14192,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0463",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "设 T 是无向图 G 的深度优先搜索树。顶点 u 和 n 是该树 T 的叶子节点。u 和 n 在 G 中的度数至少为 2。以下哪项陈述是正确的？",
@@ -14223,7 +14223,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0464",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在对具有 n 个顶点的图 G 进行深度优先遍历时，标记了 k 条树边。图 G 中的连通分量数量是：",
@@ -14254,7 +14254,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0465",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下有向图。该图的顶点具有多少种不同的拓扑排序顺序？注意：此问题以数值型题目形式提出。",
@@ -14291,7 +14291,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0466",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-014",
     "type": "single",
     "difficulty": 2,
     "stem": "设G=(V,G)是一个带权无向图，且使用邻接表维护其最小生成树（MST）T。若在G中新增一条边(u,v)∈V×V，则判断T是否仍为新图的 MST 的最坏时间复杂度是：",
@@ -14322,7 +14322,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0467",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个连通图中，关键点（割点）是指删除该顶点及其关联边后，图会被分割成两个或更多连通分量的顶点。设 T 是通过在连通无向图 G 中进行深度优先搜索（DFS）得到的 DFS 树。以下哪个选项是正确的？",
@@ -14353,7 +14353,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0468",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含 7 个节点的完全二叉树。设 A 是从根节点开始进行广度优先搜索（BFS）所获得的前 3 个元素的集合，B 是从根节点开始进行深度优先搜索（DFS）所获得的前 3 个元素的集合。|A−B| 的值是（ ）。",
@@ -14384,7 +14384,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0469",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "对于一个给定的图G，它有v个顶点和e条边，并且是连通的且没有环路。以下哪项陈述是正确的？",
@@ -14415,7 +14415,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0470",
     "subject": "ds",
-    "knowledgeId": "k-ds-012",
+    "knowledgeId": "k-ds-028",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项陈述是正确的？\n\nP1: 每棵树始终都是图。\nP2: 每个图始终都是树。\nP3: 每棵树都是图，但并非每个图都是树。\nP4: 每个图都是树，但并非每棵树都是图。",
@@ -14756,7 +14756,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0481",
     "subject": "ds",
-    "knowledgeId": "k-ds-019",
+    "knowledgeId": "k-cn-022",
     "type": "single",
     "difficulty": 2,
     "stem": "使用以下密码函数对明文 ISRO 进行加密时，当密钥k=7时会生成什么密文？[假设 ‘A’ = 0, ‘B’ = 1, &mldr;, ‘Z’ = 25]。\n\nCk​(M)=(kM+13)mod26",
@@ -15386,7 +15386,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0501",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下函数，该函数以双链表头节点的引用作为参数。假设双链表节点包含前驱指针`prev`和后继指针`next`。\n\n```\nvoid fun(struct node** head_ref) {\n    struct node* temp = NULL;\n    struct node* current = *head_ref;\n    while (current != NULL) {\n        temp = current→prev;\n        current→prev = current→next;\n        current→next = temp;\n        current = current→prev;\n    }\n    if (temp != NULL)\n        *head_ref = temp→prev;\n}\n```\n假设将以下双链表`1 ↔ 2 ↔ 3 ↔ 4 ↔ 5 ↔ 6`的头节点引用传递给上述函数。函数调用后，修改后的链表应是什么样子？（ ）",
@@ -15603,7 +15603,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0508",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-006",
     "type": "single",
     "difficulty": 2,
     "stem": "使用一个循环链表表示队列，仅通过一个变量 p 来访问该队列。p 应指向哪个节点，才能使入队（enQueue）和出队（deQueue）操作均能在常数时间内完成？（ ）",
@@ -15665,7 +15665,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0510",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "是否可以仅使用每个节点一个指针来创建双向链表（ ）。",
@@ -15727,7 +15727,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0512",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是异或链表的应用？（ ）",
@@ -15758,7 +15758,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0513",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "N 个元素存储在一个已排序的双向链表中。对于删除操作，会提供一个指向待删除记录的指针；对于减小键值操作（decrease-key），会提供一个指向执行该操作的记录的指针。某个算法按以下顺序对链表执行这些操作：Θ(N) 次删除、O(log N) 次插入、O(log N) 次查找和Θ(N) 次减小键值。所有这些操作的总时间复杂度是多少？（ ）",
@@ -15789,7 +15789,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0514",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "要在 O(1) 时间内完成两个列表的连接操作，应使用以下哪种列表实现方式？（ ）",
@@ -15851,7 +15851,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0516",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个队列使用非循环单链表实现，该队列具有头指针和尾指针（如图所示）。设 n 表示队列中的节点数量。若“入队”操作通过在头部插入新节点实现，“出队”操作通过删除尾部节点实现，则对于这种数据结构，以下哪项是“入队”和“出队”操作最高效的时间复杂度？",
@@ -15882,7 +15882,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0517",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "在双向链表中，插入操作会影响多少个指针？（ ）",
@@ -16006,7 +16006,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0521",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在 DNA 序列比对中，哪种字符串匹配算法常用于高效识别两个 DNA 序列之间的相似性？（ ）",
@@ -16037,7 +16037,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0522",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种操作在双向链表中比在线性链表中执行得更高效？（ ）",
@@ -16099,7 +16099,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0524",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "双链表中每个节点的最小字段数是（ ）",
@@ -16130,7 +16130,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0525",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-004",
     "type": "single",
     "difficulty": 2,
     "stem": "一个双向链表的声明如下：\n\n```\nstruct Node {\n    int Value;\n    struct Node* Fwd;\n    struct Node* Bwd;\n};\n```\n其中`Fwd`和`Bwd`分别表示链表中相邻元素的前向和后向链接。假设`X`指向的既不是链表的第一个节点也不是最后一个节点，以下哪段代码可以从双向链表中删除`X`所指向的节点？（ ）",
@@ -16161,7 +16161,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0526",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-023",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种排序算法可以在最短的时间复杂度内对随机链表进行排序？（ ）",
@@ -16192,7 +16192,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0527",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-020",
     "type": "single",
     "difficulty": 2,
     "stem": "将 n 个元素插入到一个空的链表中，如果需要保持链表始终有序，那么最坏情况下的时间复杂度是多少？（ ）",
@@ -16223,7 +16223,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0528",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-005",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下陈述：\n\ni. 先进先出（FIFO）类型的操作由 STACKS 高效支持。\nii. 使用链表实现 LISTS 比使用数组实现 LISTS 在几乎所有基本操作中更高效。\niii. 使用循环数组实现 QUEUES 比使用两个索引的线性数组实现 QUEUES 更高效。\niv. 后进先出（LIFO）类型的操作由 QUEUES 高效支持。\n\n以下哪项是正确的？（ ）",
@@ -16254,7 +16254,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0529",
     "subject": "ds",
-    "knowledgeId": "k-ds-003",
+    "knowledgeId": "k-ds-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑队列 Q1 包含四个元素，Q2 为空（如图中的初始状态所示）。允许在这两个队列上进行的操作只有`Enqueue(Q, element)`和`Dequeue(Q)`。在不使用任何额外存储的情况下，将 Q1 的元素以相反顺序放入 Q2 中所需的最少 Q1 入队操作次数是（  ）。",
@@ -16353,7 +16353,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0532",
     "subject": "ds",
-    "knowledgeId": "k-ds-006",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种数据结构可以高效实现优先队列？（ ）\n\n假设插入操作、查看当前最高优先级元素的 peek 操作以及移除最高优先级元素的提取操作的数量大致相同。",
@@ -16508,7 +16508,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0537",
     "subject": "ds",
-    "knowledgeId": "k-ds-006",
+    "knowledgeId": "k-ds-005",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个栈的实现支持额外的 REVERSE 指令（用于反转栈内元素顺序），除了基本的 PUSH 和 POP 操作。关于这种修改后的栈，以下哪项陈述是正确的？",
@@ -16917,7 +16917,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0550",
     "subject": "ds",
-    "knowledgeId": "k-ds-006",
+    "knowledgeId": "k-ds-009",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下程序，确定该函数的作用。\n（ ）\n\n```\n#include<stdio.h>\n#include<stdlib.h>\nstruct Node {\n    int data;\n    struct Node* left;\n    struct Node* right;\n};\nstruct Node* newNode(int item) {\n    struct Node* node = (struct Node*)malloc(sizeof(struct Node));\n    node->data = item;\n    node->left = node->right = NULL;\n    return node;\n}\nvoid function(struct Node* root) {\n    if (root == NULL)\n        return;\n    struct Node** q = (struct Node**)malloc(100 * sizeof(struct Node*));\n    int front = 0, rear = 0;\n    q[rear++] = root;\n    while (front < rear) {\n        struct Node* node = q[front++];\n        printf(\"%d \", node->data);\n        if (node->left != NULL)\n            q[rear++] = node->left;\n        if (node->right != NULL)\n            q[rear++] = node->right;\n    }\n    free(q);\n}\n```",
@@ -17010,7 +17010,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0553",
     "subject": "ds",
-    "knowledgeId": "k-ds-006",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是优先队列的类型？（ ）",
@@ -17072,7 +17072,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0555",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "快速排序的最坏情况下，其递归式是什么？时间复杂度是多少？",
@@ -17103,7 +17103,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0556",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们有一个 O(n) 时间的算法可以找到一个未排序数组的中位数。现在考虑一个快速排序的实现：我们首先使用上述算法找到中位数，然后将该中位数作为主元。这种修改后的快速排序的最坏情况时间复杂度是多少？",
@@ -17134,7 +17134,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0557",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-030",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种排序算法在典型实现中不是稳定的排序算法？",
@@ -17196,7 +17196,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0559",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们正在使用快速排序法对一个包含八个整数的数组进行排序，并且刚刚完成第一次划分操作后数组的状态如下：\n2 5 1 7 9 12 11 10\n以下哪个陈述是正确的？",
@@ -17227,7 +17227,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0560",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们正在使用堆排序对一个包含八个整数的数组进行排序，并且刚刚完成了一些堆化（最大堆化或最小堆化）操作。当前数组为：16 14 15 10 12 27 28。已对堆的根节点执行了多少次堆化操作？",
@@ -17258,7 +17258,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0561",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "冒泡排序（优化版）的最佳时间复杂度是什么？",
@@ -17289,7 +17289,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0562",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-024",
     "type": "single",
     "difficulty": 2,
     "stem": "你需要对 1GB 的数据进行排序，但主内存只有 100MB 可用。哪种排序方法最合适？",
@@ -17320,7 +17320,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0563",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-023",
     "type": "single",
     "difficulty": 2,
     "stem": "在一种修改后的归并排序中，输入数组被分割在数组长度（N）的三分之一位置。以下哪项是该修改后归并排序时间复杂度的最紧上界？",
@@ -17351,7 +17351,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0564",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-030",
     "type": "single",
     "difficulty": 2,
     "stem": "当输入数组的所有元素都相同时，哪种排序算法所需时间最短？考虑典型的排序算法实现。",
@@ -17382,7 +17382,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0565",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-030",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种排序算法的最坏情况时间复杂度最低？",
@@ -17413,7 +17413,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0566",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-023",
     "type": "single",
     "difficulty": 2,
     "stem": "关于归并排序（Merge Sort），以下哪项描述是正确的？",
@@ -17444,7 +17444,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0567",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-023",
     "type": "single",
     "difficulty": 2,
     "stem": "给定一个数组，其中数字的范围从 1 到 n⁶，哪种排序算法可以在线性时间内对这些数字进行排序？",
@@ -17475,7 +17475,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0568",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "你有一个包含 n 个元素的数组。假设你通过始终选择数组的中心元素作为基准元素来实现快速排序。那么最坏情况下的性能最优上界是（ ）。",
@@ -17537,7 +17537,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0570",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种对典型快速排序的改进能提升其平均性能，并且在实际应用中通常会被采用？\n\n1. 随机选择枢轴以减少最坏情况发生的可能性。\n2. 对小规模数组调用插入排序以减少递归调用次数。\n3. 快速排序是尾递归的，因此可以进行尾调用优化。\n4. 使用线性时间中位数查找算法来选取中位数，从而将最坏情况的时间复杂度降低到\nO(nlog2​n)",
@@ -17568,7 +17568,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0571",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-030",
     "type": "single",
     "difficulty": 2,
     "stem": "以下算法在最佳情况下的时间复杂度正确排序是？",
@@ -17630,7 +17630,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0573",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-030",
     "type": "single",
     "difficulty": 2,
     "stem": "对于数组中的元素超过一百万的情况，哪种排序算法最合适？（ ）",
@@ -17661,7 +17661,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0574",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "对以下两个输入使用快速排序进行升序排列，且每次都将第一个元素选为主元：\n\n(i) 1, 2, 3, &mldr;, n\n(ii) n, n-1, n-2, &mldr;, 2, 1\n\n设 C1 和 C2 分别为处理输入 (i) 和 (ii) 时的比较次数。则：",
@@ -17692,7 +17692,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0575",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-030",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下排序算法：\n\nI. 快速排序（Quicksort）\nII. 堆排序（Heapsort）\nIII. 归并排序（Mergesort）\n\n在最坏情况下，哪些算法的执行时间最少？",
@@ -17723,7 +17723,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0576",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种原地排序算法所需的交换次数最少？（ ）",
@@ -17754,7 +17754,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0577",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-030",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项关于基于比较的排序算法的说法是不正确的？",
@@ -17785,7 +17785,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0578",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-023",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种算法可以在O(n)时间内对范围为 0 到(n2−1)的n个整数进行升序排序？",
@@ -17816,7 +17816,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0579",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-023",
     "type": "single",
     "difficulty": 2,
     "stem": "下列哪种算法设计技术用于归并排序？",
@@ -17847,7 +17847,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0580",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-023",
     "type": "single",
     "difficulty": 2,
     "stem": "如果我们使用基数排序（Radix Sort）对范围在(nk/2,nk]内的n个整数进行排序，且k>0是与n无关的常数，那么所需时间是多少？",
@@ -17878,7 +17878,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0581",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-021",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们使用冒泡排序对 n 个不同的元素进行升序排序。冒泡排序的最佳情况何时发生？",
@@ -17909,7 +17909,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0582",
     "subject": "ds",
-    "knowledgeId": "k-ds-020",
+    "knowledgeId": "k-ds-022",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一种情况，其中交换操作非常昂贵。在以下排序算法中，应优先选择哪一种以通常最小化交换操作的次数？",
@@ -18436,7 +18436,7 @@ export const questionsExercise = [
   {
     "id": "q-ds-x0599",
     "subject": "ds",
-    "knowledgeId": "k-ds-005",
+    "knowledgeId": "k-ds-006",
     "type": "single",
     "difficulty": 2,
     "stem": "实现一个队列所需的最小栈数量是（ ）",
@@ -18498,7 +18498,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0601",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑与电子邮件相关的不同活动：\n\nm1: 从邮件客户端向邮件服务器发送电子邮件\nm2: 从邮箱服务器下载电子邮件到邮件客户端\nm3: 在网页浏览器中查看电子邮件\n\n每个活动使用的应用层协议是什么？（ ）",
@@ -18529,7 +18529,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0602",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-020",
     "type": "single",
     "difficulty": 2,
     "stem": "确定以下操作在浏览器与 Web 服务器交互过程中的正确顺序。\n\n1. 浏览器使用 HTTP 请求网页。\n2. 浏览器与 Web 服务器建立 TCP 连接。\n3. Web 服务器使用 HTTP 发送所请求的网页。\n4. 浏览器通过 DNS 解析域名以获取 IP 地址。",
@@ -18560,7 +18560,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0603",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-020",
     "type": "single",
     "difficulty": 2,
     "stem": "位于网络客户端机器 Q 的图形化 HTML 浏览器从 HTTP 服务器 S 访问一个静态 HTML 网页。该静态 HTML 页面中恰好嵌入了一个静态图像，且该图像也存储在 S 上。假设没有缓存机制，以下关于加载该 HTML 网页（包括嵌入图像）的说法中哪一项是正确的？",
@@ -18591,7 +18591,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0604",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-020",
     "type": "single",
     "difficulty": 2,
     "stem": "在下列协议对中，哪一对的两个协议可以在同一客户端与服务器之间使用多个 TCP 连接？",
@@ -18622,7 +18622,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0605",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-020",
     "type": "single",
     "difficulty": 2,
     "stem": "以下关于 HTTP Cookie 的陈述中，哪一项是不正确的？（ ）",
@@ -18653,7 +18653,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0606",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-021",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是状态型应用层协议的示例？\n\n(i) HTTP\n(ii) FTP\n(iii) TCP\n(iv) POP3",
@@ -18684,7 +18684,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0607",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-021",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种协议用于在不同计算机之间传输电子邮件消息？（ ）",
@@ -18715,7 +18715,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0608",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-021",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种协议用于电子邮件服务器以维护一个可以从任何机器访问的中心存储库？（ ）",
@@ -18746,7 +18746,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0609",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-021",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下与电子邮件相关的活动：\n\nm1 : 从邮件客户端向邮件服务器发送电子邮件\nm2 : 从邮箱下载邮件头并将邮件从服务器缓存到本地\nm3 : 通过网页浏览器查看电子邮件\n\n按照相同顺序，每个活动使用的应用层协议是（ ）",
@@ -18777,7 +18777,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0610",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "互联网协议栈中应用层的协议数据单元（PDU）是（ ）",
@@ -18808,7 +18808,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0611",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "应用程序层可以向下传递给 TCP 层的数据最大尺寸是多少？（ ）",
@@ -18839,7 +18839,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0612",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项与会话层无关？（ ）",
@@ -18870,7 +18870,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0613",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-027",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪一项不是客户端 - 服务器应用程序？（ ）",
@@ -18901,7 +18901,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0614",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "将以下协议与对应的 OSI 模型层级进行匹配：\n\n```\n(P) SMTP  （1）应用层  \n(Q) BGP   （2）传输层  \n(R) TCP   （3）数据链路层  \n(S) PPP   （4）网络层  \n          （5）物理层\n```",
@@ -18932,7 +18932,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0615",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "在以下 OSI 协议层/子层与其功能的配对中，错误的是（ ）",
@@ -18963,7 +18963,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0616",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-022",
     "type": "single",
     "difficulty": 2,
     "stem": "在以下网络体系结构中，安全套接字层（SSL）被使用在哪一层？（ ）",
@@ -18994,7 +18994,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0617",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "WPA 是什么？（ ）",
@@ -19025,7 +19025,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0618",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "如果一个网络中有n个设备（节点），那么实现全连接网状拓扑和星型拓扑分别需要多少条电缆链路？（ ）",
@@ -19056,7 +19056,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0619",
     "subject": "cn",
-    "knowledgeId": "k-cn-019",
+    "knowledgeId": "k-cn-008",
     "type": "single",
     "difficulty": 2,
     "stem": "以下关于透明网桥和路由器的描述中，哪一项是不正确的？（ ）",
@@ -19087,7 +19087,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0620",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在以太网局域网中，数据传输速率为 500 Mbps，帧大小为 10,000 bit。假设电缆中的信号传播速度为 200,000 km/s，求该电缆的最大长度（单位：km）（ ）。",
@@ -19149,7 +19149,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0622",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "两个主机之间通过一条 10⁶ bps 的双工链路发送 1000 位的帧。传播时延为 25ms。需要将尽可能多的帧打包在链路中传输（在链路内）。\n\n为了唯一表示这些帧的序列号，至少需要多少位 i（ ）？假设两帧之间不需要时间间隔。",
@@ -19180,7 +19180,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0623",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑上一题的数据。假设使用滑动窗口协议，发送窗口大小为2i（其中 i 是上一题中确定的位数），且确认帧始终采用捎带方式。在发送完2i帧后，发送方至少需要等待多长时间才能开始发送下一帧？（忽略帧处理时间，选择最接近的选项）（ ）",
@@ -19211,7 +19211,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0624",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在以太网中使用曼彻斯特编码时，比特率是（ ）：",
@@ -19242,7 +19242,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0625",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个时隙 LAN 中有n个站点。每个站点在每个时隙中以概率P尝试发送数据。在给定时隙中仅有一个站点发送的概率是（ ）。",
@@ -19273,7 +19273,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0626",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个令牌环网络中，传输速率为107bps，传播速率为 200 米/微秒。该网络中的 1 位延迟相当于（ ）。",
@@ -19335,7 +19335,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0628",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "两站M和N之间的距离为L公里。所有帧的长度为K位。每公里的传播延迟为t秒。设信道容量为R位/秒。假设处理延迟可忽略不计，当使用滑动窗口协议时，为了实现最大利用率，帧中序列号字段所需的最小位数是（ ）。",
@@ -19366,7 +19366,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0629",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个长度为 2 公里的令牌环网络，包含 10 个站点（包括监控站）。信号传播速度为 2 × 10⁸ m/s，令牌传输时间可忽略不计。如果每个站点持有令牌的时间为 2 μsec，则监控站在假设令牌丢失前应等待的最短时间（单位：μsec）是（ ）。",
@@ -19397,7 +19397,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0630",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个使用 1 KB 帧大小的选择性重传滑动窗口协议，在 1.5 Mbps 链路上发送数据，单向传播时延为 50 ms。为了实现 60% 的链路利用率，序列号字段所需的最小位数是（ ）。",
@@ -19428,7 +19428,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0631",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "在下图中，L1 是以太网局域网（Ethernet LAN），L2 是令牌环局域网（Token-Ring LAN）。一个 IP 数据包从发送方 S 出发，如图所示传输到接收方 R。每个 ISP 内部以及两个 ISP 之间的链路均为点对点光纤链路。数据包的初始 TTL 值为 32。当 R 接收到该数据报时，TTL 字段的最大可能值是：（ ）",
@@ -19465,7 +19465,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0632",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑下图所示的存储转发分组交换网络。假设每条链路的带宽为106字节/秒。主机 A 上的用户通过路由器 R1 和 R2 向主机 B 发送一个大小为103字节的文件，采用三种不同的方式传输：\n\n\n- 第一种情况：将整个文件封装成一个数据包从 A 传送到 B；\n- 第二种情况：将文件分成 10 个相等的部分，这些分组从 A 传送到 B；\n- 第三种情况：将文件分成 20 个相等的部分，这些分组从 A 传送到 B。\n\n每个分组包含 100 字节的头部信息和用户数据。仅考虑传输时间，忽略处理、排队和传播延迟，并假设传输过程中没有错误。设 T1、T2 和 T3 分别为第一、第二和第三种情况下的传输时间。以下哪一项是正确的？（ ）",
@@ -19533,7 +19533,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0634",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "A 站使用 32 字节的数据包通过滑动窗口协议向 B 站发送消息。A 和 B 之间的往返延迟为 80 ms，路径上的瓶颈带宽为 128kbps。A 应使用的最佳窗口大小是多少？（ ）",
@@ -19564,7 +19564,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0635",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-008",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑下文所示的场景，其中多个 LAN 通过（透明）网桥连接。为了避免数据包在网络中循环，网桥会组织成一个生成树。首先，根网桥被识别为序列号最小的网桥。接着，根网桥发送（一个或多个）数据单元以建立从根网桥到每个网桥的最短路径生成树。\n\n\n每个网桥都会确定一个端口（根端口），用于向根网桥转发帧。端口冲突始终优先选择索引值较低的端口。当存在多个网桥可能向同一 LAN 转发数据（但不通过根端口）时，规则如下：距离根网桥更近的网桥具有优先权；若距离相同，则序列号较小的网桥优先。\n\n对于给定的 LAN 连接方式，以下哪个选项代表了网桥生成树的深度优先遍历？",
@@ -19601,7 +19601,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0636",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-008",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -19620,7 +19620,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0637",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个 10 Mbps 以太网的往返传播延迟为 46.4 μs，其 48 位阻塞信号的最小帧长度是（ ）：",
@@ -19682,7 +19682,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0639",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "A 和 B 是同一以太网上的仅有的两个站点。每个站点都有待发送的帧队列。A 和 B 同时尝试发送帧时发生冲突，且 A 在第一次退避竞争中获胜。当 A 成功传输完成后，A 和 B 再次同时尝试发送帧并发生冲突。此时 A 在第二次退避竞争中获胜的概率是（ ）：",
@@ -19713,7 +19713,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0640",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "一个长度为 2 公里的广播局域网，带宽为 10⁷ bps，使用 CSMA/CD 协议。信号沿电缆的传播速度为 2 × 10⁸ m/s。该网络可使用的最小数据包大小是多少？（ ）",
@@ -19744,7 +19744,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0641",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "主机 A 通过全双工链路向主机 B 发送数据。A 和 B 使用滑动窗口协议进行流量控制，发送窗口和接收窗口大小均为 5 个分组。数据分组（仅从 A 到 B）长度为 1000 字节，每个分组的传输时延为 50 微秒。确认分组（仅从 B 到 A）体积很小，传输时延可忽略不计。链路传播延迟为 200 微秒。该通信的最大可实现吞吐量是多少？（ ）",
@@ -19806,7 +19806,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0643",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含四个节点 S1、S2、S3 和 S4 的局域网。时间被划分为固定大小的时隙，节点只能在时隙开始时发起传输。如果同一时隙内有多个节点同时发送数据，则认为发生了冲突。S1、S2、S3 和 S4 在每个时隙生成帧的概率分别为 0.1、0.2、0.3 和 0.4。这四个站点中任意一个在第一个时隙无冲突地发送帧的概率是（ ）。",
@@ -19837,7 +19837,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0644",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "假设在比特率为 64 kbit/s、传播延迟为 20 ms 的链路上使用停止等待协议。假设确认帧的传输时间和节点处理时间可忽略不计。则要实现至少 50% 的链路利用率，所需最小帧大小（单位：字节）为（ ）。",
@@ -19868,7 +19868,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0645",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个在无中继器的 1 公里（千米）电缆上以 100 Mbps（10⁸ bit/s）速率传输数据的 CSMA/CD 网络。若该网络所需的最小帧大小为 1250 字节，则电缆中的信号传播速度（km/s）是多少？（ ）",
@@ -19899,7 +19899,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0646",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项陈述是错误的？（ ）",
@@ -19930,7 +19930,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0647",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一种简化的时隙 MAC 协议，其中每个主机始终有数据要发送，并且在每个时隙中以概率 p = 0.2 进行传输。没有退避机制，一个帧可以在一个时隙内传输。如果同一时隙中有多个主机同时传输，则由于冲突导致传输失败。如果每个主机需要至少提供每时间时隙 0.16 帧的吞吐量，那么该协议最多可以支持多少个主机？（ ）",
@@ -19961,7 +19961,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0648",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "关于 CSMA/CD 的以下陈述中，哪一项是正确的？（ ）",
@@ -19992,7 +19992,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0649",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-008",
     "type": "single",
     "difficulty": 2,
     "stem": "以下关于网桥的陈述中，哪一项是错误的？（ ）",
@@ -20023,7 +20023,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0650",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在 MAC 层使用 CSMA/CD 协议的网络通过无中继器的 1 公里电缆以 1 Gbps 运行。电缆中的信号速度为 2×10⁸ 米/秒。该网络的最小帧大小应为（ ）。",
@@ -20054,7 +20054,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0651",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "一个信道的比特率为 4 kbps，单向传播延迟为 20 ms。该信道使用停等协议，确认帧的传输时间可以忽略不计。为了达到至少 50% 的信道效率，最小帧大小应为（ ）：",
@@ -20085,7 +20085,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0652",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-004",
     "type": "single",
     "difficulty": 2,
     "stem": "在采用时分复用（TDM）介质访问控制的总线型局域网中，每个站点被分配一个周期内的固定时隙用于发送数据。假设每个时隙的长度为发送 100 位所需的时间加上端到端传播延迟。已知信号传播速度为 2×10⁸ 米/秒，局域网长度为 1 公里，带宽为 10 Mbps。若要求每个站点的吞吐量达到 2/3 Mbps，则该局域网最多可容纳多少个站点？（ ）",
@@ -20147,7 +20147,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0654",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "发送方使用停等 ARQ 协议可靠传输帧。帧大小为 1000 字节，发送端的传输速率为 80 Kbps（1 Kbps = 1000 bit/秒）。确认帧大小为 100 字节，接收端的传输速率为 8 Kbps。单向传播延迟为 100 ms。假设无帧丢失，发送方吞吐量为（  ）字节/秒。",
@@ -20178,7 +20178,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0655",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在以太网局域网中，以下哪项陈述是正确的（ ）？",
@@ -20209,7 +20209,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0656",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "一个网络的数据传输带宽为 20 × 10⁶ 比特每秒。它在 MAC 层使用 CSMA/CD 协议。从一个节点到另一个节点的最大信号传播时间为 40 微秒。该网络中帧的最小尺寸是（ ）字节。",
@@ -20240,7 +20240,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0657",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个带宽为 128×10³ 比特/秒的卫星通信链路，单向传播延迟为 150 ms。该链路上使用选择性重传（重复）协议发送数据，帧大小为 1 千字节。忽略确认帧的传输时间。为了实现 100% 的利用率，序列号字段所需的最小位数是（ ）。",
@@ -20271,7 +20271,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0658",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "一条 1Mbps 的卫星链路连接两个地面站。卫星的高度为 36,504 千米，信号速度为 3 × 10⁸ 米/秒。使用回退 127 滑动窗口协议时，为了使卫星链路的信道利用率达到 25%，数据包的大小应为多少？假设确认报文的大小可以忽略不计，且通信过程中无错误。\n\n（ ）\nA. 120 字节\nB. 60 字节\nC. 240 字节\nD. 90 字节",
@@ -20302,7 +20302,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0659",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在一条 200 米长的电缆上运行速率为 1 Gbps、链路传播速度为 2 × 10⁸ m/s 的 CSMA/CD 网络中，所需的最小帧长度是（ ）：",
@@ -20364,7 +20364,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0661",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "假设某 100 Mbps 以太网的单向传播延迟为 1.04 微秒，其 48 位阻塞信号的最小帧大小（单位：bit）是（ ）：",
@@ -20395,7 +20395,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0662",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-008",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种设备会接收来自一个网络设备的数据，并根据 MAC 地址将其转发到目标节点？（ ）",
@@ -20426,7 +20426,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0663",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "千兆以太网中用于寻址的位数是（  ）。",
@@ -20457,7 +20457,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0664",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们希望以每秒 100 页的速度下载文本文档。假定每页平均包含 24 行，每行有 80 个字符。该通道所需的比特率是多少？（ ）",
@@ -20488,7 +20488,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0665",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "如果一个包含 50,000 个字符的文件发送需要 40 秒，那么数据速率是（ ）。",
@@ -20519,7 +20519,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0666",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "在分组交换网络中，若消息大小为 48 字节，每个分组包含 3 字节的头部。若传输该消息需要 24 个分组，则分组大小为（ ）。",
@@ -20550,7 +20550,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0667",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在以太网 CSMA/CD 中，媒体访问管理用于处理冲突的特殊比特序列称为（ ）",
@@ -20612,7 +20612,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0669",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "ALOHA 用户群体每秒产生 70 个请求。若时间被划分为 50 ms 的时隙单元，则信道负载为（ ）。",
@@ -20643,7 +20643,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0670",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一个纯 ALOHA 网络使用带宽为 200 Kbps 的共享信道传输 200 位帧。如果系统（所有站点合计）每秒产生 500 帧，则系统的吞吐量是（ ）。",
@@ -20674,7 +20674,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0671",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在快速以太网布线中，100 Base-TX 使用（ ）电缆，最大段长度是（ ）。",
@@ -20705,7 +20705,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0672",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个带宽为 50 kbps、往返传播延迟为 500 ms 的卫星信道。如果发送方要传输 1000 位的帧，接收方接收到该帧需要多长时间？（ ）",
@@ -20736,7 +20736,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0673",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-003",
     "type": "single",
     "difficulty": 2,
     "stem": "一个模拟信号的比特率为 8000 bps，波特率为 1000。该模拟信号有（ ）个信号元素，每个信号携带（ ）个数据元素。",
@@ -20767,7 +20767,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0674",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "以太网中用于连接设备选择共同传输参数（如速度、双工模式和流量控制）的机制或技术称为（ ）",
@@ -20798,7 +20798,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0675",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "在由 10 台计算机组成的全互连网状网络中，总共需要（ ）根电缆，每台设备需要（ ）个端口。",
@@ -20860,7 +20860,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0677",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在以太网中，以下哪个字段实际上是在物理层添加的，并不属于帧的一部分？（ ）",
@@ -20891,7 +20891,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0678",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-008",
     "type": "single",
     "difficulty": 2,
     "stem": "以太网二层交换机是一种网络元素类型，它提供了（ ）",
@@ -20922,7 +20922,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0679",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "如果一个帧的传输时延为 20ns，传播时延为 30ns，那么停等协议的效率是多少（ ）？",
@@ -20953,7 +20953,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0680",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-015",
     "type": "single",
     "difficulty": 2,
     "stem": "IP 地址和端口号的组合被称为（ ）。",
@@ -20984,7 +20984,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0681",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-011",
     "type": "single",
     "difficulty": 2,
     "stem": "地址解析协议（ARP）用于（ ）",
@@ -21015,7 +21015,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0682",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是 MAC 地址（ ）？",
@@ -21046,7 +21046,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0683",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-008",
     "type": "single",
     "difficulty": 2,
     "stem": "虚拟局域网（VLAN）的主要目的是什么？（ ）",
@@ -21077,7 +21077,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0684",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种传输介质不适合用于 CSMA 操作？（ ）",
@@ -21108,7 +21108,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0685",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-007",
     "type": "single",
     "difficulty": 2,
     "stem": "在以太网中，MAC 帧中的源地址字段是（ ）地址。",
@@ -21170,7 +21170,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0687",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "假设一个数字化语音信道是通过对 8kHz 带宽的模拟语音信号进行数字化处理得到的。要求以最高频率的两倍对信号进行采样（即每赫兹两个样本）。如果假设每个样本需要 8 位，那么所需的比特率是多少？（ ）",
@@ -21294,7 +21294,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0691",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-025",
     "type": "single",
     "difficulty": 2,
     "stem": "IEEE 802.11 是什么的标准？（ ）",
@@ -21325,7 +21325,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0692",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-003",
     "type": "single",
     "difficulty": 2,
     "stem": "一个模拟信号的比特率为 6000 bps，波特率为 2000 波特。每个信号元素携带多少个数据元素？（ ）",
@@ -21387,7 +21387,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0694",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "如果两点之间的距离为 48,000 公里，假设电缆中的传播速度为 2.4 × 10⁸ 米/秒，则传播时间是多少？（ ）",
@@ -21418,7 +21418,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0695",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "A 站使用 32 字节的数据包通过滑动窗口协议向 B 站发送消息。A 与 B 之间的往返延迟为 80ms，路径上的瓶颈带宽为 128kbps。A 应使用的最佳窗口大小是多少？（ ）",
@@ -21449,7 +21449,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0696",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "站 A 使用 32 字节的数据包通过滑动窗口协议向站 B 发送消息。A 和 B 之间的往返延迟为 40 毫秒，路径上的瓶颈带宽为 64 kbps。A 的最优窗口大小是（ ）。",
@@ -21480,7 +21480,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0697",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-003",
     "type": "single",
     "difficulty": 2,
     "stem": "一个信号的周期为 100 ms。它的频率是（  ）。",
@@ -21511,7 +21511,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0698",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-011",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下两个陈述：\n\nS1：ARP 应答的目标 MAC 地址是广播地址。\nS2：ARP 请求的目标 MAC 地址是广播地址。\n\n以下哪个选项是正确的？（ ）",
@@ -21542,7 +21542,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0699",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑在发送方和接收方之间通过全双工无差错链路运行的滑动窗口流量控制协议。假设以下条件：\n\n- 接收方处理数据帧所需时间可忽略不计。\n- 发送方处理确认帧所需时间可忽略不计。\n- 发送方有无限数量的数据帧可供发送。\n- 数据帧大小为 2,000 比特，确认帧大小为 10 比特。\n- 链路每个方向的数据速率为 1 Mbps（= 10⁶ 比特/秒）。\n- 链路单向传播延迟为 100 ms。\n\n为了实现 50% 的链路利用率，发送方窗口大小（以帧数为单位）的最小值（四舍五入到最接近的整数）是（  ）。",
@@ -21604,7 +21604,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0701",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一条链路的数据包丢失概率为 0.2。使用停等协议传输 200 个数据包时，预期需要多少次传输（ ）？",
@@ -21666,7 +21666,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0703",
     "subject": "cn",
-    "knowledgeId": "k-cn-005",
+    "knowledgeId": "k-cn-004",
     "type": "single",
     "difficulty": 2,
     "stem": "使用 TDM 将四个信道复用。如果每个信道发送 100 字节/秒，且我们每信道复用 1 字节，则链路的比特率是（ ）。",
@@ -21790,7 +21790,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0707",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "在 IPv4 数据报中，M 位为 0，HLEN 字段的值为 10，总长度为 400，分片偏移值为 300。该数据报的位置以及有效载荷的第一个字节和最后一个字节的序号分别为（ ）：",
@@ -21821,7 +21821,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0708",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "IP 数据报头中的一个字段是生存时间（TTL）字段。以下哪项最能解释该字段存在的必要性？（ ）",
@@ -21852,7 +21852,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0709",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个由 6 个路由器 R1 到 R6 组成的网络，这些路由器通过具有权重的链路连接，如下图所示。\n\n\n所有路由器都使用基于距离向量的路由算法来更新其路由表。每个路由器初始时会为其邻居创建条目，并将相应连接链路的权重作为初始值。当所有路由表稳定后，网络中有多少条链路永远不会被用于传输任何数据？（ ）",
@@ -21889,7 +21889,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0710",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "互联网协议（IP）为何在 IP 数据报首部使用生存时间（TTL）字段？（ ）",
@@ -21920,7 +21920,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0711",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下关于链路状态和距离向量路由协议的三个陈述，针对一个包含 500 个网络节点和 4000 条链路的大规模网络。\n\n[S1] 链路状态协议中的计算开销高于距离向量协议。\n[S2] 距离向量协议（带水平分割）可以避免持久性路由环路，但链路状态协议不能。\n[S3] 拓扑变化后，链路状态协议的收敛速度比距离向量协议快。\n\n以下关于 S1、S2 和 S3 的哪一项是正确的？（ ）",
@@ -21951,7 +21951,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0712",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪一项关于内部网关路由协议 - 路由信息协议（RIP）和开放最短路径优先（OSPF）的描述是正确的？（ ）",
@@ -21982,7 +21982,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0713",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "主机 A（位于 TCP/IP v4 网络 A）向主机 B（位于 TCP/IP v4 网络 B）发送 IP 数据报 D。假设在传输过程中未发生错误。当 D 到达 B 时，以下哪些 IP 首部字段可能与原始数据报 D 不同？\n\n(i) TTL\n(ii) 校验和\n(iii) 分片偏移",
@@ -22044,7 +22044,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0715",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "一个最大传输单元（MTU）为 1500 字节的 IP 路由器接收到一个总长度为 4404 字节、IP 首部长度为 20 字节的 IP 数据报。该路由器为此数据报生成的第三个 IP 分片中，相关字段的取值是（ ）：",
@@ -22075,7 +22075,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0716",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个分组交换网络中，数据包从源到目的地沿着一条包含两个中间节点的单一路径进行路由。如果消息大小为 24 字节，每个数据包包含 3 字节的头部，则最佳分组大小是（ ）。",
@@ -22137,7 +22137,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0718",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-010",
     "type": "single",
     "difficulty": 2,
     "stem": "某路由器的路由表如下所示：\n\n| Destination | Sub net mask | Interface |\n| --- | --- | --- |\n| 128.75.43.0 | 255.255.255.0 | Eth0 |\n| 128.75.43.0 | 255.255.255.128 | Eth1 |\n| 192.12.17.5 | 255.255.255.255 | Eth3 |\n| default |  | Eth2 |\n\n目标地址为**128.75.43.16**和**192.12.17.10**的数据包将分别通过哪个接口转发？（ ）",
@@ -22168,7 +22168,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0719",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑三个 IP 网络 A、B 和 C。网络 A 中的主机 HA 向网络 C 中的主机 HC 发送消息，每条消息包含 180 字节的应用层数据。TCP 层在消息前添加 20 字节的头部。该消息通过中间网络 B 传输。每个网络的最大分组大小（包括 20 字节的 IP 头部）为：\n\nA : 1000 字节\nB : 100 字节\nC : 1000 字节\n\n网络 A 与 B 通过 1 Mbps 链路连接，而 B 与 C 通过 512 Kbps 链路连接（bps = bit/s）。假设分组正确交付，在最佳情况下，一个应用层消息到达目的地时，IP 层总共接收多少字节（含头部）？仅考虑数据分组。（ ）\n\n```\n-------------     1 Mbps     -------------      512 Kbps    -------------\n| network A |----------------| network B |------------------| newtork C |\n-------------                -------------                  -------------\n```",
@@ -22199,7 +22199,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0720",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "继续上一题，问应用数据传输到主机 HC 的速率是多少？忽略错误、确认和其他开销。（ ）",
@@ -22230,7 +22230,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0721",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "下列以下关于互联网协议（IP）的说法中，哪一项是错误的？（ ）",
@@ -22261,7 +22261,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0722",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-010",
     "type": "single",
     "difficulty": 2,
     "stem": "路由器使用转发表条目转发数据包。传入数据包的网络地址可能与多个条目匹配。路由器如何解决此问题（ ）？",
@@ -22292,7 +22292,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0723",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-010",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下路由器的路由表：\n\n| Prefix | Next Hop |\n| --- | --- |\n| 192.24.0.0/18 | D |\n| 192.24.12.0/22 | B |\n\n考虑以下三个 IP 地址：\n\n- 192.24.0.0/18\n- 192.24.12.0/22\n- 192.24.54.0\n\n这三个目标 IP 地址对应的分组将如何转发？（ ）",
@@ -22323,7 +22323,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0724",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪一项 IP 头部字段不会被典型的 IP 路由器（非 NAT 路由器）修改？（ ）",
@@ -22447,7 +22447,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0728",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "在 TCP/IP 协议套件中，以下哪一项**不是**IP 首部的组成部分（ ）？",
@@ -22478,7 +22478,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0729",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "假设某 TCP 连接的最大发送窗口尺寸为 12000 字节，每个数据包大小为 2000 字节。在某一时刻，该连接处于慢启动阶段，当前发送窗口为 4000 字节。随后发送方收到两个确认应答。假设无数据包丢失且无超时发生，当前发送窗口的最大可能值是多少？（ ）",
@@ -22509,7 +22509,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0730",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-011",
     "type": "single",
     "difficulty": 2,
     "stem": "路径追踪（Traceroute）报告了从主机 A 到主机 B 的数据包可能经过的路由。以下哪个选项代表了路径追踪用于识别这些主机的技术？（ ）",
@@ -22540,7 +22540,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0731",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "计数到无穷大问题是与以下哪项相关的？（ ）",
@@ -22571,7 +22571,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0732",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个通信网络中，一个长度为L比特的数据包以概率p1​通过链路L1​，或以概率p2​通过链路L2​。链路L1​和L2​的比特错误概率分别为b1​和b2​。该数据包通过 L1 或 L2 接收无错误的概率是（ ）：",
@@ -22633,7 +22633,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0734",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-019",
     "type": "single",
     "difficulty": 2,
     "stem": "假设主机 “host1.mydomain.dom” 的 IP 地址为 145.128.16.8。以下哪个选项最适合作为执行该 IP 的反向查询步骤序列？在下列选项中，“NS” 是 “nameserver” 的缩写。",
@@ -22664,7 +22664,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0735",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "一个大小为 1000 字节的 IP 数据报到达路由器。该路由器需要将此数据报转发到最大传输单元（MTU）为 100 字节的链路上。假设 IP 首部长度为 20 字节。该 IP 数据报在传输时将被划分为多少个分片？（ ）。",
@@ -22695,7 +22695,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0736",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项陈述是正确的？（ ）",
@@ -22726,7 +22726,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0737",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "两种流行的路由算法是距离向量（Distance Vector，DV）和链路状态（Link State，LS）路由。以下哪项正确？\n\n(S1) 无限计数问题是 DV 特有的，不会出现在 LS 路由中\n(S2) 在 LS 中，最短路径算法仅在一个节点上运行\n(S3) 在 DV 中，最短路径算法仅在一个节点上运行\n(S4) DV 所需的网络消息数量少于 LS",
@@ -22788,7 +22788,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0739",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个长度为 4500 字节的 IP 数据包，其中包含 20 字节的 IPv4 首部和 40 字节的 TCP 首部。该数据包被转发到一个支持最大传输单元（MTU）为 600 字节的 IPv4 路由器。假设所有传出分片中的 IP 首部长度均为 20 字节。假设第一个分片中存储的分片偏移值为 0。第三个分片中存储的分片偏移值是（ ）。注意：这是一个数值类型题目。",
@@ -22819,7 +22819,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0740",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-027",
     "type": "single",
     "difficulty": 2,
     "stem": "主机在启动时使用的 IP 地址是（  ）。",
@@ -22850,7 +22850,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0741",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-014",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪些陈述是正确的？\n\n(a) IPv4 基本头部中的分片字段已移动到 IPv6 的分片扩展头部中。\n(b) 认证扩展头部是 IPv6 新增的特性。\n(c) IPv6 未实现记录路由选项。",
@@ -22881,7 +22881,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0742",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "在 10 Mbps 网络上的节点 X 由一个令牌桶进行调节。令牌桶以 2 Mbps 的速度填充，初始容量为 16 兆比特。X 以 10 Mbps 全速率传输的最大持续时间是（ ）秒。",
@@ -22912,7 +22912,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0743",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "动态路由协议使路由器能够（ ）",
@@ -22974,7 +22974,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0745",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项陈述是错误的？（ ）",
@@ -23005,7 +23005,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0746",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "带宽为 10 Mbps 的网络平均每分钟只能传输 12,000 帧，每帧平均携带 10,000 位。该网络的吞吐量是多少？（ ）",
@@ -23036,7 +23036,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0747",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "在数据包通过流量路由设备传输过程中，修改 IP 数据包头部的 IP 地址信息的过程称为（ ）",
@@ -23067,7 +23067,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0748",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "OSPF 路由协议使用的路由算法是什么？（ ）",
@@ -23098,7 +23098,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0749",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 IP 数据包到达，其分片偏移值为 100，首部长度字段（HLEN）值为 5，总长度字段值为 200。该数据包中最后一个字节的编号是多少？（ ）",
@@ -23129,7 +23129,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0750",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "假设信道的传输速率为 32kbps。如果从源到目的地有‘8’条路由路径，且每个数据包 p 包含 8000 位。发送数据包 P 的总端到端延迟是（ ）。",
@@ -23160,7 +23160,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0751",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 IP 数据包到达时，前 8 位为 0100 0010。以下哪项是正确的？（ ）",
@@ -23191,7 +23191,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0752",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-010",
     "type": "single",
     "difficulty": 2,
     "stem": "一个超网的第一个地址是 205.16.32.0，子网掩码为 255.255.248.0。路由器收到 4 个目的地址的分组，其中哪个分组属于该超网？\n\n（A）205.16.42.56\n（B）205.17.32.76\n（C）205.16.31.10\n（D）205.16.39.44",
@@ -23253,7 +23253,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0754",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-014",
     "type": "single",
     "difficulty": 2,
     "stem": "IPv6 不支持以下哪种寻址模式（ ）？",
@@ -23315,7 +23315,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0756",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-012",
     "type": "single",
     "difficulty": 2,
     "stem": "在 IPv4 数据报中，以下哪个字段与分片无关？（ ）",
@@ -23346,7 +23346,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0757",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项不是网络层的拥塞控制策略（ ）？",
@@ -23377,7 +23377,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0758",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "一个带宽为 10 Mbps 的网络平均每分钟只能传输 15000 帧，每帧平均携带 8000 比特。该网络的吞吐量是多少？（ ）",
@@ -23408,7 +23408,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0759",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-022",
     "type": "single",
     "difficulty": 2,
     "stem": "在隧道模式下使用 IPSEC 会导致（ ）",
@@ -23439,7 +23439,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0760",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-011",
     "type": "single",
     "difficulty": 2,
     "stem": "在局域网（LAN）中，IP 数据报是如何传输的？（ ）",
@@ -23470,7 +23470,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0761",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "如果一个内网使用链路状态路由（link state routing），其中有 5 个路由器和 6 个网络，那么共有多少张路由表？（ ）",
@@ -23501,7 +23501,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0762",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-010",
     "type": "single",
     "difficulty": 2,
     "stem": "当网络 A 上的主机向网络 B 上的主机发送消息时，路由器查看的是哪个地址？（ ）",
@@ -23532,7 +23532,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0763",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个包含 n 台设备的网络中，网状拓扑结构需要（  ）条全双工模式链路。",
@@ -23563,7 +23563,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0764",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-006",
     "type": "single",
     "difficulty": 2,
     "stem": "（ ）是一种面向比特的协议，用于点对点和多点链路的通信。",
@@ -23594,7 +23594,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0765",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "假设源 S 和目的 D 通过中间路由器 R 连接。在从 S 到 D 的传输过程中，数据包需要访问网络层和数据链路层多少次？（ ）",
@@ -23625,7 +23625,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0766",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "假设源 S 和目的 D 通过两个标记为 R 的中间路由器连接。确定在从 S 到 D 的传输过程中，每个数据包必须访问网络层和数据链路层多少次？（ ）",
@@ -23656,7 +23656,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0767",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个源计算机(S)正在通过一个由两个路由器(R1​和R2​)以及三条链路(L1​,L2​和L3​)组成的网络向一个目标计算机(D)传输一个大小为106比特的文件。L1​连接S到R1​；L2​连接R1​到R2​；L3​连接R2​到D。假设每条链路的长度为100公里。假设信号在每条链路上以108米/秒的速度传播。假设每条链路的带宽为1Mbps。假设文件被分解成1000个数据包，每个数据包的大小为1000比特。求文件从S传输到D的传输和传播延迟的总和是多少？",
@@ -23687,7 +23687,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0768",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-010",
     "type": "single",
     "difficulty": 2,
     "stem": "无类别域间路由（CIDR）接收到一个地址为 131.23.151.76 的数据包。路由器的路由表包含以下条目：\n\n| 前缀 | 接口编号 |\n| --- | --- |\n| 131.16.0.0/12 | 3 |\n| 131.28.0.0/14 | 5 |\n| 131.19.0.0/16 | 2 |\n| 131.22.0.0/15 | 1 |\n\n该数据包将被转发到输出接口标识符为 (  ) 的接口。",
@@ -23749,7 +23749,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0770",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含 720 个路由器的子网。如果选择三级层次结构，包括八个簇，每个簇包含 9 个区域，每个区域有 10 个路由器，则路由表中的总条目数为（  ）。",
@@ -23780,7 +23780,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0771",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-011",
     "type": "single",
     "difficulty": 2,
     "stem": "目标地址不在本地 TCP/IP 网络段的数据包会被发送到（ ）。",
@@ -23811,7 +23811,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0772",
     "subject": "cn",
-    "knowledgeId": "k-cn-009",
+    "knowledgeId": "k-cn-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有五个结点的网络如下图所示：\n\n\n网络使用**距离向量路由协议（Distance Vector Routing Protocol）**。一旦路径稳定，各节点的距离向量如下所示：\n\n- **N1**: (0, 1, 7, 8, 4)\n- **N2**: (1, 0, 6, 7, 3)\n- **N3**: (7, 6, 0, 2, 6)\n- **N4**: (8, 7, 2, 0, 4)\n- **N5**: (4, 3, 6, 4, 0)\n\n每个距离向量表示从当前节点到其他节点（N1 到 N5）的最短已知路径的距离，其中到自身的距离为 0。所有链路是对称的，且代价在两个方向上相同。在每一轮中，所有节点与其邻居交换距离向量，然后更新自己的距离向量。\n\n在两轮更新之间，链路的任何变化只会导致相连的两个节点改变其距离向量中相应的一项。\n\n现在，链路**N2 − N3**的代价降低为**2**（双向）。在下一轮更新后，链路**N1 − N2**失效，代价变为 ∞。**N2**将立即反映这一变化，其距离向量中对应代价设为 ∞。\n\n**在下一轮更新后，N3 的距离向量中到 N1 的代价将是多少？**",
@@ -23879,7 +23879,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0774",
     "subject": "cn",
-    "knowledgeId": "k-cn-003",
+    "knowledgeId": "k-cn-024",
     "type": "single",
     "difficulty": 2,
     "stem": "电话系统的典型参数是信道带宽为 3000Hz，信噪比为 30DB，则该系统的最大数据传输率为（ ）。",
@@ -23941,7 +23941,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0776",
     "subject": "cn",
-    "knowledgeId": "k-cn-003",
+    "knowledgeId": "k-cn-024",
     "type": "single",
     "difficulty": 2,
     "stem": "列因素中，不会影响信道数据传输率的是（ ）。",
@@ -24034,7 +24034,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0779",
     "subject": "cn",
-    "knowledgeId": "k-cn-003",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "当数据由计算机 A 送至计算机 B 时不对数据进行封装处理工作的是（ ）。",
@@ -24096,7 +24096,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0781",
     "subject": "cn",
-    "knowledgeId": "k-cn-003",
+    "knowledgeId": "k-cn-024",
     "type": "single",
     "difficulty": 2,
     "stem": "已知某信道的数据传输速率为 64kb/s，一个载波信号码元有 4 个有效离散值，则该信道的波特率为（ ）。",
@@ -24158,7 +24158,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0783",
     "subject": "cn",
-    "knowledgeId": "k-cn-003",
+    "knowledgeId": "k-cn-024",
     "type": "single",
     "difficulty": 2,
     "stem": "影响信道最大传输速率的因素主要有（ ）。",
@@ -24189,7 +24189,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0784",
     "subject": "cn",
-    "knowledgeId": "k-cn-003",
+    "knowledgeId": "k-cn-024",
     "type": "single",
     "difficulty": 2,
     "stem": "电话系统的典型参数是信道带宽为 3000Hz，信噪比为 30B，则该系统的最大数据传输率为（ ）。",
@@ -24220,7 +24220,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0785",
     "subject": "cn",
-    "knowledgeId": "k-cn-003",
+    "knowledgeId": "k-cn-024",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -24301,7 +24301,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0788",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑 TCP 的 AIMD 算法的一个实例，其中慢启动阶段开始时窗口大小为 2 MSS，第一次传输开始时的阈值为 8 MSS。假设第五次传输期间发生超时，请计算第十次传输结束时的拥塞窗口大小（ ）。",
@@ -24363,7 +24363,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0790",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "在建立 TCP 连接时，初始序列号需通过一个即使主机关闭仍持续运行的时间戳（ToD）时钟生成。该时钟计数器的低 32 位将用于初始序列号。时钟计数器每 ms 递增一次。已知最大数据包生存时间为 64 秒。\n以下哪个选项最接近于连接中用于数据包的序列号增加的最小允许速率？（ ）",
@@ -24394,7 +24394,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0791",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪个系统调用会导致发送 SYN 数据包？（ ）",
@@ -24425,7 +24425,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0792",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "在 TCP 拥塞控制算法的慢启动阶段，拥塞窗口的大小（ ）",
@@ -24487,7 +24487,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0794",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "假设 TCP 连接在发生超时时拥塞窗口的大小为 32KB。该连接的往返时间（RTT）为 100 ms，使用的最大报文段长度（MSS）为 2KB。TCP 连接恢复到 32KB 拥塞窗口所需的时间（单位：ms）是（  ）。",
@@ -24549,7 +24549,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0796",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "使用 n 位帧序列号的选择性拒绝协议的数据传输最大窗口大小是（ ）：",
@@ -24642,7 +24642,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0799",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "假设两台主机通过 TCP 连接传输一个大文件。关于该 TCP 连接，以下哪些陈述是**错误的**？（ ）\n\n1. 如果某个分段的序列号为 m，则后续分段的序列号**一定**是 m+1。\n2. 在任意时刻，如果估计的往返时间为 t 秒，则重传超时时间**一定**设置为大于或等于 t 秒。\n3. TCP 连接过程中，接收方通告窗口的大小**从不**改变。\n4. 发送方未确认的字节数**始终**小于或等于通告窗口的大小。",
@@ -24673,7 +24673,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0800",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "一条链路的传输速率为106bit/s，使用大小为 1000 字节的数据分组。假设确认帧的传输延迟可以忽略不计，且其传播延迟与数据分组的传播延迟相同。同时假设节点处的处理延迟可忽略不计。在此配置下，停等协议的效率恰好为 25%。单向传播延迟（以 ms 为单位）的值是（ ）。",
@@ -24704,7 +24704,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0801",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "确定服务器进程必须调用`accept`、`bind`、`listen`和`recv`函数的正确顺序（根据 UNIX 套接字 API）（ ）。",
@@ -24735,7 +24735,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0802",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "假设某 TCP 连接的带宽为 1048560 位/秒。设 α 为需要启用 TCP 窗口缩放选项时的 RTT（以 ms 为单位，四舍五入取整），β 为启用窗口缩放选项后的最大可能窗口大小。则 α 和 β 的值分别为：",
@@ -24766,7 +24766,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0803",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下陈述：\n\nI. TCP 连接是全双工的。\nII. TCP 没有选择性确认选项。\nIII. TCP 连接是消息流。\n\n上述说法正确的是（）。",
@@ -24797,7 +24797,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0804",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个连接两个相距 8000 公里的系统的网络。该网络的带宽为 500 × 10⁶ 位/秒，媒体的传播速度为 4 × 10⁶ 米/秒。需要为该网络设计一个 Go-Back-N 滑动窗口协议。平均数据包大小为 10⁷ 位。要求网络以满容量运行。假设节点的处理延迟可以忽略不计。那么，序列号字段的最小位数应为（ ）。",
@@ -24828,7 +24828,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0805",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "在一条 TCP 连接中，当前拥塞窗口大小为 Congestion Window = 4 KB。接收方通告的窗口大小为 Advertise Window = 6 KB。发送方已发送的最后一个字节是 LastByteSent = 10240，接收方已确认的最后一个字节是 LastByteAcked = 8192。发送方当前的窗口大小是（ ）。",
@@ -24859,7 +24859,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0806",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下关于 TCP 中使用的超时值的陈述：\n\ni. 超时值在整个连接期间被设置为 TCP 连接建立期间测量的 RTT（往返时间）。\nii. 使用适当的 RTT 估计算法来设置 TCP 连接的超时值。\niii. 超时值被设置为发送方到接收方传播延迟的两倍。\n\n以下哪个选项正确？（ ）",
@@ -24890,7 +24890,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0807",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个 TCP 连接，当前处于没有未确认 ACK 的状态。发送方连续发送了两个数据段，第一个段的序列号是 230，第二个段的序列号是 290。第一个段丢失了，但第二个段被接收方正确接收。设 X 表示第一个段中携带的数据量（以字节为单位），Y 表示接收方发送的确认号（ACK number）。\n\nX 和 Y 的值依次为（ ）：",
@@ -24921,7 +24921,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0808",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪些陈述是正确的？\n\n(S1) TCP 同时处理拥塞控制和流量控制\n(S2) UDP 处理拥塞控制但不处理流量控制\n(S3) 快速重传机制处理拥塞控制但不处理流量控制\n(S4) 慢启动机制同时处理拥塞控制和流量控制",
@@ -24952,7 +24952,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0809",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "对于 TCP 连接建立的三次握手的过程。以下哪些陈述是正确的？\n\n(S1) 服务器发送的 SYN+ACK 丢失将无法建立连接\n(S2) 客户端发送的 ACK 丢失将无法建立连接\n(S3) 在无数据包丢失的情况下，服务器状态机将经历 LISTEN → SYN_RCVD → SYN_SENT → ESTABLISHED 的转换\n(S4) 在无数据包丢失的情况下，服务器状态机将经历 LISTEN → SYN_RCVD → ESTABLISHED 的转换",
@@ -24983,7 +24983,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0810",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下关于 TCP 拥塞控制算法慢启动阶段的陈述。注意，cwnd 表示 TCP 拥塞窗口，MSS 表示最大报文段长度。\n\n(1) 每个成功的确认使 cwnd 增加 2 个 MSS。\n(2) 每个成功的确认使 cwnd 大约翻倍。\n(3) 每个往返时间（RTT）内 cwnd 增加 1 个 MSS。\n(4) 每个往返时间（RTT）内 cwnd 大约翻倍。\n\n以下哪一项是正确的？（ ）",
@@ -25014,7 +25014,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0811",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个端到端带宽为 1 Gbps（= 10⁹ bit/秒）的长期 TCP 会话。该会话以序列号 1234 开始。在该序列号可以再次使用之前的最小时间（单位：秒，四舍五入到最接近的整数）是（ ）。",
@@ -25076,7 +25076,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0813",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "在 OSI 参考模型中，以下哪一层也被称为端到端层？（ ）",
@@ -25107,7 +25107,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0814",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-019",
     "type": "single",
     "difficulty": 2,
     "stem": "通常 TCP 是可靠的，而 UDP 不可靠。DNS 需要可靠性却使用 UDP 的原因是（ ）：",
@@ -25138,7 +25138,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0815",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-023",
     "type": "single",
     "difficulty": 2,
     "stem": "A 站使用 32 字节的数据包通过滑动窗口协议向 B 站发送消息。A 与 B 之间的往返时延为 40ms，且 A 与 B 路径上的瓶颈带宽为 64kbps。A 应使用的最佳窗口大小是多少？（ ）",
@@ -25169,7 +25169,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0816",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "应用程序层可以向下传递给 TCP 层的最大数据量是多少？（ ）",
@@ -25200,7 +25200,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0817",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "TCP 中确认号（ACK number）为 1000 时，总是意味着（ ）",
@@ -25231,7 +25231,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0818",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下陈述：\n\nA. 高速以太网使用光纤传输。\nB. 以太网点对点协议（PPPoE）是一种网络协议，用于将以太网帧内封装 PPP 帧。\nC. 高速以太网不使用光纤传输。\nD. 以太网点对点协议（PPPoE）是一种网络协议，用于将 PPP 帧内封装以太网帧。\n\n以下哪项是正确的？（ ）",
@@ -25262,7 +25262,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0819",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-020",
     "type": "single",
     "difficulty": 2,
     "stem": "假设你正在使用网页浏览器浏览万维网并尝试访问 Web 服务器。所使用的底层协议和端口号是什么（ ）？",
@@ -25293,7 +25293,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0820",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "互联网体系结构中传输层的协议数据单元是（ ）：",
@@ -25324,7 +25324,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0821",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-002",
     "type": "single",
     "difficulty": 2,
     "stem": "一个设备以 2000 bps 的速率发送数据。发送包含 100,000 个字符的文件需要多长时间？（ ）",
@@ -25355,7 +25355,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0822",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "TCP 段的最大有效载荷是（ ）：",
@@ -25386,7 +25386,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0823",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项不是 TCP 首部中的字段（ ）？",
@@ -25448,7 +25448,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0825",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-001",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪些陈述是正确的？\n\n(a) 网络的三大类是：电路交换网络、分组交换网络、报文交换网络\n(b) 电路交换网络在建立阶段不需要预留资源\n(c) 分组交换中，分组无需资源分配",
@@ -25479,7 +25479,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0826",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-005",
     "type": "single",
     "difficulty": 2,
     "stem": "为了保证最多能纠正 t 个错误，分组码的最小汉明距离必须为（ ）。",
@@ -25510,7 +25510,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0827",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-020",
     "type": "single",
     "difficulty": 2,
     "stem": "假设您通过网页浏览器向 Web 服务器请求了一个网页。初始时浏览器缓存为空，且浏览器配置为以**非持久模式**发送 HTTP 请求。该网页包含文本和五张非常小的图片。在浏览器中完全显示该网页所需的最小 TCP 连接数是（  ）。",
@@ -25541,7 +25541,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0828",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-018",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个客户端与服务器之间的 TCP 连接，其参数如下：往返时间（RTT）为 6 ms，接收方通告窗口大小为 50 KB，客户端的慢启动阈值为 32 KB，最大报文段长度（MSS）为 2 KB。连接在 t=0 时刻建立。假设传输过程中没有超时和错误。那么，在所有确认应答处理完毕后，t+60 ms 时刻的拥塞窗口大小（单位：KB）是（  ）。",
@@ -25572,7 +25572,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0829",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑主机 P 和 Q 之间 TCP 连接建立时遵循的三次握手机制。设 X 和 Y 分别为 P 和 Q 随机选择的 32 位初始序列号。假设 P 向 Q 发送一个 TCP 连接请求报文段，其中 SYN 位=1，序号=X，确认位=0。若 Q 接受该连接请求，则 Q 发送给 P 的 TCP 报文段首部中包含的信息是以下哪一项？",
@@ -25603,7 +25603,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0830",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 TCP 服务器应用程序被编程为在主机 S 上监听端口号 P。一个 TCP 客户端通过网络连接到该 TCP 服务器。假设当 TCP 连接处于活动状态时，服务器机器 S 发生崩溃并重新启动。假设客户端未使用 TCP 保活计时器。以下哪些行为是**不可能**发生的（ ）？",
@@ -25634,7 +25634,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0831",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-022",
     "type": "single",
     "difficulty": 2,
     "stem": "SSL 不负责以下哪项功能（ ）？",
@@ -25665,7 +25665,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0832",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-017",
     "type": "single",
     "difficulty": 2,
     "stem": "糊涂窗口综合症是与（ ）相关的问题。",
@@ -25696,7 +25696,7 @@ export const questionsExercise = [
   {
     "id": "q-cn-x0833",
     "subject": "cn",
-    "knowledgeId": "k-cn-015",
+    "knowledgeId": "k-cn-016",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪个 TCP 首部的控制栏位用於指定发送方没有更多数据要传输？（ ）",
@@ -26037,7 +26037,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0844",
     "subject": "os",
-    "knowledgeId": "k-os-009",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "在以下单处理器系统的进程状态转换图中，假设就绪状态中始终存在一些进程。现在考虑以下陈述：\n\n\nI. 如果一个进程执行了转换 D，则会立即导致另一个进程执行转换 A。\nII. 当另一个进程 P1 处于运行状态时，处于阻塞状态的进程 P2 可以执行转换 E。\nIII. 操作系统使用抢占式调度。\nIV. 操作系统使用非抢占式调度。\n\n以上哪些陈述是正确的？（ ）",
@@ -26322,7 +26322,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0853",
     "subject": "os",
-    "knowledgeId": "k-os-009",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "对于具有 n 个 CPU 的计算机系统，就绪状态中进程的最大数量是（ ）",
@@ -26446,7 +26446,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0857",
     "subject": "os",
-    "knowledgeId": "k-os-009",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种磁盘调度策略最有可能提供最高的吞吐量？（ ）",
@@ -27283,7 +27283,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0884",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一台计算机有六个磁带驱动器，有 n 个进程竞争使用它们。每个进程可能需要两个驱动器。为了使系统处于无死锁状态，n 的最大值是多少（ ）？",
@@ -27314,7 +27314,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0885",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "每个进程 Pi（i=1&mldr;9）的代码如下：\n\n```\nrepeat\n    P(mutex)\n    {Critical section}\n    V(mutex)\nforever\n```\n\nP10 的代码与此相同，但将`P(mutex)`替换为`V(mutex)`。在任意时刻，最多有多少个进程可以同时处于临界区？",
@@ -27345,7 +27345,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0886",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-007",
     "type": "single",
     "difficulty": 2,
     "stem": "解决“就餐哲学家问题”并避免死锁的一种方法是（ ）：",
@@ -27376,7 +27376,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0887",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -27395,7 +27395,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0888",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "一个系统共享 9 个磁带驱动器。进程的当前分配和最大需求如下所示：以下哪项最能描述系统的当前状态？（ ）\n\n| 进程 | 当前分配 | 最大需求 |\n| --- | --- | --- |\n| P1 | 3 | 7 |\n| P2 | 1 | 6 |\n| P3 | 3 | 5 |",
@@ -27426,7 +27426,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0889",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个系统中有 3 个进程共享 4 个同类型资源实例。每个进程最多可以请求 K 个实例。资源实例只能一次请求或释放一个。始终避免死锁的最大 K 值是（ ）。",
@@ -27457,7 +27457,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0890",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个系统中，存在三种资源类型：E、F 和 G。四个进程 P0、P1、P2 和 P3 并发执行。初始时，进程通过名为 Max 的矩阵声明其最大资源需求。例如，Max[P2, F] 表示 P2 所需的最大 F 资源实例数。任意状态下分配给各进程的资源实例数由名为 Allocation 的矩阵给出。\n\n考虑一个系统状态，其 Allocation 矩阵如下所示，且当前可用资源仅包含 3 个 E 实例和 3 个 F 实例。\n\n\n从死锁避免的角度来看，以下哪一项是正确的？（ ）",
@@ -27494,7 +27494,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0891",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "Dijkstra 银行家算法解决了什么问题？（ ）",
@@ -27618,7 +27618,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0895",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "当进程因死锁而回滚时，可能产生的负面作用是（ ）",
@@ -27711,7 +27711,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0898",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下系统运行n个进程的快照。进程i持有Xi​个资源R的实例，1≤i≤n。当前，所有R的实例都被占用。此外，对于所有i，进程i在持有其已有的Xi​实例的同时，还请求了额外的Yi​实例。恰好存在两个进程p和q，使得Yp​=Yq​=0。以下哪一项可以作为保证系统不会进入死锁状态的必要条件？",
@@ -27742,7 +27742,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0899",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一个系统包含三个程序，每个程序运行时需要三个磁带单元。为了确保系统永远不会发生死锁，该系统至少需要（  ）个磁带单元。",
@@ -27773,7 +27773,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0900",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一个系统有 6 个相同的资源，N 个进程竞争这些资源。每个进程最多请求 2 个资源。以下哪个 N 的值可能导致死锁？（ ）",
@@ -27804,7 +27804,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0901",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下在具有互斥资源的系统中防止死锁的策略：\n\nI. 进程应在执行开始时获取所有所需资源。如果任何资源不可用，则释放已获取的所有资源。\nII. 资源被唯一编号，进程只能按递增的资源编号请求资源。\nIII. 资源被唯一编号，进程只能按递减的资源编号请求资源。\nIV. 资源被唯一编号。进程只能请求当前所持资源编号更大的资源。\n\n上述哪些策略可用于防止死锁？（ ）",
@@ -27835,7 +27835,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0902",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -27854,7 +27854,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0903",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-007",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下生产者 - 消费者同步问题的解决方案。共享缓冲区大小为 N。定义了三个信号量 empty、full 和 mutex，其初始值分别为 0、N 和 1。信号量 empty 表示缓冲区中可供消费者读取的可用槽位数量；信号量 full 表示缓冲区中可供生产者写入的可用槽位数量。代码中的占位符变量 P、Q、R 和 S 可以被分配为 empty 或 full。有效的信号量操作是：wait() 和 signal()。以下哪一组对 P、Q、R 和 S 的赋值能产生正确的解决方案？\n\n```\ndo {\n    wait(P);\n    wait(mutex);\n    // Add item to buffer\n    signal(mutex);\n    signal(Q);\n} while(1);\n```\n```\ndo {\n    wait(R);\n    wait(mutex);\n    // Consume item from buffer;\n    signal(mutex);\n    signal(S);\n} while(1);\n```",
@@ -27916,7 +27916,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0905",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "如果系统中有三个进程 P1、P2 和 P3 正在运行，它们对同类资源的最大需求分别为 3、4 和 5。为确保系统永远不会发生死锁，至少需要多少个资源？",
@@ -27947,7 +27947,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0906",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个拥有 m 个同类资源的系统。这些资源由三个进程 A、B、C 共享，它们的峰值需求分别为 3、4、6。为确保系统永远不会发生死锁，m 的最小值是（ ）。",
@@ -27978,7 +27978,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0907",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "三个并发进程 X、Y 和 Z 分别执行访问和更新某些共享变量的不同代码段。进程 X 在进入代码段前对信号量 a、b 和 c 执行 P 操作（即 wait）；进程 Y 对信号量 b、c 和 d 执行 P 操作；进程 Z 对信号量 c、d 和 a 执行 P 操作。每个进程完成代码段的执行后，会对其三个信号量执行 V 操作（即 signal）。所有信号量均为二进制信号量，初始值为 1。以下哪一项表示进程调用 P 操作的无死锁顺序？",
@@ -28009,7 +28009,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0908",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有 4 种资源的系统：R1（3 个单位）、R2（2 个单位）、R3（3 个单位）、R4（2 个单位）。系统采用非抢占式资源分配策略。在任意时刻，如果请求无法完全满足，则不会被处理。\n\n有三个进程 P1、P2 和 P3 独立执行时的资源请求如下：\n\n```\nt=0: 请求 2 个单位的 R2  \nt=1: 请求 1 个单位的 R3  \nt=3: 请求 2 个单位的 R1  \nt=5: 释放 1 个单位的 R2 和 1 个单位的 R1  \nt=7: 释放 1 个单位的 R3  \nt=8: 请求 2 个单位的 R4  \nt=10: 完成  \n```\n进程 P1\n```\nt=0: 请求 2 个单位的 R3  \nt=2: 请求 1 个单位的 R4  \nt=4: 请求 1 个单位的 R1  \nt=6: 释放 1 个单位的 R3  \nt=8: 完成  \n \n```\n进程 P2\n```\nt=0: 请求 1 个单位的 R4  \nt=2: 请求 2 个单位的 R1  \nt=5: 释放 2 个单位的 R1  \nt=7: 请求 1 个单位的 R2  \nt=8: 请求 1 个单位的 R3  \nt=9: 完成  \n```\n进程 P3\n若所有三个进程从时间 t=0 开始并发运行，以下哪项陈述是正确的？（ ）",
@@ -28040,7 +28040,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0909",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一个系统有n个资源R0​,⋯,Rn−1​和 k 个进程 P₀, &mldr;, Pₖ₋₁。每个进程 Pᵢ 的资源请求逻辑实现如下：\n\n```\nif (i % 2 == 0) {\n    if (i < n) request Ri;\n    if (i+2 < n) request Ri+2;\n}\nelse {\n    if (i < n) request Rn-i;\n    if (i+2 < n) request Rn-i-2;\n}\n```\n在以下哪种情况下可能发生死锁？（ ）",
@@ -28071,7 +28071,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0910",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "一个操作系统在管理三个进程 P0、P1 和 P2 对三种资源类型 X、Y 和 Z 的分配时，使用银行家算法进行死锁避免。下表展示了当前系统状态。其中，Allocation 矩阵显示了每个进程当前分配的每种资源数量，Max 矩阵显示了每个进程在其执行过程中所需的每种资源最大数量。\n\n```\n          Allocation          Max\n         X   Y   Z         X   Y   Z\nP0       0   0   1         8   4   3\nP1       3   2   0         6   2   0\nP2       2   1   1         3   3   3\n```\n\n目前仍有 3 个单位的 X 资源、2 个单位的 Y 资源和 2 个单位的 Z 资源可用。系统当前处于安全状态。考虑以下两个独立的额外资源请求：\n\nREQ1: P0 请求 0 个 X 单位，\n0 个 Y 单位和 2 个 Z 单位\nREQ2: P1 请求 2 个 X 单位，\n0 个 Y 单位和 0 个 Z 单位\n\n以下哪一项是正确的？（ ）",
@@ -28102,7 +28102,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0911",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "假设有n个进程P1​,⋯,Pn​共享m个相同的资源单元，这些资源可以一次一个地被保留和释放。进程Pi​的最大资源需求为si​，其中si​>0。以下哪一项是确保不会发生死锁的充分条件？",
@@ -28133,7 +28133,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0912",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项不是有效的死锁预防方案？（ ）",
@@ -28164,7 +28164,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0913",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下针对临界区问题的解决方案。共有n个进程：P0​,P1​,⋯,Pn−1​。在代码中，函数`pmax`返回一个不小于其任何参数的整数。对于所有`i`，`t[i]`被初始化为零。关于上述解决方案，以下哪一项是正确的？（ ）\n\n```\ndo {\n    c[i]=1; t[i] = pmax(t[0],...,t[n-1])+1; c[i]=0;\n    for every j != i in {0,...,n-1} {\n        while (c[j]);\n        while (t[j] != 0 && t[j]<=t[i]);\n    }\n    Critical Section;\n    t[i]=0;\n    Remainder Section;\n} while (true);\n```",
@@ -28195,7 +28195,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0914",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一个操作系统包含 3 个用户进程，每个进程需要 2 个资源单位 R。为确保永远不会发生死锁，R 的最小资源单位数是（ ）。",
@@ -28226,7 +28226,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0915",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "进程P1​和P2​使用两个共享资源R1​和R2​。每个进程对每个资源的访问具有特定优先级。设Tij​表示进程Pi​访问资源Rj​的优先级。若Tik​>Tjk​，则进程Pi​可以从进程Pj​处抢占资源Rh​。\n\n已知以下条件：\n\n- T11​>T21​\n- T12​>T22​\n- T11​<T21​\n- T12​<T22​\n\n以下哪项条件能确保 P1 和 P2 永远不会发生死锁？（ ）",
@@ -28257,7 +28257,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0916",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "信号量用于解决以下哪些问题？（ ）\n\nI. 竞态条件\nII. 进程同步\nIII. 互斥\nIV. 以上都不是",
@@ -28288,7 +28288,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0917",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "一个操作系统有 13 个磁带驱动器。现有三个进程 P1、P2 和 P3。P1 的最大需求为 11 个磁带驱动器，P2 为 5 个，P3 为 8 个。当前 P1 已分配 6 个，P2 已分配 3 个，P3 已分配 2 个。以下哪个执行序列代表安全状态（ ）？",
@@ -28319,7 +28319,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0918",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-007",
     "type": "single",
     "difficulty": 2,
     "stem": "进程 P1 和 P2 存在生产者 - 消费者关系，通过一组共享缓冲区进行通信。\n\n```\nrepeat\n    获取一个空缓冲区\n    填充数据\n    返回一个满缓冲区\nforever\n```\nP1 操作流程\n```\nrepeat\n    获取一个满缓冲区\n    清空数据\n    返回一个空缓冲区\nforever\n```\nP2 操作流程\n增加缓冲区数量可能会导致以下哪些结果？（ ）\n\nI. 提高请求满足率（吞吐量）\nII. 降低死锁发生的可能性\nIII. 提升实现正确性的便利性",
@@ -28350,7 +28350,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0919",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个拥有 m 个相同类型资源的系统。这些资源由三个进程 P1、P2 和 P3 共享，它们的峰值需求分别为 2、5 和 7 个资源。若要使得系统不发生死锁，m 的最小值是多少？（ ）",
@@ -28381,7 +28381,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0920",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "假设系统中有 4 个进程正在运行，共有 12 个资源 R 的实例。\n每个进程的最大需求和当前分配如下：根据当前分配情况，系统是否处于安全状态？如果是，安全序列是什么？\n\n| 进程 | 最大需求 | 当前分配 |\n| --- | --- | --- |\n| P1 | 8 | 3 |\n| P2 | 9 | 4 |\n| P3 | 5 | 2 |\n| P4 | 3 | 1 |",
@@ -28412,7 +28412,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0921",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含`n`个进程和`m`种资源类型的系统。检查系统是否处于安全状态的安全算法的时间复杂度为（ ）：",
@@ -28443,7 +28443,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0922",
     "subject": "os",
-    "knowledgeId": "k-os-010",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "一个系统有四个进程和五个可分配资源。当前的分配、最大需求和可用资源如下：\n\n| 进程 | Allocated（已分配） | Maximum（最大需求） | Available（可用） |\n| --- | --- | --- | --- |\n| A | 1 0 2 1 1 | 1 1 2 1 3 | 0 0 x 1 1 |\n| B | 2 0 1 1 0 | 2 2 2 1 0 |  |\n| C | 1 1 0 1 0 | 2 1 3 1 0 |  |\n| D | 1 1 1 1 0 | 1 1 2 2 1 |  |\n\n请计算使上述系统处于安全状态的最小 x 值是（  ）。",
@@ -28474,7 +28474,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0923",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种页面置换算法会受到 Belady 异常的影响？（ ）",
@@ -28660,7 +28660,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0929",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-017",
     "type": "single",
     "difficulty": 2,
     "stem": "抖动现象发生在什么时候？（ ）",
@@ -28691,7 +28691,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0930",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "一台计算机使用 46 位虚拟地址、32 位物理地址和三级分页页表组织。页表基址寄存器存储一级表（T1）的起始地址，该表恰好占用一个页面。每个 T1 条目存储二级表（T2）页面的起始地址。每个 T2 条目存储三级表（T3）页面的起始地址。每个 T3 条目存储 32 位的页表项（PTE）。该计算机使用的处理器具有 1MB 16 路组相联、虚拟索引物理标记的缓存，缓存块大小为 64 字节。这台计算机的页面大小是多少 KB？（ ）",
@@ -28722,7 +28722,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0931",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下虚拟页面引用序列：1, 2, 3, 2, 4, 1, 3, 2, 4, 1。在一个运行于主存大小为 3 个页面帧（初始为空）的按需分页虚拟内存系统中。设 OPTIMAL、LRU 和 FIFO 分别表示对应页面置换策略下的页面错误次数。则（ ）。",
@@ -28784,7 +28784,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0933",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "一个系统使用 FIFO 页面置换策略。它有 4 个页面帧，初始时没有加载任何页面。系统首先按某种顺序访问 100 个不同的页面，然后以相反的顺序再次访问相同的 100 个页面。总共会发生多少次缺页中断？（ ）",
@@ -28815,7 +28815,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0934",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "页表中每个表项的必要内容是（ ）。",
@@ -28846,7 +28846,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0935",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "与单级页表相比，多级页表在将虚拟地址转换为物理地址时更受真实系统的青睐，这是因为（ ）。",
@@ -28877,7 +28877,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0936",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "一个处理器使用 36 位物理地址和 32 位虚拟地址，页面帧大小为 4 KB。每个页表项的大小为 4 字节。虚拟到物理地址的转换使用三级页表，其中虚拟地址的使用方式如下：\n\n- 位 30-31 用于索引一级页表\n- 位 21-29 用于索引二级页表\n- 位 12-20 用于索引三级页表\n- 位 0-11 用作页内偏移\n\n在一级、二级和三级页表的页表项中，分别需要多少位来寻址下一级页表（或页面帧）？（ ）",
@@ -28908,7 +28908,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0937",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "虚拟内存系统采用先进先出（FIFO）页面置换策略，并为进程分配固定数量的页框。考虑以下两个陈述：\n\n- P：增加分配给进程的页面框数量有时会提高页面错误率。\n- Q：某些程序不表现出局部性引用。\n\n以下哪一项是正确的？（ ）",
@@ -28939,7 +28939,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0938",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "一个进程被分配了 3 个页面帧。假设该进程的页面最初都不在内存中。进程产生以下页面引用序列（引用字符串）：1, 2, 1, 3, 7, 4, 5, 6, 3, 1。如果使用最佳页面置换策略，上述引用字符串会产生多少次页面错误？（ ）",
@@ -28970,7 +28970,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0939",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑上题中给出的数据。\n\n最近最少使用（LRU）页面置换策略是对最优页面置换策略的一种实用近似。对于上述引用字符串，与最优页面置换策略相比，LRU 策略会产生多少额外的页面错误？（ ）",
@@ -29001,7 +29001,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0940",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "一台计算机有二十个物理页框，初始时包含编号为 101 到 120 的页面。现在一个程序按顺序访问编号为 1、2、…、100 的页面，并重复该访问序列三次。以下哪种页面置换策略与最优页面置换策略在该程序中经历的页面错误次数相同？（ ）",
@@ -29032,7 +29032,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0941",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-007",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个带有 TLB 的分页硬件。假设整个页表和所有页面都在物理内存中。搜索 TLB 需要 10 ms，访问物理内存需要 80 ms。如果 TLB 命中率为 0.6，则有效内存访问时间（以 ms 为单位）是（ ）。",
@@ -29063,7 +29063,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0942",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "当缓存命中时，读操作的内存访问时间为 1 ns，缓存未命中时为 5 ns；写操作命中缓存时为 2 ns，未命中时为 10 ns。执行一条指令序列包含 100 次指令获取操作、60 次内存操作数读取和 40 次内存操作数写入。缓存命中率为 0.9。执行该指令序列的平均内存访问时间（单位：ns）是（ ）。",
@@ -29094,7 +29094,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0943",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-007",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 CPU 生成 32 位虚拟地址。页面大小为 4 KB。处理器有一个可容纳 128 个页表项的转换后备缓冲器（TLB），并且是 4 路组相联的。TLB 标记的最小尺寸是（ ）。",
@@ -29156,7 +29156,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0945",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个采用两级分页机制的系统，常规内存访问耗时 150 ns，处理页面错误需 8 ms。平均指令需要 100 ns 的 CPU 时间和两次内存访问。TLB 命中率为 90%，页面错误率为每 10000 条指令发生一次。求有效平均指令执行时间（ ）？",
@@ -29187,7 +29187,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0946",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个具有 32 位虚拟地址和 1 KB 页面大小的系统中，使用单级页表进行虚拟地址到物理地址的转换是不切实际的，因为（ ）。",
@@ -29249,7 +29249,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0948",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "某处理器使用两级页表进行虚拟地址到物理地址的转换。两级页表均存储在主存中。虚拟地址和物理地址均为 32 位宽，内存按字节寻址。在虚拟地址到物理地址的转换中，虚拟地址的最高 10 位用作一级页表的索引，接下来的 10 位用作二级页表的索引，最低 12 位作为页内偏移。假设两级页表的页表项均为 4 字节宽。此外，处理器具有一个命中率为 96% 的转译后备缓冲器（TLB），用于缓存最近使用的虚拟页号和对应的物理页号。处理器还具有一个命中率为 90% 的物理地址缓存。主存访问时间为 10 ns，缓存访问时间为 1 ns，TLB 访问时间也为 1 ns。\n\n假设不发生缺页中断，访问一个虚拟地址的平均时间大约为（保留小数点后一位）：（ ）",
@@ -29280,7 +29280,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0949",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "一个处理器使用两级页表进行虚拟地址到物理地址的转换。两级页表均存储在主存中。虚拟地址和物理地址均为 32 位宽，内存按字节寻址。在地址转换时，虚拟地址的最高 10 位作为一级页表索引，接下来的 10 位作为二级页表索引，最低 12 位作为页内偏移。假设两级页表的页表项均为 4 字节宽。此外，处理器具有命中率为 96% 的转译后备缓冲器（TLB），缓存最近使用的虚拟页号与对应物理页号。处理器还具有命中率为 90% 的物理地址缓存。主存访问时间为 10ns，缓存访问时间为 1ns，TLB 访问时间也为 1ns。\n\n假设某个进程的虚拟地址空间仅包含以下页面：从虚拟地址 0x00000000 开始的两个连续代码页，从虚拟地址 0x00400000 开始的两个连续数据页，以及从虚拟地址 0xFFFFF000 开始的一个栈页。该进程所需的页表存储空间大小为（ ）：",
@@ -29342,7 +29342,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0951",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "最佳页面置换算法会选择（ ）的页面。",
@@ -29466,7 +29466,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0955",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一台具有 64MB 物理内存和 32 位虚拟地址空间的机器。如果页面大小为 4KB，页表的大致大小是多少？（ ）",
@@ -29528,7 +29528,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0957",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-012",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑六个大小分别为 200 KB、400 KB、600 KB、500 KB、300 KB 和 250 KB 的内存分区（KB 表示千字节）。这些分区需要按顺序分配给四个大小分别为 357 KB、210 KB、468 KB 和 491 KB 的进程。如果使用最佳适配算法，哪些分区未被分配给任何进程？（ ）",
@@ -29559,7 +29559,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0958",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "一个计算机系统实现 8 KB 的页面和 32 位的物理地址空间。每个页表项包含一个有效位、一个脏位、三个权限位以及翻译信息。如果进程的页表最大尺寸为 24 兆字节，则系统支持的虚拟地址长度是（ ）位。",
@@ -29590,7 +29590,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0959",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-003",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪一项**不是**同一进程的线程所共享的？（ ）",
@@ -29621,7 +29621,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0960",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个全相联缓存，共有 8 个缓存块（编号 0-7），并有以下内存块请求序列：\n\n`4, 3, 25, 8, 19, 6, 25, 8, 16, 35, 45, 22, 8, 3, 16, 25, 7`\n\n如果使用 LRU 替换策略，内存块 7 最终会存储在哪个缓存块中？（ ）",
@@ -29652,7 +29652,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0961",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-019",
     "type": "single",
     "difficulty": 2,
     "stem": "在某个特定的 Unix 操作系统中，每个数据块大小为 1024 字节。每个节点包含 10 个直接数据块地址和三个额外地址：一个用于单级间接块，一个用于双级间接块，一个用于三级间接块。此外，每个块可以容纳 128 个块的地址。以下哪一项最接近该文件系统的最大文件大小？（ ）",
@@ -29683,7 +29683,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0962",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-021",
     "type": "single",
     "difficulty": 2,
     "stem": "一个磁盘有 200 个磁道（编号 0 到 199）。在某一时刻，它正在处理从第 120 号磁道读取数据的请求，而上一次服务的请求是针对第 90 号磁道。当前待处理的请求（按到达顺序）为：\n\n30、70、115、130、110、80、20、25。\n\n对于磁盘调度策略 SSTF（最短寻道时间优先）和 FCFS（先来先服务），磁头将改变方向多少次？（ ）",
@@ -29714,7 +29714,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0963",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在一个虚拟内存系统中，虚拟地址大小为 32 位，物理地址大小为 30 位，页面大小为 4 KB，每个页表项的大小为 32 位。主存按字节寻址。以下哪一项是每个页表项中可用于存储保护和其他信息的最大位数？（ ）",
@@ -29745,7 +29745,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0964",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有 4 组、总共 8 个高速缓存块（编号 0-7）的 2 路组相联高速缓存，主内存有 128 个块（编号 0-127）。如果采用 LRU（最近最少使用）策略进行高速缓存块替换，且初始时高速缓存中没有当前任务的任何内存块，请问在以下内存块引用序列后，高速缓存中会包含哪些内存块？\n\n引用序列为：0 5 3 9 7 0 16 55",
@@ -29776,7 +29776,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0965",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有 40 位虚拟地址和 16KB 页面大小的计算机系统。如果该系统为每个进程使用一级页表，且每个页表项需要 48 位，则每个进程的页表大小为（  ）MB。",
@@ -29807,7 +29807,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0966",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个具有十个物理页框的计算机系统。该系统提供了一个访问序列（a₁, a₂, &mldr;, a₂₀, a₁, a₂, &mldr;, a₂₀），其中每个 aᵢ 为数字。最后进先出（LIFO）页面置换策略与最佳（Optimal）页面置换策略在缺页中断次数上的差值是（ ）。",
@@ -29838,7 +29838,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0967",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-001",
     "type": "single",
     "difficulty": 2,
     "stem": "下列左侧列出了一些操作系统抽象概念，右侧列出了它们所抽象的硬件组件或机制。以下哪一组配对是正确的？（ ）\n\n|  |  |\n| --- | --- |\n| A. 线程 | 1. 中断 |\n| B. 虚拟地址空间 | 2. 内存 |\n| C. 文件系统 | 3. CPU |\n| D. 信号 | 4. 磁盘 |",
@@ -29869,7 +29869,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0968",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-007",
     "type": "single",
     "difficulty": 2,
     "stem": "分页系统使用了一个转换后备缓冲器（TLB）。TLB 访问需要 10 ns，主存访问需要 50 ns。如果 TLB 命中率为 90%，且没有页面故障，那么有效访问时间（以 ns 为单位）是多少？（ ）",
@@ -29900,7 +29900,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0969",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "假设主存初始为空，仅包含 4 个页面，每个页面大小为 16 字节。CPU 生成以下虚拟地址序列，并采用**最近最少使用（LRU）页面置换策略**：0, 4, 8, 20, 24, 36, 44, 12, 68, 72, 80, 84, 28, 32, 88, 92\n\n该序列会导致多少次页面错误？最终主存中保留的页面编号是什么？（ ）",
@@ -29931,7 +29931,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0970",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "将以下左侧虚拟内存管理中使用的标志位与下表右侧的不同用途进行匹配（ ）。\n\n| 位名称 | 功能 |\n| --- | --- |\n| I. Dirty | a. 标记页面是否有效 |\n| II. R/W | b. 写回策略 |\n| III. Reference | c. 页面保护 |\n| IV. Valid | d. 页面替换策略 |",
@@ -29962,7 +29962,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0971",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我在虚拟内存中实现了新的页面置换算法叫做**Geek 算法**，该算法的工作策略如下：\n\n- 内存中的每个页面维护一个计数器，当页面被引用且未发生缺页中断时，该计数器递增。\n- 如果发生缺页中断，则用新页面替换物理页面中计数为零或最小的页面；若存在多个计数为零或最小的页面，则使用 FIFO 策略进行替换。\n\n请计算使用该算法处理以下参考字符串时发生的缺页中断次数（假设初始有三个空闲的物理页框）：\n`A B C D A B E A B C D E B A D`",
@@ -29993,7 +29993,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0972",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "无法在不支持以下功能的硬件上实现多用户、多处理操作系统（ ）：\n\na) 地址转换\nb) 磁盘传输的直接内存存取（DMA）\nc) 至少两种 CPU 执行模式（特权和非特权）\nd) 请求分页",
@@ -30055,7 +30055,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0974",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-022",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -30105,7 +30105,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0976",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-017",
     "type": "single",
     "difficulty": 2,
     "stem": "抖动（Thrashing）带来的结果是（ ）。",
@@ -30136,7 +30136,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0977",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "页表中某页面的脏位的功能是（ ）。",
@@ -30260,7 +30260,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0981",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "一个内存管理系统有 64 个页面，每个页面大小为 512 字节。物理内存包含 32 个页框。逻辑地址和物理地址分别需要多少位？（ ）",
@@ -30291,7 +30291,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0982",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-014",
     "type": "single",
     "difficulty": 2,
     "stem": "在分段方案中考虑以下段表：\n\n| SegmentID | Base | Limit |\n| --- | --- | --- |\n| 0 | 200 | 200 |\n| 1 | 500 | 12510 |\n| 2 | 1527 | 498 |\n| 3 | 2500 | 50 |\n\n当请求的逻辑地址为段号 2 且偏移量为 1000 时会发生什么？（ ）",
@@ -30322,7 +30322,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0983",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "使用下图所示的页表，将物理地址 25 转换为虚拟地址。虚拟地址长度为 16 位，页面大小为 2048 字，物理内存大小为四个页框。\n\n| Page | Present(1-In 0-out) | Frame |\n| --- | --- | --- |\n| 0 | 1 | 3 |\n| 1 | 1 | 2 |\n| 2 | 1 | 0 |\n| 3 | 0 | - |",
@@ -30353,7 +30353,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0984",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-016",
     "type": "single",
     "difficulty": 2,
     "stem": "一台计算机有 16 页的虚拟地址空间，但主存大小只有 4 个帧。初始时内存为空。一个程序按顺序引用虚拟页面 0、2、4、5、2、4、3、11、2、10。如果使用 LRU 页面置换算法，会发生多少次页面错误？（ ）",
@@ -30384,7 +30384,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0985",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-017",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项/哪些可能是导致系统抖动的原因（ ）？",
@@ -30415,7 +30415,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0986",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个由 8 页组成、每页 1024 字的逻辑地址空间，映射到有 32 帧的物理内存。物理地址和逻辑地址各有多少位？（ ）",
@@ -30446,7 +30446,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0987",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "设 Pi 和 Pj 是两个进程，R 表示从内存中读取的变量集合，W 表示写入内存的变量集合。对于这两个进程的并发执行，以下哪项条件**不成立**？（ ）",
@@ -30477,7 +30477,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0988",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "如果在 32 位机器中页面大小为 4K 字节，则页表的大小是（ ）",
@@ -30508,7 +30508,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0989",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个使用四级页表的 32 位机器。如果 TLB 命中率为 98%，搜索 TLB 需要 20 ns，访问主存需要 100 ns，那么有效内存访问时间是多少 ns（ ）？",
@@ -30570,7 +30570,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0991",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "临界区是一个程序段（ ）",
@@ -30601,7 +30601,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0992",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个小型的 2 路组相联高速缓存，包含四个块。在选择替换块时，使用最近最少使用（LRU）策略。对于以下块地址序列 8、12、0、12、8，缓存未命中的次数是（ ）：",
@@ -30663,7 +30663,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0994",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-012",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪些陈述是正确的？（ ）\n\n(a) 当有足够的总内存空间满足请求但可用空间**不连续**时，存在外部碎片。\n\n(b) 内存碎片可以是内部的也可以是外部的。\n\n(c) 解决外部碎片的一种方法是压缩（compaction）。\n\nCode:",
@@ -30694,7 +30694,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0995",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "内存中的页面信息也称为页表。页表中每个条目的基本内容是（ ）。",
@@ -30725,7 +30725,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0996",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-012",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑为新进程分配内存。假设内存中现有的所有碎片都无法完全满足该进程的内存需求。因此，无论在哪个现有碎片中进行分配，都会产生一个更小的新碎片。以下哪一项陈述是正确的？（ ）",
@@ -30756,7 +30756,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0997",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个使用一级页表的分页系统，该页表驻留在主存中，并通过 TLB（转换后备缓冲器）进行地址转换。每次主存访问需要 100 ns（ns），TLB 查找需要 20 ns。每次页面在磁盘与主存之间的传输需要 5000 ns。假设 TLB 命中率为 95%，缺页率是 10%。假设在所有缺页中，有 20% 的情况需要先将脏页写回磁盘，然后再从磁盘读取所需页面。忽略 TLB 更新时间。\n\n平均内存访问时间（单位：ns，四舍五入到小数点后一位）是多少？（ ）",
@@ -30787,7 +30787,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0998",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-013",
     "type": "single",
     "difficulty": 2,
     "stem": "在操作系统中，以下关于分页的陈述哪些是正确的？（ ）",
@@ -30818,7 +30818,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x0999",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-co-008",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项最能描述使用内存映射 I/O 的计算机？（ ）",
@@ -30849,7 +30849,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1000",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-019",
     "type": "single",
     "difficulty": 2,
     "stem": "一个使用 300 GB 磁盘的文件系统，其文件描述符包含 8 个直接块地址、1 个间接块地址和 1 个双重间接块地址。每个磁盘块的大小为 128 字节，每个磁盘块地址的大小为 8 字节。该文件系统中文件的最大可能大小是（ ）：",
@@ -30880,7 +30880,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1001",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-019",
     "type": "single",
     "difficulty": 2,
     "stem": "在 Unix 文件系统中，非常大的文件的数据块是通过以下哪种方式分配的？（ ）",
@@ -30911,7 +30911,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1002",
     "subject": "os",
-    "knowledgeId": "k-os-015",
+    "knowledgeId": "k-os-019",
     "type": "single",
     "difficulty": 2,
     "stem": "一个类 Unix 风格的 i 节点包含 10 个直接指针、1 个单级间接指针、1 个双级间接指针和 1 个三级间接指针。磁盘块大小为 1 Kbyte，磁盘块地址为 32 位，但使用 48 位整数进行寻址。最大可能的文件大小是多少？（ ）",
@@ -30973,7 +30973,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1004",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "原子操作 fetch-and-set x, y 无条件地将内存位置 x 设置为 1，并在不允许任何其他访问内存位置 x 的情况下获取 x 的旧值并存储进入 y。考虑以下对二进制信号量的 P 和 V 函数的实现：\n\n```\nvoid P (binary_semaphore *s) {\n  unsigned y;\n  unsigned *x = &(s->value);\n  do {\n     fetch-and-set x, y;\n  } while (y);\n}\n\nvoid V (binary_semaphore *s) {\n  S->value = 0;\n}\n```\n以下哪一项是正确的？（ ）",
@@ -31004,7 +31004,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1005",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "一个共享变量 x 的初始值为 0，由四个并发进程 W、X、Y 和 Z 进行如下操作：进程 W 和 X 会从内存中读取 x，将其加 1 后写回内存，然后终止；进程 Y 和 Z 则从内存中读取 x，将其减 2 后写回内存，然后终止。每个进程在读取 x 之前会执行计数信号量 S 的 P 操作（即等待），在将 x 写入内存后执行 V 操作（即信号）。信号量 S 的初始值为 2。所有进程执行完毕后，x 的最大可能值是多少？",
@@ -31035,7 +31035,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1006",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -31054,7 +31054,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1007",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "三个并发进程 X、Y 和 Z 分别执行不同的代码段，这些代码段访问并更新某些共享变量。在进入其代码段之前，进程 X 对信号量 a、b 和 c 执行 P 操作（即 wait）；进程 Y 对信号量 b、c 和 d 执行 P 操作；进程 Z 对信号量 c、d 和 a 执行 P 操作。每个进程在其代码段执行完成后，会对其三个信号量执行 V 操作（即 signal）。所有信号量均为二进制信号量，初始值为 1。以下哪一项代表了进程调用 P 操作的无死锁顺序？",
@@ -31085,7 +31085,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1008",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-010",
     "type": "single",
     "difficulty": 2,
     "stem": "两个并发进程 P1 和 P2 使用四个共享资源 R1、R2、R3 和 R4，如下所示：\n\n```\nCompute;\nUse R1;\nUse R2;\nUse R3;\nUse R4;\n```\nP1\n```\nCompute;\nUse R1;\nUse R2;\nUse R3;\nUse R4;\n```\nP2\n两个进程同时启动，每个资源一次只能被一个进程访问。进程间存在以下资源调度约束：\n\n- P2 必须在 P1 访问 R1 之前完成对 R1 的使用\n- P1 必须在 P2 访问 R2 之前完成对 R2 的使用\n- P2 必须在 P1 访问 R3 之前完成对 R3 的使用\n- P1 必须在 P2 访问 R4 之前完成对 R4 的使用\n\n除此之外没有其他调度约束。若仅使用二进制信号量来强制执行上述调度约束，至少需要多少个二进制信号量？（ ）",
@@ -31147,7 +31147,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1010",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "`Fetch_And_Add(X,i)`是一个原子指令，它会读取内存位置`X`的值，将其增加`i`，并返回`X`的旧值。该指令用于以下伪代码中实现忙等待锁。`L`是一个初始化为 0 的无符号整型共享变量。值 0 表示锁可用，非零值表示锁不可用。\n\n假设我们使用该原子指令实现如下自旋锁：\n\n```\nAcquireLock(L) {\n    while (Fetch_And_Add(L,1))\n        L = 1;\n}\nReleaseLock(L) {\n    L = 0;\n}\n```\n则此实现方式（ ）：",
@@ -31178,7 +31178,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1011",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "在用户模式和内核模式之间切换所需的时间为 t1，而切换两个进程所需的时间为 t2。以下哪项是正确的？（ ）",
@@ -31240,7 +31240,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1013",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑进程 P1 和 P2 访问临界区时使用的如下方法。共享布尔变量`S1`和`S2`的初始值是随机分配的：\n\n```\nwhile (S1 == S2) ;\nCritical Section\nS1 = S2;\n```\nP1\n```\nwhile (S1 != S2) ;\nCritical Section\nS2 = !S1;\n```\nP1\n关于上述方案，以下哪项描述是正确的？（ ）",
@@ -31271,7 +31271,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1014",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "以下程序包含 3 个并发进程和 3 个二进制信号量。信号量初始化为 S0 = 1，S1 = 0，S2 = 0。进程 P0 将打印 ‘0’ 多少次？（ ）\n\n```\nwhile (true) {\n    wait(S0);\n    print '0';\n    signal(S1);\n    signal(S2);\n}\n```\nProcess P0\n```\nwait(S1);\nsignal(S0);\n```\nProcess P1\n```\nwait(S2);\nsignal(S0);\n```\nProcess P2",
@@ -31302,7 +31302,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1015",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "使用测试并设置（test-and-set）指令实现进程临界区的`enter_CS()`和`leave_CS()`函数如下所示：\n\n```\nvoid enter_CS(X) {\n    while test-and-set(X);\n}\nvoid leave_CS(X) {\n   X = 0;\n}\n```\n在上述方案中，`X`是与临界区关联的内存位置，初始值为 0。现在考虑以下陈述：\nI. 上述临界区问题的解决方案是无死锁的\nII. 该方案是无饥饿的\nIII. 进程以先进先出（FIFO）顺序进入临界区\nIV. 同一时间可能有多个进程进入临界区\n\n以上陈述中哪些为真？（ ）",
@@ -31395,7 +31395,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1018",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "两个进程 P1 和 P2 需要访问一段代码的临界区。考虑以下同步构造：其中`wants1`和`wants2`是初始化为`false`的共享变量。关于上述结构，以下哪个陈述是正确的？\n\n```\nwhile (true) {\n  wants1 = true;\n  while (wants2 == true);\n  /* Critical Section */\n  wants1 = false;\n}\n/* Remainder section */\n```\nP1\n```\nwhile (true) {\n  wants2 = true;\n  while (wants1 == true);\n  /* Critical Section */\n  wants2 = false;\n}\n/* Remainder section */\n```\nP2",
@@ -31457,7 +31457,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1020",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-007",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下使用信号量的生产者-消费者问题的过程：以下哪一项是正确的？（ ）\n\n```\nsemaphore n = 0;\nsemaphore s = 1;\n\nvoid producer() {\n    while (true) {\n        produce();\n        semWait(s);\n        addToBuffer();\n        semSignal(s);\n        semSignal(n);\n    }\n}\n\nvoid consumer() {\n    while (true) {\n        semWait(s);\n        semWait(n);\n        removeFromBuffer();\n        semSignal(s);\n        consume();\n    }\n}\n```",
@@ -31488,7 +31488,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1021",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑两个进程 P1 和 P2 访问受二进制信号量 SX 和 SY 保护的共享变量 X 和 Y，SX 和 SY 均初始化为 1。P 和 V 表示通常的信号量操作符，其中 P 减少信号量值，V 增加信号量值。P1 和 P2 的伪代码如下：\n\n```\nP1 : While true do {\n   L1 : ................\n   L2 : ................\n   X = X + 1;\n   Y = Y - 1;\n   V(SX);\n   V(SY);\n }\n\nP2 : While true do {\n   L3 : ................\n   L4 : ................\n   Y = Y + 1;\n   X = Y - 1;\n   V(SY);\n   V(SX);\n}\n```\n\n为了避免死锁，L1、L2、L3 和 L4 处的正确操作符分别是（ ）？",
@@ -31519,7 +31519,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1022",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "假设我们想使用二进制信号量 S 和 T 同步两个并发进程 P 和 Q。进程 P 和 Q 的代码如下所示：\n\n```\nwhile (1) {\nW:\n   print '0';\n   print '0';\nX:\n}\n```\n进程 P\n```\nwhile (1) {\nY:\n   print '1';\n   print '1';\nZ:\n}\n```\n进程 Q\n同步语句只能插入在 W、X、Y 和 Z 这四个位置。以下哪一项操作序列**始终**会导致输出以`'001100110011...'`开头？",
@@ -31550,7 +31550,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1023",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项本身不会主动中断正在运行的进程？（ ）",
@@ -31581,7 +31581,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1024",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "在进程上下文切换时，以下哪项内容**不一定需要**被保存？（ ）",
@@ -31612,7 +31612,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1025",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "以下两个共享变量 B（初始值为 2）的函数 P1 和 P2 并发执行。\n\n```\nP1() {\n    C = B – 1;\n    B = 2 * C;  \n}\n\nP2() {\n    D = 2 * B;\n    B = D - 1;\n}\n```\n执行后，B 可能取的不同值的数量是（ ）：",
@@ -31643,7 +31643,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1026",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "进程 X 和 Y 需要访问一个临界区。考虑以下由两个进程使用的同步构造。其中，varP 和 varQ 是共享变量，且初始值均为 false。以下哪一项陈述是正确的？（ ）\n\n```\n/* other code for process X */\nwhile (true) {\n    varP = true;\n    while (varQ == true) {\n        /* Critical Seciton */\n        varP = false;\n    }\n}\n/* other code for process X */\n```\nProcess X\n```\n/* other code for process Y */\nwhile (true) {\n    varQ = true;\n    while (varP == true) {\n        /* Critical Seciton */\n        varQ = false;\n    }\n}\n/* other code for process Y */\n```\nProcess Y",
@@ -31674,7 +31674,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1027",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "在某操作系统中，尝试使用以下策略进行死锁预防：为每个进程分配一个唯一的时间戳。如果一个进程被终止，则其在重新启动时仍保留原始时间戳。设 Ph 是当前持有资源 R 的进程，Pr 是请求该资源的进程，T(Ph) 和 T(Pr) 分别表示它们的时间戳。系统根据以下规则进行调度决策：\n\n```\nif (T(Pr) < T(Ph))\n    then kill Pr\nelse wait\n```\n关于该策略的以下哪项说法是正确的？",
@@ -31705,7 +31705,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1028",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-007",
     "type": "single",
     "difficulty": 2,
     "stem": "信号量变量 full、empty 和 mutex 分别初始化为 0、n 和 1。进程 P1 反复每次向大小为 n 的缓冲区添加一个项目，进程 P2 反复每次从同一缓冲区移除一个项目，使用如下程序实现。在程序中，K、L、M 和 N 是未指定的语句。\n\n```\nP1 {\n    while (1) {\n        K;\n        P(mutex);\n        Add an item to the buffer;\n        V(mutex);\n        L;\n    }\n}\n\nP2 {\n    while (1) {\n        M;\n        P(mutex);\n        Remove an item from the buffer;\n        V(mutex);\n        N;\n    }\n}\n```\n语句 K、L、M 和 N 分别是：（ ）",
@@ -31736,7 +31736,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1029",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下两个进程的同步解决方案。\n\n**进程 0**\n进入：循环 while (turn == 1);\n（临界区）\n退出：turn = 1;\n\n**进程 1**\n进入：循环 while (turn == 0);\n（临界区）\n退出：turn = 0;\n\n共享变量`turn`初始化为零。以下哪一项是正确的？（ ）",
@@ -31767,7 +31767,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1030",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个非负计数信号量 S。操作 P(S) 会将 S 减 1，V(S) 会将 S 加 1。在执行过程中，以某种顺序发起了 20 次 P(S) 操作和 12 次 V(S) 操作。使得至少有一个 P(S) 操作仍处于阻塞状态的 S 的最大初始值是（ ）。",
@@ -31798,7 +31798,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1031",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-007",
     "type": "single",
     "difficulty": 2,
     "stem": "以下代码包含两个可以并行运行的线程（生产者和消费者）。此外，S 和 Q 是配备标准 P 和 V 操作的二进制信号量。\n\n```\nsemaphore S = 1, Q = 0; integer x;\n\nproducer:\n    while (true) do\n        P(S);\n        x = produce();\n        V(Q);\n    done\n\nconsumer:\n    while (true) do\n        P(Q);\n        consume(x);\n        V(S);\n    done\n```\n关于上述程序，以下哪项是正确的？（ ）",
@@ -31829,7 +31829,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1032",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-025",
     "type": "single",
     "difficulty": 2,
     "stem": "一个操作系统实现了一项策略，要求进程在请求新资源之前必须释放所有已持有的资源。从以下选项中选择正确的陈述（ ）：",
@@ -31860,7 +31860,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1033",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下进程 P1 和 P2 的 C 代码。初始值为 a=4，b=0，c=0。\n\n```\n1. if (a < 0)\n2.     c = b-a;\n3. else\n4.     c = b+a;\n```\nP1\n```\n1. b = 10;\n2. a = -3;\n```\nP1\n如果 P1 和 P2 并发执行，a、b、c 是两个进程的共享变量，两个进程都执行结束后，变量 c 的值不可能是以下选项中的那一个？（ ）",
@@ -31891,7 +31891,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1034",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "当操作系统从进程 A 切换到进程 B 时，以下哪项操作通常**不会**执行？（ ）",
@@ -31922,7 +31922,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1035",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-012",
     "type": "single",
     "difficulty": 2,
     "stem": "在使用 “最佳适配” 算法为 “作业” 分配 “内存分区” 的计算机系统中，遇到以下情况：\n\n|  |  |\n| --- | --- |\n| 分区大小（KB） | 4K 8K 20K 2K |\n| 作业需求（KB） | 2K 14K 3K 6K 10K 20K 2K |\n| 执行时间 | 4 10 2 1 4 1 8 6 |\n\n问 20K 的作业何时完成？（ ）",
@@ -31953,7 +31953,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1036",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "subjective",
     "subtype": "short",
     "score": 5,
@@ -31972,7 +31972,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1037",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "下图中的进程状态转换图所代表的是（ ）",
@@ -32071,7 +32071,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1040",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-002",
     "type": "single",
     "difficulty": 2,
     "stem": "当进程 L 执行期间设备控制器发出中断后，会发生以下事件：\n\n(P) 处理器将进程 L 的状态压入控制栈。\n(Q) 处理器完成当前指令的执行。\n(R) 处理器执行中断服务程序。\n(S) 处理器从控制栈中弹出进程 L 的状态。\n(T) 处理器根据中断加载新的 PC 值。\n\n上述事件发生的正确顺序是（ ）？",
@@ -32133,7 +32133,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1042",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "临界区是程序的一个段，该程序段的功能是（ ）",
@@ -32195,7 +32195,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1044",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "互斥问题发生于（ ）",
@@ -32226,7 +32226,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1045",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "临界区是指（ ）：",
@@ -32257,7 +32257,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1046",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在某一时刻，计数信号量的值为 10。经过以下哪种操作后，其值会变为 7？\n\n(a) 3 次 V 操作\n(b) 3 次 P 操作\n(c) 5 次 V 操作和 2 次 P 操作\n(d) 2 次 V 操作和 5 次 P 操作\n\n以下哪个选项正确？（ ）",
@@ -32288,7 +32288,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1047",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "有三个进程 P1、P2 和 P3 共享一个信号量以同步某个变量。\n信号量的初始值为 1。假设信号量的负值表示当前有多少个进程在等待队列中。\n进程按以下顺序访问该信号量：\n\n(a) P2 需要访问\n(b) P1 需要访问\n(c) P3 需要访问\n(d) P2 退出临界区\n(e) P1 退出临界区\n\n最终信号量的值将是（ ）。",
@@ -32319,7 +32319,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1048",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在某一计算时刻，计数信号量的值为 7。随后对该信号量执行了 20 次 P 操作和 x 次 V 操作。若信号量的新值为 5，则 x 的值为（ ）：",
@@ -32381,7 +32381,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1050",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个包含七个进程（A 到 G）和六种资源（R 到 W）的系统。\n资源所有权如下：\n\n- 进程 A 持有 R，并请求 T\n- 进程 B 未持有任何资源，但请求 T\n- 进程 C 未持有任何资源，但请求 S\n- 进程 D 持有 U，并请求 S 和 T\n- 进程 E 持有 T，并请求 V\n- 进程 F 持有 W，并请求 S\n- 进程 G 持有 V，并请求 U\n\n该系统是否发生死锁？如果是，请指出哪些进程陷入死锁。（ ）",
@@ -32412,7 +32412,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1051",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-009",
     "type": "single",
     "difficulty": 2,
     "stem": "一个 CPU 调度算法决定了其已安排进程的执行顺序。给定 n 个进程在单个处理器上进行调度，可能有多少种不同的调度顺序？",
@@ -32443,7 +32443,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1052",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "进程在遇到 I/O 指令后所处的状态是（ ）",
@@ -32474,7 +32474,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1053",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-009",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪种策略用于解决优先级反转问题？（ ）",
@@ -32505,7 +32505,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1054",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-011",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑一个拥有十二个磁带驱动器的系统，其中包含三个进程 P1、P2 和 P3。\n进程 P1 最多需要十个磁带驱动器，进程 P2 最多需要四个磁带驱动器，进程 P3 最多需要九个磁带驱动器。假设在时间 t1 时，进程 P1 持有五个磁带驱动器，进程 P2 持有两个磁带驱动器，进程 P3 持有三个磁带驱动器。此时系统处于（ ）。",
@@ -32536,7 +32536,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1055",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "在操作系统中，操作的不可分割性意味着（ ）：",
@@ -32567,7 +32567,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1056",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "就绪队列中有三个进程。当当前运行的进程请求 I/O 时，会发生多少次进程切换？（ ）",
@@ -32598,7 +32598,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1057",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "以下哪项是操作系统中有效进程状态转换的正确定义？（ ）",
@@ -32629,7 +32629,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1058",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-009",
     "type": "single",
     "difficulty": 2,
     "stem": "下列配对的正确匹配是（ ）\n\n(A) 磁盘检查  (1) 轮转法\n(B) 批处理   (2) 扫描算法\n(C) 分时    (3) 后进先出\n(D) 栈操作   (4) 先进先出",
@@ -32660,7 +32660,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1059",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-009",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑三个 CPU 密集型进程，它们分别需要 10、20 和 30 个时间单位，并且在时间 0、2 和 6 到达。如果操作系统实现最短剩余时间优先调度算法，需要多少次上下文切换？（不计算时间零点和结束时的上下文切换。）",
@@ -32722,7 +32722,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1061",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-001",
     "type": "single",
     "difficulty": 2,
     "stem": "在操作系统中，哪种操作系统的名称是指能够及时读取并响应事件的？（ ）",
@@ -32784,7 +32784,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1063",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-007",
     "type": "single",
     "difficulty": 2,
     "stem": "哲学家就餐问题是一个（ ）",
@@ -32815,7 +32815,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1064",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "处于阻塞状态的任务（ ）",
@@ -32846,7 +32846,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1065",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-009",
     "type": "single",
     "difficulty": 2,
     "stem": "在使用非抢占式调度的系统中，就绪队列中有四个进程，其预计运行时间分别为 5、18、9 和 12。应按照什么顺序运行这些进程以最小化等待时间（ ）？",
@@ -32877,7 +32877,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1066",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在某个计算时刻，计数信号量的值为 10。随后对该信号量执行了 12 次 P 操作和 “x” 次 V 操作。若信号量的最终值为 7，则 x 的值为（ ）：",
@@ -32908,7 +32908,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1067",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-004",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下关于采用抢占式调度系统中进程状态转换的陈述：\n\nI. 运行态进程可以转为就绪态。\nII. 就绪态进程可以转为运行态。\nIII. 阻塞态进程可以转为运行态。\nIV. 阻塞态进程可以转为就绪态。\n\n以上陈述中哪些是正确的？（ ）",
@@ -32939,7 +32939,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1068",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "在某一计算时刻，计数信号量的值为 7。随后对该信号量执行了 20 次 P（等待）操作和 15 次 V（信号）操作。该信号量的最终值是多少？（ ）",
@@ -32970,7 +32970,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1069",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-005",
     "type": "single",
     "difficulty": 2,
     "stem": "进程 P1 和 P2 使用以下代码中的`critical_flag`实现互斥。假设主程序中将`critical_flag`初始化为 FALSE。\n\n```\nget_exclusive_access() {\n    if (critical_flag == FALSE) {\n        critical_flag = TRUE;\n        critical_region();\n        critical_flag = FALSE;\n    }\n}\n```\n考虑以下两个陈述：\n\ni. P1 和 P2 可能同时访问临界区。\nii. 此方法可能导致死锁。\n\n以下哪项正确？（ ）",
@@ -33001,7 +33001,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1070",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "考虑以下三个线程 T1、T2 和 T3 在单处理器上执行，使用三个二进制信号量变量 S1、S2 和 S3 进行同步，通过标准的 wait() 和 signal() 操作。线程可以在任何顺序和任何时间进行上下文切换。哪种信号量初始化方式会打印出序列 BCABCABCA…？\n\n```\nwhile(true) {\n    wait(S3);\n    print(\"C\");\n    signal(S2);\n}\n```\nT1\n```\nwhile(true) {\n    wait(S1);\n    print(\"B\");\n    signal(S3);\n}\n```\nT2\n```\nwhile(true) {\n    wait(S2);\n    print(\"A\");\n    signal(S1);\n}\n```\nT3",
@@ -33032,7 +33032,7 @@ export const questionsExercise = [
   {
     "id": "q-os-x1071",
     "subject": "os",
-    "knowledgeId": "k-os-003",
+    "knowledgeId": "k-os-006",
     "type": "single",
     "difficulty": 2,
     "stem": "屏障（Barrier）是一种同步构造，其中一组进程需要进行全局同步。即集合中的每个进程都必须到达屏障并等待其他所有进程也到达后，所有进程才能一起离开屏障。假设集合中进程数量为三个，S 是一个二进制信号量，具有常规的 P 和 V 操作。考虑以下带有行号的 C 语言实现：\n\n```\nvoid barrier(void) {\n    1: P(S);\n    2: process_arrived++;\n    3: V(S);\n    4: while(process_arrived != 3);\n    5: P(S);\n    6: process_left++;\n    7: if(process_left == 3){\n    8:     process_arrived = 0;\n    9:     process_left = 0;\n   10: }\n   11: V(S);\n}\n```\n\n变量`process_arrived`和`process_left`在所有进程中共享，并初始化为零。在并发程序中，当三个进程需要进行全局同步时会调用该屏障函数。\n\n以下哪一项可以修正该实现中的问题？（ ）",
