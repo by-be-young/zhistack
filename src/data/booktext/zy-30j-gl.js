@@ -2,7 +2,7 @@
 export default {
  "book": "zy-30j-gl",
  "title": "2027 张宇考研数学基础30讲·概率论与数理统计分册",
- "chars": 111025,
+ "chars": 218697,
  "fmt": "markdown",
  "chapters": [
   {
