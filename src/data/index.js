@@ -28,7 +28,7 @@ for (const book of books) {
         if (no) chapterKnowledge[sub.id] = coSectionPoints[no] || []
       }
       list = coKnowledgeByChapter(ch.id).map(id => knowledgeById[id]).filter(Boolean)
-    } else if (book.id === 'book-zy-1000t' || book.id === 'book-zy-30j') {
+    } else if (book.id === 'book-zy-1000t' || book.id.startsWith('book-zy-30j')) {
       // 张宇书系：节知识点取 book-knowledge 的候选考点，章级取全书并集（避免书目页「0 个知识点」）
       const secMap = bookKnowledgeBySection[book.id] || {}
       const seen = new Map()

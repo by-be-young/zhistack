@@ -260,13 +260,36 @@ const zy30 = {
   'zy30-1-18': ['k-math-030', 'k-math-031', 'k-math-029']
 }
 
+// 2027 张宇基础30讲·线性代数分册（OCR 阅读稿）：第0–6讲
+const zy30xd = {
+  'zy30xd-0': ['k-math-034', 'k-math-017'],
+  'zy30xd-1': ['k-math-017', 'k-math-034'],
+  'zy30xd-2': ['k-math-034', 'k-math-035', 'k-math-017'],
+  'zy30xd-3': ['k-math-036', 'k-math-035', 'k-math-018'],
+  'zy30xd-4': ['k-math-018', 'k-math-035', 'k-math-036'],
+  'zy30xd-5': ['k-math-019', 'k-math-034', 'k-math-018'],
+  'zy30xd-6': ['k-math-037', 'k-math-019', 'k-math-035']
+}
+
+// 2027 张宇基础30讲·概率论与数理统计分册（OCR 阅读稿）：第1–6讲
+const zy30gl = {
+  'zy30gl-1': ['k-math-038', 'k-math-020'],
+  'zy30gl-2': ['k-math-039', 'k-math-038', 'k-math-020'],
+  'zy30gl-3': ['k-math-040', 'k-math-039', 'k-math-020'],
+  'zy30gl-4': ['k-math-020', 'k-math-039', 'k-math-040'],
+  'zy30gl-5': ['k-math-041', 'k-math-020', 'k-math-039'],
+  'zy30gl-6': ['k-math-042', 'k-math-043', 'k-math-041']
+}
+
 export const bookKnowledgeBySection = {
   'book-ds-wd2025': ds,
   'book-os-wd2025': os,
   'book-cn-wd2025': cn,
   'book-co-wd2025': co,
   'book-zy-1000t': zy,
-  'book-zy-30j': zy30
+  'book-zy-30j': zy30,
+  'book-zy-30j-xd': zy30xd,
+  'book-zy-30j-gl': zy30gl
 }
 
 /** 取某节候选考点（按优先级）；没有登记则返回空数组。 */
