@@ -1,1918 +1,1483 @@
 # 第2讲 矩阵
 
-> 本讲由原书扫描件 OCR 自动识别整理，公式、矩阵与插图的符号存在识别误差，仅作阅读参考，请以原书为准。
+> 本讲已对照原书扫描件逐页校对，公式改用 LaTeX 重排；原书插图以文字图注保留。
 
 ## 基础知识结构
 
-## n维向量空间中的一个基可表达所有的信息
-
-## 矩阵的本质
-
-## 矩阵的定义及其基本运算
-
-定义
-
-## 矩阵的逆 性质与公式
-
-## ①用定义法求可逆矩阵的逆矩阵
-
-定义
-
-## 性质与公式
-
-## 伴随矩阵
-
-## ②用伴随矩阵求可逆矩阵的逆矩阵
-
-## 求伴随矩阵的方法
-
-初等变换与初等矩阵解方程是用含有未知数
-
-> **AX-B 行阶梯形矩阵与行最简阶梯形矩阵**
-
-的等式求未知数.
-
-## 解矩阵方程 矩阵方程 XA=B
-
-就是利用含有未知矩阵
-
-AXB=C
-
-的等式来求未知矩阵
-
-## 等价矩阵与矩阵的秩
+- 矩阵的本质
+  - $n$ 维向量空间中的一个基可表达所有的信息
+  - 矩阵信息表达中的关系
+- 矩阵的定义及其基本运算
+  - 定义
+  - 基本运算
+    - 相等
+    - 加法
+    - 数乘矩阵
+    - 矩阵的乘法
+    - 转置矩阵
+    - 方阵的幂
+    - 方阵的行列式
+    - 几种重要矩阵
+    - ★分块矩阵（将分好的块当作元素进行运算）
+    - （中学：加、减、乘、除；大学：加、减、乘、求逆）
+- 矩阵的逆
+  - 定义
+  - 性质与公式
+  - ① 用定义法求可逆矩阵的逆矩阵
+- 伴随矩阵
+  - 定义
+  - 性质与公式
+  - ② 用伴随矩阵求可逆矩阵的逆矩阵
+  - 求伴随矩阵的方法
+- 初等变换与初等矩阵
+  - 初等变换
+  - 初等矩阵
+    - 定义
+    - 性质与公式
+  - ③ 用初等变换（初等矩阵）求逆矩阵
+  - 行阶梯形矩阵与行最简阶梯形矩阵
+  - 简单分块矩阵的逆
+  - ★ 求逆矩阵的三个典型方法：①②③
+- 矩阵方程
+  - $\boldsymbol{A}\boldsymbol{X}=\boldsymbol{B}$
+  - $\boldsymbol{X}\boldsymbol{A}=\boldsymbol{B}$
+  - $\boldsymbol{A}\boldsymbol{X}\boldsymbol{B}=\boldsymbol{C}$
+  - （解方程是用含有未知数的等式求未知数；解矩阵方程就是利用含有未知矩阵的等式求未知矩阵）
+- 等价矩阵与矩阵的秩
+  - 等价矩阵（通过初等变换找到矩阵的等价标准形，两个矩阵等价是指两个矩阵可以通过初等变换互变）
+  - 秩
+    - 定义
+    - 求法
+    - 几个重要式子
 
 ## 基础内容精讲
 
-## 矩阵的本质
+### 一、矩阵的本质
 
-假如英语系有98个女生，2个男生；机械系有95个男生，5个女生.你能把这个系统信息表达出来吗？这个问题的回答是显然而且简单的：
+假如英语系有 98 个女生，2 个男生；机械系有 95 个男生，5 个女生．你能把这个系统信息表达出来吗？这个问题的回答是显然而且简单的：
 
-## 男生人数「2 95
+$$\begin{array}{c|cc}
+&\text{英语系}&\text{机械系}\\\hline
+\text{男生人数}&2&95\\
+\text{女生人数}&98&5
+\end{array}_{2\times2}$$
 
-## 女生人数98
+在这个数表中，我们可以看到：第 1 列表达了英语系的男、女生人数，第 2 列表达了机械系的男、女生人数，而第 1 行表达了不同系的男生人数，第 2 行表达了不同系的女生人数．
 
-J2x2
+这就是考生对矩阵的初步认识——**表达系统信息**★．
 
-在这个数表中，我们可以看到：第1列表达了英语系的男、女生人数，第2列表达了机械系的男、女生人数，而第1行表达了不同系的男生人数，第2行表达了不同系的女生人数.
+**思考** 如何体现“系统”两字？
 
-这就是考生对矩阵的初步认识一一表达系统信息★，
+**示例** 已知 $\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{bmatrix}$，则 $k\boldsymbol{A}=\begin{bmatrix}ka_{11}&ka_{12}\\ka_{21}&ka_{22}\end{bmatrix}$．
 
-思考 如何体现“系统”两字？
+> **注**（1）数乘矩阵要将矩阵中的每一个元素都乘 $k$，保证系统性不变，即两行、两列间比例未发生变化．故对矩阵 $\boldsymbol{A}=(a_{ij})_{n\times n}$，则
+>
+> $$|k\boldsymbol{A}|=\begin{vmatrix}ka_{11}&ka_{12}&\cdots&ka_{1n}\\ka_{21}&ka_{22}&\cdots&ka_{2n}\\\vdots&\vdots&&\vdots\\ka_{n1}&ka_{n2}&\cdots&ka_{nn}\end{vmatrix}=k^n|\boldsymbol{A}|.$$
+>
+> （先用数 $k$ 乘矩阵 $\boldsymbol{A}$，再求行列式．）
+>
+> （2）数乘行列式只需将行列式的某一列（行）元素乘 $k$，即 $k|\boldsymbol{A}|=\begin{vmatrix}ka_{11}&ka_{12}\\a_{21}&a_{22}\end{vmatrix}$．
 
-ka,ka/2  
-012 则 kA =
+#### 1. $n$ 维向量空间中的一个基可表达所有信息
 
-## 示例 已知A=
+**示例** 现有两个研究指标 $a,b$，且取 4 组数据，构成矩阵
 
-ka21 ka 2  
-[α2]
+$$\boldsymbol{A}=\begin{bmatrix}1&0\\0&1\\2&5\\4&7\end{bmatrix}_{4\times2}.$$
 
-注（1）数乘矩阵要将矩阵中的每一个元素都乘k，保证系统性不变，即两行、两列间比例未发生变化.故对矩阵A=(a,)，则
+将 $\boldsymbol{i}=[1,0]$，$\boldsymbol{j}=[0,1]$ 代入 2 维平面，$\boldsymbol{i}$，$\boldsymbol{j}$ 为基，可以形成任何向量，即 $\boldsymbol{i}$，$\boldsymbol{j}$ 张成一个 2 维平面（2 维空间），如图 2-1 所示．
 
-[ka..ka2 ka..  
-[kA|=ka, kan ... ka..=k'|4|
+> 图 2-1：矩阵两列分别对应基向量 $\boldsymbol{i},\boldsymbol{j}$ 的坐标系数，向量转化为平面坐标中的点 $P_1(2,5)$、$P_2(4,7)$．
 
-ka. ka.... ka..
+此时 $\vec{OP_1}=2\boldsymbol{i}+5\boldsymbol{j}=[2,5]$，$\vec{OP_2}=4\boldsymbol{i}+7\boldsymbol{j}=[4,7]$．
 
-ka..ka,2
+> **总结** ① 只要平面上的两个向量是正交垂直的，就可以作为 2 维平面上的一个基来表达平面上的所有向量．
+>
+> （后续学习中，会发现不需要正交垂直，只需要两个向量线性无关（不平行），就可以作为 2 维平面的一个基．垂直只是一种特殊的情况．）
+>
+> ② 任何一个矩阵，一定可以通过代数的方法找到它的基，即可以找到一个矩阵中的一种信息（一组向量），这些向量（作为基）能张成一个空间，剩下的矩阵中的信息，都可以由这个基（向量）表示出来．
 
-(2）数乘行列式只需将行列式的某一列（行）元素乘k，即kA
+#### 2. 矩阵信息表达中的关系
 
-a22
+从实际问题来讲，一个矩阵具有奇奇怪怪的形状，不一定是方形，比如矩阵 $\boldsymbol{A}$ 与转置 $\boldsymbol{A}^{\mathrm{T}}$．
 
-## n维向量空间中的一个基可表达所有信息
+> （示意：$\boldsymbol{A}$ 为 $1000\times2$ 的竖长矩阵，$\boldsymbol{A}^{\mathrm{T}}$ 为 $2\times1000$ 的横长矩阵．）
 
-示例 现有两个研究指标a，b，且取4组数据，构成矩阵A
+**示例** 现在取矩阵中的数据，如何求图 2-2 曲边梯形的面积？
 
-将i=[1,0]，j=[0,1]代人2维平面，i，j为基，可以形成任何向量，即i，j张成一个2维平面（2维空间），如图2-1所示
+（在高等数学中，直接积分即可，但牛顿—莱布尼茨公式往往只有理论上的意义．）
 
-P(4,7)  
-P(2,5)
+利用高等数学的方法我们直接用 $\int_0^1f(x)\mathrm{d}x=F(1)-F(0)$，但实际中并不是所有的函数都能找到原函数．
 
-> 图2-1
+> 图 2-2：区间 $[0,1]$ 上曲线 $y=f(x)$ 下的曲边梯形，用若干窄矩形分割近似面积．
 
-此时OP=2i+5j=[2,5],OP,=4i+7j=[4,7] ,
+① 写出一个 $1000\times2$ 的矩阵，将 $x\in(0,1)$，$y\in(0,1)$ 的坐标放入矩阵，可得
 
-包总结 ①只要平面上的两个向量是正交垂直的，就可以作为2维平面上的一个基来表达平面上的所有向量.
+$$\begin{bmatrix}(x_1,y_1)\\(x_2,y_2)\\\vdots\end{bmatrix}_{1000\times2}$$
 
-后续学习中，会发现不需要正交垂直，只需要两个向量线性无关（不
+② 取 1 000 个点 $(x_i,y_i)$，随机出现在 $[0,1]\times[0,1]$ 平面内，每个点等可能、均匀地分布（见图 2-3），故
 
-平行），就可以作为2维平面的一个基，垂直只是一种特殊的情况
+$$\frac{\text{位于 }f(x)\text{ 下方的点个数}}{\text{总点个数}}$$
 
-②任何一个矩阵，一定可以通过代数的方法找到它的基，即可以找到一个矩阵中的一种信息（一组向量），这些向量（作为基）能张成一个空间，剩下的矩阵中的信息，都可以由这个基（向量）表示出来，
+就是曲边梯形的面积．（精度越高，越准确）
 
-## 矩阵信息表达中的关系
+> 图 2-3：在 $[0,1]\times[0,1]$ 正方形内均匀撒点，阴影部分为 $f(x)$ 下方区域．
 
-从实际问题来讲，一个矩阵具有奇奇怪怪的形状，不一定是方形，比如矩阵A与转置A，
+$$\int_0^1f(x)\mathrm{d}x=F(1)-F(0)=1\cdot\frac{n}{1000}$$
 
-2×1 000
+（其中 $n$ 为曲线 $f(x)$ 下面的点的个数．）
 
-1000×2
+此种方法脱离了分析法，不用去找原函数，也不用去大量计算，交给计算机处理即可（数值模拟容易实现）．
 
-示例 现在取矩阵中的数据，如何求图2-2曲边梯形的面积？
+**思考** 但有些时候，数据的出现我们要求它服从某种规律，并不要求是均匀的，这种情况就需要对矩阵表达式进行信息的转换和提取，可能会涉及矩阵中数据与数据之间的关系，那么怎么去找这个关系呢？
 
-f(x)
+**补充** Gram 矩阵（以下是最简单的矩阵）．
 
-在高等数学中，直接积分即可，但牛顿一
+**示例 1** 已知 $\boldsymbol{A}=\begin{bmatrix}a\\b\end{bmatrix}=\boldsymbol{\alpha}$，怎么进行研究呢？
 
-## 菜布尼获公式往只有理论上的意义
+不妨取一个转置 $\boldsymbol{A}^{\mathrm{T}}=[a,b]=\boldsymbol{\alpha}^{\mathrm{T}}$，则
 
-利用高等数学的方法我们直接用[f(x)dx=F(1)-F(0)，但实际中并不是所有的函数都能找到原函数.
+$$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}=[a,b]\begin{bmatrix}a\\b\end{bmatrix}=\boldsymbol{\alpha}^{\mathrm{T}}\boldsymbol{\alpha}=\|\boldsymbol{\alpha}\|^2\quad(\text{内积}),$$
 
-》高等数学中还留有余地，能找到原函数
+$$\|\boldsymbol{\alpha}\|^2=\|\boldsymbol{\alpha}\|\|\boldsymbol{\alpha}\|\cos\theta.$$
 
-> 图2-2
+（$\|\boldsymbol{\alpha}\|$ 为 $\boldsymbol{\alpha}$ 的模；$\cos\theta$ 为 $\boldsymbol{\alpha}$ 与 $\boldsymbol{\alpha}$ 之间夹角的余弦，也可表示两个向量间的相关程度．）
 
-①写出一个1000×2的矩阵，将xE(0,1)，yE(0,1)的坐标放人矩阵，可得
+**示例 2** 若 $\boldsymbol{A}=\begin{bmatrix}a_1&a_2\\b_1&b_2\end{bmatrix}=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]$，则
 
-(x,y2)
+$$\boldsymbol{A}^{\mathrm{T}}=\begin{bmatrix}\boldsymbol{\alpha}_1^{\mathrm{T}}\\\boldsymbol{\alpha}_2^{\mathrm{T}}\end{bmatrix}=\begin{bmatrix}a_1&b_1\\a_2&b_2\end{bmatrix},$$
 
-(x,y)
+此时
 
-②取1000个点（x,y)，随机出现在[0,1]×[0,1]平面内，每个点等可能、均匀地分布（见图2-3），
+$$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}=\begin{bmatrix}\boldsymbol{\alpha}_1^{\mathrm{T}}\\\boldsymbol{\alpha}_2^{\mathrm{T}}\end{bmatrix}[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]
+=\begin{bmatrix}\|\boldsymbol{\alpha}_1\|\|\boldsymbol{\alpha}_1\|\cos\theta_{11}&\|\boldsymbol{\alpha}_1\|\|\boldsymbol{\alpha}_2\|\cos\theta_{12}\\\|\boldsymbol{\alpha}_2\|\|\boldsymbol{\alpha}_1\|\cos\theta_{21}&\|\boldsymbol{\alpha}_2\|\|\boldsymbol{\alpha}_2\|\cos\theta_{22}\end{bmatrix}.$$
 
-位于f(x)下方的点个数就是曲边梯形的面积.（精度越高，越准确）
+> **注 1** 矩阵的转置与矩阵本身相乘，属于易考点．
 
-## 总点个数
+> **注 2** 实际上，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$ 是所要研究的这个矩阵信息中的一个非常典型的代表．因为它们相乘后，丰富的信息就出来了：在这一个矩阵中可以看到每个向量的长度，即每个向量的大小；每个向量之间的相关程度也找到了，即 $\cos\theta$．
+>
+> 其中，$\cos\theta$ 在分析学里叫位置关系；在代数里表示向量间的相关程度，或者叫相依程度，也称为余弦的相似度．
+>
+> 相似度很关键，坐标系中只能表示 2 维、3 维向量的长度和方向，但实际数据一般会出现超过 2 维、3 维的情况．比如数据指标多一点，4 维、5 维的情况就出现了，但 4 维情况下向量的大小是测量不出来的，而且这两个向量之间的关系也是未知的．在高维空间中是不可能画出这些的．
+>
+> 怎么研究呢？作一个矩阵的简单运算即可．把这些向量的模长划掉，就可以直接找到它们之间的相似度的一个矩阵：
+>
+> $$\begin{bmatrix}\|\boldsymbol{\alpha}_1\|\|\boldsymbol{\alpha}_1\|\cos\theta_{11}&\|\boldsymbol{\alpha}_1\|\|\boldsymbol{\alpha}_2\|\cos\theta_{12}\\\|\boldsymbol{\alpha}_2\|\|\boldsymbol{\alpha}_1\|\cos\theta_{21}&\|\boldsymbol{\alpha}_2\|\|\boldsymbol{\alpha}_2\|\cos\theta_{22}\end{bmatrix}
+> \xrightarrow{\text{模长划掉}}
+> \begin{bmatrix}\cos\theta_{11}&\cos\theta_{12}\\\cos\theta_{21}&\cos\theta_{22}\end{bmatrix}$$
+>
+> （余弦相似度矩阵．）此时，向量中数据之间的相关性就可以通过余弦相似度矩阵很好地分析出来了．
 
-f(x)
+后续还会学习，为什么要求特征值与特征向量？因为一个矩阵，不仅可以如 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$ 这样乘，还可以分解．一个矩阵分解后，就能看出哪些数据是主要的，这样可以作主成分分析，也可以去找这些数据中的最值．
 
-> 图2-3
+在传统意义上，比如工程中的材料，它在各方向上的受力是不一样的．因为不同的材料，即使给它一个总的作用力，其内部各个方向上所产生的反应力都是不一样的．所以，其受力最值点的方向是我们最关注的．为什么呢？因为这个方向是材料最薄弱的方向．在加固材料时，要考虑怎样对它加强，而不是所有方向都要加强．有些方向加强是没有意义的，如果最弱的那个方向没有加强，则这个材料还是容易被破坏的．
 
-[, f(x)dx = F(1)- F(0)=1. 曲线f(x)下面的点的个数
+同样地，经济上有经济量的最值的问题．
 
-1000
+> **注**（1）正交矩阵其实就是作数据的一个旋转；
+>
+> （2）上三角矩阵、下三角矩阵，实际上是作数据的一个剪切变形；
+>
+> （3）矩阵 $\boldsymbol{A}+\boldsymbol{B}$、矩阵 $\boldsymbol{A}-\boldsymbol{B}$，实际上是作数据平移．
 
-此种方法脱离了分析法，不用去找原函数，也不用去大量计算，交给计算机处理即可（数值模拟容易实现），
+但考生对矩阵的认识不可止步于此．再看一个矩阵：
 
-β思考 但有些时候，数据的出现我们要求它服从某种规律，并不要求是均匀的，这种情况就需要对矩阵表达式进行信息的转换和提取，可能会涉及矩阵中数据与数据之间的关系，那么怎么去找这个关系呢？
+$$\begin{bmatrix}1&2&3\\6&7&9\\2&4&6\end{bmatrix}.$$
 
-补充 Gram矩阵（以下是最简单的矩阵），
+事实上，我们不必再给这个矩阵赋予具体背景了，因为可以抽象地认为这是一个系统信息的表达．以下两个重要观点，供大家在学习相关知识后参考．
 
-**示例 1** 已知A= =α，怎么进行研究呢？
+**重要观点 1** 矩阵是由若干行（列）向量拼成的——上面那个矩阵可以看作是由三个行向量 $[1,2,3]$、$[6,7,9]$ 与 $[2,4,6]$ 组成的，也可以看作是由三个列向量 $[1,6,2]^{\mathrm{T}}$、$[2,7,4]^{\mathrm{T}}$ 与 $[3,9,6]^{\mathrm{T}}$ 组成的．
 
-[b]
+**重要观点 2** 矩阵不能运算，但是其若干行（列）向量之间可能存在着某种关系——你是否看到 $[1,2,3]$ 与 $[2,4,6]$ 这两个向量是平行的（存在线性关系），而 $[1,2,3]$ 与 $[6,7,9]$、$[2,4,6]$ 与 $[6,7,9]$ 之间却不存在这种线性关系．这种关系反映了矩阵的本质——矩阵的秩——这个矩阵的秩是 2．
 
-不妨取一个转置A=[a,b]=αT，则
+（行列式的两竖线就相当于一个对应法则，但是矩阵没有，它只能表达系统信息，本身不涉及运算．）
 
-I a il a llicos o.
+### 二、矩阵的定义及其基本运算
 
-α与α之间的夹角的余弦，也可表示两个向量间的相关程度
+#### 1. 矩阵的定义
 
-**示例 2** 若A:
+由 $m\times n$ 个数 $a_{ij}$ $(i=1,2,\cdots,m;\ j=1,2,\cdots,n)$ 排成的 $m$ 行 $n$ 列的矩形表格
 
-[b此时，
+$$\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix}$$
 
-I a, I , l cos , Il a, IIla, Il cos .
+称为一个 $m\times n$ 矩阵，简记为 $\boldsymbol{A}$ 或 $(a_{ij})_{m\times n}$ $(i=1,2,\cdots,m;\ j=1,2,\cdots,n)$．当 $m=n$ 时，称 $\boldsymbol{A}$ 为 $n$ 阶方阵．两个矩阵 $\boldsymbol{A}=(a_{ij})_{m\times n}$，$\boldsymbol{B}=(b_{ij})_{s\times k}$，若 $m=s$，$n=k$，则称 $\boldsymbol{A}$ 与 $\boldsymbol{B}$ 为同型矩阵．（两个矩阵的行数、列数相等．）
 
-AA:
+（注意：$\boldsymbol{A}$，$\boldsymbol{B}$ 不一定是方阵，但 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$，$\boldsymbol{B}^{\mathrm{T}}\boldsymbol{B}$ 一定是方阵．）
 
-a, La, Ila, l cos,la,lla, l cosen
+#### 2. 矩阵的基本运算
 
-注]矩阵的转置与矩阵本身相乘，属于易考点，
+（反映出两个矩阵包含的信息完全一致．）
 
-注2实际上，A'A是所要研究的这个矩阵信息中的一个非常典型的代表：因为它们相乘后，丰富的信息就出来了，我们可以知道，在这样一个矩阵中可以看到每个向量的长度，即每个向量的大小；每个向量之间的相关程度也找到了，即 cosQ
+**（1）相等** $\boldsymbol{A}=(a_{ij})_{m\times n}=\boldsymbol{B}=(b_{ij})_{s\times k}\Leftrightarrow m=s$，$n=k$，且 $a_{ij}=b_{ij}$ $(i=1,2,\cdots,m;\ j=1,2,\cdots,n)$，即 $\boldsymbol{A}$，$\boldsymbol{B}$ 是同型矩阵，且对应元素相等．
 
-其中，cosθ在分析学里叫位置关系；在代数里表示向量间的相关程度，或者叫相依程度，也称为余弦的相似度：
+**（2）加法** 两个矩阵是同型矩阵时，可以相加，即
 
-相似度很关键，坐标系中只能表示 2 维、3 维向量的长度和方向，但实际数据一般会出现超过 2维、3维的情况.
+$$\boldsymbol{C}=\boldsymbol{A}+\boldsymbol{B}=(a_{ij})_{m\times n}+(b_{ij})_{m\times n}=(c_{ij})_{m\times n},$$
 
-比如,数据指标多一点,4维、5维的情况就出现了,但4维情况下向量的大小是测量不出来的.而且，这两个向量之间的关系也是未知的，比如向量的方向是什么？向量的夹角是多少？在高维空间中是不可能画出这些的.
+其中 $c_{ij}=a_{ij}+b_{ij}$ $(i=1,2,\cdots,m;\ j=1,2,\cdots,n)$，即对应元素相加．
 
-怎么研究呢？作一个矩阵的简单运算即可.把这些向量的模长划掉，就可以直接找到它们之间的相似度的一个矩阵
+**（3）数乘矩阵** 设 $k$ 是一个数，$\boldsymbol{A}$ 是一个 $m\times n$ 矩阵．数 $k$ 和 $\boldsymbol{A}$ 的乘积称为数乘矩阵，即
 
-Ila, IIla, lcos.I a, Il a, l cosg,? 模长划掉 cosg.cos 0i2
+$$k\boldsymbol{A}=\boldsymbol{A}k=k\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix}
+=\begin{bmatrix}ka_{11}&ka_{12}&\cdots&ka_{1n}\\ka_{21}&ka_{22}&\cdots&ka_{2n}\\\vdots&\vdots&&\vdots\\ka_{m1}&ka_{m2}&\cdots&ka_{mn}\end{bmatrix}
+=(ka_{ij})_{m\times n},$$
 
-[cosg,. cos Gn
-
-Ll a, II l , I cos 2, l a, Ill a, l cos 2
-
-此时，向量中数据之间的相关性就可以通过余弦相似度矩阵很好地分析出来了，
-
-后续还会学习，为什么要求特征值与特征向量？因为一个矩阵，不仅可以如A'A这样乘，还可以分解.一个矩阵分解后，就能看出哪些数据是主要的，这样可以作主成分分析，也可以去找这些数据中的最值，
-
-在传统意义上，比如工程中的材料，它在各方向上的受力是不一样的.因为不同的材料，即使给它一个总的作用力，其内部各个方向上所产生的反应力都是不一样的.所以，其受力最值点的方向是我们最关注的.为什么呢？因为这个方向是材料最薄弱的方向，在加固材料时，要考虑怎样对它加强，而不是所有方向都要加强.有些方向加强是没有意义的，如果最弱的那个方向没有加强，则这个材料还是容易被破坏的.
-
-同样地，经济上有经济量的最值的问题.
-
-（1）正交矩阵其实就是作数据的一个旋转；
-
-(2)上三角矩阵、下三角矩阵，实际上是作数据的一个剪切变形;
-
-(3)矩阵 A+B、矩阵 A-B,实际上是作数据平移 .
-
-但考生对矩阵的认识不可止步于此.再看一个矩阵：
-
-23  
-679  
-[246]
-
-事实上，我们不必再给这个矩阵赋予具体背景了，因为可以抽象地认为这是一个系统信息的表达.以下两个重要观点，供大家在学习相关知识后参考.
-
-重要观点1矩阵是由若干行（列）向量拼成的一一上面那个矩阵可以看作是由三个行向量[1，2，3]，[6，7，9]与[2，4，6]组成的，也可以看作是由三个列向量[1，6，2]，[2，7，4]T与[3，9，6]组成的.
-
-重要观点2矩阵不能运算，但是其若干行（列）向量之间可能存在着某种关系一一你是否看到[1，2，3]与[2，4，6]这两个向量是平行的（存在线性关系），而[1，2，3]与[6，7，9]，[2，4，6]与[6，7，9]之间却不存在这种线性关系.这种关系反映了矩阵的本质一一矩阵的秩一—这个矩阵的秩是2.行列式的两竖线就相当于一个对应法则，但是矩阵没有，它只能表达系统信息，本身不涉及运算
-
-## 矩阵的定义及其基本运算
-
-## 矩阵的定义
-
-由mxn个数a,i=1,2，，m；j=1,2，…，n)排成的m行n列的矩形表格
-
-ain
-
-α21  
-α22 a2n
-
-[am!am2
-
-称为一个mxn矩阵,简记为A或(a,）mn(i=1,2,，m；j=1,2,，n).当m=n时,称A为n阶方阵.两个矩阵A=(ag）mn，B=(b,）)xk，若m=S，n=k，则称A与B为同型矩阵.（两个矩阵的行数、列数相等）
-
-\>潼意A，B不一定是方阵，但ATA，BTB一定是方阵
-
-## 矩阵的基本运算
-
-## \>反映出两个矩阵包含的信息完含一致
-
-(1)相等 A=(a, )mn =B=(b,)x m=S, n=k,且 ay =b,(i=1, 2, , m; j=1, 2, ", n),即A，B是同型矩阵，且对应元素相等.（a.=b.，aj,=bz）
-
-(2)加法两个矩阵是同型矩阵时，可以相加，即
-
-C =A+B =(a,)mxn +(b, )mn =(cg )mn '
-
-其中，c=a,+b,(i=1,2，…，m；j=1,2，，n)，即对应元素相加.
-
-(3)数乘矩阵 设k是一个数，A是一个m×n矩阵.数k和A的乘积称为数乘矩阵，即
-
-ka ka12 kain  
-a12 in  
-ka21ka22 ka2n  
-kA = Ak =ka21 22  
-kam!kam2 ka .  
-amlam2 amn
-
-## 即A的每个元素都乘以k.
+即 $\boldsymbol{A}$ 的每个元素都乘以 $k$．
 
 加法运算和数乘运算统称为矩阵的线性运算，满足下列运算规律：
 
-①交换律A+B=B+A;
+① 交换律 $\boldsymbol{A}+\boldsymbol{B}=\boldsymbol{B}+\boldsymbol{A}$；
 
-②结合律 (A+B)+C = A+(B +C);
+② 结合律 $(\boldsymbol{A}+\boldsymbol{B})+\boldsymbol{C}=\boldsymbol{A}+(\boldsymbol{B}+\boldsymbol{C})$；
 
-③分配律 k(A+B)=kA+kB, (k +I)A=kA+IA ;
+③ 分配律 $k(\boldsymbol{A}+\boldsymbol{B})=k\boldsymbol{A}+k\boldsymbol{B}$，$(k+l)\boldsymbol{A}=k\boldsymbol{A}+l\boldsymbol{A}$；
 
-④数和矩阵相乘的结合律k(IA)=(kl)A=l(kA)
+④ 数和矩阵相乘的结合律 $k(l\boldsymbol{A})=(kl)\boldsymbol{A}=l(k\boldsymbol{A})$．
 
-其中，A，B,C是同型矩阵，k，1是任意常数．（使用条件）
+（基本运算，跟中学代数计算无区别．）
 
-(4)矩阵的乘法设A是m×s矩阵，B是s×n矩阵（矩阵A的列数必须与矩阵B的行数相等），
+其中，$\boldsymbol{A},\boldsymbol{B},\boldsymbol{C}$ 是同型矩阵，$k,l$ 是任意常数．（使用条件）
 
-m行s列则A，B可以相乘，乘积AB是m×n矩阵，记C=AB=(c,）mn·C的第i行第j列元素c,是A的第i行的s个元素与B的第列的s个对应元素两两乘积之和，即
+**（4）矩阵的乘法**（作乘法的条件）
 
-Cg -Zauby =arbi, +a,ba, +..+ab,(i=1, 2, ., m; j=1, 2, ., n) .
+设 $\boldsymbol{A}$ 是 $m\times s$ 矩阵，$\boldsymbol{B}$ 是 $s\times n$ 矩阵（矩阵 $\boldsymbol{A}$ 的列数必须与矩阵 $\boldsymbol{B}$ 的行数相等），则 $\boldsymbol{A}$，$\boldsymbol{B}$ 可以相乘，乘积 $\boldsymbol{A}\boldsymbol{B}$ 是 $m\times n$ 矩阵，记 $\boldsymbol{C}=\boldsymbol{A}\boldsymbol{B}=(c_{ij})_{m\times n}$．$\boldsymbol{C}$ 的第 $i$ 行第 $j$ 列元素 $c_{ij}$ 是 $\boldsymbol{A}$ 的第 $i$ 行的 $s$ 个元素与 $\boldsymbol{B}$ 的第 $j$ 列的 $s$ 个对应元素两两乘积之和，即
 
-C=AxB  
-[88] 88881
+$$c_{ij}=\sum_{k=1}^s a_{ik}b_{kj}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{is}b_{sj}\quad(i=1,2,\cdots,m;\ j=1,2,\cdots,n).$$
 
-## A的第1行乘B的第1烈
+$$\boldsymbol{C}=\boldsymbol{A}\times\boldsymbol{B}=
+\begin{bmatrix}\cdot&\cdot&\cdot\\\cdot&\cdot&\cdot\end{bmatrix}_{3\times2}
+\begin{bmatrix}\cdot&\cdot&\cdot&\cdot\\\cdot&\cdot&\cdot&\cdot\end{bmatrix}_{2\times4}
+=\begin{bmatrix}c_{11}&c_{12}&c_{13}&c_{14}\\c_{21}&c_{22}&c_{23}&c_{24}\\c_{31}&c_{32}&c_{33}&c_{34}\end{bmatrix}_{3\times4}.$$
 
-C12 C13 C14  
-C21C22 C23 C24  
-LCs1 C32 C34 J3x4
+其中，$c_{11}$ 代表 $\boldsymbol{A}$ 的第 1 行与 $\boldsymbol{B}$ 的第 1 列对应元素相乘之和，$c_{ij}$ 代表 $\boldsymbol{A}$ 的第 $i$ 行与 $\boldsymbol{B}$ 的第 $j$ 列对应元素相乘之和．（多行乘多列，行向量与列向量作内积．）
 
-其中，c.,代表A的第1行与B的第1列对应元素相乘之和，c,代表A的第i行与B的第j列对应元素相乘之和.
+回想前面的 Gram 矩阵：
 
-## 回想前面的Gram矩阵.
+$$[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]^{\mathrm{T}}[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]
+=\begin{bmatrix}\boldsymbol{\alpha}_1^{\mathrm{T}}\\\boldsymbol{\alpha}_2^{\mathrm{T}}\end{bmatrix}[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]
+=\begin{bmatrix}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_1)&(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2)\\(\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_1)&(\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2)\end{bmatrix}.$$
 
-(a,a,)(a,,a,)
-
-[a, a, J[a, a, ]
-
-(a,, a,) (a,, a,)
-
-乘法之后得到的每一个元素都是向量肉积的结果
+（乘法之后得到的每一个元素都是向量内积的结果．）
 
 矩阵乘法满足下列运算规律：
 
-①结合律 (Amx,Bsxr)Crxn =Amxs(BsxrCrxn);
+① 结合律 $(\boldsymbol{A}_{m\times s}\boldsymbol{B}_{s\times n})\boldsymbol{C}_{n\times p}=\boldsymbol{A}_{m\times s}(\boldsymbol{B}_{s\times n}\boldsymbol{C}_{n\times p})$；
 
-②分配律 Amxs(Bsn +Csn)=AmBsxn +AmxsC,
+② 分配律 $\boldsymbol{A}_{m\times s}(\boldsymbol{B}_{s\times n}+\boldsymbol{C}_{s\times n})=\boldsymbol{A}_{m\times s}\boldsymbol{B}_{s\times n}+\boldsymbol{A}_{m\times s}\boldsymbol{C}_{s\times n}$，$(\boldsymbol{A}_{m\times s}+\boldsymbol{B}_{m\times s})\boldsymbol{C}_{s\times n}=\boldsymbol{A}_{m\times s}\boldsymbol{C}_{s\times n}+\boldsymbol{B}_{m\times s}\boldsymbol{C}_{s\times n}$；
 
-mxs+Bmxs)Csn=AmxsCsxn+Bmx
+③ 数乘与矩阵乘积的结合律 $(k\boldsymbol{A}_{m\times s})\boldsymbol{B}_{s\times n}=\boldsymbol{A}_{m\times s}(k\boldsymbol{B}_{s\times n})=k(\boldsymbol{A}_{m\times s}\boldsymbol{B}_{s\times n})$．
 
-## ③数乘与矩阵乘积的结合律
+> **注**（1）矩阵的乘法一般情况下不满足交换律，即 $\boldsymbol{A}\boldsymbol{B}\neq\boldsymbol{B}\boldsymbol{A}$．★（一定要牢记，极易弄错）
+>
+> 例如 $\boldsymbol{A}=\begin{bmatrix}1&1\\-1&-1\end{bmatrix}$，$\boldsymbol{B}=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$，则
+>
+> $$\boldsymbol{A}\boldsymbol{B}=\begin{bmatrix}1&1\\-1&-1\end{bmatrix}\begin{bmatrix}1&-1\\-1&1\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix},$$
+>
+> $$\boldsymbol{B}\boldsymbol{A}=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}\begin{bmatrix}1&1\\-1&-1\end{bmatrix}=\begin{bmatrix}2&2\\-2&-2\end{bmatrix},\quad\boldsymbol{A}\boldsymbol{B}\neq\boldsymbol{B}\boldsymbol{A}.$$
+>
+> （2）由上面的例子知，存在 $\boldsymbol{A}\neq\boldsymbol{O}$，$\boldsymbol{B}\neq\boldsymbol{O}$，而 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{O}$ 的情况，故 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{O}\nRightarrow\boldsymbol{A}=\boldsymbol{O}$ 或 $\boldsymbol{B}=\boldsymbol{O}$．★★★（经常出考题）
+>
+> （3）$\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}\boldsymbol{C}\Rightarrow\boldsymbol{A}(\boldsymbol{B}-\boldsymbol{C})=\boldsymbol{O}$，此时即使有 $\boldsymbol{A}\neq\boldsymbol{O}$，一般也得不出 $\boldsymbol{B}=\boldsymbol{C}$．（不满足消去律）
 
-(kAms)Bxn=Amxs(kBsxn)=k(AmxBsxn）
+**（5）转置矩阵** 将 $m\times n$ 矩阵 $\boldsymbol{A}=(a_{ij})_{m\times n}$ 的行与列互换得到的 $n\times m$ 矩阵，称为矩阵 $\boldsymbol{A}$ 的转置矩阵，记为 $\boldsymbol{A}^{\mathrm{T}}$，即
 
-(1)矩阵的乘法一般情况下不满足交换律，即AB±BA★（一定要牢记，极易弄错）
+$$\boldsymbol{A}^{\mathrm{T}}=\begin{bmatrix}a_{11}&a_{21}&\cdots&a_{m1}\\a_{12}&a_{22}&\cdots&a_{m2}\\\vdots&\vdots&&\vdots\\a_{1n}&a_{2n}&\cdots&a_{mn}\end{bmatrix}.$$
 
-例如
+若 $\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\end{bmatrix}$，则 $\boldsymbol{A}^{\mathrm{T}}=\begin{bmatrix}a_{11}&a_{21}\\a_{12}&a_{22}\\a_{13}&a_{23}\end{bmatrix}$，
 
-48- 71-8 8
-
-, AB+BA
-
-(2)由上面的例子知，存在A±O,BO，而AB=O的情况，故AB=O→ A=0或B=0
-
-7不满足消去律(3) AB=AC= A(B-C)=0,此时即使有A±O，一般也得不出 B=C .(5)转置矩阵 将m×n矩阵A=(a）的行与列互换得到的nxm矩阵，称为矩阵A的转置矩阵，记为AT，即
-
-21  
-AT a12α22 am2
-
-..
-
-Laina2n
-
-(aj, a,) (aj, a,) (a, ag)
-
-a21 d12013  
-AAa12a22  
-(az, a,) (a2, az) (az, a,)
-
-则AT
-
-若A=  
-a2) a22
-
-(ag, a,) (ag, a,) (ag, a,)
-
-a3 a23
+$$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{21}\\a_{12}&a_{22}\\a_{13}&a_{23}\end{bmatrix}\begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\end{bmatrix}
+=\begin{bmatrix}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_1)&(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2)&(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3)\\(\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_1)&(\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2)&(\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\\(\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_1)&(\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_2)&(\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3)\end{bmatrix}.$$
 
 转置矩阵满足下列运算规律：
 
-★(ABC) =C'B'A  
-①(AT)T =A; ②(kA)T =kA'; ③(A+B)T =AT +BT; @(AB)T =BTAT
+① $(\boldsymbol{A}^{\mathrm{T}})^{\mathrm{T}}=\boldsymbol{A}$；② $(k\boldsymbol{A})^{\mathrm{T}}=k\boldsymbol{A}^{\mathrm{T}}$；③ $(\boldsymbol{A}+\boldsymbol{B})^{\mathrm{T}}=\boldsymbol{A}^{\mathrm{T}}+\boldsymbol{B}^{\mathrm{T}}$；④ $(\boldsymbol{A}\boldsymbol{B})^{\mathrm{T}}=\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}$．
 
-(6)方阵的幂A是一个n阶方阵，A"=AA.…A称为A的m次幂. >先穿内再穿外,
+★ $(\boldsymbol{A}\boldsymbol{B}\boldsymbol{C})^{\mathrm{T}}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}$（“穿脱”原则：先穿内再穿外，先脱外再脱内．）
 
-(1)因矩阵乘法不满足交换律，故一般地,
+**（6）方阵的幂** $\boldsymbol{A}$ 是一个 $n$ 阶方阵，$\boldsymbol{A}^m=\underbrace{\boldsymbol{A}\boldsymbol{A}\cdots\boldsymbol{A}}_{m\text{ 个}}$ 称为 $\boldsymbol{A}$ 的 $m$ 次幂．
 
-(A+B) =(A+B)(A+B)= A? +AB +BA+B² + A? +2AB +B²,  
-(A-B) = A?AB- BA+B² + A?:-2AB +B?,  
-AB+BA  
-(A+B)(A- B)=A? +BA-AB-B + A? -B?,
+> **注**（1）因矩阵乘法不满足交换律，故一般地，
+>
+> $$(\boldsymbol{A}+\boldsymbol{B})^2=(\boldsymbol{A}+\boldsymbol{B})(\boldsymbol{A}+\boldsymbol{B})=\boldsymbol{A}^2+\boldsymbol{A}\boldsymbol{B}+\boldsymbol{B}\boldsymbol{A}+\boldsymbol{B}^2\neq\boldsymbol{A}^2+2\boldsymbol{A}\boldsymbol{B}+\boldsymbol{B}^2,$$
+>
+> $$(\boldsymbol{A}-\boldsymbol{B})^2=\boldsymbol{A}^2-\boldsymbol{A}\boldsymbol{B}-\boldsymbol{B}\boldsymbol{A}+\boldsymbol{B}^2\neq\boldsymbol{A}^2-2\boldsymbol{A}\boldsymbol{B}+\boldsymbol{B}^2,$$
+>
+> $$(\boldsymbol{A}+\boldsymbol{B})(\boldsymbol{A}-\boldsymbol{B})=\boldsymbol{A}^2+\boldsymbol{B}\boldsymbol{A}-\boldsymbol{A}\boldsymbol{B}-\boldsymbol{B}^2\neq\boldsymbol{A}^2-\boldsymbol{B}^2,$$
+>
+> $$(\boldsymbol{A}\boldsymbol{B})^m=\underbrace{(\boldsymbol{A}\boldsymbol{B})(\boldsymbol{A}\boldsymbol{B})\cdots(\boldsymbol{A}\boldsymbol{B})}_{m\text{ 个}}\neq\boldsymbol{A}^m\boldsymbol{B}^m.$$
+>
+> ★（2）若 $f(x)=a_0+a_1x+\cdots+a_mx^m$，则
+>
+> $$f(\boldsymbol{A})=a_0\boldsymbol{E}+a_1\boldsymbol{A}+\cdots+a_m\boldsymbol{A}^m.$$
+>
+> （因为 $\boldsymbol{A}\boldsymbol{E}=\boldsymbol{E}\boldsymbol{A}=\boldsymbol{A}$，满足交换律．）
 
-(AB)" =(AB)(AB)..(AB)+ A"B"
+**（7）方阵的行列式**
 
-★ (2) 若f(x)=a +a,x +...+amx", 则
+当用 $n$ 阶方阵 $\boldsymbol{A}$ 计算行列式时，记成 $|\boldsymbol{A}|$．
 
-f(A)=a,E +a,A+.+amA" · 因为 AE =EA=A,满足交换律(7)方阵的行列式.当用n阶方阵A计算行列式时，记成A：
+> **注** ① $|k\boldsymbol{A}|=k^n|\boldsymbol{A}|\neq k|\boldsymbol{A}|$ $(n\geqslant2,\ k\neq0,1)$；
+>
+> ② 一般地，$|\boldsymbol{A}+\boldsymbol{B}|\neq|\boldsymbol{A}|+|\boldsymbol{B}|$；
+>
+> ★★ ③ $\boldsymbol{A}\neq\boldsymbol{O}\nRightarrow|\boldsymbol{A}|\neq0$；（理解：对应法则不相等，不能推出它们的某个测度不相等．）
+>
+> ④ $\boldsymbol{A}\neq\boldsymbol{B}\nRightarrow|\boldsymbol{A}|\neq|\boldsymbol{B}|$；
+>
+> ⑤ $|\boldsymbol{A}^{\mathrm{T}}|=|\boldsymbol{A}|$；
+>
+> ⑥ 设 $\boldsymbol{A},\boldsymbol{B}$ 是同阶方阵，则 $|\boldsymbol{A}\boldsymbol{B}|=|\boldsymbol{A}||\boldsymbol{B}|$．
 
-[注] ①[kA|=k"[A|+ k[A[(n≥2, k ± 0, 1) ;
+**总结** 矩阵的加减法需要是同型矩阵，数乘矩阵要乘到矩阵的每个元素上，加减法和数乘运算与中学的代数运算是一样的，都满足加法的交换律、结合律还有分配律，但矩阵乘法不满足交换律．$\boldsymbol{A}\boldsymbol{B}$ 相当于 $\boldsymbol{A}$ 矩阵的每一行都要乘上 $\boldsymbol{B}$ 矩阵的每一列，而每一行乘每一列都是内积，结果体现出向量的大小，也体现出向量夹角的余弦（即位置关系）．
 
-②一般地，A+B\*A|+B ;
+**（8）几种重要矩阵**
 
-理解：对应法则不相等，不能推出它们的某个测度不相等
+① **零矩阵** 每个元素均为零的矩阵，记为 $\boldsymbol{O}$．
 
-★★③A+0+A+0;  
-①A+B|A|+B;  
-5[4]-=|4 ;
+② **单位矩阵** 主对角线元素均为 1，其余元素全为零的 $n$ 阶方阵，称为 $n$ 阶单位矩阵，记成 $\boldsymbol{E}$（或 $\boldsymbol{I}$）．（$\boldsymbol{E}_n$：代表 $n$ 阶单位矩阵．）
 
-③设A, B是同阶方阵,则[AB|=|A|B
+③ **数量矩阵** 数 $k$ 和单位矩阵的乘积称为数量矩阵．（与任何矩阵相乘都可交换，$k\boldsymbol{E}\boldsymbol{A}=\boldsymbol{A}k\boldsymbol{E}$．）
 
-白总结 矩阵的加减法需要是同型矩阵，数乘矩阵要乘到矩阵的每个元素上，加减法和数乘运算与中学的代数运算是一样的，都满足加法的交换律、结合律还有分配律，但矩阵乘法不满足交换律.AB相当于A矩阵的每一行都要乘上B矩阵的每一列，而每一行乘每一列都是内积，结果体现出向量的大小，也体现出向量夹角的余弦（即位置关系）.
+★★★ ④ **对角矩阵** 非主对角线元素均为零的矩阵称为对角矩阵，即 $\boldsymbol{\Lambda}=\begin{bmatrix}\lambda_1&&&\\&\lambda_2&&\\&&\ddots&\\&&&\lambda_n\end{bmatrix}$．
 
-## (8)几种重要矩阵.
+⑤ **上（下）三角矩阵** 当 $i>(<)j$ 时，$a_{ij}=0$ 的矩阵称为上（下）三角矩阵．
 
-①零矩阵 每个元素均为零的矩阵，记为0
+> （示意：左下三角矩阵、右上三角矩阵、右下三角矩阵、左上三角矩阵．）
 
-②单位矩阵 主对角线元素均为1，其余元素全为零的n阶方阵，称为n阶单位矩阵，记成E（或I）
+★★★ ⑥ **对称矩阵** 满足条件 $\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}$ 的矩阵 $\boldsymbol{A}$ 称为对称矩阵，$\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}\Leftrightarrow a_{ij}=a_{ji}$．
 
-KE
+（如 $\boldsymbol{A}=\begin{bmatrix}1&-2&1\\-2&0&3\\1&3&-1\end{bmatrix}$；$(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})^{\mathrm{T}}=\boldsymbol{A}^{\mathrm{T}}(\boldsymbol{A}^{\mathrm{T}})^{\mathrm{T}}=\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$ 必为对称矩阵，无论 $\boldsymbol{A}$ 是不是方阵．后面经常会遇到，有很多性质．）
 
-③数量矩阵 数k和单位矩阵的乘积称为数量矩阵.（与俊何矩阵相乘都可交换，kEA=AkE）
+⑦ **反对称矩阵** 满足条件 $\boldsymbol{A}^{\mathrm{T}}=-\boldsymbol{A}$ 的矩阵 $\boldsymbol{A}$ 称为反对称矩阵，即
 
-★★★④对角矩阵 非主对角线元素均为零的矩阵称为对角矩阵，
+$$\boldsymbol{A}^{\mathrm{T}}=-\boldsymbol{A}\Leftrightarrow\begin{cases}a_{ij}=-a_{ji},&i\neq j,\\a_{ii}=0.&\end{cases}$$
 
-③上（下）三角矩阵 当i>(<)j时，α，=0的矩阵称为上（下）三角矩阵.
+（如 $\boldsymbol{A}=\begin{bmatrix}0&-2&1\\2&0&3\\-1&-3&0\end{bmatrix}$；主对角线元素都是零，对称位置互为相反数．）
 
-## 左下三角矩阵右上三角矩阵
+⑧ **行矩阵** 只有一行元素的矩阵，也称行向量．
 
-## 右下三角矩阵左上三角矩阵
+⑨ **列矩阵** 只有一列元素的矩阵，也称列向量．
 
-(AA)T =AT(A) =AA
+（线性代数中，向量 $\boldsymbol{\alpha}$ 一般为列向量，$\boldsymbol{\alpha}^{\mathrm{T}}$ 为行向量；$(\boldsymbol{\alpha},\boldsymbol{\alpha})=\boldsymbol{\alpha}^{\mathrm{T}}\boldsymbol{\alpha}$ 为 $1\times n$ 乘 $n\times1$ 得 $1\times1$，$\boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathrm{T}}$ 为 $n\times1$ 乘 $1\times n$ 得 $n\times n$．）
 
-★★★③对称矩阵 满足条件AT=A的矩阵A称为对称矩阵，AT=A台a,=aj
+★★★ **（9）分块矩阵**
 
-①反对称矩阵 满足条件AT=-A的矩阵A称为反对称矩阵，
+① **矩阵的分块** 用几条纵线和横线把一个矩阵分成若干小块，每一小块称为原矩阵的子块．把子块看作原矩阵的一个元素，就得到了分块矩阵．
 
--3  
-a,=-aj,i+j,  
-=-A←  
-[au =0.
+如 $\boldsymbol{A}$ 按行分块：
 
-③行矩阵 只有一行元素的矩阵，也称行向量，
+$$\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix}
+=\begin{bmatrix}\boldsymbol{A}_1\\\boldsymbol{A}_2\\\vdots\\\boldsymbol{A}_m\end{bmatrix},$$
 
-列矩阵 只有一列元素的矩阵，也称列向量.
+（把子块当作元素 $\boldsymbol{A}_i$ 看．）
 
-(a,a)=aa
+其中，$\boldsymbol{A}_i=[a_{i1},a_{i2},\cdots,a_{in}]$ $(i=1,2,\cdots,m)$ 是 $\boldsymbol{A}$ 的一个子块．
 
-## ★★★(9)分块矩阵.
+$\boldsymbol{B}$ 按列分块：
 
-## ①矩阵的分块.
+$$\boldsymbol{B}=\begin{bmatrix}b_{11}&b_{12}&\cdots&b_{1n}\\b_{21}&b_{22}&\cdots&b_{2n}\\\vdots&\vdots&&\vdots\\b_{m1}&b_{m2}&\cdots&b_{mn}\end{bmatrix}=[\boldsymbol{B}_1,\boldsymbol{B}_2,\cdots,\boldsymbol{B}_n],$$
 
-aa
+其中，$\boldsymbol{B}_j=[b_{1j},b_{2j},\cdots,b_{mj}]^{\mathrm{T}}$ $(j=1,2,\cdots,n)$ 是 $\boldsymbol{B}$ 的一个子块．
 
-用几条纵线和横线把一个矩阵分成若干小块，每一小块称为原矩阵的子块.把子块看作原矩阵的一个元素，就得到了分块矩阵，
-
-如A按行分块：
-
-an a12  
-021 a22  
-A2
-
-A.
-
-a,其中，A,=[ai，αz2，,aJi=1,2,…，m)是A的一个子块.
-
-B按列分块：
-
-b12  
-[B, B2,"", B,],
-
-其中，B,=[b,,b2j，, bm,J(j=1, 2,…,n)是B的一个子块.
-
-②分块矩阵的基本运算（以2×2型分块矩阵为例），
-
-A +B A, +B,
+② **分块矩阵的基本运算**（以 $2\times2$ 型分块矩阵为例）
 
 加法：同型，且分法一致，则
 
-A, +B A +B4
+$$\begin{bmatrix}\boldsymbol{A}_1&\boldsymbol{A}_2\\\boldsymbol{A}_3&\boldsymbol{A}_4\end{bmatrix}+\begin{bmatrix}\boldsymbol{B}_1&\boldsymbol{B}_2\\\boldsymbol{B}_3&\boldsymbol{B}_4\end{bmatrix}
+=\begin{bmatrix}\boldsymbol{A}_1+\boldsymbol{B}_1&\boldsymbol{A}_2+\boldsymbol{B}_2\\\boldsymbol{A}_3+\boldsymbol{B}_3&\boldsymbol{A}_4+\boldsymbol{B}_4\end{bmatrix}$$
 
-## 各分块必须也是同型的<
+（其中 $\boldsymbol{A}_i,\boldsymbol{B}_i$ 同型，各分块必须也是同型的；把 $\boldsymbol{A}_i,\boldsymbol{B}_i$ 当作元素相加．）
 
-kA kB
+数乘：$k\begin{bmatrix}\boldsymbol{A}&\boldsymbol{B}\\\boldsymbol{C}&\boldsymbol{D}\end{bmatrix}=\begin{bmatrix}k\boldsymbol{A}&k\boldsymbol{B}\\k\boldsymbol{C}&k\boldsymbol{D}\end{bmatrix}$．
 
-数乘：1
+★★★ 乘法（常用）：
 
-kC kD
+$$\begin{bmatrix}\boldsymbol{A}&\boldsymbol{B}\\\boldsymbol{C}&\boldsymbol{D}\end{bmatrix}\begin{bmatrix}\boldsymbol{X}&\boldsymbol{Y}\\\boldsymbol{Z}&\boldsymbol{W}\end{bmatrix}
+=\begin{bmatrix}\boldsymbol{A}\boldsymbol{X}+\boldsymbol{B}\boldsymbol{Z}&\boldsymbol{A}\boldsymbol{Y}+\boldsymbol{B}\boldsymbol{W}\\\boldsymbol{C}\boldsymbol{X}+\boldsymbol{D}\boldsymbol{Z}&\boldsymbol{C}\boldsymbol{Y}+\boldsymbol{D}\boldsymbol{W}\end{bmatrix},$$
 
-AX +BZ AY +BW
+要可乘、可加．注意顺序不要错，矩阵无交换律；分块相乘后，左边的矩阵仍在左边，右边的矩阵仍在右边．
 
-★★★乘法：
+若 $\boldsymbol{A},\boldsymbol{B}$ 分别为 $m,n$ 阶方阵，则分块对角矩阵的幂为
 
-CX +DZCY +DW
+$$\begin{bmatrix}\boldsymbol{A}&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{B}\end{bmatrix}^n=\begin{bmatrix}\boldsymbol{A}^n&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{B}^n\end{bmatrix}.$$
 
-（常用）
+**例 2.1** 设 $\boldsymbol{\alpha}=[a_1,a_2,a_3]^{\mathrm{T}}$，$\boldsymbol{\beta}=[b_1,b_2,b_3]^{\mathrm{T}}$，$\boldsymbol{A}=\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}}$，则 $\boldsymbol{A}^n=\underline{\hspace{2cm}}$．
 
-注意：对于乘法的运算要注意，分块相乘后，左边的矩阵仍在左边，右边的矩阵仍在右边，
+**解** 应填 $\left(\sum\limits_{i=1}^3 a_ib_i\right)^{n-1}\boldsymbol{A}$．
 
-ab, ab² ab,
+$$\begin{aligned}
+\boldsymbol{A}^n&=(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})\cdots(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})
+=\boldsymbol{\alpha}(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})\cdots(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})\boldsymbol{\beta}^{\mathrm{T}}\\
+&=(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})^{n-1}\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}}
+=(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})^{n-1}\boldsymbol{A}\\
+&=\left(\sum_{i=1}^3 a_ib_i\right)^{n-1}\boldsymbol{A}.
+\end{aligned}$$
 
-若A，B分别为m，n阶方阵，则分块对角矩阵的幂为
+> **注**（1）矩阵乘法没有交换律，但结合律、分配律是成立的，要充分运用．利用结合律是本题简化运算的关键，因 $\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha}$ 是数（1 阶矩阵），故可提到前面．
+>
+> （2）本题显然具有代表性．
+>
+> 若 $\boldsymbol{\alpha}=[1,2,3]^{\mathrm{T}}$，$\boldsymbol{\beta}=\left[1,\dfrac12,\dfrac13\right]^{\mathrm{T}}$，则
+>
+> $$(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})^n=(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})^{n-1}\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}}=3^{n-1}\begin{bmatrix}1&\frac12&\frac13\\2&1&\frac23\\3&\frac32&1\end{bmatrix}.$$
+>
+> 若 $\boldsymbol{\alpha}=\boldsymbol{\beta}=[a_1,a_2,a_3]^{\mathrm{T}}$，则
+>
+> $$(\boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathrm{T}})^n=(\boldsymbol{\alpha}^{\mathrm{T}}\boldsymbol{\alpha})^{n-1}\boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathrm{T}}=\left(\sum_{i=1}^3 a_i^2\right)^{n-1}\boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathrm{T}}.$$
+>
+> （3）$r(\boldsymbol{A})=r\begin{bmatrix}a_1b_1&a_1b_2&a_1b_3\\a_2b_1&a_2b_2&a_2b_3\\a_3b_1&a_3b_2&a_3b_3\end{bmatrix}=1$，行向量（或列向量）成比例，列向量与 $\boldsymbol{\alpha}=[a_1,a_2,a_3]^{\mathrm{T}}$ 成比例，比例系数为 $b_1,b_2,b_3$，提出比例系数，有
+>
+> $$\boldsymbol{A}=\begin{bmatrix}a_1b_1&a_1b_2&a_1b_3\\a_2b_1&a_2b_2&a_2b_3\\a_3b_1&a_3b_2&a_3b_3\end{bmatrix}=\begin{bmatrix}a_1\\a_2\\a_3\end{bmatrix}[b_1,b_2,b_3].$$
+>
+> （也叫矩阵 $\boldsymbol{A}$ 的满秩分解．）上式从右到左是作乘法，从左到右是将 $\boldsymbol{A}$ 分解．当 $r(\boldsymbol{A})=1$ 时，都可作这种分解．以后可以看到，众多题目用到这种分解方法，考生需牢记．
+>
+> （秩为 1 的方阵，几何意义是 3 维空间的某条直线，非常重要．）
+>
+> **例 2.1~例 2.3，求 $\boldsymbol{A}^n$ 的基本功：**
+>
+> ① $\boldsymbol{A}$ 是方阵，$r(\boldsymbol{A})=1\Rightarrow\boldsymbol{A}^n=[\operatorname{tr}(\boldsymbol{A})]^{n-1}\boldsymbol{A}$；
+>
+> ② 试算 $\boldsymbol{A}^2,\boldsymbol{A}^3$ 等，归纳出结果；
+>
+> ③ $\boldsymbol{A}^n=(\boldsymbol{B}+\boldsymbol{C})^n$，且满足 $\boldsymbol{B}\boldsymbol{C}=\boldsymbol{C}\boldsymbol{B}$，用二项展开式．
 
-[b, b2, b,]=azb, azb2 azbs
+**例 2.2** 设 $\boldsymbol{A}=\begin{bmatrix}1&-1&-1&-1\\-1&1&-1&-1\\-1&-1&1&-1\\-1&-1&-1&1\end{bmatrix}$，则 $\boldsymbol{A}^9=\underline{\hspace{2cm}}$．
 
-Ar
+**分析** 计算 $\boldsymbol{A}^2$ 或 $\boldsymbol{A}^3$ 等寻找规律．
 
-Lab ab2 abs
+如对于 2 阶矩阵 $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$，把它作用在向量 $\begin{bmatrix}1\\1\end{bmatrix}$ 上可得
 
-B" ★★★A是秩为1的方阵，几何意义是3
+$$\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}-1\\1\end{bmatrix},\quad
+\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix},$$
 
-## 列向量
+即向量 $\begin{bmatrix}1\\1\end{bmatrix}$ 经过变换 $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ 后旋转了 $90^\circ$，那么 $\begin{bmatrix}0&-1\\1&0\end{bmatrix}^4$ 的效果相当于旋转了 4 次 $90^\circ$，又回到原来的位置，所以 $\begin{bmatrix}0&-1\\1&0\end{bmatrix}^4=\begin{bmatrix}1&0\\0&1\end{bmatrix}$．
 
-**例 2** .1 设α=[α,α,,],β=[b,b2,b,JT,A=βT，则A"=
+**解** 应填 $256\boldsymbol{A}$．因为
 
-① [ay, az, ..., an.
+$$\boldsymbol{A}^2=\boldsymbol{A}\boldsymbol{A}=\begin{bmatrix}1&-1&-1&-1\\-1&1&-1&-1\\-1&-1&1&-1\\-1&-1&-1&1\end{bmatrix}\begin{bmatrix}1&-1&-1&-1\\-1&1&-1&-1\\-1&-1&1&-1\\-1&-1&-1&1\end{bmatrix}
+=\begin{bmatrix}4&0&0&0\\0&4&0&0\\0&0&4&0\\0&0&0&4\end{bmatrix}=4\boldsymbol{E},$$
 
-③A"=(B+C)"，且满足BC=CB，用二项展开式.
+故有 $\boldsymbol{A}^9=(\boldsymbol{A}^2)^4\boldsymbol{A}=4^4\boldsymbol{A}=256\boldsymbol{A}$．
 
-[a,a2,.., a, ]ixn= A
+**例 2.3** 已知 $\boldsymbol{A}=\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix}$，求 $\boldsymbol{A}^n$．
 
-应填
+**分析** 通过计算 $\boldsymbol{A}^2$ 或 $\boldsymbol{A}^3$ 发现没有规律，但我们发现 $\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix}$ 可以拆成 $\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}+\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix}$，对这两个简单的矩阵，再利用二项式展开式求 $\boldsymbol{A}^n$．
 
-A" =(aβT)(aβT)..(aβT) =a(βTa)(βTa)...(βTa)βT
+**解**
 
-n-1  
-(βTα)-aβT =[bi, b2, b,]
+$$\boldsymbol{A}=\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix}=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}+\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix}=\boldsymbol{E}+\boldsymbol{B},$$
 
-ab
+（$\boldsymbol{A}^n=(\boldsymbol{B}+\boldsymbol{C})^n$，当 $\boldsymbol{C}=k\boldsymbol{E}$ 时，$\boldsymbol{B}\boldsymbol{C}=\boldsymbol{C}\boldsymbol{B}$，是可交换的．）
 
-公式：对秩为1的m阶方阵A，A"=[tr(A)}-1A= a,b,)-"aβT，其中 A=aβT
+则
 
-注] ((1)矩阵乘法没有交换律，但结合律、分配律是成立的，要充分运用.利用结合律是本题简化运算的关键，因βα是数（1 阶矩阵），故可提到前面
+$$\boldsymbol{A}^n=(\boldsymbol{E}+\boldsymbol{B})^n=\boldsymbol{E}^n+n\boldsymbol{E}^{n-1}\boldsymbol{B}+\frac{n(n-1)}{2!}\boldsymbol{E}^{n-2}\boldsymbol{B}^2+\frac{n(n-1)(n-2)}{3!}\boldsymbol{E}^{n-3}\boldsymbol{B}^3+\cdots+\boldsymbol{B}^n,$$
 
-## (2)本题显然具有代表性.
+因 $\boldsymbol{E}$ 和任何矩阵可交换，故展开式和初等代数中的展开式一样．又因为
 
-1-3
+$$\boldsymbol{B}=\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix},\quad
+\boldsymbol{B}^2=\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix}\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix}=\begin{bmatrix}0&0&1\\0&0&0\\0&0&0\end{bmatrix},$$
 
-若αa=0,2, 37,β[则 (aβT) =(β'a)-lαβT =3"-1 2 2-3
+$$\boldsymbol{B}^3=\boldsymbol{B}^2\boldsymbol{B}=\begin{bmatrix}0&0&1\\0&0&0\\0&0&0\end{bmatrix}\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix}=\begin{bmatrix}0&0&0\\0&0&0\\0&0&0\end{bmatrix},$$
 
-若α=β=[aj, az, a,JT, 则 (aβT)" =(α'a)"-aαT
+故 $\boldsymbol{B}^k=\boldsymbol{O}$，$k\geqslant3$，所以
 
-aaT
+$$\begin{aligned}
+\boldsymbol{A}^n&=\boldsymbol{E}+n\boldsymbol{B}+\frac{n(n-1)}{2}\boldsymbol{B}^2\\
+&=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}+\begin{bmatrix}0&n&0\\0&0&n\\0&0&0\end{bmatrix}+\begin{bmatrix}0&0&\frac{n(n-1)}{2}\\0&0&0\\0&0&0\end{bmatrix}\\
+&=\begin{bmatrix}1&n&\frac{n(n-1)}{2}\\0&1&n\\0&0&1\end{bmatrix}.
+\end{aligned}$$
 
-([ab  ab,  ab,
+> **注** 因单位矩阵和任何同阶方阵可交换，故本题将 $\boldsymbol{A}$ 分解成 $\boldsymbol{A}=\boldsymbol{E}+\boldsymbol{B}$，再利用主对角线元素为零的上三角矩阵 $\boldsymbol{B}$，有 $\boldsymbol{B}^n=\boldsymbol{O}(n\geqslant3)$ 的特性，来求解 $\boldsymbol{A}^n$ 是非常方便的．
 
-(3) r(A)=r
+### 三、矩阵的逆
 
-a,b, a,b, a,b, =1,行向量（或列向量）成比例,列向量与α=[ai,az, a,I 成
+#### 1. 逆矩阵的定义
 
-(La,ba,b, a,b, ])比例，比例系数为b,，bz，b,，提出比例系数，有
+（$\boldsymbol{A}_{m\times n}$ 可以作加法、减法、乘法，此时 $m$ 不一定等于 $n$，但涉及逆矩阵时，必须满足矩阵 $\boldsymbol{A}$ 为方阵，即 $\boldsymbol{A}_{n\times n}$．）
 
-[a,b ab,  a,b, ]
+（1）$\boldsymbol{A}$，$\boldsymbol{B}$ 是 $n$ 阶方阵，$\boldsymbol{E}$ 是 $n$ 阶单位矩阵，若 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{B}\boldsymbol{A}=\boldsymbol{E}$，则称 $\boldsymbol{A}$ 是可逆矩阵，并称 $\boldsymbol{B}$ 是 $\boldsymbol{A}$ 的逆矩阵，且逆矩阵是唯一的，记作 $\boldsymbol{A}^{-1}$．
 
-A=azb a,b, a,b, =az [[b., b,, b,] .
+（$\boldsymbol{A}^{-1}=\boldsymbol{B}$，$\boldsymbol{B}^{-1}=\boldsymbol{A}$．）
 
-[a,b   a,b,  ab,  [a,]
+（2）$\boldsymbol{A}$ 可逆的充分必要条件是 $|\boldsymbol{A}|\neq0$．
 
-上式从右到左是作乘法，从左到右是将A分解：当 r(A)=1 时，都可作这种分解.以后可以看到,众多题目用到这种分解方法，考生需牢记
+（$|\boldsymbol{A}|\neq0$，则 $\boldsymbol{A}$ 可逆 $\Rightarrow\boldsymbol{A}^{-1}\boldsymbol{A}=\boldsymbol{E}$，$\boldsymbol{A}\boldsymbol{A}^{-1}=\boldsymbol{E}$．）
 
--1  
-(-1, 1)  
--1
+#### 2. 逆矩阵的性质与重要公式
 
-## 例 2.2 设A=
+设 $\boldsymbol{A}$，$\boldsymbol{B}$ 是同阶可逆方阵，则
 
--1  
-[-1 -1
+（1）$(\boldsymbol{A}^{-1})^{-1}=\boldsymbol{A}$．
 
-## 分析 计算A"或A"等寻找规律.
+（同记：$(\boldsymbol{A}^{\mathrm{T}})^{\mathrm{T}}=\boldsymbol{A}$，$(\boldsymbol{A}^{-1})^{-1}=\boldsymbol{A}$，$\bigl||\boldsymbol{A}|\bigr|=|\boldsymbol{A}|$．）
 
-(1,-1)  
-(-1，-1)
+（2）若 $k\neq0$，则 $(k\boldsymbol{A})^{-1}=\dfrac{1}{k}\boldsymbol{A}^{-1}$．
 
-## 如对于2阶矩阵 把它作用在向量 上可得
+（同记：$(k\boldsymbol{A})^{\mathrm{T}}=k\boldsymbol{A}^{\mathrm{T}}$，$(k\boldsymbol{A})^{-1}=\dfrac{1}{k}\boldsymbol{A}^{-1}$，$k\neq0$，$|k\boldsymbol{A}|=k^n|\boldsymbol{A}|$．）
 
--1
+（3）$\boldsymbol{A}\boldsymbol{B}$ 也可逆，且 $(\boldsymbol{A}\boldsymbol{B})^{-1}=\boldsymbol{B}^{-1}\boldsymbol{A}^{-1}$．
 
-即向量 经过变换 后旋转了90°，那么回到原来的位置，所以
+（4）$\boldsymbol{A}^{\mathrm{T}}$ 也可逆，且 $(\boldsymbol{A}^{\mathrm{T}})^{-1}=(\boldsymbol{A}^{-1})^{\mathrm{T}}$．
 
-应填256A.
+（“穿脱”原则：$(\boldsymbol{A}\boldsymbol{B})^{\mathrm{T}}=\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}$，$(\boldsymbol{A}\boldsymbol{B})^{-1}=\boldsymbol{B}^{-1}\boldsymbol{A}^{-1}$，$|\boldsymbol{A}\boldsymbol{B}|=|\boldsymbol{A}||\boldsymbol{B}|=|\boldsymbol{B}||\boldsymbol{A}|$．）
 
-因为
+（5）$|\boldsymbol{A}^{-1}|=|\boldsymbol{A}|^{-1}=\dfrac{1}{|\boldsymbol{A}|}$．
 
--1 -1 -1  
--1 -1  
--1 -1  
--1-1 -1  
-4E,  
-A? =AA =  
--1 -1  
--1 -1  
--1  
--1 -1
+（$\boldsymbol{A}^{\mathrm{T}}\cdot\square=\boldsymbol{E}$，因 $(\boldsymbol{A}^{-1})^{\mathrm{T}}\cdot\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{E}$，故 $(\boldsymbol{A}^{\mathrm{T}})^{-1}=(\boldsymbol{A}^{-1})^{\mathrm{T}}$．）
 
-故有 A° =(A)A=44A=256A ,
+> **注** $\boldsymbol{A}+\boldsymbol{B}$ 不一定可逆，且 $(\boldsymbol{A}+\boldsymbol{B})^{-1}\neq\boldsymbol{A}^{-1}+\boldsymbol{B}^{-1}$．★ $(\boldsymbol{A}+\boldsymbol{B})^{\mathrm{T}}=\boldsymbol{A}^{\mathrm{T}}+\boldsymbol{B}^{\mathrm{T}}$；$|\boldsymbol{A}+\boldsymbol{B}|\neq|\boldsymbol{A}|+|\boldsymbol{B}|$．
 
-## 凹例 2.3 已知A=
+#### 3. 用定义法求可逆矩阵的逆矩阵
 
-[0
+**方法一** 定义法．依定义进行求解，即求一个矩阵 $\boldsymbol{B}$，使 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{E}$，则 $\boldsymbol{A}$ 可逆，且 $\boldsymbol{A}^{-1}=\boldsymbol{B}$．
 
-0分析通过计算A或A发现没有规律，但我们发现简单的矩阵，再利用二项式展开式求A"
+**方法二** 将 $\boldsymbol{A}$ 分解成若干个可逆矩阵的乘积．因两个可逆矩阵的积仍是可逆矩阵，即若 $\boldsymbol{A}=\boldsymbol{B}\boldsymbol{C}$，其中 $\boldsymbol{B},\boldsymbol{C}$ 均可逆，则 $\boldsymbol{A}$ 可逆，且
 
-[0  
-A=
+$$\boldsymbol{A}^{-1}=(\boldsymbol{B}\boldsymbol{C})^{-1}=\boldsymbol{C}^{-1}\boldsymbol{B}^{-1}.$$
 
-A" =(E +B)" =E" +nE"-IB n(n-1) n(n-1)(n-2)E"-3B3 +... +B",
+（用“穿脱”原则．）
 
-3!
+**例 2.4** 设 $\boldsymbol{A},\boldsymbol{B}$ 均是 $n$ 阶矩阵，且 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{B}$，则（　　）．
 
-2!因E和任何矩阵可交换，故展开式和初等代数中的展开式一样，又因为
+（A）$\boldsymbol{A}-\boldsymbol{E}$ 为可逆矩阵　　（B）$\boldsymbol{A}+\boldsymbol{E}$ 为可逆矩阵
 
-B3 = B’B =  
-10
+（C）$\boldsymbol{A}-2\boldsymbol{E}$ 为可逆矩阵　　（D）$\boldsymbol{B}+\boldsymbol{E}$ 为可逆矩阵
 
-故B=0,k≥3，所以
+**分析** $ab=a+b\Rightarrow ab-a-b=0\Rightarrow a(b-1)-b=0\Rightarrow a(b-1)-(b-1)=1\Rightarrow(a-1)(b-1)=1$．
 
-A"=E+nB-
+$\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{B}\Rightarrow\boldsymbol{A}\boldsymbol{B}-\boldsymbol{A}-\boldsymbol{B}=\boldsymbol{O}\Rightarrow\boldsymbol{A}(\boldsymbol{B}-\boldsymbol{E})-\boldsymbol{B}=\boldsymbol{O}\Rightarrow\boldsymbol{A}(\boldsymbol{B}-\boldsymbol{E})-(\boldsymbol{B}-\boldsymbol{E})=\boldsymbol{E}\Rightarrow(\boldsymbol{A}-\boldsymbol{E})(\boldsymbol{B}-\boldsymbol{E})=\boldsymbol{E}$．
 
-n(n-1)  
-n(n-
+**解** 应选（A）．
 
-因单位矩阵和任何同阶方阵可交换，故本题将A分解成A=E+B，再利用主对角线元素为零的上三角矩阵B，有B" =O(n≥3)的特性，来求解A"是非常方便的.
+因 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{B}$，即
 
-## 矩阵的逆
+$$\boldsymbol{A}\boldsymbol{B}-\boldsymbol{A}-\boldsymbol{B}=\boldsymbol{O},\quad\boldsymbol{A}\boldsymbol{B}-\boldsymbol{A}-\boldsymbol{B}+\boldsymbol{E}=\boldsymbol{E},$$
 
-Am可以作加法、减法、乘法，此时m
+$$\boldsymbol{A}(\boldsymbol{B}-\boldsymbol{E})-(\boldsymbol{B}-\boldsymbol{E})=\boldsymbol{E},$$
 
-不一定等于n，但涉及逆矩阵时，必须
+即
 
-逆矩阵的定义 满足矩阵 A 为方阵，即 Amxn
+$$(\boldsymbol{A}-\boldsymbol{E})(\boldsymbol{B}-\boldsymbol{E})=\boldsymbol{E},\tag{$*$}$$
 
-(1)A，B是n阶方阵，E是n阶单位矩阵，若AB=BA=E，则称A是可逆矩阵，并称B是A的逆矩阵，且逆矩阵是唯一的，记作A-1，
+故 $\boldsymbol{A}-\boldsymbol{E}$ 可逆，且 $(\boldsymbol{A}-\boldsymbol{E})^{-1}=\boldsymbol{B}-\boldsymbol{E}$，应选（A）．
 
-A-=B, B-I=A.
+对于其他选项，可举反例排除．
 
-(2)A可逆的充分必要条件是A0．[A+0，则A可逆→A"A=E，AA-=E
+取 $\boldsymbol{A}=-\boldsymbol{E}$，$\boldsymbol{B}=\dfrac{\boldsymbol{E}}{2}$，则 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{B}$，而 $\boldsymbol{A}+\boldsymbol{E}$ 不是可逆矩阵，故（B）不成立．
 
-## 逆矩阵的性质与重要公式
+取 $\boldsymbol{A}=2\boldsymbol{E}$，$\boldsymbol{B}=2\boldsymbol{E}$，则 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{B}$，而 $\boldsymbol{A}-2\boldsymbol{E}$ 不是可逆矩阵，故（C）不成立．
 
-设A，B是同阶可逆方阵，则
+取 $\boldsymbol{A}=\dfrac{\boldsymbol{E}}{2}$，$\boldsymbol{B}=-\boldsymbol{E}$，则 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{B}$，而 $\boldsymbol{B}+\boldsymbol{E}$ 不是可逆矩阵，故（D）不成立．
 
-(AT)T =A,
+> **注**（1）利用定义求逆矩阵，要求将矩阵满足的关系式 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{B}$ 作恒等变形，化成“左端为待求逆的矩阵与另一个矩阵的乘积，右端为单位矩阵”的形式．
+>
+> （2）把矩阵的和、差关系化成乘积的一种方法是提取公因子，提公因子时，左边的矩阵（如 $\boldsymbol{A}$）往左边提，右边的矩阵（如 $\boldsymbol{B}-\boldsymbol{E}$）往右边提．
+>
+> （3）本题中（*）式成立已经说明 $\boldsymbol{A}-\boldsymbol{E}$ 可逆，当然也可在（*）式两边取行列式，说明 $|\boldsymbol{A}-\boldsymbol{E}|\neq0$，从而先证 $\boldsymbol{A}-\boldsymbol{E}$ 可逆，再求 $(\boldsymbol{A}-\boldsymbol{E})^{-1}$．
 
-(1) (A-")-" = A . 同记(A-")=A,
+**例 2.5** 设 $\boldsymbol{A},\boldsymbol{B}$ 是同阶可逆方阵，且 $\boldsymbol{A}^{-1}+\boldsymbol{B}^{-1}$ 可逆，证明 $\boldsymbol{A}+\boldsymbol{B}$ 是可逆矩阵，并求 $(\boldsymbol{A}+\boldsymbol{B})^{-1}$．
 
-[1A]| =|4] [(kA)T =kAT,
+**分析** $a+b=a(1+a^{-1}b)=a(b^{-1}+a^{-1})b\Rightarrow\boldsymbol{A}+\boldsymbol{B}=\boldsymbol{A}(\boldsymbol{E}+\boldsymbol{A}^{-1}\boldsymbol{B})=\boldsymbol{A}(\boldsymbol{B}^{-1}+\boldsymbol{A}^{-1})\boldsymbol{B}$，而
 
-(2)若k±0，则(kA)-1
+$$|\boldsymbol{A}+\boldsymbol{B}|=|\boldsymbol{A}||\boldsymbol{B}^{-1}+\boldsymbol{A}^{-1}||\boldsymbol{B}|\neq0\Rightarrow(\boldsymbol{A}+\boldsymbol{B})^{-1}=\boldsymbol{B}^{-1}(\boldsymbol{B}^{-1}+\boldsymbol{A}^{-1})^{-1}\boldsymbol{A}^{-1}.$$
 
-[KkA| =k" [A]  
-(AB) =BTAT,
+**证** 因 $\boldsymbol{A},\boldsymbol{B}$ 是可逆矩阵，故
 
-(3)AB也可逆，且(AB)-I =B-'A-l
+$$\boldsymbol{A}+\boldsymbol{B}=\boldsymbol{A}(\boldsymbol{E}+\boldsymbol{A}^{-1}\boldsymbol{B})=\boldsymbol{A}(\boldsymbol{B}^{-1}+\boldsymbol{A}^{-1})\boldsymbol{B}.$$
 
-[la]=[a=[a]
+又因 $\boldsymbol{A}$，$\boldsymbol{A}^{-1}+\boldsymbol{B}^{-1}$，$\boldsymbol{B}$ 可逆，故 $\boldsymbol{A}+\boldsymbol{B}$ 可逆，且
 
-(4) AT也可逆,且(A")I =(A-")T
+$$(\boldsymbol{A}+\boldsymbol{B})^{-1}=\bigl[\boldsymbol{A}(\boldsymbol{B}^{-1}+\boldsymbol{A}^{-1})\boldsymbol{B}\bigr]^{-1}=\boldsymbol{B}^{-1}(\boldsymbol{A}^{-1}+\boldsymbol{B}^{-1})^{-1}\boldsymbol{A}^{-1}.$$
 
-(5) =4 = AT.=E,因(A-"·A)T =E,故AT(A")T =E
+> **注**（1）要证 $\boldsymbol{A}+\boldsymbol{B}$ 可逆，并求 $(\boldsymbol{A}+\boldsymbol{B})^{-1}$，应设法将 $\boldsymbol{A}+\boldsymbol{B}$ 化成已知可逆矩阵 $\boldsymbol{A},\boldsymbol{B},\boldsymbol{A}^{-1}+\boldsymbol{B}^{-1}$ 的乘积．这里表面上 $\boldsymbol{A}+\boldsymbol{B}$ 没有公因子，但由于 $\boldsymbol{A}$ 可逆，故有
+>
+> $$\boldsymbol{A}+\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{E}\boldsymbol{B}=\boldsymbol{A}+\boldsymbol{A}\boldsymbol{A}^{-1}\boldsymbol{B}=\boldsymbol{A}(\boldsymbol{E}+\boldsymbol{A}^{-1}\boldsymbol{B}).$$
+>
+> 同理，$\boldsymbol{B}$ 可逆，有
+>
+> $$\boldsymbol{A}(\boldsymbol{E}+\boldsymbol{A}^{-1}\boldsymbol{B})=\boldsymbol{A}(\boldsymbol{B}^{-1}\boldsymbol{B}+\boldsymbol{A}^{-1}\boldsymbol{B})=\boldsymbol{A}(\boldsymbol{B}^{-1}+\boldsymbol{A}^{-1})\boldsymbol{B},$$
+>
+> 从而将 $\boldsymbol{A}+\boldsymbol{B}$ 化成了已知可逆矩阵的乘积．提公因子是和、差化积的一个好办法．
+>
+> （2）由 $\boldsymbol{A},\boldsymbol{B}$ 均可逆，并不能得出 $\boldsymbol{A}+\boldsymbol{B}$ 可逆，在增加条件 $\boldsymbol{A}^{-1}+\boldsymbol{B}^{-1}$ 可逆时，才能保证 $\boldsymbol{A}+\boldsymbol{B}$ 可逆．
 
-(A-")T
+### 四、伴随矩阵
 
-[注A+B不一定可逆，且(A+B)' ±AI+B-I .. ★ (A+B) = A +BT
+#### 1. 伴随矩阵的定义
 
-A+B\*A+B
+将行列式 $|\boldsymbol{A}|$ 的 $n^2$ 个元素的代数余子式按如下形式排成的矩阵称为 $\boldsymbol{A}$ 的伴随矩阵，记作 $\boldsymbol{A}^*$，即
 
-## 用定义法求可逆矩阵的逆矩阵
-
-方法一定义法.依定义进行求解，即求一个矩阵B，使AB=E，则A可逆，且A-1=B.
-
-方法二将A分解成若干个可逆矩阵的乘积.因两个可逆矩阵的积仍是可逆矩阵，即若A=BC，其中，B，C均可逆，则A可逆，且
-
-A-I =(BC)-1 =C-'B-I
-
-**例 2** .4 设A，B均是n阶矩阵，且AB=A+B，则（
-
-## (A)A-E为可逆矩阵
-
-## (C)A-2E为可逆矩阵
-
-〇分析 ab=a+b=ab-a-b=0=a(b-1)-b=0=a(b-1)-(b-1)=1=(a-1)(b-1)=1
-
-AB=A+B→AB-A-B=O=A(B-E)-B=O=A(B-E)-(B-E)=E→(A-E)(B-E)=E.
-
-应选(A).
-
-因AB=A+B，即
-
-AB-A-B=O,AB-A-B+E=E,  
-A(B-E)-(B-E)=E,
-
-(\*)
-
-(A-E)(B-E)=E,
-
-故A-E可逆，且(A-E)=B-E，应选(A)
-
-对于其他选项，可举反例排除.
-
-取A=-E,B= 则AB=A+B，而A+E不是可逆矩阵，故(B)不成立.
-
-取A=2E，B=2E，则AB=A+B，而A-2E不是可逆矩阵，故（C)不成立，
-
-取A= B=-E，则AB=A+B，而B+E不是可逆矩阵，故(D)不成立.
-
-(1)利用定义求逆矩阵，要求将矩阵满足的关系式AB=A+B作恒等变形，化成“左端为待求逆的矩阵与另一个矩阵的乘积，右端为单位矩阵”的形式
-
-(2)把矩阵的和、差关系化成乘积的一种方法是提取公因子，提公因子时，左边的矩阵（如A)往左边提，右边的矩阵（如B－E）往右边提，
-
-(3)本题中 (\*)式成立已经说明A-E可逆，当然也可在 (\*)式两边取行列式，说明|A-E0 ,从而先证A-E可逆，再求(A-E)-I
-
-**例 2** .5 设A，B是同阶可逆方阵，且A-+B-可逆，证明A+B是可逆矩阵，并求（A+B)-I，
-
-分析 α+b=a(1 +α-'b)=a(b-1 +α-)b= A+B = A(E +A-B)= A(B-I +A-')B,
-
-\>A+B可逆
-
-[A +B|=|A|B- + A-|B| + 0 =→ (A +B)-" = B-(B- + A-")" A-1
-
-因A，B是可逆矩阵，故
-
-A+B = A(E +A-'B)= A(B-I +A-")B .
-
-又因A，A-I+B-I，B可逆，故A+B可逆，且
-
-(A +B)-" =[A(B-I + A-")B" =B-(A-" +B-")-" A-I
-
-(1)要证A+B 可逆，并求（A+B)I，应设法将A+B化成已知可逆矩阵A,B,A-I+B- 的乘积.这里表面上A+B没有公因子，但由于A可逆，故有
-
-A+B =A+EB =A+AA-'B = A(E +A-B) .
-
-同理，B可逆，有
-
-A(E +A-'B) = A(B-'B + A-B)= A(B- +A-")B,
-
-从而将A+B化成了已知可逆矩阵的乘积.提公因子是和、差化积的一个好办法
-
-(2)由A,B均可逆，并不能得出 A+B可逆,，在增加条件A-l +B-I 可逆时，才能保证A+B 可逆★★★ 伴随矩阵
-
-## 伴随矩阵的定义
-
-将行列式|A的n²个元素的代数余子式按如下形式排成的矩阵称为A的伴随矩阵，记作A，即
-
-## 注意下标< [A A21
-
-An
-
-(1)A,=(-1)iM，M,是去掉i行j列的行列式.
-
-A12 A22 An2
-
-... (2)注意 A,在 A 中的位置: A 的第 i行元素的代
-
-An Amn.
-
-AA' =AA=AE .
+$$\boldsymbol{A}^*=\begin{bmatrix}A_{11}&A_{21}&\cdots&A_{n1}\\A_{12}&A_{22}&\cdots&A_{n2}\\\vdots&\vdots&&\vdots\\A_{1n}&A_{2n}&\cdots&A_{nn}\end{bmatrix},$$
 
 且有
 
-## 例 2.6 已知A=
+$$\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{A}^*\boldsymbol{A}=|\boldsymbol{A}|\boldsymbol{E}.$$
 
-a.
+（注意下标：（1）$A_{ij}=(-1)^{i+j}M_{ij}$，$M_{ij}$ 是去掉 $i$ 行 $j$ 列的行列式；（2）注意 $A_{ij}$ 在 $\boldsymbol{A}^*$ 中的位置：$\boldsymbol{A}$ 的第 $i$ 行元素的代数余子式写在 $\boldsymbol{A}^*$ 的第 $i$ 列上．）
 
-由行列式展开定理，有
+**例 2.6** 已知 $\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{bmatrix}$，$\boldsymbol{A}^*=\begin{bmatrix}A_{11}&A_{21}\\A_{12}&A_{22}\end{bmatrix}$，计算 $\boldsymbol{A}\boldsymbol{A}^*$．
 
-a.,A. +a,A, =A|,  
-[aA, +a,A, =A],
+**解** 由行列式展开定理，有
 
-又aA,+a  
-a21
+$$\begin{cases}a_{11}A_{11}+a_{12}A_{12}=|\boldsymbol{A}|,\\a_{21}A_{21}+a_{22}A_{22}=|\boldsymbol{A}|,\end{cases}$$
 
-## 伴随矩阵的性质与重要公式
+又 $a_{11}A_{21}+a_{12}A_{22}=\begin{vmatrix}a_{11}&a_{12}\\a_{11}&a_{12}\end{vmatrix}=0$，$a_{21}A_{11}+a_{22}A_{12}=\begin{vmatrix}a_{21}&a_{22}\\a_{21}&a_{22}\end{vmatrix}=0$，故
 
-A·kE =kE·A,
+$$\boldsymbol{A}\boldsymbol{A}^*=\begin{bmatrix}|\boldsymbol{A}|&0\\0&|\boldsymbol{A}|\end{bmatrix}=|\boldsymbol{A}|\begin{bmatrix}1&0\\0&1\end{bmatrix}=|\boldsymbol{A}|\boldsymbol{E}.$$
 
-(1)对任意n阶方阵A，都有伴随矩阵A，/且有公式
+#### 2. 伴随矩阵的性质与重要公式
 
-AA"=AA=AE
+（1）对任意 $n$ 阶方阵 $\boldsymbol{A}$，都有伴随矩阵 $\boldsymbol{A}^*$，且有公式
 
-\>A可逆
+$$\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{A}^*\boldsymbol{A}=|\boldsymbol{A}|\boldsymbol{E},\quad |\boldsymbol{A}^*|=|\boldsymbol{A}|^{n-1}.$$
 
-当|A±0时，有
+（可交换的公式：$\boldsymbol{A}\cdot k\boldsymbol{E}=k\boldsymbol{E}\cdot\boldsymbol{A}$，$\boldsymbol{A}\boldsymbol{A}^{-1}=\boldsymbol{A}^{-1}\boldsymbol{A}=\boldsymbol{E}$，$\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{A}^*\boldsymbol{A}=|\boldsymbol{A}|\boldsymbol{E}$．）
 
-\>当A可逆时，A 与A" 只差了非零的倍数
+当 $|\boldsymbol{A}|\neq0$ 时，有（$\boldsymbol{A}$ 可逆）
 
-A=|A|(A)" ;  
-A=AA  
-AA -AA AA =AE  
-[KkA| =k"|A] ,  
-(kA)(kA)’ =|kA|E ; (kA)T =kAT,  
-A"AA" =A"A'A AA'A-I =|A|EA-I  
-A'(A′) =A|E; (kA)-I =1A-I  
-(kA) =k"- A'  
-A-"(A") =|A"E ;  
-A =|A|A-I  
-A =|A|A-I  
-A(A') =A|E.
+（$\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}\Rightarrow|\boldsymbol{A}||\boldsymbol{A}^*|=||\boldsymbol{A}|\boldsymbol{E}|=|\boldsymbol{A}|^n\Rightarrow|\boldsymbol{A}^*|=|\boldsymbol{A}|^{n-1}$．）
 
-[AB| =|A|[B] , [A| =|A],  
-[AT(A) =|A|E,  
-(A-")T =(AT)-",  
-(AB)I =BTAT, (AT)T =A,  
-(AT)"AT(AT) =(AT)"|AT),  
-(AB)1 = B-"A-1, (A-")-" =A,  
-(A')T =(AT),  
-[(AT) ={A}A-")T =(A")T  
-(AB)" =B"A" (A') =|A"-  
-(A")-" =(A-"),  
-V z-Vl=(.V) 'V,a= (aV)<-(V)= (r-V) I(V)= () (z)  
-[4] =|A-
+$$\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{A}^{-1},\quad \boldsymbol{A}^{-1}=\frac{1}{|\boldsymbol{A}|}\boldsymbol{A}^*,\quad \boldsymbol{A}=\frac{1}{|\boldsymbol{A}|}\boldsymbol{A}^*\cdot|\boldsymbol{A}|=|\boldsymbol{A}|(\boldsymbol{A}^*)^{-1};$$
 
-当且仅当n=2时，有（A）=A.<
+（当 $\boldsymbol{A}$ 可逆时，$\boldsymbol{A}^*$ 与 $\boldsymbol{A}^{-1}$ 只差了非零的倍数．）
 
-(A+B) + A' +B",[A+B|+|A|+|B, (A+B)" + A-'+B-", (A+B)T =AT +BT
+推导：
 
-3用伴随矩阵求可逆矩阵的逆矩阵步骤：①判断A是否为0;
+$$\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{A}^*\boldsymbol{A}\Rightarrow\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{A}^{-1}\boldsymbol{A}^*\boldsymbol{A}\Rightarrow\boldsymbol{E}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}\boldsymbol{A}^{-1}\Rightarrow\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{A}^{-1};$$
 
-②写出A;
+$$\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}\Rightarrow\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}\boldsymbol{A}^{-1}\Rightarrow\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}\boldsymbol{A}^{-1}\Rightarrow\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{A}^{-1}.$$
 
-A21 An  
-A2A22 At2
+另有
 
-LAn
+$$(k\boldsymbol{A})(k\boldsymbol{A})^*=|k\boldsymbol{A}|\boldsymbol{E};\qquad \boldsymbol{A}^{\mathrm{T}}(\boldsymbol{A}^{\mathrm{T}})^*=|\boldsymbol{A}^{\mathrm{T}}|\boldsymbol{E};\qquad \boldsymbol{A}^{-1}(\boldsymbol{A}^{-1})^*=|\boldsymbol{A}^{-1}|\boldsymbol{E};\qquad \boldsymbol{A}^*(\boldsymbol{A}^*)^*=|\boldsymbol{A}^*|\boldsymbol{E}.$$
 
-A..注意A.的位置及正、负号，
+（$(k\boldsymbol{A})^*=k^{n-1}\boldsymbol{A}^*$，$(k\boldsymbol{A})^{\mathrm{T}}=k\boldsymbol{A}^{\mathrm{T}}$，$(k\boldsymbol{A})^{-1}=\dfrac1k\boldsymbol{A}^{-1}$，$(k\boldsymbol{A})^*=k^{n-1}\boldsymbol{A}^*$．）
 
-**例 2** .7 已知A= 写出A可逆的一个充要条件，当A可逆时，求A-I
+（2）$(\boldsymbol{A}^{\mathrm{T}})^*=(\boldsymbol{A}^*)^{\mathrm{T}}$，$(\boldsymbol{A}^{-1})^*=(\boldsymbol{A}^*)^{-1}$，$(\boldsymbol{A}\boldsymbol{B})^*=\boldsymbol{B}^*\boldsymbol{A}^*$，$(\boldsymbol{A}^*)^*=|\boldsymbol{A}|^{n-2}\boldsymbol{A}$．
 
-## 利用A可逆A+0解题即可.
+（当且仅当 $n=2$ 时，有 $(\boldsymbol{A}^*)^*=\boldsymbol{A}$．）
 
-A可逆 =ad-bc±0，且当ad-bc±0时,
+推导旁记：
 
-A. =(-1)" [d| =d,  
-q- A, =(-1)" c =-C,  
-A, =(-1)"|b|=-b,  
-ad-bc  
-A, =(-1)2\*2 Jal =a
+$$\begin{cases}\boldsymbol{A}^{\mathrm{T}}(\boldsymbol{A}^{\mathrm{T}})^*=|\boldsymbol{A}^{\mathrm{T}}|\boldsymbol{E},\\(\boldsymbol{A}^{\mathrm{T}})^{-1}\boldsymbol{A}^{\mathrm{T}}(\boldsymbol{A}^{\mathrm{T}})^*=(\boldsymbol{A}^{\mathrm{T}})^{-1}|\boldsymbol{A}^{\mathrm{T}}|,\\(\boldsymbol{A}^{\mathrm{T}})^*=\bigl(|\boldsymbol{A}|\cdot\boldsymbol{A}^{-1}\bigr)^{\mathrm{T}}=(\boldsymbol{A}^*)^{\mathrm{T}},\end{cases}\qquad
+\begin{cases}|\boldsymbol{A}\boldsymbol{B}|=|\boldsymbol{A}||\boldsymbol{B}|,\\(\boldsymbol{A}\boldsymbol{B})^{\mathrm{T}}=\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}},\\(\boldsymbol{A}\boldsymbol{B})^{-1}=\boldsymbol{B}^{-1}\boldsymbol{A}^{-1},\\(\boldsymbol{A}\boldsymbol{B})^*=\boldsymbol{B}^*\boldsymbol{A}^*,\end{cases}$$
 
-利用公式A-! 1 求A-' 时，应注意:
+$$\begin{cases}||\boldsymbol{A}||=|\boldsymbol{A}|,\\(\boldsymbol{A}^{\mathrm{T}})^{\mathrm{T}}=\boldsymbol{A},\\(\boldsymbol{A}^{-1})^{-1}=\boldsymbol{A},\\(\boldsymbol{A}^*)^*=|\boldsymbol{A}|^{n-2}\boldsymbol{A},\end{cases}\qquad
+\begin{cases}|\boldsymbol{A}^{-1}|=|\boldsymbol{A}|^{-1},\\(\boldsymbol{A}^{-1})^{\mathrm{T}}=(\boldsymbol{A}^{\mathrm{T}})^{-1},\\(|\boldsymbol{A}|)^{\mathrm{T}}=|\boldsymbol{A}|,\\(\boldsymbol{A}^*)^{\mathrm{T}}=(\boldsymbol{A}^{\mathrm{T}})^*,\\(\boldsymbol{A}^{-1})^*=(\boldsymbol{A}^*)^{-1},\\|\boldsymbol{A}^*|=|\boldsymbol{A}|^{n-1}.\end{cases}$$
 
-(1) 不要忘记A' 要除以[A|;
+> **注** $(\boldsymbol{A}+\boldsymbol{B})^*\neq\boldsymbol{A}^*+\boldsymbol{B}^*$，$|\boldsymbol{A}+\boldsymbol{B}|\neq|\boldsymbol{A}|+|\boldsymbol{B}|$，$(\boldsymbol{A}+\boldsymbol{B})^{-1}\neq\boldsymbol{A}^{-1}+\boldsymbol{B}^{-1}$，$(\boldsymbol{A}+\boldsymbol{B})^{\mathrm{T}}=\boldsymbol{A}^{\mathrm{T}}+\boldsymbol{B}^{\mathrm{T}}$．
 
-(2) A 的元素是A 中元素的代数余子式，注意正、负号;
+#### 3. 用伴随矩阵求可逆矩阵的逆矩阵
 
-(3) A,位于矩阵 A 中相对于矩阵 A 的元素α,的位置上
+步骤：① 判断 $|\boldsymbol{A}|$ 是否为 0；② 写出 $\boldsymbol{A}^*$；
 
-对于 2 阶矩阵求A'，只需将au, α2 互换，ai2,a2,上添加负号，所以对于 2 阶矩阵，有(A'）=A .
+③ $\boldsymbol{A}^{-1}=\dfrac{1}{|\boldsymbol{A}|}\boldsymbol{A}^*=\dfrac{1}{|\boldsymbol{A}|}\begin{bmatrix}A_{11}&A_{21}&\cdots&A_{n1}\\A_{12}&A_{22}&\cdots&A_{n2}\\\vdots&\vdots&&\vdots\\A_{1n}&A_{2n}&\cdots&A_{nn}\end{bmatrix}$．
 
-## 例2.8 求矩阵A=
+注意 $A_{ij}$ 的位置及正、负号．
 
--3 -5
+**例 2.7** 已知 $\boldsymbol{A}=\begin{bmatrix}a&b\\c&d\end{bmatrix}$，写出 $\boldsymbol{A}$ 可逆的一个充要条件，当 $\boldsymbol{A}$ 可逆时，求 $\boldsymbol{A}^{-1}$．（即 $|\boldsymbol{A}|\neq0$）
 
-## 利用公式A- A解题即可
+**分析** 利用 $\boldsymbol{A}$ 可逆 $\Leftrightarrow|\boldsymbol{A}|\neq0$ 解题即可．
 
-由[A|=
+**解** $\boldsymbol{A}$ 可逆 $\Leftrightarrow|\boldsymbol{A}|=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc\neq0$，且当 $ad-bc\neq0$ 时，
 
-=2+0，知A可逆，
+$$\boldsymbol{A}^{-1}=\frac{1}{|\boldsymbol{A}|}\boldsymbol{A}^*=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.$$
 
--3 -5
+（$A_{11}=(-1)^{1+1}|d|=d$，$A_{12}=(-1)^{1+2}|c|=-c$，$A_{21}=(-1)^{2+1}|b|=-b$，$A_{22}=(-1)^{2+2}|a|=a$．）
 
-伴随法求逆矩阵的关键，求A
+> **注** 利用公式 $\boldsymbol{A}^{-1}=\dfrac{1}{|\boldsymbol{A}|}\boldsymbol{A}^*$ 求 $\boldsymbol{A}^{-1}$ 时，应注意：
+>
+> （1）不要忘记 $\boldsymbol{A}^*$ 要除以 $|\boldsymbol{A}|$；
+>
+> （2）$\boldsymbol{A}^*$ 的元素是 $|\boldsymbol{A}|$ 中元素的代数余子式，注意正、负号；
+>
+> （3）$A_{ij}$ 位于矩阵 $\boldsymbol{A}^*$ 中相对于矩阵 $\boldsymbol{A}$ 的元素 $a_{ij}$ 的位置上．
+>
+> 对于 2 阶矩阵求 $\boldsymbol{A}^*$，只需将 $a_{11}$，$a_{22}$ 互换，$a_{12}$，$a_{21}$ 上添加负号（主对调，副变号），所以对于 2 阶矩阵，有 $(\boldsymbol{A}^*)^*=\boldsymbol{A}$．
 
-10
+**例 2.8** 求矩阵 $\boldsymbol{A}=\begin{bmatrix}1&0&1\\2&1&0\\-3&2&-5\end{bmatrix}$ 的逆矩阵．
 
--3
+**分析** 利用公式 $\boldsymbol{A}^{-1}=\dfrac{1}{|\boldsymbol{A}|}\boldsymbol{A}^*$ 解题即可．
+
+**解** 由 $|\boldsymbol{A}|=\begin{vmatrix}1&0&1\\2&1&0\\-3&2&-5\end{vmatrix}=2\neq0$，知 $\boldsymbol{A}$ 可逆．
+
+（伴随法求逆矩阵的关键：求 $\boldsymbol{A}^*$．）
+
+$$A_{11}=\begin{vmatrix}1&0\\2&-5\end{vmatrix}=-5,\quad A_{12}=-\begin{vmatrix}2&0\\-3&-5\end{vmatrix}=10,\quad A_{13}=\begin{vmatrix}2&1\\-3&2\end{vmatrix}=7,$$
+
+$$A_{21}=-\begin{vmatrix}0&1\\2&-5\end{vmatrix}=2,\quad A_{22}=\begin{vmatrix}1&1\\-3&-5\end{vmatrix}=-2,\quad A_{23}=-\begin{vmatrix}1&0\\-3&2\end{vmatrix}=-2,$$
+
+$$A_{31}=\begin{vmatrix}0&1\\1&0\end{vmatrix}=-1,\quad A_{32}=-\begin{vmatrix}1&1\\2&0\end{vmatrix}=2,\quad A_{33}=\begin{vmatrix}1&0\\2&1\end{vmatrix}=1,$$
 
 因此
 
-10 -2  
--1
+$$\boldsymbol{A}^{-1}=\frac{1}{|\boldsymbol{A}|}\boldsymbol{A}^*=\frac12\begin{bmatrix}-5&2&-1\\10&-2&2\\7&-2&1\end{bmatrix}
+=\begin{bmatrix}-\dfrac52&1&-\dfrac12\\5&-1&1\\\dfrac72&-1&\dfrac12\end{bmatrix}.$$
 
-## 求伴随矩阵的方法
+#### 4. 求伴随矩阵的方法
 
-方法一用定义.先求A，再拼成A".
+**方法一** 用定义．先求 $A_{ij}$，再拼成 $\boldsymbol{A}^*$．
 
-方法二 用公式.若A可逆，则A=AA-1 (A)" =(AA"
+**方法二** 用公式．若 $\boldsymbol{A}$ 可逆，则 $\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{A}^{-1}$．
 
-**例 2** .9 设A= ，A是A的伴随矩阵，则（A）I=
+（$(\boldsymbol{A}^*)^{-1}=\bigl(|\boldsymbol{A}|\boldsymbol{A}^{-1}\bigr)^{-1}=\dfrac{1}{|\boldsymbol{A}|}\boldsymbol{A}$．）
 
-=E，故（A')-I 这样不需要先求出A，
+**例 2.9** 设 $\boldsymbol{A}=\begin{bmatrix}1&2&0\\2&2&0\\3&4&5\end{bmatrix}$，$\boldsymbol{A}^*$ 是 $\boldsymbol{A}$ 的伴随矩阵，则 $(\boldsymbol{A}^*)^{-1}=\underline{\hspace{2cm}}$．
 
-0分析 利用公式AA=AE.当A+0时，有
+**分析** 利用公式 $\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}$．当 $|\boldsymbol{A}|\neq0$ 时，有 $\dfrac{\boldsymbol{A}}{|\boldsymbol{A}|}\boldsymbol{A}^*=\boldsymbol{E}$，故 $(\boldsymbol{A}^*)^{-1}=\dfrac{\boldsymbol{A}}{|\boldsymbol{A}|}$，这样不需要先求出 $\boldsymbol{A}^*$，再求 $(\boldsymbol{A}^*)^{-1}$．
 
-[A再求(A)I
+**解** 应填 $-\dfrac{1}{10}\begin{bmatrix}1&2&0\\2&2&0\\3&4&5\end{bmatrix}$．
 
-应填
+$$|\boldsymbol{A}|=\begin{vmatrix}1&2&0\\2&2&0\\3&4&5\end{vmatrix}=-10\neq0,$$
 
-10
+由公式 $\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}$，得 $\dfrac{\boldsymbol{A}}{|\boldsymbol{A}|}\boldsymbol{A}^*=\boldsymbol{E}$，故 $\boldsymbol{A}^*$ 可逆，且 $(\boldsymbol{A}^*)^{-1}=\dfrac{\boldsymbol{A}}{|\boldsymbol{A}|}=-\dfrac{1}{10}\begin{bmatrix}1&2&0\\2&2&0\\3&4&5\end{bmatrix}$．
 
-=-10±0,
+**例 2.10** 设 $\boldsymbol{A},\boldsymbol{B}$ 均为 2 阶方阵，$\boldsymbol{A}^*,\boldsymbol{B}^*$ 分别为 $\boldsymbol{A},\boldsymbol{B}$ 的伴随矩阵，若 $|\boldsymbol{A}|=2$，$|\boldsymbol{B}|=3$，则分块矩阵 $\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}$ 的伴随矩阵为（　　）．
 
-由公式AA"=AE，得 =E，故A可逆，且（A"）
+（A）$\begin{bmatrix}\boldsymbol{O}&3\boldsymbol{B}^*\\2\boldsymbol{A}^*&\boldsymbol{O}\end{bmatrix}$　　（B）$\begin{bmatrix}\boldsymbol{O}&2\boldsymbol{B}^*\\3\boldsymbol{A}^*&\boldsymbol{O}\end{bmatrix}$
 
-10
+（C）$\begin{bmatrix}\boldsymbol{O}&3\boldsymbol{A}^*\\2\boldsymbol{B}^*&\boldsymbol{O}\end{bmatrix}$　　（D）$\begin{bmatrix}\boldsymbol{O}&2\boldsymbol{A}^*\\3\boldsymbol{B}^*&\boldsymbol{O}\end{bmatrix}$
 
-**例 2** .10 设A，B均为2阶方阵，A，B分别为A，B的伴随矩阵，若A=2，B=3，则分块矩阵 的伴随矩阵为（
+**分析** 令 $\boldsymbol{C}=\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}$，设 $\boldsymbol{C}^{-1}=\begin{bmatrix}\boldsymbol{X}_1&\boldsymbol{X}_2\\\boldsymbol{X}_3&\boldsymbol{X}_4\end{bmatrix}$，则 $\boldsymbol{C}^*=|\boldsymbol{C}|\boldsymbol{C}^{-1}$．
 
-3B\*  
-2B\*
+① $|\boldsymbol{C}|=(-1)^{2\times2}|\boldsymbol{A}||\boldsymbol{B}|$；
 
-(A)
+② 由 $\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}\begin{bmatrix}\boldsymbol{X}_1&\boldsymbol{X}_2\\\boldsymbol{X}_3&\boldsymbol{X}_4\end{bmatrix}=\begin{bmatrix}\boldsymbol{E}&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{E}\end{bmatrix}$，得 $\begin{cases}\boldsymbol{A}\boldsymbol{X}_3=\boldsymbol{E},\\\boldsymbol{B}\boldsymbol{X}_1=\boldsymbol{O},\\\boldsymbol{A}\boldsymbol{X}_4=\boldsymbol{O},\\\boldsymbol{B}\boldsymbol{X}_2=\boldsymbol{E},\end{cases}$ 则 $\begin{cases}\boldsymbol{X}_1=\boldsymbol{O},\\\boldsymbol{X}_2=\boldsymbol{B}^{-1},\\\boldsymbol{X}_3=\boldsymbol{A}^{-1},\\\boldsymbol{X}_4=\boldsymbol{O},\end{cases}$ 故 $\boldsymbol{C}^{-1}=\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}^{-1}\\\boldsymbol{A}^{-1}&\boldsymbol{O}\end{bmatrix}$．
 
-(B)
+**解** 应选（B）．
 
-3A\*  
-3A\*
+$$\begin{vmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{vmatrix}=(-1)^{2\times2}|\boldsymbol{A}|\cdot|\boldsymbol{B}|=6,$$
 
-(C)
+则 $\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}$ 可逆，于是
 
-(D)
+$$\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}^*=\begin{vmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{vmatrix}\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}^{-1}=6\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}^{-1}\\\boldsymbol{A}^{-1}&\boldsymbol{O}\end{bmatrix}=\begin{bmatrix}\boldsymbol{O}&6\boldsymbol{B}^{-1}\\6\boldsymbol{A}^{-1}&\boldsymbol{O}\end{bmatrix}=\begin{bmatrix}\boldsymbol{O}&2\times3\boldsymbol{B}^{-1}\\3\times2\boldsymbol{A}^{-1}&\boldsymbol{O}\end{bmatrix}=\begin{bmatrix}\boldsymbol{O}&2\boldsymbol{B}^*\\3\boldsymbol{A}^*&\boldsymbol{O}\end{bmatrix},$$
 
-[2B\*  
-[3B\*
+选（B）．
 
-## 分析 令C
+（$2\times|\boldsymbol{B}|\boldsymbol{B}^{-1}=2\boldsymbol{B}^*$，$3\times|\boldsymbol{A}|\boldsymbol{A}^{-1}=3\boldsymbol{A}^*$．）
 
-设C
+**例 2.11** 设 $\boldsymbol{A},\boldsymbol{B}$ 是 $n$ 阶方阵，$|\boldsymbol{A}|=2$，$|\boldsymbol{B}|=-4$，则 $|2\boldsymbol{B}^*\boldsymbol{A}^{-1}|=\underline{\hspace{2cm}}$．
 
-①|C|=(-1)\* [A|B| ;  
-[AX, =E, [X, =0,  
-BX, =0, X, =B-
+**解** 应填 $(-8)^{n-1}$．
 
-②由
+因 $|k\boldsymbol{A}|=k^n|\boldsymbol{A}|$，$|\boldsymbol{A}\boldsymbol{B}|=|\boldsymbol{A}||\boldsymbol{B}|$，$|\boldsymbol{A}^{-1}|=\dfrac{1}{|\boldsymbol{A}|}$，$|\boldsymbol{B}^*|=|\boldsymbol{B}|^{n-1}$，故
 
-AX, =0, X, = A-  
-BX, =E, X, =0,
+$$|2\boldsymbol{B}^*\boldsymbol{A}^{-1}|=2^n|\boldsymbol{B}^*||\boldsymbol{A}|^{-1}=2^n|\boldsymbol{B}|^{n-1}\cdot\frac{1}{|\boldsymbol{A}|}=(-8)^{n-1}.$$
 
-应选(B).
+### 五、初等变换与初等矩阵
 
-(-1)22|A|·|B|=6, 可逆，于是
+（矩阵作用在一个向量或者一个矩阵上，相当于一个对应法则，这个对应法则，在代数学里是怎样提出来的呢？实际上，就像高等数学里学初等函数一样．初等函数是由基本初等函数（如常函数，三角函数，幂函数，对数函数，指数函数，反三角函数）经过有限次的四则运算或有限次的函数复合所构成，并可以用一个解析式表示的函数．那么，初等变换就是代数学里的对应法则，它也有最基本的三种初等变换．）
 
-2×3B  
-2B  
-3A\*  
-3×2A  
-3×|A|
+#### 1. 初等变换
 
-选(B).
+（1）一个非零常数乘矩阵的某一行（列）；
 
-**例 2** .11 设A,B是n阶方阵，A=2,B=-4，则|2B"A-
+（2）互换矩阵中某两行（列）的位置；
 
-## 应填(-8)"-1
+（3）将矩阵的某一行（列）的 $k$ 倍加到另一行（列）．
 
-因[kA|= k"[A], [AB|=|A|[B], [A- [B=|B"-，故
+以上三种变换称为矩阵的初等行（列）变换，且分别称为倍乘、互换、倍加初等行（列）变换．
 
-[2B"A-|= 2"|B|A-"| = 2"|B
+> **注** 不要把矩阵的初等变换与矩阵的运算相混，也不要与行列式的性质、运算相混．要掌握矩阵的初等变换，应能熟练地用来求秩（行、列变换可混用），求逆矩阵（只用行或只用列变换），求线性方程组的解（只能用行变换）．
 
-矩阵作用在一个向量或者一个矩阵上，相当于一个对应法
+#### 2. 初等矩阵的定义
 
-则.这个对应法则，在代数学里是怎样提出来的呢？实际
+由单位矩阵经过一次初等变换得到的矩阵称为初等矩阵．以 3 阶矩阵为例．
 
-\>上，就像高等数学里学初等函数一样.初等函数是由基本初
+（1）$E_2(k)=\begin{bmatrix}1&0&0\\0&k&0\\0&0&1\end{bmatrix}$，$\boldsymbol{E}$ 的第 2 行（或第 2 列）乘 $k$ 倍，称为倍乘初等矩阵．（用它去作变换）
 
-等函数（如常函数，三角函数，幂函数，对数函数，指数
+**定义**：$E_i(k)(k\neq0)$ 表示单位矩阵 $\boldsymbol{E}$ 的第 $i$ 行（或第 $i$ 列）乘以非零常数 $k$ 所得的初等矩阵．
 
-初等变换与初等矩阵 函数，反三角函数）经过有限次的四则运算或有限次的函
+> **示例** ① $\begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix}$；
+>
+> ② $\begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}1&1\\1&1\end{bmatrix}=\begin{bmatrix}1&1\\2&2\end{bmatrix}$；（乘在左边是行变换，将矩阵的第 2 行，即两个列向量的第 2 个元素乘 2）
+>
+> ③ $\begin{bmatrix}1&1\\1&1\end{bmatrix}\begin{bmatrix}1&0\\0&2\end{bmatrix}=\begin{bmatrix}1&2\\1&2\end{bmatrix}$．（乘在右边是列变换，将矩阵的第 2 列乘 2）
 
-数复合所构成，并可以用一个解析式表示的函数,那么，初
+（作用在任何向量上，等于无作用，如 $\begin{bmatrix}1&0\\0&1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix}$．）
 
-等变换就是代数学里的对应法则，它也有最基本的三种初
+（2）对 $n$ 阶矩阵 $\boldsymbol{A}$ 进行初等行变换，相当于在矩阵 $\boldsymbol{A}$ 的左边乘相应的初等矩阵．同样，对 $\boldsymbol{A}$ 进行初等列变换，相当于在矩阵 $\boldsymbol{A}$ 的右边乘相应的初等矩阵．
 
-## 1初等变换
+（3）$E_{12}=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$，$\boldsymbol{E}$ 的第 1，2 行（或第 1，2 列）互换，称为互换初等矩阵．
 
-(1)一个非零常数乘矩阵的某一行（列）;
+**定义**：$E_{ij}$ 表示单位矩阵 $\boldsymbol{E}$ 交换第 $i$ 行与第 $j$ 行（或交换第 $i$ 列与第 $j$ 列）所得的初等矩阵．
 
-(2)互换矩阵中某两行（列）的位置；
+> **示例** $\begin{bmatrix}0&1\\1&0\end{bmatrix}\begin{bmatrix}1&2\\3&4\end{bmatrix}=\begin{bmatrix}3&4\\1&2\end{bmatrix}$，$\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}2&1\\4&3\end{bmatrix}$；
+>
+> （使右边矩阵的第 1 行与第 2 行互换；使左边矩阵的第 1 列与第 2 列互换．）
+>
+> $\begin{bmatrix}1&2&-4\\2&3&2\\-1&-2&0\end{bmatrix}\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix}=\begin{bmatrix}1&-4&2\\2&2&3\\-1&0&-2\end{bmatrix}$．（使左边矩阵的第 2 列与第 3 列互换．）
 
-(3)将矩阵的某一行（列）的k倍加到另一行（列）.
+（4）$E_{31}(k)=\begin{bmatrix}1&0&0\\0&1&0\\k&0&1\end{bmatrix}$，$\boldsymbol{E}$ 的第 1 行的 $k$ 倍加到第 3 行（或第 3 列的 $k$ 倍加到第 1 列），称为倍加初等矩阵．
 
-以上三种变换称为矩阵的初等行（列）变换，且分别称为倍乘、互换、倍加初等行（列）变换，
+**定义**：$E_{ij}(k)$ 表示单位矩阵 $\boldsymbol{E}$ 的第 $j$ 行的 $k$ 倍加到第 $i$ 行（或第 $i$ 列的 $k$ 倍加到第 $j$ 列）所得的初等矩阵．
 
-注不要把矩阵的初等变换与矩阵的运算相混，也不要与行列式的性质、运算相混要掌握矩阵的初等变换，应能熟练地用来求秩（行、列变换可混用），求逆矩阵（只用行或只用列变换），求线性方程组的解（只能用行变换）
+> **示例** $\begin{bmatrix}1&0\\-1&1\end{bmatrix}\begin{bmatrix}1&2\\3&4\end{bmatrix}=\begin{bmatrix}1&2\\2&2\end{bmatrix}$．（使右边矩阵的第 1 行的 $-1$ 倍加到第 2 行．）
 
-## ★★★②初等矩阵的定义
+#### 3. 初等矩阵的性质与重要公式
 
-由单位矩阵经过一次初等变换得到的矩阵称为初等矩阵.以3阶矩阵为例，
+（1）初等矩阵的转置仍是初等矩阵．
 
-(1) E,(k) = ，E的第2行（或第2列）乘k倍，称为倍乘初等矩阵.
+（$E_{ij}^{\mathrm{T}}=E_{ij}$，$E_i^{\mathrm{T}}(k)=E_i(k)$，$E_{ij}^{\mathrm{T}}(k)=E_{ji}(k)$．）
 
-定义：E,（k)(k+0)表示单位矩阵E的第i行（或第i列）乘以非零常数k所得的初等矩阵：
+如 $\begin{bmatrix}0&1\\1&0\end{bmatrix}^{\mathrm{T}}=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，$\begin{bmatrix}1&0\\0&2\end{bmatrix}^{\mathrm{T}}=\begin{bmatrix}1&0\\0&2\end{bmatrix}$，$\begin{bmatrix}1&0\\1&1\end{bmatrix}^{\mathrm{T}}=\begin{bmatrix}1&1\\0&1\end{bmatrix}$．
 
-示例
+（2）因
 
-乘在左边是行变换 (x) 将向量第2行，即第2个元素乘以2
+$$|E_i(k)|=k\neq0,\quad |E_{ij}|=-1\neq0,\quad |E_{ij}(k)|=1\neq0,$$
 
-乘在右边是列变换 将矩阵的第2行，即两个列向量的第2个元素乘以2
-
-(2)对n阶矩阵A进行初等行变换，相当于在矩阵A的左边乘相应的初等矩阵.同样，对A进行初等列变换，相当于在矩阵A的右边乘相应的初等矩阵.
-
-(3) E12 = ，E的第1，2行（或第1，2列）互换，称为互换初等矩阵.
-
-定义：E，表示单位矩阵E交换第i行与第j行（或交换第i列与第j列）所得的初等矩阵.
-
-示例
-
-## 使右边矩阵的第1行与
-
-## -4 07 -4 与第2列互换
-
-## 第2行互换
-
-[-1  
--1 -2
-
-(4) Es,(k)= ，E的第1行的k倍加到第3行（或第3列的k倍加到第1列），称为倍加初等矩阵.
-
-定义：E,（k)表示单位矩阵E的第j行的k倍加到第i行（或第i列的k倍加到第j列）所得的初等矩阵.
-
-示例
-
-## 3初等矩阵的性质与重要公式
-
-7ET =Ey, ET(k)=E,(k), E,(k)=E (k),
-
-(1)初等矩阵的转置仍是初等矩阵，
-
-1-  - [6 9] [- []-  
-(2) 因  
-E,()=0,E=-10,E,()=10,
+如 $\begin{vmatrix}1&0\\0&k\end{vmatrix}=k$，$\begin{vmatrix}0&1\\1&0\end{vmatrix}=-1$，$\begin{vmatrix}1&0\\k&1\end{vmatrix}=1$，
 
 故初等矩阵都是可逆矩阵，且
 
-[E,(k)]’ =E, E,' =E,,[E,(k)] =E,(-k),
+$$[E_i(k)]^{-1}=E_i\left(\frac1k\right),\quad E_{ij}^{-1}=E_{ij},\quad [E_{ij}(k)]^{-1}=E_{ij}(-k),$$
 
-其逆矩阵仍是同一类型的初等矩阵，
+如 $\begin{bmatrix}1&0\\0&2\end{bmatrix}^{-1}=\frac12\begin{bmatrix}2&0\\0&1\end{bmatrix}=\begin{bmatrix}1&0\\0&\frac12\end{bmatrix}$，$\begin{bmatrix}0&1\\1&0\end{bmatrix}^{-1}=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，$\begin{bmatrix}1&0\\k&1\end{bmatrix}^{-1}=\begin{bmatrix}1&0\\-k&1\end{bmatrix}$．
 
-Aa=PPP,a，其中P结合，可产生对图形的各
+其逆矩阵仍是同一类型的初等矩阵．
 
-(3)若A是可逆矩阵，则A可以表示成有限个初等矩阵的乘积，即A=PP…P，其中P，P2，…，P,是初等矩阵 若A可逆，则A一定可以通过若千（有限）次初等行变换化为
+（3）若 $\boldsymbol{A}$ 是可逆矩阵，则 $\boldsymbol{A}$ 可以表示成有限个初等矩阵的乘积，即 $\boldsymbol{A}=\boldsymbol{P}_1\boldsymbol{P}_2\cdots\boldsymbol{P}_s$，其中 $\boldsymbol{P}_1,\boldsymbol{P}_2,\cdots,\boldsymbol{P}_s$ 是初等矩阵．（矩阵分解）
 
-\>同阶单位矩阵E，即Q.Q,A=E.
+（若 $\boldsymbol{A}$ 可逆，则 $\boldsymbol{A}$ 一定可以通过若干（有限）次初等行变换化为同阶单位矩阵 $\boldsymbol{E}$，即 $\boldsymbol{Q}_s\cdots\boldsymbol{Q}_2\boldsymbol{Q}_1\boldsymbol{A}=\boldsymbol{E}$．）
 
-Q,..Q2Q1A= EK
+（$\boldsymbol{A}\boldsymbol{\alpha}=\boldsymbol{P}_1\boldsymbol{P}_2\cdots\boldsymbol{P}_s\boldsymbol{\alpha}$，其中 $\boldsymbol{P}_i$ 结合，可产生对图形的各种变换手段，如剪切、旋转、平移、压缩．）
 
-## 用初等变换求逆矩阵的方法
+#### 4. 用初等变换求逆矩阵的方法
 
-→ Q, . 022,AA-- = A-  
-→Q,Q0E = A!
+$$[\boldsymbol{A}\vdots\boldsymbol{E}]\xrightarrow{\text{初等行变换}}[\boldsymbol{E}\vdots\boldsymbol{A}^{-1}]$$
 
-[a]
+（$\Rightarrow\boldsymbol{Q}_s\cdots\boldsymbol{Q}_2\boldsymbol{Q}_1\boldsymbol{A}=\boldsymbol{E}\Rightarrow\boldsymbol{Q}_s\cdots\boldsymbol{Q}_2\boldsymbol{Q}_1\boldsymbol{A}\boldsymbol{A}^{-1}=\boldsymbol{A}^{-1}\Rightarrow\boldsymbol{Q}_s\cdots\boldsymbol{Q}_2\boldsymbol{Q}_1\boldsymbol{E}=\boldsymbol{A}^{-1}$．）
 
--1
+$$\begin{bmatrix}\boldsymbol{A}\\\boldsymbol{E}\end{bmatrix}\xrightarrow{\text{初等列变换}}\begin{bmatrix}\boldsymbol{E}\\\boldsymbol{A}^{-1}\end{bmatrix}.$$
 
-## ★★ 例2.12 设A=
+★★★ **例 2.12** 设 $\boldsymbol{A}=\begin{bmatrix}0&2&-1\\1&1&2\\-1&-1&-1\end{bmatrix}$，求 $\boldsymbol{A}^{-1}$．
 
-[-1 -1 -1
+**分析** 利用 $[\boldsymbol{A}\vdots\boldsymbol{E}]\xrightarrow{\text{初等行变换}}[\boldsymbol{E}\vdots\boldsymbol{A}^{-1}]$ 解题即可．
 
-0分析
+**解**
 
--11 07  
-10
+$$[\boldsymbol{A}\vdots\boldsymbol{E}]=\begin{bmatrix}0&2&-1&1&0&0\\1&1&2&0&1&0\\-1&-1&-1&0&0&1\end{bmatrix}$$
 
-[A:E]=互换
+互换（第 1、2 行互换）得
 
-[-1 -1 -1  
-[-1 -1
+$$\xrightarrow{\text{互换}}\begin{bmatrix}1&1&2&0&1&0\\0&2&-1&1&0&0\\-1&-1&-1&0&0&1\end{bmatrix}
+\xrightarrow{\text{1 倍加至}}\begin{bmatrix}1&1&2&0&1&0\\0&2&-1&1&0&0\\0&0&1&0&1&1\end{bmatrix}$$
 
-10 07 [1  
--1 -2
+$$\xrightarrow[(-2)\text{ 倍加至}]{1\text{ 倍加至}}\begin{bmatrix}1&1&0&0&-1&-2\\0&2&0&1&1&1\\0&0&1&0&1&1\end{bmatrix}
+\xrightarrow{\times\frac12}\begin{bmatrix}1&1&0&0&-1&-2\\0&1&0&\frac12&\frac12&\frac12\\0&0&1&0&1&1\end{bmatrix}$$
 
-## (-2)倍 1倍
+$$\xrightarrow{(-1)\text{ 倍加至}}\begin{bmatrix}1&0&0&-\frac12&-\frac32&-\frac52\\0&1&0&\frac12&\frac12&\frac12\\0&0&1&0&1&1\end{bmatrix},$$
 
-## 加至 加至
+故
 
--1
+$$\boldsymbol{A}^{-1}=\begin{bmatrix}-\dfrac12&-\dfrac32&-\dfrac52\\\dfrac12&\dfrac12&\dfrac12\\0&1&1\end{bmatrix}.$$
 
-(-1)倍 0:0
+> **注**（1）关于用公式求数值矩阵的逆矩阵，由于求解 $\boldsymbol{A}^*$ 要计算 $n^2$ 个 $n-1$ 阶行列式，同时还要计算 $|\boldsymbol{A}|$，计算量较大，一般只适用于一些特殊的或阶数较低的矩阵．但公式本身及矩阵可逆的充要条件在理论上很重要，要充分重视，且无论 $|\boldsymbol{A}|$ 是否为零，$\boldsymbol{A}\boldsymbol{A}^* = |\boldsymbol{A}|\boldsymbol{E}$ 总是成立的．用初等行变换求逆矩阵则是一种更方便且实用的方法，应熟练掌握．注意运算正确，每年的试卷中这类数值运算的出错率是很高的．
+>
+> （2）为了保证计算正确，求出的逆矩阵应予以验证：$\boldsymbol{A}\boldsymbol{A}^{-1}=\boldsymbol{E}$ 或 $\boldsymbol{A}^{-1}\boldsymbol{A}=\boldsymbol{E}$．
 
-加至
+#### 5. 行阶梯形矩阵与行最简阶梯形矩阵
 
--2 12
+（1）具有如下特征的矩阵称为行阶梯形矩阵：
 
-[注] (1)关于用公式求数值矩阵的逆矩阵，由于求解 A 要计算 n² 个n-1 阶行列式，同时还要计算|A，计算量较大，一般只适用于一些特殊的或阶数较低的矩阵.但公式本身及矩阵可逆的充要条件在理论上很重要，要充分重视，且无论A是否为零，AA =AE总是成立的.用初等行变换求逆矩阵则是一种更方便且实用的方法，应熟练掌握，注意运算正确，每年的试卷中这类数值运算的出错率是很高的：
+① 若有零行（即元素全为零的行），则零行全部位于非零行的下方；
 
-(2)为了保证计算正确，求出的逆矩阵应予以验证 AA-I =E或A-'A=E .
+② 各非零行左起第一个非零元素的列指标由上至下是严格增大的．
 
-## 5行阶梯形矩阵与行最简阶梯形矩阵
+（2）一个行阶梯形矩阵称为行最简阶梯形矩阵，如果其非零行的第一个非零元素为 1，并且这些非零元素所在列的其他元素均为 0．
 
-(1)具有如下特征的矩阵称为行阶梯形矩阵：
+（在求线性方程组时，不必将系数矩阵化为行最简阶梯形矩阵，化为行阶梯形矩阵即可．）
 
-①若有零行（即元素全为零的行），则零行全都位于非零行的下方；
+> **注** 对于任何非零矩阵 $\boldsymbol{A}$，总可以经过有限次初等行变换把它化为行阶梯形矩阵和行最简阶梯形矩阵．对于可逆矩阵，它的行最简阶梯形矩阵为单位矩阵．
 
-②各非零行左起第一个非零元素的列指标由上至下是严格增大的
+#### 6. 简单分块矩阵的逆
 
-(2)一个行阶梯形矩阵称为行最简阶梯形矩阵，如果其非零行的第一个非零元素为1，并且这些非
+若 $\boldsymbol{A},\boldsymbol{B}$ 均是可逆方阵，则
 
-在求线性方程组时，不必将系数矩阵化为行最简阶梯形零元素所在列的其他元素均为0.
+$$\begin{bmatrix}\boldsymbol{A}&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{B}\end{bmatrix}^{-1}=\begin{bmatrix}\boldsymbol{A}^{-1}&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{B}^{-1}\end{bmatrix},\quad
+\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}^{-1}=\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}^{-1}\\\boldsymbol{A}^{-1}&\boldsymbol{O}\end{bmatrix}.$$
 
-注」对于任何非零矩阵A，总可以经过有限次初等行变换把它化为行阶梯形矩阵和行最简阶梯形矩阵对于可逆矩阵，它的行最简阶梯形矩阵为单位矩阵，
+（副对角线注意换位置．验证：$\begin{bmatrix}\boldsymbol{O}&\boldsymbol{A}\\\boldsymbol{B}&\boldsymbol{O}\end{bmatrix}\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}^{-1}\\\boldsymbol{A}^{-1}&\boldsymbol{O}\end{bmatrix}=\begin{bmatrix}\boldsymbol{E}&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{E}\end{bmatrix}$．）
 
-## \>考研要求较高
+**例 2.13** 设 $\boldsymbol{A}$ 是 3 阶可逆矩阵，将 $\boldsymbol{A}$ 的第 1 行和第 2 行互换后得到矩阵 $\boldsymbol{B}$，其中 $\boldsymbol{A}^{-1}=\begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{bmatrix}$，则 $\boldsymbol{B}^{-1}=\underline{\hspace{2cm}}$．
 
-## 6简单分块矩阵的逆
+**分析** 左乘是行变换，右乘是列变换．
 
-若A，B均是可逆方阵，则
+**解** 应填 $\begin{bmatrix}a_{12}&a_{11}&a_{13}\\a_{22}&a_{21}&a_{23}\\a_{32}&a_{31}&a_{33}\end{bmatrix}$．
 
-A-1  
-A-l
+因
 
-**例 2** .13 设A是3阶可逆矩阵，将A的第1行和第2行互换后得到矩阵B，其中A-1=
+$$\boldsymbol{B}=E_{12}\boldsymbol{A},$$
 
-12 d13  
-a21422α23 则B-1 =  
-La3] a33]
+（1 行，2 行互换，其中 $E_{12}=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$．）
 
-左乘是行变换，右乘是列变换.
+故 $\boldsymbol{B}^{-1}=(E_{12}\boldsymbol{A})^{-1}=\boldsymbol{A}^{-1}E_{12}^{-1}=\boldsymbol{A}^{-1}E_{12}=\begin{bmatrix}a_{12}&a_{11}&a_{13}\\a_{22}&a_{21}&a_{23}\\a_{32}&a_{31}&a_{33}\end{bmatrix}$．
 
-a12 a13
+（题目给了 $\boldsymbol{A}^{-1}$，要求 $\boldsymbol{B}^{-1}$，直接两边同时求逆．$\boldsymbol{A}^{-1}E_{12}$ 是 $\boldsymbol{A}^{-1}$ 右乘 $E_{12}$，所以是 $\boldsymbol{A}^{-1}$ 的第 1，2 列互换．）
 
-## 应填422 21 a23
+**例 2.14** 设 $\boldsymbol{A}$ 是 3 阶矩阵，将 $\boldsymbol{A}$ 的第 1 列与第 2 列互换得到 $\boldsymbol{B}$，再将 $\boldsymbol{B}$ 的第 2 列加到第 3 列得到 $\boldsymbol{C}$，则满足 $\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{C}$ 的可逆矩阵 $\boldsymbol{Q}$ 为（　　）．
 
-La32 a31 a33 >题目给了A"，要求B"，直接两边同时求逆
+（A）$\begin{bmatrix}0&1&0\\1&0&0\\1&0&1\end{bmatrix}$　　（B）$\begin{bmatrix}0&1&0\\1&0&1\\0&0&1\end{bmatrix}$　　（C）$\begin{bmatrix}0&1&0\\1&0&0\\0&1&1\end{bmatrix}$　　（D）$\begin{bmatrix}0&1&1\\1&0&0\\0&0&1\end{bmatrix}$
 
-B=EA,
+**解** 应选（D）．
 
-1"E，是A"右乘E，所以是A的第1，2列互换
+将 $\boldsymbol{A}$ 的第 1 列与第 2 列互换得到 $\boldsymbol{B}$，即
 
-1行，2行互换
+$$\boldsymbol{A}E_{12}=\boldsymbol{A}\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}=\boldsymbol{B}.$$
 
-a12  
-故B- =(EA)=A"E A'E2 a22 a21 α23
+再将 $\boldsymbol{B}$ 的第 2 列加到第 3 列得到 $\boldsymbol{C}$，即
 
-## 其中E2=
+$$BE_{23}(1)=\boldsymbol{B}\begin{bmatrix}1&0&0\\0&1&1\\0&0&1\end{bmatrix}=\boldsymbol{C},$$
 
-[0  
-La32a31a33
+（$E_{ij}(k)$：第 $i$ 列的 $k$ 倍加到第 $j$ 列，或第 $j$ 行的 $k$ 倍加到第 $i$ 行．）
 
-**例 2** .14 设A是3阶矩阵，将A的第1列与第2列互换得到B，再将B的第2列加到第3列得到C，则满足AQ=C的可逆矩阵Q为（
+从而有
 
-(C)
+$$(\boldsymbol{A}E_{12})E_{23}(1)=\boldsymbol{A}E_{12}E_{23}(1)=\boldsymbol{A}\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}\begin{bmatrix}1&0&0\\0&1&1\\0&0&1\end{bmatrix}=\boldsymbol{A}\begin{bmatrix}0&1&1\\1&0&0\\0&0&1\end{bmatrix}=\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{C},$$
 
-(A)
+其中 $\boldsymbol{Q}=\begin{bmatrix}0&1&1\\1&0&0\\0&0&1\end{bmatrix}$，故应选（D）．
 
-(B)
+**例 2.15** 设
 
-(D)
+$$\boldsymbol{A}=\begin{bmatrix}0&0&0&2&-1\\0&0&1&1&2\\0&0&-1&-1&-1\\1&3&0&0&0\\-1&2&0&0&0\end{bmatrix},$$
 
-应选 (D).
+求 $\boldsymbol{A}^{-1}$．
 
-将A的第1列与第2列互换得到B，即
+**分析** 观察发现矩阵左上方一块和右下方一块都为零矩阵，我们可以运用分块矩阵的知识求逆，将矩阵分为 $\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}\\\boldsymbol{C}&\boldsymbol{O}\end{bmatrix}$，则 $\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}\\\boldsymbol{C}&\boldsymbol{O}\end{bmatrix}^{-1}=\begin{bmatrix}\boldsymbol{O}&\boldsymbol{C}^{-1}\\\boldsymbol{B}^{-1}&\boldsymbol{O}\end{bmatrix}$．
 
-AE12
+**解** 将 $\boldsymbol{A}$ 分块如下，
 
-再将B的第2列加到第3列得到C，即
+$$\boldsymbol{A}=\left[\begin{array}{ccc|cc}0&0&0&2&-1\\0&0&1&1&2\\0&0&-1&-1&-1\\\hline1&3&0&0&0\\-1&2&0&0&0\end{array}\right]\overset{\text{记}}{=}\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}\\\boldsymbol{C}&\boldsymbol{O}\end{bmatrix},$$
 
-BE2, (1)=B =C, 到第j列，或第j行的k
+其中，
 
-## 从而有
+$$\boldsymbol{B}=\begin{bmatrix}0&2&-1\\1&1&2\\-1&-1&-1\end{bmatrix},\quad\boldsymbol{C}=\begin{bmatrix}1&3\\-1&2\end{bmatrix}.$$
 
-(AE,2)E23 (1)= AE,,E23 (1)= A  
-=A =AQ=C,
+由例 2.12 知
 
-其中α= ，故应选(D).
+$$\boldsymbol{B}^{-1}=\begin{bmatrix}-\dfrac12&-\dfrac32&-\dfrac52\\\dfrac12&\dfrac12&\dfrac12\\0&1&1\end{bmatrix},$$
 
-例2.15  
--1
+（利用 $[\boldsymbol{B}\vdots\boldsymbol{E}]\xrightarrow{\text{将 }\boldsymbol{B}\text{ 化成 }\boldsymbol{E}\text{，此时 }\boldsymbol{E}\text{ 就变成 }\boldsymbol{B}^{-1}}[\boldsymbol{E}\vdots\boldsymbol{B}^{-1}]$．）
 
-A= -1 -1
+又
 
--1  
-求 A-1
+$$\boldsymbol{C}^{-1}=\frac{\boldsymbol{C}^*}{|\boldsymbol{C}|},\quad \boldsymbol{C}^{-1}=\begin{bmatrix}\dfrac25&-\dfrac35\\\dfrac15&\dfrac15\end{bmatrix},\quad \boldsymbol{C}^{-1}=\frac15\begin{bmatrix}2&-3\\1&1\end{bmatrix}.$$
 
-0分析 观察发现矩阵左上方一块和右下方一块都为零矩阵，我们可以运用分块矩阵的知识求逆，将矩阵分
+（主对调，副变号，乘行列式的倒数．）
 
-将A分块如下，
+故
 
--17
+$$\boldsymbol{A}^{-1}=\begin{bmatrix}\boldsymbol{O}&\boldsymbol{C}^{-1}\\\boldsymbol{B}^{-1}&\boldsymbol{O}\end{bmatrix}
+=\begin{bmatrix}0&0&0&\dfrac25&-\dfrac35\\0&0&0&\dfrac15&\dfrac15\\-\dfrac12&-\dfrac32&-\dfrac52&0&0\\\dfrac12&\dfrac12&\dfrac12&0&0\\0&1&1&0&0\end{bmatrix}.$$
 
-A=  
--1
+（注意零矩阵的形状．）
 
--1
+> **注** 副对角线分块矩阵的逆，可推广如下：
+>
+> $$\boldsymbol{A}=\begin{bmatrix}&&&\boldsymbol{A}_1\\&&\boldsymbol{A}_2&\\&\iddots&&\\\boldsymbol{A}_s&&&\end{bmatrix},$$
+>
+> 其中 $\boldsymbol{A}_i(i=1,2,\cdots,s)$ 可逆，则 $\boldsymbol{A}$ 可逆，且
+>
+> $$\boldsymbol{A}^{-1}=\begin{bmatrix}&&&\boldsymbol{A}_s^{-1}\\&&\iddots&\\&\boldsymbol{A}_2^{-1}&&\\\boldsymbol{A}_1^{-1}&&&\end{bmatrix}.$$
+>
+> 若
+>
+> $$\boldsymbol{A}=\begin{bmatrix}\boldsymbol{A}_1&&&\\&\boldsymbol{A}_2&&\\&&\ddots&\\&&&\boldsymbol{A}_s\end{bmatrix},$$
+>
+> 则
+>
+> $$\boldsymbol{A}^{-1}=\begin{bmatrix}\boldsymbol{A}_1^{-1}&&&\\&\boldsymbol{A}_2^{-1}&&\\&&\ddots&\\&&&\boldsymbol{A}_s^{-1}\end{bmatrix}.$$
 
-其中,
+**例 2.16** 已知 $\boldsymbol{A}=\begin{bmatrix}\boldsymbol{B}&\boldsymbol{O}\\\boldsymbol{D}&\boldsymbol{C}\end{bmatrix}$，其中 $\boldsymbol{B}$ 是 $r\times r$ 可逆矩阵，$\boldsymbol{C}$ 是 $s\times s$ 可逆矩阵．证明 $\boldsymbol{A}$ 可逆，并求 $\boldsymbol{A}^{-1}$．（分块三角矩阵）
 
-B=  
--1 -1 -1
+**分析** ① 证明 $\boldsymbol{A}$ 可逆，只需证 $|\boldsymbol{A}|\neq0$ 即可．
 
-## 由例2.12知
+② 用定义法求 $\boldsymbol{A}^{-1}$．因为 $\boldsymbol{A}\boldsymbol{A}^{-1}=\boldsymbol{E}$，即
 
-[E:B-"]
+$$\begin{bmatrix}\boldsymbol{B}&\boldsymbol{O}\\\boldsymbol{D}&\boldsymbol{C}\end{bmatrix}\boldsymbol{A}^{-1}=\begin{bmatrix}\boldsymbol{E}&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{E}\end{bmatrix},$$
 
-0:
+所以只需设 $\boldsymbol{A}^{-1}=\begin{bmatrix}\boldsymbol{X}&\boldsymbol{Y}\\\boldsymbol{Z}&\boldsymbol{W}\end{bmatrix}$，上式左侧进行乘法运算，与右侧对应相等，即可求出 $\boldsymbol{A}^{-1}$．
 
--2
+**解** 因 $|\boldsymbol{A}|=\begin{vmatrix}\boldsymbol{B}&\boldsymbol{O}\\\boldsymbol{D}&\boldsymbol{C}\end{vmatrix}=|\boldsymbol{B}||\boldsymbol{C}|\neq0$，故 $\boldsymbol{A}$ 可逆．设 $\boldsymbol{A}^{-1}=\begin{bmatrix}\boldsymbol{X}&\boldsymbol{Y}\\\boldsymbol{Z}&\boldsymbol{W}\end{bmatrix}$，由定义，有
 
-副对角线分块矩阵的逆，可推广如下：其中 A(i=1, 2,.…, s)可逆,则A可逆,且
+$$\boldsymbol{A}\boldsymbol{A}^{-1}=\begin{bmatrix}\boldsymbol{B}&\boldsymbol{O}\\\boldsymbol{D}&\boldsymbol{C}\end{bmatrix}\begin{bmatrix}\boldsymbol{X}&\boldsymbol{Y}\\\boldsymbol{Z}&\boldsymbol{W}\end{bmatrix}=\begin{bmatrix}\boldsymbol{B}\boldsymbol{X}&\boldsymbol{B}\boldsymbol{Y}\\\boldsymbol{D}\boldsymbol{X}+\boldsymbol{C}\boldsymbol{Z}&\boldsymbol{D}\boldsymbol{Y}+\boldsymbol{C}\boldsymbol{W}\end{bmatrix}=\begin{bmatrix}\boldsymbol{E}&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{E}\end{bmatrix},$$
 
-A-
+（矩阵乘法运算，牢记推导过程．）
 
-A-1
+得
 
-A-1
+$$\boldsymbol{B}\boldsymbol{X}=\boldsymbol{E},\text{ 即 }\boldsymbol{X}=\boldsymbol{B}^{-1},\quad\boldsymbol{B}\boldsymbol{Y}=\boldsymbol{O},\text{ 即 }\boldsymbol{Y}=\boldsymbol{O}\ (\boldsymbol{B}\text{ 可逆}),$$
 
-**例 2** .16 已知A= 其中B是r×r可逆矩阵，C是s×s可逆矩阵.证明A可逆，并求A-1
+$$\boldsymbol{D}\boldsymbol{X}+\boldsymbol{C}\boldsymbol{Z}=\boldsymbol{O},\text{ 即 }\boldsymbol{Z}=-\boldsymbol{C}^{-1}\boldsymbol{D}\boldsymbol{B}^{-1}\ (\boldsymbol{X}=\boldsymbol{B}^{-1}),\quad\boldsymbol{D}\boldsymbol{Y}+\boldsymbol{C}\boldsymbol{W}=\boldsymbol{E},\text{ 即 }\boldsymbol{W}=\boldsymbol{C}^{-1}\ (\boldsymbol{Y}=\boldsymbol{O}),$$
 
-0分析 ①证明A可逆，只需证A+0即可，
+故
 
-②用定义法求A-.因为AA-=E，即所以只需设A-
+$$\boldsymbol{A}^{-1}=\begin{bmatrix}\boldsymbol{B}^{-1}&\boldsymbol{O}\\-\boldsymbol{C}^{-1}\boldsymbol{D}\boldsymbol{B}^{-1}&\boldsymbol{C}^{-1}\end{bmatrix}.$$
 
-上式左侧进行乘法运算，与右侧对应相等，即可求出A-
+> **注** 若
+>
+> $$\boldsymbol{A}_1=\begin{bmatrix}\boldsymbol{B}&\boldsymbol{D}\\\boldsymbol{O}&\boldsymbol{C}\end{bmatrix},\quad\boldsymbol{A}_2=\begin{bmatrix}\boldsymbol{O}&\boldsymbol{B}\\\boldsymbol{C}&\boldsymbol{D}\end{bmatrix},\quad\boldsymbol{A}_3=\begin{bmatrix}\boldsymbol{D}&\boldsymbol{B}\\\boldsymbol{C}&\boldsymbol{O}\end{bmatrix},$$
+>
+> 其中 $\boldsymbol{B},\boldsymbol{C}$ 可逆，则有
+>
+> $$\boldsymbol{A}_1^{-1}=\begin{bmatrix}\boldsymbol{B}^{-1}&-\boldsymbol{B}^{-1}\boldsymbol{D}\boldsymbol{C}^{-1}\\\boldsymbol{O}&\boldsymbol{C}^{-1}\end{bmatrix},\quad
+> \boldsymbol{A}_2^{-1}=\begin{bmatrix}-\boldsymbol{C}^{-1}\boldsymbol{D}\boldsymbol{B}^{-1}&\boldsymbol{C}^{-1}\\\boldsymbol{B}^{-1}&\boldsymbol{O}\end{bmatrix},\quad
+> \boldsymbol{A}_3^{-1}=\begin{bmatrix}\boldsymbol{O}&\boldsymbol{C}^{-1}\\\boldsymbol{B}^{-1}&-\boldsymbol{B}^{-1}\boldsymbol{D}\boldsymbol{C}^{-1}\end{bmatrix}.$$
+>
+> 请考生用本题的方法推得此类求逆公式，不必记忆，但应理解推导方法，要用时，临时推导即可．
 
-因|A= BC+0，故A可逆.设A-1
+（含有未知函数的，是函数方程；含有未知函数的导数，称为导数方程，导数也可以写成微商，所以我们也称之为微分方程；含有未知函数的积分的等式，称为积分方程；含有偏导函数的，称为偏导数方程，即偏微分方程．一个等式中未知对象是什么，就把那个等式称为未知对象的方程．）
 
-BX BY
+### 六、矩阵方程
 
-DX+CZ DY+CW
+含有未知矩阵的方程称为矩阵方程．
 
-BX=E，即X=B-I,BY=O，即Y=O(B可逆),
+解矩阵方程，应先根据题设条件和矩阵的运算规则，将方程进行恒等变形，使方程化成 $\boldsymbol{A}\boldsymbol{X}=\boldsymbol{B}$，$\boldsymbol{X}\boldsymbol{A}=\boldsymbol{B}$ 或 $\boldsymbol{A}\boldsymbol{X}\boldsymbol{B}=\boldsymbol{C}$ 的形式．
 
-“(O=),-==+-=),---=O=+
+（若 $\boldsymbol{A}\boldsymbol{X}=\boldsymbol{B}$，两边同时左乘 $\boldsymbol{A}^{-1}$：$\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{X}\boldsymbol{B}\boldsymbol{B}^{-1}=\boldsymbol{A}^{-1}\boldsymbol{C}\boldsymbol{B}^{-1}\Rightarrow\boldsymbol{E}\boldsymbol{X}\boldsymbol{E}=\boldsymbol{A}^{-1}\boldsymbol{C}\boldsymbol{B}^{-1}\Rightarrow\boldsymbol{X}=\boldsymbol{A}^{-1}\boldsymbol{C}\boldsymbol{B}^{-1}$．）
 
--C-'DB-1 C-1
+（若 $\boldsymbol{X}\boldsymbol{A}=\boldsymbol{B}$，两边同时右乘 $\boldsymbol{A}^{-1}$：$\boldsymbol{X}\boldsymbol{A}\boldsymbol{A}^{-1}=\boldsymbol{B}\boldsymbol{A}^{-1}\Rightarrow\boldsymbol{X}\boldsymbol{E}=\boldsymbol{B}\boldsymbol{A}^{-1}\Rightarrow\boldsymbol{X}=\boldsymbol{B}\boldsymbol{A}^{-1}$．）
 
-其中B,C可逆，则有
+（矩阵乘法没有交换律，若想求 $\boldsymbol{X}$，就要两边同时左乘 $\boldsymbol{A}^{-1}$；$\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{X}=\boldsymbol{A}^{-1}\boldsymbol{B}\Rightarrow\boldsymbol{E}\boldsymbol{X}=\boldsymbol{A}^{-1}\boldsymbol{B}\Rightarrow\boldsymbol{X}=\boldsymbol{A}^{-1}\boldsymbol{B}$．）
 
--C-'DB-!  
-B- -B-'DC-  
-C-  
-B-1  
-C-1
+若 $\boldsymbol{A}$ 可逆，或 $\boldsymbol{A}$，$\boldsymbol{B}$ 均可逆，则分别可得解为 $\boldsymbol{X}=\boldsymbol{A}^{-1}\boldsymbol{B}$，$\boldsymbol{X}=\boldsymbol{B}\boldsymbol{A}^{-1}$，$\boldsymbol{X}=\boldsymbol{A}^{-1}\boldsymbol{C}\boldsymbol{B}^{-1}$．
 
-请考生用本题的方法推得此类求逆公式，不必记忆，但应理解推导方法，要用时，临时推导即可
+**例 2.17** 设矩阵 $\boldsymbol{A}$ 的伴随矩阵
 
-含有未知函数的，是函数方程：含有未知函数的导数，称为导
+$$\boldsymbol{A}^*=\begin{bmatrix}1&0&0&0\\0&1&0&0\\1&0&1&0\\0&-3&0&8\end{bmatrix},$$
 
-数方程，导数也可以写成微分，所以我们也称之为微分方程
+且 $\boldsymbol{A}\boldsymbol{B}\boldsymbol{A}^{-1}=\boldsymbol{B}\boldsymbol{A}^{-1}+3\boldsymbol{E}$，其中 $\boldsymbol{E}$ 是 4 阶单位矩阵，求矩阵 $\boldsymbol{B}$．
 
-含有未知函数的积分的等式，称为积分方程：含有偏导函数
+（典型的矩阵方程问题，但是现在的考研中不可能当大题来出题，不过填空题是可以出的；现阶段遇到伴随矩阵应想到的公式：$\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{A}^{-1}$，$|\boldsymbol{A}^*|=|\boldsymbol{A}|^{n-1}$，$(\boldsymbol{A}^*)^{-1}=(\boldsymbol{A}^{-1})^*$，$(\boldsymbol{A}^*)^{\mathrm{T}}=(\boldsymbol{A}^{\mathrm{T}})^*$，$(\boldsymbol{A}^*)^*=|\boldsymbol{A}|^{n-2}\boldsymbol{A}$，$(\boldsymbol{A}\boldsymbol{B})^*=\boldsymbol{B}^*\boldsymbol{A}^*$，$(k\boldsymbol{A})^*=k^{n-1}\boldsymbol{A}^*$．）
 
-## 矩阵方程
+**分析** 先化简再计算．
 
-的，称为偏导数方程，即偏微分方程.一个等式中未知对象是什
+**解** 由题设条件得
 
-含有未知矩阵的方程称为矩阵方程，
+$$(\boldsymbol{A}-\boldsymbol{E})\boldsymbol{B}\boldsymbol{A}^{-1}=3\boldsymbol{E},$$
 
-解矩阵方程，应先根据题设条件和矩阵的运算规则，将方程进行恒等变形，使方程化成AX=B，XA=B或AXB=C的形式.两边同时左乘A"，右乘 B-".
+$$B=3(\boldsymbol{A}-\boldsymbol{E})^{-1}\boldsymbol{A}\tag{①}$$
 
-A"AXBB- = A'CB-"  EXE = A'CB- 就要两边同时左乘A-.
+（同时左乘 $(\boldsymbol{A}-\boldsymbol{E})^{-1}$，右乘 $(\boldsymbol{A}^{-1})^{-1}$．）
 
-A"AX=A'B=EX=AB=X=A"B.  
-= X =A'CB-l
+$$=3(\boldsymbol{A}-\boldsymbol{E})^{-1}(\boldsymbol{A}^{-1})^{-1}$$
 
-## 两边同时右乘A"
+$$=3\bigl[\boldsymbol{A}^{-1}(\boldsymbol{A}-\boldsymbol{E})\bigr]^{-1}=3(\boldsymbol{E}-\boldsymbol{A}^{-1})^{-1}\tag{②}$$
 
-XAA- =BA- = XE =BA- = X =BA
+$$=3\left(\boldsymbol{E}-\frac{\boldsymbol{A}^*}{|\boldsymbol{A}|}\right)^{-1},$$
 
-若A可逆，或A，B均可逆，则分别可得解为X=A-B，X=BA-I，X=A-'CB-1
+（伴随矩阵和逆矩阵关系更紧密：$\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{A}^{-1}$，$\boldsymbol{A}^{-1}=\dfrac{\boldsymbol{A}^*}{|\boldsymbol{A}|}$．）
 
-## 例2.17 设矩阵A的伴随矩阵
+由 $\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}$，$|\boldsymbol{A}^*|=|\boldsymbol{A}|^{n-1}$，得 $|\boldsymbol{A}|^3=|\boldsymbol{A}^*|=8$，即 $|\boldsymbol{A}|=2$，故
 
-A =AA",
+$$\boldsymbol{B}=3\left(\boldsymbol{E}-\frac{\boldsymbol{A}^*}{|\boldsymbol{A}|}\right)^{-1}=6(2\boldsymbol{E}-\boldsymbol{A}^*)^{-1}.$$
 
-典型的矩阵方程问题，但是现在的
+由
 
-(A')" =(A"),
-
-考研中不可能当大题来出题，不过
-
-(A) =(AT),
-
-## 填空题是可以出的
-
-(A) =|A" A.  
-(AB) =B'A,
-
--3
-
-且ABA-"=BA-1+3E，其中E是4阶单位矩阵，求矩阵B.
-
-## 〇分析 先化简再计算.
-
-(A-E)BA-I =3E,
-
-## 由题设条件得
-
-B=3(A-E)-"A  
-=3(A- E)-"(A-")-1  
-=3[A-1(A-E)}1 =3(E - A-")-
-
-由AA" =|A|E,A|=|A"-I，得[A =A|=8，即|A|=2，故B=3
-
-=6(2E- A')-1
-
-2E-A  
-2E-A
-
-[9-
+$$2\boldsymbol{E}-\boldsymbol{A}^*=\begin{bmatrix}1&0&0&0\\0&1&0&0\\-1&0&1&0\\0&3&0&-6\end{bmatrix},\quad
+(2\boldsymbol{E}-\boldsymbol{A}^*)^{-1}=\begin{bmatrix}1&0&0&0\\0&1&0&0\\1&0&1&0\\0&\frac12&0&-\frac16\end{bmatrix},$$
 
 可得
 
--1
+$$\boldsymbol{B}=\begin{bmatrix}6&0&0&0\\0&6&0&0\\6&0&6&0\\0&3&0&-1\end{bmatrix}.$$
 
-化简到表达式①或②，即可直接计算 B，但要先求出 A 或 A!，此时还必须利用 AA =|AE及|A’ =A求出|A|，并由A 求出A或A-!
+> **注** 化简到表达式①或②，即可直接计算 $\boldsymbol{B}$，但要先求出 $\boldsymbol{A}$ 或 $\boldsymbol{A}^{-1}$，此时还必须利用 $\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}$ 及 $|\boldsymbol{A}|^3=|\boldsymbol{A}^*|$ 求出 $|\boldsymbol{A}|$，并由 $\boldsymbol{A}^*$ 求出 $\boldsymbol{A}$ 或 $\boldsymbol{A}^{-1}$．
 
-## 等价矩阵和矩阵的等价标准形
+### 七、等价矩阵和矩阵的等价标准形
 
-设A，B均是m×n矩阵，若存在可逆矩阵Pmxm，Qn，使得PAQ=B，则称A，B是等价矩阵，记作
+（$\boldsymbol{A}$ 经过初等变换后得到 $\boldsymbol{B}$，则 $\boldsymbol{A}$，$\boldsymbol{B}$ 等价．）
 
-A=B.
+设 $\boldsymbol{A}$，$\boldsymbol{B}$ 均是 $m\times n$ 矩阵，若存在可逆矩阵 $\boldsymbol{P}_{m\times m}$，$\boldsymbol{Q}_{n\times n}$，使得 $\boldsymbol{P}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{B}$，则称 $\boldsymbol{A}$，$\boldsymbol{B}$ 是等价矩阵，记作 $\boldsymbol{A}\cong\boldsymbol{B}$．（$\boldsymbol{P}$ 行变换，$\boldsymbol{Q}$ 列变换．）
 
-## 等价标准形
+$\boldsymbol{A}$ 是一个 $m\times n$ 矩阵，则 $\boldsymbol{A}$ 等价于形如 $\begin{bmatrix}\boldsymbol{E}_r&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{O}\end{bmatrix}$ 的矩阵（$\boldsymbol{E}_r$ 中的 $r$ 恰是 $r(\boldsymbol{A})$），后者称为 $\boldsymbol{A}$ 的等价标准形．等价标准形是唯一的，即若 $r(\boldsymbol{A})=r$，则存在可逆矩阵 $\boldsymbol{P}$，$\boldsymbol{Q}$，使得
 
-E,
+$$\boldsymbol{P}\boldsymbol{A}\boldsymbol{Q}=\begin{bmatrix}\boldsymbol{E}_r&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{O}\end{bmatrix}.$$
 
-A是一个mxn矩阵，则A等价于形如 的矩阵（E,中的r恰是r(A）），后者称为A的等价标准形.等价标准形是唯一的，即若r(A)=r，则存在可逆矩阵P，Q，使得
+（$\boldsymbol{P}\boldsymbol{A}\boldsymbol{Q}$ 不再看成 3 个矩阵相乘，而是看作将 $\boldsymbol{P}$ 作用在 $\boldsymbol{A}$ 上，使得 $\boldsymbol{A}$ 作相应的初等行变换，得到新矩阵 $\boldsymbol{P}\boldsymbol{A}$．再将 $\boldsymbol{Q}$ 作用在新矩阵 $\boldsymbol{P}\boldsymbol{A}$ 上，使得作了行变换的矩阵继续作列变换．关于秩，在前面讲过．）
 
-07 用在A上，使得A作相应的初等行变换，得到
+> **示例** 已知可逆矩阵 $\boldsymbol{P}_1$，$\boldsymbol{P}_2$，$\boldsymbol{P}_3$，$\boldsymbol{Q}_1$，$\boldsymbol{Q}_2$，$\boldsymbol{Q}_3$，若 $\boldsymbol{P}_1\boldsymbol{A}\boldsymbol{Q}_1=\begin{bmatrix}\boldsymbol{E}_r&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{O}\end{bmatrix}$，且 $\boldsymbol{P}_2\boldsymbol{A}\boldsymbol{Q}_2=\boldsymbol{B}$，$\boldsymbol{P}_3\boldsymbol{B}\boldsymbol{Q}_3=\begin{bmatrix}\boldsymbol{E}_r&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{O}\end{bmatrix}$，则有
+>
+> $$\boldsymbol{P}_1\boldsymbol{A}\boldsymbol{Q}_1=\boldsymbol{P}_3\boldsymbol{B}\boldsymbol{Q}_3\Rightarrow\boldsymbol{P}_3^{-1}\boldsymbol{P}_1\boldsymbol{A}\boldsymbol{Q}_1\boldsymbol{Q}_3^{-1}=\boldsymbol{B}\Rightarrow\boldsymbol{P}_2=\boldsymbol{P}_3^{-1}\boldsymbol{P}_1,\ \boldsymbol{Q}_2=\boldsymbol{Q}_1\boldsymbol{Q}_3^{-1}.$$
 
-PAQ
+**例 2.18** 设矩阵
 
-E,
+$$\boldsymbol{A}=\begin{bmatrix}1&0&1\\-1&-1&1\\0&2&a\end{bmatrix},\quad\boldsymbol{B}=\begin{bmatrix}1&0&1\\0&-1&2\\0&0&0\end{bmatrix}.$$
 
-示例 已知可逆矩阵P，P2，P，Q，Q2，，若PAQE,
+（1）当 $a$ 为何值时，矩阵 $\boldsymbol{A}$ 和 $\boldsymbol{B}$ 等价；
 
-则有
+（2）当 $\boldsymbol{A}$ 和 $\boldsymbol{B}$ 等价时，求一个可逆矩阵 $\boldsymbol{P}$，使得 $\boldsymbol{P}\boldsymbol{A}=\boldsymbol{B}$．
 
-## 例2.18 设矩阵
+**分析** 当 $\boldsymbol{A}$ 和 $\boldsymbol{B}$ 等价时，$\boldsymbol{A}$ 的秩和 $\boldsymbol{B}$ 的秩相同．
 
-,B=  
-A=
+我们可以算出 $\boldsymbol{B}$ 的秩，发现 $r(\boldsymbol{B})=2$，则 $|\boldsymbol{B}|=0$，故 $|\boldsymbol{A}|=0$，计算 $\boldsymbol{A}$ 的行列式，可以算出 $a$，再把 $a$ 代入 $\boldsymbol{A}$，计算 $\boldsymbol{A}$ 的秩，看是否符合 $r(\boldsymbol{A})=2$，有的题目会求出多个 $a$，但并不是每个 $a$ 都符合题目中的条件．
 
-(1)当α为何值时，矩阵A和B等价；
+也可以利用等价标准形来求 $a$．因为
 
-(2)当A和B等价时，求一个可逆矩阵P，使得PA=B.
+$$\boldsymbol{B}=\begin{bmatrix}1&0&1\\0&-1&2\\0&0&0\end{bmatrix}\to\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}=\begin{bmatrix}\boldsymbol{E}_2&\boldsymbol{O}\\\boldsymbol{O}&\boldsymbol{O}\end{bmatrix},$$
 
-0分析） 当A和B等价时，A的秩和B的秩相同.
+$$\boldsymbol{A}=\begin{bmatrix}1&0&1\\-1&-1&1\\0&2&a\end{bmatrix}\to\begin{bmatrix}1&0&0\\0&1&0\\0&0&a+4\end{bmatrix},$$
 
-我们可以算出B的秩，发现r(B)=2，则B=0，故A=0，计算A的行列式，可以算出a，再把a代入A，计算A的秩，看是否符合r(A)=2，有的题目会求出多个a，但并不是每个a都符合题目中的条件，
+所以 $a+4=0$，故 $a=-4$．
 
-## 也可以利用等价标准形来求α.因为
+**解**（1）$\boldsymbol{A},\boldsymbol{B}$ 同型，$\boldsymbol{A}$ 等价于 $\boldsymbol{B}\Leftrightarrow r(\boldsymbol{A})=r(\boldsymbol{B})$．
 
-E.
+对于 $\boldsymbol{B}$，显然有 $r(\boldsymbol{B})=2$．
 
-B=
+对于 $\boldsymbol{A}$，因 $\begin{vmatrix}1&0\\-1&-1\end{vmatrix}\neq0$，要求 $r(\boldsymbol{A})=r(\boldsymbol{B})=2$，故应有（设 $\boldsymbol{A}_{n\times n}$，若 $r(\boldsymbol{A})<n$，则 $|\boldsymbol{A}|=0$）
 
-A=  
-a+4
+$$|\boldsymbol{A}|=\begin{vmatrix}1&0&1\\-1&-1&1\\0&2&a\end{vmatrix}\xrightarrow[1\text{ 倍加至}]{}\begin{vmatrix}1&0&1\\0&-1&2\\0&2&a\end{vmatrix}\xrightarrow{2\text{ 倍加至}}\begin{vmatrix}1&0&1\\0&-1&2\\0&0&a+4\end{vmatrix}=-(a+4)=0,$$
 
-所以a+4=0，故a=-4.
+解得 $a=-4$．
 
-(1) A,B同型，A等价于Br(A)=r(B).
+因此，当 $a=-4$ 时，有 $r(\boldsymbol{A})=r(\boldsymbol{B})=2$，矩阵 $\boldsymbol{A}$ 和 $\boldsymbol{B}$ 等价．
 
-对于B，显然有r(B)=2.
+（2）当 $a=-4$ 时，
 
-对于A，因 ±0，要求r(A)=r(B)=2，故应有
+$$\boldsymbol{A}=\begin{bmatrix}1&0&1\\-1&-1&1\\0&2&-4\end{bmatrix}.$$
 
-\>设Ann，若r(A)<n，则|A=0
+对 $\boldsymbol{A}$ 作初等行变换，消 $a_{21}$，$a_{32}$ 为零．因
 
-## 1倍加至
+$$E_{21}(1)\boldsymbol{A}=\begin{bmatrix}1&0&0\\1&1&0\\0&0&1\end{bmatrix}\boldsymbol{A}=\begin{bmatrix}1&0&0\\1&1&0\\0&0&1\end{bmatrix}\begin{bmatrix}1&0&1\\-1&-1&1\\0&2&-4\end{bmatrix}=\begin{bmatrix}1&0&1\\0&-1&2\\0&2&-4\end{bmatrix}=\boldsymbol{C},$$
 
-=-(a +4) =0,  
--1  
-a+4
-
-解得a=-4因此，当α=-4时，有r(A)=r(B)=2，矩阵A和B等价.(2)当a=-4时,
-
-A=-1 -1  
--4
-
-对A作初等行变换，消α21，a32为零.因
-
-E2 (1)A = A=  
--1
-
--1 =C,  
--4  
-[1  
-E32 (2)C =  
--1 =B,
+$$E_{32}(2)\boldsymbol{C}=\begin{bmatrix}1&0&0\\0&1&0\\0&2&1\end{bmatrix}\begin{bmatrix}1&0&1\\0&-1&2\\0&2&-4\end{bmatrix}=\begin{bmatrix}1&0&1\\0&-1&2\\0&0&0\end{bmatrix}=\boldsymbol{B},$$
 
 故有
 
-B =E32 (2)C =E32(2)E2, (1)A .
+$$\boldsymbol{B}=E_{32}(2)\boldsymbol{C}=E_{32}(2)E_{21}(1)\boldsymbol{A}.$$
 
-P =Es2 (2)E2 (1) =
+取
 
-使得PA=B
+$$\boldsymbol{P}=E_{32}(2)E_{21}(1)=\begin{bmatrix}1&0&0\\0&1&0\\0&2&1\end{bmatrix}\begin{bmatrix}1&0&0\\1&1&0\\0&0&1\end{bmatrix}=\begin{bmatrix}1&0&0\\1&1&0\\2&2&1\end{bmatrix},$$
 
-本题(2)若改为求满足条件的全部可逆矩阵P，可用下述方法.解 考虑 ATpT =BT , 将 PT按列分块为 [5i, ≤2, 5,] .
+使得 $\boldsymbol{P}\boldsymbol{A}=\boldsymbol{B}$．
 
-[AT : BT] =
+> **注** 本题（2）若改为求满足条件的全部可逆矩阵 $\boldsymbol{P}$，可用下述方法．（以后方程组再讲．）
+>
+> **解** 考虑 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{P}^{\mathrm{T}}=\boldsymbol{B}^{\mathrm{T}}$，将 $\boldsymbol{P}^{\mathrm{T}}$ 按列分块为 $[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3]$．
+>
+> $$[\boldsymbol{A}^{\mathrm{T}}\vdots\boldsymbol{B}^{\mathrm{T}}]=\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&-1&2&0&-1&0\\1&1&-4&1&2&0\end{array}\right]\xrightarrow{(-1)\text{ 倍加至}}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&-1&2&0&-1&0\\0&2&-4&0&2&0\end{array}\right]$$
+>
+> $$\xrightarrow{2\text{ 倍加至}}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&-1&2&0&-1&0\\0&0&0&0&0&0\end{array}\right]\xrightarrow{\times(-1)}\left[\begin{array}{ccc|ccc}1&-1&0&1&0&0\\0&1&-2&0&1&0\\0&0&0&0&0&0\end{array}\right],$$
+>
+> 解得
+>
+> $$\boldsymbol{\xi}_1=k_1\begin{bmatrix}2\\2\\1\end{bmatrix}+\begin{bmatrix}1\\0\\0\end{bmatrix},\quad\boldsymbol{\xi}_2=k_2\begin{bmatrix}2\\2\\1\end{bmatrix}+\begin{bmatrix}1\\1\\0\end{bmatrix},\quad\boldsymbol{\xi}_3=k_3\begin{bmatrix}2\\2\\1\end{bmatrix},$$
+>
+> 则有
+>
+> $$\boldsymbol{P}^{\mathrm{T}}=\begin{bmatrix}2k_1+1&2k_2+1&2k_3\\2k_1&2k_2+1&2k_3\\k_1&k_2&k_3\end{bmatrix},$$
+>
+> 此时，
+>
+> $$\boldsymbol{P}=\begin{bmatrix}2k_1+1&2k_1&k_1\\2k_2+1&2k_2+1&k_2\\2k_3&2k_3&k_3\end{bmatrix}.$$
+>
+> 其中，因为 $\boldsymbol{P}$ 可逆，则 $k_3\neq0$，即 $k_1,k_2$ 为任意常数，$k_3$ 为任意非零常数．
 
-011  
--1 ×(-1 →  
-010
+### 八、矩阵的秩
 
-解得
+#### 1. 定义
 
-5 =k  
-=k  
-[0]
+设 $\boldsymbol{A}$ 是 $m\times n$ 矩阵，若存在 $k$ 阶子式不为零，而任意 $k+1$ 阶子式（如果有的话）全为零，则 $r(\boldsymbol{A})=k$，且若 $\boldsymbol{A}$ 为 $n\times n$ 矩阵，则
 
-则有
+$$r(\boldsymbol{A}_{n\times n})=n\Leftrightarrow|\boldsymbol{A}|\neq0\Leftrightarrow\boldsymbol{A}\text{ 可逆}.$$
 
-2k, +1  2k, +1  2k,  
-pT = 2k, 2k, +1 2k,
+（只要有一个就行；任取 $k$ 行、$k$ 列构成的 $k$ 阶行列式．换言之，若矩阵 $\boldsymbol{A}$ 存在 $k$ 个线性无关的行（列）向量，任意 $k+1$ 个向量线性相关，则 $r(\boldsymbol{A})=k$．如 $\boldsymbol{A}=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}$，则 $k=2$，2 阶子式表示从矩阵中任取 2 行，2 列组成的行列式，$\boldsymbol{A}$ 的 2 阶子式为 $\begin{vmatrix}1&2\\4&5\end{vmatrix}$，$\begin{vmatrix}1&3\\4&6\end{vmatrix}$，$\begin{vmatrix}2&3\\5&6\end{vmatrix}$．）
 
-此时,
+#### 2. 求法
 
-[2k, +1  2k  
-P = 2k, +1 2k, +1 k2  
-2k  2k ks]
+将 $\boldsymbol{A}$ 用初等行变换化为行阶梯形矩阵，其非零行数便为 $\boldsymbol{A}$ 的秩．（阶梯数）
 
-其中，因为 P可逆，则k,±0，即k,k,为任意常数，k,为任意非零常数,
+#### 3. 有关秩的几个重要式子
 
-## 矩阵的秩
+设 $\boldsymbol{A}$ 是 $m\times n$ 矩阵，$\boldsymbol{B}$ 是满足有关矩阵运算要求的矩阵，则
 
-> **1定义 只要有一个就行 刁俊取k行、k列构成的k阶行列式**
+① $0\leqslant r(\boldsymbol{A})\leqslant\min\{m,n\}$（由定义）；$r(\boldsymbol{A})=0\Leftrightarrow\boldsymbol{A}=\boldsymbol{O}$
 
-设A是m×n矩阵，若存在k阶子式不为零，而任意k+1阶子式（如果有的话）全为零，则r(A)=k，且若A为nxn矩阵，则
+② $r(k\boldsymbol{A})=r(\boldsymbol{A})(k\neq0)$（由定义）；
 
-r(Ann)=n台A±0台A可逆. 关，则r(A)=k.如
+★ ③ $r(\boldsymbol{A}\boldsymbol{B})\leqslant\min\{r(\boldsymbol{A}),r(\boldsymbol{B})\}$（见例 3.9）；
 
-## ②求法
+★ ④ $r(\boldsymbol{A}+\boldsymbol{B})\leqslant r(\boldsymbol{A})+r(\boldsymbol{B})$（见例 3.10）；
 
-将A用初等行变换化为行阶梯形矩阵，其非零行数便为A的秩.行，2列组成的行列式，A的2阶子式为
+★ ⑤ $r(\boldsymbol{A}^*)=\begin{cases}n,&r(\boldsymbol{A})=n,\\1,&r(\boldsymbol{A})=n-1,\\0,&r(\boldsymbol{A})<n-1,\end{cases}$ 其中 $\boldsymbol{A}$ 为 $n(n\geqslant2)$ 阶方阵（见例 3.11）；
 
-## ③有关秩的几个重要式子
+（$\boldsymbol{A}\boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{E}$，$\dfrac{1}{|\boldsymbol{A}|}\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{E}$，若 $\boldsymbol{A}$ 可逆，则 $\boldsymbol{A}^*$ 可逆．）
 
-设A是m×n矩阵，B是满足有关矩阵运算要求的矩阵，则
+⑥ 设 $\boldsymbol{A}$ 是 $m\times n$ 矩阵，$\boldsymbol{P}$，$\boldsymbol{Q}$ 分别是 $m$ 阶、$n$ 阶可逆矩阵，则
 
-①0≤r(A)≤min(m, n)（由定义)；r(A)=0 A=0
+$$r(\boldsymbol{A})=r(\boldsymbol{P}\boldsymbol{A})=r(\boldsymbol{A}\boldsymbol{Q})=r(\boldsymbol{P}\boldsymbol{A}\boldsymbol{Q});$$
 
-②r(kA)=r(A)(k±0）（由定义）;
+（对 $\boldsymbol{A}$ 进行行变换；对 $\boldsymbol{A}$ 进行列变换．）
 
-★③r(AB)≤min(r(A),r(B))（见例3.9）;
+★ ⑦ 若 $\boldsymbol{A}_{m\times n}\boldsymbol{B}_{n\times s}=\boldsymbol{O}$，则 $r(\boldsymbol{A})+r(\boldsymbol{B})\leqslant n$；
 
-④r(A+B)≤r(A)+r(B）（见例3.10）;
+★ ⑧ $r(\boldsymbol{A})=r(\boldsymbol{A}^{\mathrm{T}})=r(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})=r(\boldsymbol{A}\boldsymbol{A}^{\mathrm{T}})$．
 
-n，r(A)=n,
+**例 2.19** 若矩阵 $\begin{bmatrix}1&2&-1&1\\2&0&t&0\\0&-4&5&-2\end{bmatrix}$ 的秩为 2，则 $t=$（　　）．
 
-★?r(A)=^1, r(A)=n-1,其中A为n(n≥2)阶方阵（见例3.11）;
+（A）0　　（B）1　　（C）2　　（D）3
 
-[0, r(A)<n-1,
+**解** 应选（D）．
 
-设A是mxn矩阵，P，Q分别是m阶、n阶可逆矩阵，则
+**方法一** 已知该矩阵的秩为 2，因此，它的所有 3 阶子式都为零，于是只要计算出其中含待定常数 $t$ 的一个 3 阶子式即可求出 $t$ 的值．
 
-r(A)=r(PA) =r(AQ)=r(PAQ) ;
+由 $\begin{vmatrix}1&2&-1\\2&0&t\\0&-4&5\end{vmatrix}=-12+4t=0$，得 $t=3$．
 
-★若AmBx =0，则r(A)+r(B)≤n ;
+**方法二** 对该矩阵作初等变换，有
 
-★r(A)=r(AT)=r(ATA)=r(AAT)
+$$\begin{bmatrix}1&2&-1&1\\2&0&t&0\\0&-4&5&-2\end{bmatrix}\xrightarrow{(-2)\text{ 倍加至}}\begin{bmatrix}1&2&-1&1\\0&-4&t+2&-2\\0&-4&5&-2\end{bmatrix}\to\begin{bmatrix}1&2&-1&1\\0&-4&t+2&-2\\0&0&3-t&0\end{bmatrix}$$
 
-[1
+（$(-1)$ 倍加至）
 
-## 例2.19 若矩阵
+知当 $t=3$ 时，该矩阵的秩为 2．
 
--4 -2  
-(C) 2  
-(D) 3  
-(B) 1  
-(A) 0
+**例 2.20** 设 $\boldsymbol{A}$ 为 $m\times n$ 矩阵，$\boldsymbol{B}$ 为 $n\times m$ 矩阵，$\boldsymbol{E}$ 为 $m$ 阶单位矩阵．若 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{E}$，则（　　）．
 
-应选(D).
+（A）$r(\boldsymbol{A})=m,r(\boldsymbol{B})=m$　　（B）$r(\boldsymbol{A})=m,r(\boldsymbol{B})=n$
 
-方法一 已知该矩阵的秩为2，因此，它的所有3阶子式都为零，于是只要计算出其中含待定常数t的一个3阶子式即可求出t的值.
+（C）$r(\boldsymbol{A})=n,r(\boldsymbol{B})=m$　　（D）$r(\boldsymbol{A})=n,r(\boldsymbol{B})=n$
 
-由2 =-12+4t=0，得t=3.
+**解** 应选（A）．
 
--4
+（不妨设 $\boldsymbol{A}=[\boldsymbol{E}_m\ \ \boldsymbol{O}]$，$\boldsymbol{B}=\begin{bmatrix}\boldsymbol{E}_m\\\boldsymbol{O}\end{bmatrix}$，则 $\boldsymbol{A}\boldsymbol{B}=[\boldsymbol{E}_m\ \ \boldsymbol{O}]\begin{bmatrix}\boldsymbol{E}_m\\\boldsymbol{O}\end{bmatrix}=\boldsymbol{E}_m\Rightarrow r(\boldsymbol{A})=m,r(\boldsymbol{B})=m$．）
 
-方法二 对该矩阵作初等变换，有
+由已知可得 $r(\boldsymbol{A})\leqslant\min\{m,n\}\leqslant m$，$r(\boldsymbol{B})\leqslant\min\{m,n\}\leqslant m$，又 $m=r(\boldsymbol{E})=r(\boldsymbol{A}\boldsymbol{B})\leqslant\min\{r(\boldsymbol{A}),r(\boldsymbol{B})\}$，即有 $r(\boldsymbol{A})\geqslant m$ 及 $r(\boldsymbol{B})\geqslant m$．所以 $r(\boldsymbol{A})=r(\boldsymbol{B})=m$，应选（A）．
 
-[1 -1
+### 基础习题精练
 
-## (-2)倍加至L
+**习题**
 
--4t+2 -2  
-t+2 -2  
--4 -2  
--4 -2  
-Lo 3-t
+**2.1** 设 $\boldsymbol{A}=\begin{bmatrix}3&4\\-1&-2\end{bmatrix}$，$\boldsymbol{B}=\begin{bmatrix}1&1\\-3&-2\end{bmatrix}$，则 $\boldsymbol{A}^2-\boldsymbol{B}^2$，$(\boldsymbol{A}-\boldsymbol{B})(\boldsymbol{A}+\boldsymbol{B})$ 的结果分别是（　　）．
 
-知当t=3时，该矩阵的秩为2.
+（A）$\begin{bmatrix}7&5\\-4&-1\end{bmatrix}$，$\begin{bmatrix}7&5\\-4&-1\end{bmatrix}$　　（B）$\begin{bmatrix}-4&-2\\8&10\end{bmatrix}$，$\begin{bmatrix}-4&-2\\8&10\end{bmatrix}$
 
-四例2.20 设A为mxn矩阵，B为nxm矩阵，E为m阶单位矩阵.若AB=E，则（
+（C）$\begin{bmatrix}7&5\\-4&-1\end{bmatrix}$，$\begin{bmatrix}-4&-2\\8&10\end{bmatrix}$　　（D）$\begin{bmatrix}-4&-2\\8&10\end{bmatrix}$，$\begin{bmatrix}7&5\\-4&-1\end{bmatrix}$
 
-(B) r(A)=m, r(B)=n  
-(A) r(A)=m, r(B)=m  
-(C) r(A)=n, r(B)=m  
-(D) r(A)=n, r(B)=n
+**2.2** 设 $f(x)=x^2-5x+3$，$\boldsymbol{A}=\begin{bmatrix}2&-1\\-3&3\end{bmatrix}$，定义 $f(\boldsymbol{A})=\boldsymbol{A}^2-5\boldsymbol{A}+3\boldsymbol{E}$，称其为矩阵 $\boldsymbol{A}$ 的多项式，则 $f(\boldsymbol{A})=$（　　）．
 
-不妨设A=[Em O],B:[5]
+（A）$\begin{bmatrix}3&0\\0&2\end{bmatrix}$　　（B）$\begin{bmatrix}2&0\\3&3\end{bmatrix}$　　（C）$\begin{bmatrix}0&0\\0&0\end{bmatrix}$　　（D）$\begin{bmatrix}2&3\\-1&0\end{bmatrix}$
 
-应选(A). AB=[Em Em=r(A)=m, r(B)=m.
+**2.3** 设 $n$ 阶方阵 $\boldsymbol{A}$，$\boldsymbol{B}$，$\boldsymbol{C}$ 满足关系式 $\boldsymbol{A}\boldsymbol{B}\boldsymbol{C}=\boldsymbol{E}$，其中 $\boldsymbol{E}$ 是 $n$ 阶单位阵，则必有（　　）．
 
-由已知可得r(A)≤min(m, n)≤m, r(B)≤min(m, n)≤m，又 m=r(E)=r(AB)≤min(r(A), r(B)) ,即有 r(A)≥m及r(B)≥m .所以r(A)=r(B)=m ，应选(A)
+（A）$\boldsymbol{A}\boldsymbol{C}\boldsymbol{B}=\boldsymbol{E}$　　（B）$\boldsymbol{C}\boldsymbol{B}\boldsymbol{A}=\boldsymbol{E}$　　（C）$\boldsymbol{B}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{E}$　　（D）$\boldsymbol{B}\boldsymbol{C}\boldsymbol{A}=\boldsymbol{E}$
 
-## 基础习题精练
+**2.4** 设 $\boldsymbol{A}$ 为 3 阶矩阵，将 $\boldsymbol{A}$ 的第 2 行加到第 1 行得到 $\boldsymbol{B}$，再将 $\boldsymbol{B}$ 的第 1 列的 $-1$ 倍加到第 2 列得到 $\boldsymbol{C}$，记
 
-2.1 设A
+$$\boldsymbol{P}=\begin{bmatrix}1&1&0\\0&1&0\\0&0&1\end{bmatrix},$$
 
-则A²-B²，A-B)A+B)的结果分别是（
+则（　　）．
 
--1
+（A）$\boldsymbol{C}=\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P}$　　（B）$\boldsymbol{C}=\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^{-1}$　　（C）$\boldsymbol{C}=\boldsymbol{P}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{P}$　　（D）$\boldsymbol{C}=\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^{\mathrm{T}}$
 
--2
+**2.5** 设 3 阶矩阵 $\boldsymbol{A}=\begin{bmatrix}a&b&b\\b&a&b\\b&b&a\end{bmatrix}$，其中 $b\neq0$，已知 $\boldsymbol{A}$ 的伴随矩阵 $\boldsymbol{A}^*$ 的秩为 $r(\boldsymbol{A}^*)=1$，则 $a,b$ 应满足关系（　　）．
 
-(A)
+（A）$a=b$　　（B）$a=-2b$　　（C）$a=0$　　（D）$a=2b$
 
-(B)
+**2.6** 设 $\boldsymbol{A}$ 是 $4\times3$ 矩阵，$\boldsymbol{B}$ 是 $3\times4$ 的非零矩阵，且满足 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{O}$，其中
 
-10 10
+$$\boldsymbol{A}=\begin{bmatrix}1&2&t\\3&t&18\\2&4&2t\\1&8-t&4t-18\end{bmatrix},$$
 
--2
+则（　　）．
 
-(C)
+（A）当 $t\neq6$ 时，必有 $r(\boldsymbol{B})=1$　　（B）当 $t=6$ 时，必有 $r(\boldsymbol{B})=2$
 
-(D)
+（C）当 $t\neq6$ 时，必有 $r(\boldsymbol{B})=2$　　（D）当 $t=6$ 时，必有 $r(\boldsymbol{B})=1$
 
-10 -4 -1  
-10
+**2.7** 设 $\boldsymbol{A}=\begin{bmatrix}1&2&-1\\-2&-4&2\\3&6&-3\end{bmatrix}$，则 $\boldsymbol{A}^n=\underline{\hspace{2cm}}$．
 
-2.2 设f(x)=x²-5x +3,
+**2.8** 设 $\boldsymbol{A}=\begin{bmatrix}0&1&0\\1&0&-1\\0&-1&0\end{bmatrix}$，则当 $n\geqslant2$ 时，$\boldsymbol{A}^n=\underline{\hspace{2cm}}$．
 
-定义f(A)=A?-5A+3E，称其为矩阵A的多项式，则
+**2.9** 设矩阵 $\boldsymbol{A}$ 满足 $\boldsymbol{A}^2+\boldsymbol{A}-4\boldsymbol{E}=\boldsymbol{O}$，其中 $\boldsymbol{E}$ 为单位矩阵，则 $(\boldsymbol{A}-\boldsymbol{E})^{-1}=\underline{\hspace{2cm}}$．
 
-f(A)= (  
-07
+**2.10** 设 $\boldsymbol{A}=\begin{bmatrix}1&0&0&0\\-2&3&0&0\\0&-4&5&0\\0&0&-6&7\end{bmatrix}$，$\boldsymbol{E}$ 为 4 阶单位矩阵，且 $\boldsymbol{B}=(\boldsymbol{E}+\boldsymbol{A})^{-1}(\boldsymbol{E}-\boldsymbol{A})$，则 $(\boldsymbol{E}+\boldsymbol{B})^{-1}=\underline{\hspace{2cm}}$．
 
-(A)
+**2.11** 设矩阵 $\boldsymbol{A}=(a_{ij})_{3\times3}$ 满足 $\boldsymbol{A}^*=\boldsymbol{A}^{\mathrm{T}}$，其中 $\boldsymbol{A}^*$ 为 $\boldsymbol{A}$ 的伴随矩阵，$\boldsymbol{A}^{\mathrm{T}}$ 为 $\boldsymbol{A}$ 的转置矩阵．若 $a_{11}$，$a_{12}$，$a_{13}$ 为三个相等的正数，则 $a_{11}=\underline{\hspace{2cm}}$．
 
-(B(C)
+**2.12** 设矩阵 $\begin{bmatrix}a&-1&-1\\-1&a&-1\\-1&-1&a\end{bmatrix}$ 与 $\begin{bmatrix}1&1&0\\0&-1&1\\1&0&1\end{bmatrix}$ 等价，则 $a=\underline{\hspace{2cm}}$．
 
-(D)2.3 设n阶方阵A，B，C满足关系式ABC=E，其中E是n阶单位阵，则必有（
+**2.13** 设 $\boldsymbol{A}=\boldsymbol{E}-2\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}}$，其中 $\boldsymbol{\xi}=[x_1,x_2,\cdots,x_n]^{\mathrm{T}}$，且 $\boldsymbol{\xi}^{\mathrm{T}}\boldsymbol{\xi}=1$．证明：
 
-(A) ACB =E  
-(B) CBA =E  
-(C) BAC =E  
-(D) BCA =E
+（1）$\boldsymbol{A}$ 是对称矩阵；
 
-2.4设A为3阶矩阵，将A的第2行加到第1行得到B，再将B的第1列的-1倍加到第2列得到C，记则（
+（2）$\boldsymbol{A}^2=\boldsymbol{E}$．
 
-(B) C = PAP-1  
-(A) C =P-'AP  
-(D) C = PAPT  
-(C) C =PTAP
+**2.14** 设 3 阶方阵 $\boldsymbol{A}$，$\boldsymbol{B}$ 满足 $\boldsymbol{A}^{-1}\boldsymbol{B}\boldsymbol{A}=6\boldsymbol{A}+\boldsymbol{B}\boldsymbol{A}$，且
 
-2.5设3阶矩阵A= ，其中b±0，已知A的伴随矩阵A的秩为r(A）=1，则a，b应满足关系（
+$$\boldsymbol{A}=\begin{bmatrix}\dfrac13&0&0\\0&\dfrac14&0\\0&0&\dfrac15\end{bmatrix},$$
 
-(B) a =-2b  
-=D (V)  
-(C) α=0  
-(D) a=2b
+求 $\boldsymbol{B}$．
 
-2.6设A是4×3矩阵，B是3×4的非零矩阵，且满足AB=0，其中
+**2.15** 设 4 阶矩阵
 
-[1  
-18  
-2t  
-8-t 4t -18
+$$\boldsymbol{B}=\begin{bmatrix}0&-1&0&0\\0&0&-1&0\\0&0&0&-1\\0&0&0&0\end{bmatrix},\quad
+\boldsymbol{C}=\begin{bmatrix}2&1&3&4\\0&2&1&3\\0&0&2&1\\0&0&0&2\end{bmatrix},$$
 
-则（
+且矩阵 $\boldsymbol{A}$ 满足关系式 $\boldsymbol{A}(\boldsymbol{E}-\boldsymbol{C}^{-1}\boldsymbol{B})^{\mathrm{T}}\boldsymbol{C}^{\mathrm{T}}=\boldsymbol{E}+\boldsymbol{A}$，求矩阵 $\boldsymbol{A}$．
 
-(A)当t±6时，必有r(B)=1
+### 解答
 
-(C)当t±6时,必有r(B)=2
+**2.1**（C）**解** 本题涉及矩阵的乘法运算，需严格按照相关的运算律进行，尤其要注意相乘时矩阵的左右位置．
 
-[1 -17  
-2.7 设A=-2 -4  
-，则A" =  
--3
+$$\boldsymbol{A}^2-\boldsymbol{B}^2=\begin{bmatrix}3&4\\-1&-2\end{bmatrix}\begin{bmatrix}3&4\\-1&-2\end{bmatrix}-\begin{bmatrix}1&1\\-3&-2\end{bmatrix}\begin{bmatrix}1&1\\-3&-2\end{bmatrix}$$
 
-2.8 设A=
+$$=\begin{bmatrix}5&4\\-1&0\end{bmatrix}-\begin{bmatrix}-2&-1\\3&1\end{bmatrix}=\begin{bmatrix}7&5\\-4&-1\end{bmatrix},$$
 
-，则当n≥2时，A"=
+$$(\boldsymbol{A}-\boldsymbol{B})(\boldsymbol{A}+\boldsymbol{B})=\left(\begin{bmatrix}3&4\\-1&-2\end{bmatrix}-\begin{bmatrix}1&1\\-3&-2\end{bmatrix}\right)\left(\begin{bmatrix}3&4\\-1&-2\end{bmatrix}+\begin{bmatrix}1&1\\-3&-2\end{bmatrix}\right)$$
 
-2.9 设矩阵A满足A²+A-4E=O，其中E为单位矩阵，则（A-E)-I=
+$$=\begin{bmatrix}2&3\\2&0\end{bmatrix}\begin{bmatrix}4&5\\-4&-4\end{bmatrix}=\begin{bmatrix}-4&-2\\8&10\end{bmatrix}.$$
 
--2
+> **注** 本题的结果表明 $\boldsymbol{A}^2-\boldsymbol{B}^2\neq(\boldsymbol{A}-\boldsymbol{B})(\boldsymbol{A}+\boldsymbol{B})$，这是因为由乘法的分配律，有
+>
+> $$(\boldsymbol{A}-\boldsymbol{B})(\boldsymbol{A}+\boldsymbol{B})=\boldsymbol{A}^2+\boldsymbol{A}\boldsymbol{B}-\boldsymbol{B}\boldsymbol{A}-\boldsymbol{B}^2.$$
+>
+> 由于矩阵乘法无交换律，即在一般情况下，$\boldsymbol{A}\boldsymbol{B}\neq\boldsymbol{B}\boldsymbol{A}$，故有上面不等式．类似地，一般情况下，对于任意 $n$ 阶矩阵 $\boldsymbol{A},\boldsymbol{B}$，有
+>
+> $$(\boldsymbol{A}\pm\boldsymbol{B})^2\neq\boldsymbol{A}^2\pm2\boldsymbol{A}\boldsymbol{B}+\boldsymbol{B}^2,$$
+>
+> $$(\boldsymbol{A}\pm\boldsymbol{B})^3\neq\boldsymbol{A}^3\pm3\boldsymbol{A}^2\boldsymbol{B}+3\boldsymbol{A}\boldsymbol{B}^2\pm\boldsymbol{B}^3.$$
+>
+> 但任意 $n$ 阶矩阵 $\boldsymbol{A}$ 与 $n$ 阶单位矩阵 $\boldsymbol{E}$ 可交换，故总有
 
-E为4阶单位矩阵，且B=(E+A)(E-A)，则(E+B)-1=
+$$\boldsymbol{A}^2-\boldsymbol{E}=(\boldsymbol{A}-\boldsymbol{E})(\boldsymbol{A}+\boldsymbol{E}),$$
 
-2.10 设A=  
--4  
--6
+$$(\boldsymbol{A}\pm\boldsymbol{E})^2=\boldsymbol{A}^2\pm2\boldsymbol{A}+\boldsymbol{E},$$
 
-2.11设矩阵A=(a）3满足A=AT，其中A为A的伴随矩阵，AT为A的转置矩阵.若a，αi2，a3为三个相等的正数，则a=
+$$(\boldsymbol{A}\pm\boldsymbol{E})^3=\boldsymbol{A}^3\pm3\boldsymbol{A}^2+3\boldsymbol{A}\pm\boldsymbol{E}.$$
 
--17 [1
+可见当且仅当矩阵乘积可交换时，我们学习过的代数公式才可扩展到矩阵的情况．
 
-## 2.12 设矩阵-1 -1
+**2.2**（C）**解** 矩阵 $\boldsymbol{A}$ 的多项式是将多项式 $f(x)$ 中变量 $x$ 用矩阵 $\boldsymbol{A}$ 置换得到，注意其中常数项改为 $3\boldsymbol{A}^0=3\boldsymbol{E}$，计算要严格按照先做幂和数乘运算，再做加法运算的顺序．
 
--1
+$$f(\boldsymbol{A})=\begin{bmatrix}2&-1\\-3&3\end{bmatrix}\begin{bmatrix}2&-1\\-3&3\end{bmatrix}-5\begin{bmatrix}2&-1\\-3&3\end{bmatrix}+3\begin{bmatrix}1&0\\0&1\end{bmatrix}$$
 
-2.13设A=E-2T，其中=x,x,,x,J，且=1.证明:
+$$=\begin{bmatrix}7&-5\\-15&12\end{bmatrix}-\begin{bmatrix}10&-5\\-15&15\end{bmatrix}+\begin{bmatrix}3&0\\0&3\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix},$$
 
-(1)A是对称矩阵;
+故选（C）．
 
-(2) A? =E .
+**2.3**（D）**解** 因为 $\boldsymbol{A}\boldsymbol{B}\boldsymbol{C}=\boldsymbol{E}$，即 $\boldsymbol{A}(\boldsymbol{B}\boldsymbol{C})=\boldsymbol{E}$，故方阵 $\boldsymbol{A}$ 与 $\boldsymbol{B}\boldsymbol{C}$ 互为逆矩阵，从而有 $(\boldsymbol{B}\boldsymbol{C})\boldsymbol{A}=\boldsymbol{E}$，即 $\boldsymbol{B}\boldsymbol{C}\boldsymbol{A}=\boldsymbol{E}$．
 
-2.14设3阶方阵A，B满足A-"BA=6A+BA，且求B.
+> **注** 实际上，$\boldsymbol{A}\boldsymbol{B}\boldsymbol{C}=\boldsymbol{E}\Leftrightarrow\boldsymbol{B}\boldsymbol{C}\boldsymbol{A}=\boldsymbol{E}\Leftrightarrow\boldsymbol{C}\boldsymbol{A}\boldsymbol{B}=\boldsymbol{E}$，把 $\boldsymbol{A}$，$\boldsymbol{B}$，$\boldsymbol{C}$ 顺时针围成一圈，任意三者顺时针相乘都等于 $\boldsymbol{E}$．
 
-## 2.15设4阶矩阵
+**2.4**（B）**解** 将 $\boldsymbol{A}$ 的第 2 行加到第 1 行得到 $\boldsymbol{B}$，即
 
--1
+$$\boldsymbol{B}=\begin{bmatrix}1&1&0\\0&1&0\\0&0&1\end{bmatrix}\boldsymbol{A}=\boldsymbol{P}\boldsymbol{A}.$$
 
-且矩阵A满足关系式A(E-C-B)TcT=E+A，求矩阵A.
+将 $\boldsymbol{B}$ 的第 1 列的 $-1$ 倍加到第 2 列得到 $\boldsymbol{C}$，即
 
-2.1（C）解本题涉及矩阵的乘法运算，需严格按照相关的运算律进行，尤其要注意相乘时矩阵的左右位置.
+$$\boldsymbol{C}=\boldsymbol{B}\begin{bmatrix}1&-1&0\\0&1&0\\0&0&1\end{bmatrix}\overset{\text{记}}{=}\boldsymbol{B}\boldsymbol{Q}.$$
 
-(A-B)(A+B)
+因
 
--2  
-10
+$$\boldsymbol{P}\boldsymbol{Q}=\begin{bmatrix}1&1&0\\0&1&0\\0&0&1\end{bmatrix}\begin{bmatrix}1&-1&0\\0&1&0\\0&0&1\end{bmatrix}=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}=\boldsymbol{E},$$
 
-本题的结果表明A²-B²±(A-B)A+B)，这是因为由乘法的分配律，有
+故 $\boldsymbol{Q}=\boldsymbol{P}^{-1}$，从而有 $\boldsymbol{C}=\boldsymbol{B}\boldsymbol{Q}=\boldsymbol{B}\boldsymbol{P}^{-1}=\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^{-1}$，故应选（B）．
 
-(A-B)(A+B)=A +AB- BA-B?
+**2.5**（B）**解** 由 $r(\boldsymbol{A}^*)=1$，则 $r(\boldsymbol{A})=2$．对 $\boldsymbol{A}$ 作初等变换，有
 
-由于矩阵乘法无交换律，即在一般情况下，AB±BA，故有上面不等式.类似地，一般情况下对于任意n 阶矩阵A,B,有
+$$\boldsymbol{A}=\begin{bmatrix}a&b&b\\b&a&b\\b&b&a\end{bmatrix}\xrightarrow[(-1)\text{ 倍加至}]{(-1)\text{ 倍加至}}\begin{bmatrix}a&b&b\\b-a&a-b&0\\b-a&0&a-b\end{bmatrix}\xrightarrow{1\text{ 倍加至}}\begin{bmatrix}a+2b&b&b\\0&a-b&0\\0&0&a-b\end{bmatrix}.$$
 
-(A±B) + A ±2AB+B²,
+$r(\boldsymbol{A})=2\Leftrightarrow a\neq b$ 且 $a=-2b$，因 $b\neq0$，故 $a=-2b(a\neq0)$．
 
-(A±B) + A' ±3A’B+3AB ±B3
+**2.6**（A）**解** 由 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{O}$，得 $r(\boldsymbol{A})+r(\boldsymbol{B})\leqslant3$，$\boldsymbol{B}$ 是非零矩阵，故 $r(\boldsymbol{B})\geqslant1$．
 
-但任意n阶矩阵A 与 n 阶单位矩阵E可交换，故总有
+$$\boldsymbol{A}=\begin{bmatrix}1&2&t\\3&t&18\\2&4&2t\\1&8-t&4t-18\end{bmatrix}\xrightarrow[(-2)\text{ 倍加至}]{(-3)\text{ 倍加至},(-1)\text{ 倍加至}}\begin{bmatrix}1&2&t\\0&t-6&18-3t\\0&0&0\\0&6-t&3t-18\end{bmatrix}\xrightarrow{1\text{ 倍加至}}\begin{bmatrix}1&2&t\\0&t-6&18-3t\\0&0&0\\0&0&0\end{bmatrix}.$$
 
-A? -E =(A-E)(A+E),  
-(A±E) =A’+2A+E,
+当 $t\neq6$ 时，$r(\boldsymbol{A})=2$，则 $r(\boldsymbol{B})=1$，故（A）成立，（C）不成立；
 
-(A±E) =A' ±3A? +3A±E.
+当 $t=6$ 时，$r(\boldsymbol{A})=1$，则 $r(\boldsymbol{B})=1$ 或 $r(\boldsymbol{B})=2$，故（B），（D）不成立．
 
-可见当且仅当矩阵乘积可交换时，我们学习过的代数公式才可扩展到矩阵的情况，
+**2.7** $(-6)^{n-1}\begin{bmatrix}1&2&-1\\-2&-4&2\\3&6&-3\end{bmatrix}$　**解**
 
-2.2(C）解矩阵A的多项式是将多项式f(x)中变量x用矩阵A置换得到，注意其中常数项改为3A°=3E，计算要严格按照先做幂和数乘运算，再做加法运算的顺序
+$$\boldsymbol{A}=\begin{bmatrix}1&2&-1\\-2&-4&2\\3&6&-3\end{bmatrix}=\begin{bmatrix}1\\-2\\3\end{bmatrix}[1,2,-1]\overset{\text{记}}{=}\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}},$$
 
-FCA
+则
 
--3
+$$\boldsymbol{A}^n=(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})^n=(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})\cdots(\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}})=\boldsymbol{\alpha}(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})\cdots(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})\boldsymbol{\beta}^{\mathrm{T}}=(\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha})^{n-1}\boldsymbol{\alpha}\boldsymbol{\beta}^{\mathrm{T}},$$
 
-10  
--15 12 -15 15
+其中 $\boldsymbol{\beta}^{\mathrm{T}}\boldsymbol{\alpha}=[1,2,-1]\begin{bmatrix}1\\-2\\3\end{bmatrix}=-6$，故 $\boldsymbol{A}^n=(-6)^{n-1}\begin{bmatrix}1&2&-1\\-2&-4&2\\3&6&-3\end{bmatrix}$．
 
-故选(C).
+**2.8** $\begin{cases}2^{k-1}\begin{bmatrix}1&0&-1\\0&2&0\\-1&0&1\end{bmatrix},&n=2k,\\2^k\begin{bmatrix}0&1&0\\1&0&-1\\0&-1&0\end{bmatrix},&n=2k+1,\end{cases}\quad k=1,2,\cdots.$　**解** 因为
 
-2.3(D）解因为ABC =E，即A(BC)=E，故方阵A与BC互为逆矩阵，从而有(BC)A=E,
+$$\boldsymbol{A}^2=\boldsymbol{A}\boldsymbol{A}=\begin{bmatrix}0&1&0\\1&0&-1\\0&-1&0\end{bmatrix}\begin{bmatrix}0&1&0\\1&0&-1\\0&-1&0\end{bmatrix}=\begin{bmatrix}1&0&-1\\0&2&0\\-1&0&1\end{bmatrix},$$
 
-即BCA=E.
+$$\boldsymbol{A}^3=\boldsymbol{A}^2\boldsymbol{A}=\begin{bmatrix}1&0&-1\\0&2&0\\-1&0&1\end{bmatrix}\begin{bmatrix}0&1&0\\1&0&-1\\0&-1&0\end{bmatrix}=\begin{bmatrix}0&2&0\\2&0&-2\\0&-2&0\end{bmatrix}=2\boldsymbol{A},$$
 
-实际上， ABC =E一 BCA=E一 CAB=E，把A,B,C顺时针围成一圈，任意三者顺时针相乘都等于E.
-
-2.4(B）解将A的第2行加到第1行得到B，即
-
-B = A=PA.
-
-将B的第1列的-1倍加到第2列得到C，即
-
--1
-
-BQ
-
-C=B
-
-=E,
-
-PQ故Q=P-I，从而有 C=BQ=BP-1=PAP-1，故应选(B).
-
-2.5(B）解由r(A)=1，则r(A)=2.对A作初等变换，有
-
-a+2b
-
-## (-1)倍加至
-
-b-a a-b  
-a-b
-
-## (-1)倍加至
-
-b-a a-b  
-a-b
-
-r(A)=2a±b且a=-2b，因b±0，故a=-2b(a±0).2.6 (A）解由AB=O，得r(A)+r(B)≤3,B是非零矩阵，故r(B)≥1 ,
-
-[1  
-[1  
-(-3)倍
-
-## (-1)倍 加至
-
-18 t-618-3t t-6 18-3t
-
-加至
-
-2t  
-(-2)倍
-
-加至
-
-8-t 4t -18 6-t 3t-18
-
-当t≠6时，r(A)=2，则r(B)=1，故(A)成立，(C)不成立;当t=6时，r(A)=1，则r(B)=1或r(B)=2，故(B)，(D)不成立.
-
--17  
-2.7 (-6)"-1-2 -4  
--3
-
--1  
-A= -2 -4 -2 1, 2.
-
-1(-(10)= 1d(10)(01)=(10)(1o)(1)= r(1)=  
-[1]  
--17
-
-其中βTα=[1, 2, -1] -2=-6,，故A" =(-6)r-1 -4
-
--3
-
--17  
-[24-]  
-n=2k,  
--1  
-2.8  
-2k -1 n=2k+1,  
--1  
-[0  
-A2=AA= -1 -1  
--1 [-1  
--1[0  
-[0  
-A =AA=  
--1  
--2=2A,  
--2  
-[-1  
-A4=AA=2AA=2A2
-
-[2k-1 A?, n=2k, k =1, 2, ...
+$$\boldsymbol{A}^4=\boldsymbol{A}^3\boldsymbol{A}=2\boldsymbol{A}\boldsymbol{A}=2\boldsymbol{A}^2,$$
 
 所以
 
-[2\*A, n =2k +1,
+$$\boldsymbol{A}^n=\begin{cases}2^{k-1}\boldsymbol{A}^2,&n=2k,\\2^k\boldsymbol{A},&n=2k+1,\end{cases}\quad k=1,2,\cdots.$$
 
-2.9 （A+2E）解本题考查的要点是矩阵的简单运算.给出某矩阵方程，来求某矩阵（或其逆矩阵）的表达式，或给出某数字矩阵，来求另一个与此相关的矩阵或其逆矩阵的具体答案，是常考题.本题是其中比较容易的一种形式.最简单的做法是，将一定倍数的E移到等号右边，使左边留下的项能提出因式A-E.按此思路，将原式写成A?+A-2E=2E，即（A-E)A+2E)=2E.从而
+**2.9** $\dfrac12(\boldsymbol{A}+2\boldsymbol{E})$　**解** 本题考查的要点是矩阵的简单运算．给出某矩阵方程，来求某矩阵（或其逆矩阵）的表达式，或给出某数值矩阵，来求另一个与此相关的矩阵或其逆矩阵的具体答案，是常考题．本题是其中比较容易的一种形式．最简单的做法是，将一定倍数的 $\boldsymbol{E}$ 移到等号右边，使左边留下的项能提出因式 $\boldsymbol{A}-\boldsymbol{E}$．按此思路，将原式写成 $\boldsymbol{A}^2+\boldsymbol{A}-2\boldsymbol{E}=2\boldsymbol{E}$，即 $(\boldsymbol{A}-\boldsymbol{E})(\boldsymbol{A}+2\boldsymbol{E})=2\boldsymbol{E}$．从而
 
-(A-E)I =1(A+2E) .
+$$(\boldsymbol{A}-\boldsymbol{E})^{-1}=\frac12(\boldsymbol{A}+2\boldsymbol{E}).$$
 
-07
+**2.10** $\begin{bmatrix}1&0&0&0\\-1&2&0&0\\0&-2&3&0\\0&0&-3&4\end{bmatrix}$　**解** 因为
 
-## 解因为
+$$\boldsymbol{B}+\boldsymbol{E}=(\boldsymbol{E}+\boldsymbol{A})^{-1}(\boldsymbol{E}-\boldsymbol{A})+\boldsymbol{E}$$
 
-2.10  
--2  
--3  
-B+E =(E +A)-(E-A)+E  
-=(E+A)-'(E-A+E+A)  
-=2(E +A)-",
+$$=(\boldsymbol{E}+\boldsymbol{A})^{-1}(\boldsymbol{E}-\boldsymbol{A}+\boldsymbol{E}+\boldsymbol{A})$$
 
-(E+B)-1 (E+A)
+$$=2(\boldsymbol{E}+\boldsymbol{A})^{-1},$$
 
 所以
 
--3
+$$(\boldsymbol{E}+\boldsymbol{B})^{-1}=\frac12(\boldsymbol{E}+\boldsymbol{A})=\begin{bmatrix}1&0&0&0\\-1&2&0&0\\0&-2&3&0\\0&0&-3&4\end{bmatrix}.$$
 
-2.11 解由矩阵A与A之间的关系，有AA"=AA=AE，其中E为3阶单位矩阵.由题0知，将A按第一行展开，得A=++=3ai，从而A+0，即|A=1.故3=1，即a
+**2.11** $\dfrac{\sqrt3}{3}$　**解** 由矩阵 $\boldsymbol{A}$ 与 $\boldsymbol{A}^*$ 之间的关系，有 $\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{A}^*\boldsymbol{A}=|\boldsymbol{A}|\boldsymbol{E}$，其中 $\boldsymbol{E}$ 为 3 阶单位矩阵．由题设 $\boldsymbol{A}^*=\boldsymbol{A}^{\mathrm{T}}$，得 $\boldsymbol{A}\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}=|\boldsymbol{A}|\boldsymbol{E}$．两边取行列式有 $|\boldsymbol{A}|^2=|\boldsymbol{A}|^3$，从而 $|\boldsymbol{A}|=0$ 或 1．又由题设 $a_{11}=a_{12}=a_{13}>0$ 知，将 $|\boldsymbol{A}|$ 按第一行展开，得 $|\boldsymbol{A}|=a_{11}^2+a_{12}^2+a_{13}^2=3a_{11}^2$，从而 $|\boldsymbol{A}|\neq0$，即 $|\boldsymbol{A}|=1$．故 $3a_{11}^2=1$，即 $a_{11}=\dfrac{\sqrt3}{3}$．
 
-2.12 2 解矩阵A，B等价台r(A)=r(B），
+**2.12** $2$　**解** 矩阵 $\boldsymbol{A}$，$\boldsymbol{B}$ 等价 $\Leftrightarrow r(\boldsymbol{A})=r(\boldsymbol{B})$．
 
--1 -1
+因为 $r(\boldsymbol{B})=r\begin{bmatrix}1&1&0\\0&-1&1\\1&0&1\end{bmatrix}=2$，所以 $|\boldsymbol{A}|=\begin{vmatrix}a&-1&-1\\-1&a&-1\\-1&-1&a\end{vmatrix}=(a-2)(a+1)^2=0$．
 
-因为r(B)=r 0 -1 =2,所以[A|= -1:
+当 $a=-1$ 时，$r(\boldsymbol{A})=1$；当 $a=2$ 时，$r(\boldsymbol{A})=2$．所以当 $a=2$ 时，矩阵 $\boldsymbol{A}$ 和 $\boldsymbol{B}$ 等价．
 
-=(a-2)(a +1)2 =0 .  
-[-1 -1
+**2.13** **证明**（1）$\boldsymbol{A}^{\mathrm{T}}=(\boldsymbol{E}-2\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}})^{\mathrm{T}}=\boldsymbol{E}^{\mathrm{T}}-2(\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}})^{\mathrm{T}}=\boldsymbol{E}-2\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}}=\boldsymbol{A}$，故 $\boldsymbol{A}$ 是对称矩阵．
 
-当a=-1时，r(A)=1；当α=2时，r(A)=2.所以当a=2时，矩阵A和B等价.
+（2）
 
-2.13  
-A? =(E-2T)(E-2T)=E-2T -2T +4TT  
-(2)  
-=E-45T +4E(sT=)sT =E .
+$$\boldsymbol{A}^2=(\boldsymbol{E}-2\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}})(\boldsymbol{E}-2\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}})=\boldsymbol{E}-2\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}}-2\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}}+4\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}}\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}}$$
 
-由这个例子知，AT =A,A²=E，得AAT=E， 这便是第 3 讲中要介绍的正交矩阵.
+$$=\boldsymbol{E}-4\boldsymbol{\xi}\boldsymbol{\xi}^{\mathrm{T}}+4\boldsymbol{\xi}(\boldsymbol{\xi}^{\mathrm{T}}\boldsymbol{\xi})\boldsymbol{\xi}^{\mathrm{T}}=\boldsymbol{E}.$$
 
-2.14解显然A可逆，在方程两端右边乘A-l，得
+> **注** 由这个例子知，$\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}$，$\boldsymbol{A}^2=\boldsymbol{E}$，得 $\boldsymbol{A}\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{E}$，这便是第 3 讲中要介绍的正交矩阵．
 
-A-'B =6E +B,
+**2.14** **解** 显然 $\boldsymbol{A}$ 可逆，在方程两端右边乘 $\boldsymbol{A}^{-1}$，得
 
-(A-1- E)B =6E, B =6(A-1 -E)-1
+$$\boldsymbol{A}^{-1}\boldsymbol{B}=6\boldsymbol{E}+\boldsymbol{B},$$
 
-B =6(A-I - E)-1
+即
 
-2.15 解 因(E-C-B)cT =[c(E-C-B) =(C-B)T, 故
+$$(\boldsymbol{A}^{-1}-\boldsymbol{E})\boldsymbol{B}=6\boldsymbol{E},\quad\boldsymbol{B}=6(\boldsymbol{A}^{-1}-\boldsymbol{E})^{-1}.$$
 
-A(E-C-B)"CT =A(C-B)T,
+又
+
+$$\boldsymbol{A}^{-1}=\begin{bmatrix}3&0&0\\0&4&0\\0&0&5\end{bmatrix},\quad\boldsymbol{A}^{-1}-\boldsymbol{E}=\begin{bmatrix}2&0&0\\0&3&0\\0&0&4\end{bmatrix},\quad(\boldsymbol{A}^{-1}-\boldsymbol{E})^{-1}=\begin{bmatrix}\dfrac12&0&0\\0&\dfrac13&0\\0&0&\dfrac14\end{bmatrix},$$
+
+故
+
+$$\boldsymbol{B}=6(\boldsymbol{A}^{-1}-\boldsymbol{E})^{-1}=\begin{bmatrix}3&0&0\\0&2&0\\0&0&\dfrac32\end{bmatrix}.$$
+
+**2.15** **解** 因 $(\boldsymbol{E}-\boldsymbol{C}^{-1}\boldsymbol{B})^{\mathrm{T}}\boldsymbol{C}^{\mathrm{T}}=\bigl[\boldsymbol{C}(\boldsymbol{E}-\boldsymbol{C}^{-1}\boldsymbol{B})\bigr]^{\mathrm{T}}=(\boldsymbol{C}-\boldsymbol{B})^{\mathrm{T}}$，故
+
+$$\boldsymbol{A}(\boldsymbol{E}-\boldsymbol{C}^{-1}\boldsymbol{B})^{\mathrm{T}}\boldsymbol{C}^{\mathrm{T}}=\boldsymbol{A}(\boldsymbol{C}-\boldsymbol{B})^{\mathrm{T}},$$
 
 从而
 
-A(C-B)T -A=E,  
-A[(C-B)T -E]=A(C-B-E)T =E :
+$$\boldsymbol{A}(\boldsymbol{C}-\boldsymbol{B})^{\mathrm{T}}-\boldsymbol{A}=\boldsymbol{E},$$
 
-A=[(C-B-E)T}-I,
+则
 
-将C，B，E代人上式，得
+$$\boldsymbol{A}\bigl[(\boldsymbol{C}-\boldsymbol{B})^{\mathrm{T}}-\boldsymbol{E}\bigr]=\boldsymbol{A}(\boldsymbol{C}-\boldsymbol{B}-\boldsymbol{E})^{\mathrm{T}}=\boldsymbol{E}.$$
 
--1  
--1
+故
 
-07  
--2  
--2  
--2
+$$\boldsymbol{A}=\bigl[(\boldsymbol{C}-\boldsymbol{B}-\boldsymbol{E})^{\mathrm{T}}\bigr]^{-1},$$
 
-再次提醒考生：解这类矩阵方程，应先将方程变形，再化简，最后代入具体数值矩阵进行运算，因为通过化简可使步骤清晰，并减少计算量.评分标准也是化简有化简的分数，计算有计算的分数，按步骤给分
+将 $\boldsymbol{C}$，$\boldsymbol{B}$，$\boldsymbol{E}$ 代入上式，得
 
-## 页边批注与图注残片
+$$\boldsymbol{A}=\left[\left(\begin{bmatrix}2&1&3&4\\0&2&1&3\\0&0&2&1\\0&0&0&2\end{bmatrix}-\begin{bmatrix}0&-1&0&0\\0&0&-1&0\\0&0&0&-1\\0&0&0&0\end{bmatrix}-\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}\right)^{\mathrm{T}}\right]^{-1}$$
 
-> 以下为扫描页边的图注、思维导图标签与手写批注的 OCR 残片，非正文，已集中列于讲末，未按原位置排入正文。
+$$=\left(\begin{bmatrix}1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1\end{bmatrix}^{\mathrm{T}}\right)^{-1}=\begin{bmatrix}1&0&0&0\\2&1&0&0\\3&2&1&0\\4&3&2&1\end{bmatrix}^{-1}=\begin{bmatrix}1&0&0&0\\-2&1&0&0\\1&-2&1&0\\0&1&-2&1\end{bmatrix}.$$
 
-- \>中学：加、减、乘、除
-- 矩阵信息表达中的关系
-- 相等 大学：加、减、乘、求逆
-- 定义
-- 加法
-- 基本运算
-- 数乘矩阵
-- 矩阵的乘法
-- 转置矩阵
-- 矩阵的开方
-- 方阵的幂 如A,A
-- 方阵的行列式
-- 几种重要矩阵
-- 将分好的块
-- ★分块矩阵 >当作元素进
-- 行运算
-- 运算方法
-- ★求逆矩阵的三个典型
-- 初等变换 方法：①0?
-- 初等矩阵
-- 性质与公式
-- ③用初等变换(初等矩阵)求逆矩阵
-- 简单分块矩阵的逆
-- 通过初等变换找到矩阵的
-- 等价标准形.两个矩阵等
-- 等价矩阵
-- 价是指两个矩阵可以通过
-- 初等变换互变
-- 求法
-- 几个重要式子
-- 英语系 机械系
-- 先用数k乘矩阵A，再求行列式
-- 向量转化到平面坐标
-- 刁曲边梯形的面积
-- a为积
-- a的模
-- \>余弦相似度矩阵
-- n列
-- m行
-- 基本运算（跟中学代数计算无区别）
-- （作乘法的条件）
-- \>多行乘多列
-- \>行向量与列向量作内积
-- ★★★（经常出考题）
-- “穿脱”原则：
-- m个
-- 先脱外再脱内
-- E.：代表n阶单位矩阵<
-- ATA必为对称矩阵，无论
-- 》转置后还是它本身 A是不是方阵
-- 如A=
-- 主对角线元素都是零，对称位置互为相
-- 刁反数
-- 线性代数中，向量α一般为列向量，αT为
-- 行向量
-- \>把子块当作元素A.看
-- 其中A,B同型
-- 把A，B当作元素相加
-- \>涯意顺序不要错，矩阵无交换律
-- 要可乘、可加.
-- 维空间里的某条直线，兆常重要
-- 例2.1~例2.3，求A”的基本功：
-- ① A是方阵，r(A)=1→ A" =[tr(A)}-I A :
-- ②试算A，A 等，归纳出结果：
-- 观察发现邵T是一个矩阵，而a是一个数
-- 也叫矩阵A的满秩分解
-- 则A°：
-- 的效果相当于旋转了4次90°，又
-- 求A"
-- 可以拆成
-- 对这两个
-- =E+B,A"=(B+C)"，当 C=kE时,
-- BC =CB，是可交换的
-- “穿脱”原则(AB)"=B-"A-I
-- \>用“穿脱”原则.
-- (B)A+E为可逆矩阵
-- (D)B+E为可逆矩阵
-- 想办法联系起来
-- 数余子式写在A的第i列上
-- 计算 AA
-- =0，故
-- 可交换的公式^AA-I=A"A=E,
-- 即[A±0
-- \>主对调，副变号，
-- 的逆矩阵.
-- 则C"：
-- 等变换.
-- 作用在使何向量上，等于
-- 无作用.如
-- 用它去作变换
-- 将矩阵的第2列乘以2
-- 使左边矩阵的第1列
-- 使左边矩阵的第2列
-- 与第3列互换
-- 使右边矩阵的第1行的-1倍加到第2行
-- 种变换手段，如剪切、旋转、平移、压缩
-- \>矩阵分解
-- [A:E]初等行变换[E:A-"]
-- 初等列变换
-- ，求A-1
-- [E:A-"]解题即可.
-- 1倍加至
-- 矩阵，化为行阶梯形矩阵即可
-- 副对角线注意换位置
-- 验证
-- \>E(k）：第i列的k倍加
-- 倍加到第i行
-- 将B化成E
-- 此时E就变成B-
-- 利用[B:E]
-- 主对调，副变号，乘行列式的倒数
-- 注意零矩阵的形状
-- \>分块三角矩阵
-- 由定义，有
-- 矩阵乘法运算
-- 牢记推导过程
-- 么，就把那个等式称为未知对象的方程，
-- 矩阵乘法没有交换律，若想求X,←
-- 现阶段遇到伴随矩阵应想到的公式
-- \>同时左乘（A-E)"，右乘（A")-I
-- A=AA! 伴随矩阵和逆矩阵关系更紧密
-- A经过初等变换后得到B，则A，B等价
-- 行变换 列变换
-- 关于秩，在前面讲过<
-- PAQ不再看成3个矩阵相乘，而是看作将P作
-- 新矩阵PA.再将Q作用在新矩阵PA上，使得
-- 作了行变换的矩阵继续作列变换
-- 且 P,AQ, =B，P,BQ, =
-- 2倍加至
-- 以后方程组再讲
-- (-1)倍加至
-- 换言之，若矩阵A存在k个线性无关
-- 行（列）向量，径意k+1个向量线性相
-- 阶梯数
-- 则k=2，2阶子式表示从矩阵中使取2
-- AA=AE, AA=E，若A可逆，则A可逆
-- 对A进行列变换
-- 的秩为2，则t=（ ).
-- (-1)倍
-- 习题
-- (B)当t=6时，必有r(B)=2
-- (D)当 t =6时，必有 r(B)=1
-- -1 等价，则a=
-- 解答
-- k=1,2,…解因为
+> **注** 再次提醒考生：解这类矩阵方程，应先将方程变形，再化简，最后代入具体数值矩阵进行运算．因为通过化简可使步骤清晰，并减少计算量．评分标准也是化简有化简的分数，计算有计算的分数，按步骤给分．
