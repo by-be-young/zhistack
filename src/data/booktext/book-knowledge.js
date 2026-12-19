@@ -238,12 +238,35 @@ const zyTestRules = [
   { kid: 'k-math-001', match: ['极限', '导数', '微分', '积分', '级数', '微分方程', '连续', '渐近线', '极值', '中值定理', '洛必达', '泰勒', '拐点'] }
 ]
 
+// 2027 张宇基础30讲·高等数学分册：按讲挂站内数学考点（k-math-*），数组顺序即优先级。
+const zy30 = {
+  'zy30-1-1': ['k-math-001', 'k-math-002', 'k-math-003'],
+  'zy30-1-2': ['k-math-022', 'k-math-001', 'k-math-002'],
+  'zy30-1-3': ['k-math-004', 'k-math-023', 'k-math-024'],
+  'zy30-1-4': ['k-math-023', 'k-math-004', 'k-math-006'],
+  'zy30-1-5': ['k-math-024', 'k-math-023', 'k-math-005'],
+  'zy30-1-6': ['k-math-005', 'k-math-006', 'k-math-028'],
+  'zy30-1-7': ['k-math-025', 'k-math-024', 'k-math-023'],
+  'zy30-1-8': ['k-math-008', 'k-math-009', 'k-math-026'],
+  'zy30-1-9': ['k-math-026', 'k-math-007', 'k-math-008'],
+  'zy30-1-10': ['k-math-027', 'k-math-026', 'k-math-008'],
+  'zy30-1-11': ['k-math-028', 'k-math-008', 'k-math-026'],
+  'zy30-1-12': ['k-math-025', 'k-math-027', 'k-math-026'],
+  'zy30-1-13': ['k-math-010', 'k-math-011', 'k-math-029'],
+  'zy30-1-14': ['k-math-012', 'k-math-030', 'k-math-031'],
+  'zy30-1-15': ['k-math-015', 'k-math-016', 'k-math-032'],
+  'zy30-1-16': ['k-math-013', 'k-math-014', 'k-math-033'],
+  'zy30-1-17': ['k-math-029', 'k-math-030', 'k-math-031'],
+  'zy30-1-18': ['k-math-030', 'k-math-031', 'k-math-029']
+}
+
 export const bookKnowledgeBySection = {
   'book-ds-wd2025': ds,
   'book-os-wd2025': os,
   'book-cn-wd2025': cn,
   'book-co-wd2025': co,
-  'book-zy-1000t': zy
+  'book-zy-1000t': zy,
+  'book-zy-30j': zy30
 }
 
 /** 取某节候选考点（按优先级）；没有登记则返回空数组。 */

@@ -6,6 +6,7 @@ import cnWd2025 from './booktext/cn-wd2025.js'
 import dsWd2025 from './booktext/ds-wd2025.js'
 import coWd2025 from './booktext/co-wd2025.js'
 import zy1000t from './booktext/zy-1000t.js'
+import zy30j from './booktext/zy-30j.js'
 
 export const textBooks = [
   {
@@ -47,5 +48,13 @@ export const textBooks = [
     note: '据公开流传的 2026 版数学一刷题版电子稿逐题收录：基础篇 / 强化篇 / 综合篇共 71 个章节单元、1307 道题，题干、选项、答案与解析照原书录入，题序与题号沿用刷题版（题型混杂排列，每题题号后已标注题型）；公式以 LaTeX 原样保存、阅读页用 KaTeX 渲染；原书插图未收录，图题以文字保留。',
     text: { base: 'booktext/zy-1000t', md: true, math: true, sections: zy1000t.chapters.reduce((n, c) => n + c.children.length, 0), chars: zy1000t.chars },
     chapters: zy1000t.chapters
+  },
+  {
+    id: 'book-zy-30j', subject: 'math',
+    title: '2027 张宇考研数学基础30讲·高等数学分册', author: '张宇',
+    edition: '2027 版', publisher: '北京理工大学出版社',
+    note: '据公开流传的 2027 版《基础30讲·高等数学分册》逐页转录稿收录第 1–18 讲全文：基础知识结构、基础内容精讲、例题与基础习题精练（含解答）均按书内页顺序保留，公式为 LaTeX、阅读页用 KaTeX 渲染；原书扫描插图以文字图注保留，书末附录 1–6 未收。',
+    text: { base: 'booktext/zy-30j', md: true, math: true, sections: zy30j.chapters.reduce((n, c) => n + c.children.length, 0), chars: zy30j.chars },
+    chapters: zy30j.chapters
   },
 ]
