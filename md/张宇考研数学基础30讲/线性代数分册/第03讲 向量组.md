@@ -1,1635 +1,1107 @@
 # 第3讲 向量组
 
-> 本讲由原书扫描件 OCR 自动识别整理，公式、矩阵与插图的符号存在识别误差，仅作阅读参考，请以原书为准。
+> 本讲已对照原书扫描件逐页校对，公式改用 LaTeX 重排；原书插图以文字图注保留。
 
 ## 基础知识结构
 
-## 向量与向量组的线性相关性
-
-## 与矩阵的秩是一个意思
-
-## 极大线性无关组与向量组的秩
-
-定义
-
-## 等价向量组 判别
-
-## 与等价矩阵的区别
-
-## 向量空间（仅数学一）
-
-## 数学二、数学三的考生也可以
-
-看一看，有利于考生做题 基变换与坐标变换
+- 向量与向量组的线性相关性
+  - 向量定义
+  - 向量的内积与正交
+  - 正交矩阵
+  - 线性组合
+  - 线性表示：能表示 / 不能表示
+  - 线性相关性：相关 / 无关
+  - 判别的七大定理
+- 极大线性无关组与向量组的秩（与矩阵的秩是一个意思）
+  - 极大线性无关组：定义 / 求法
+  - 向量组的秩：定义 / 重要定理和公式
+- 等价向量组：定义 / 判别 / 与等价矩阵的区别
+- 向量空间（仅数学一）（数学二、数学三的考生也可以看一看，有利于考生做题）
+  - 概念：基 / 坐标 / 维数
+  - 基变换与坐标变换：变换公式 / 过渡矩阵
 
 ## 基础内容精讲
 
-## 线性代数中的一号人物一一向量
+### 一、线性代数中的一号人物——向量
 
-有了前面行列式和矩阵这两个话题的铺垫，可以让线性代数的主人翁一一向量出场了.前面指出，矩阵中的若干个行（列）都是向量，它们之间存在着某种联系，这种联系说到底就是线性无关的向量个数（独立信息的个数）的问题，也就是在若干个向量组成的向量组中，其中的某几个就足够代表这个向量组了，其他的向量都可以由这几个向量线性表示出来
+有了前面行列式和矩阵这两个话题的铺垫，可以让线性代数的主人翁——向量出场了．前面指出，矩阵中的若干个行（列）都是向量，它们之间存在着某种联系，这种联系说到底就是线性无关的向量个数（独立信息的个数）的问题，也就是在若干个向量组成的向量组中，其中的某几个就足够代表这个向量组了，其他的向量都可以由这几个向量线性表示出来．
 
-示例 有这样的一个矩阵把这些列定义为列向量，这一组向量α,，α,，α,称为向量组.
+**示例** 有这样的一个矩阵
 
-向量组[1，2，3］，[6，7，9]］与[2，4，6］是矩阵的三个成员，可是向量[2，4，6]可以由向量[1，2，3]的2倍来表示，于是向量[2，4，6]就是“多余”的，不是独立的信息
+$$\boldsymbol{A}=\begin{bmatrix}1&6&2\\2&7&4\\3&9&6\end{bmatrix}.$$
 
-【问题1】向量研究什么？
+> 图：矩阵三列依次为向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$．
 
-答：要用相应的运算，研究数据和数据之间的关系，也就是研究向量和向量之间的关系.
+把这些列定义为列向量，这一组向量 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 称为向量组．
 
-在行列式的运算中，用初等变换，把一个行列式A|化成“12+1”型行列式.
+向量组 $[1,2,3]^{\mathrm T}$，$[6,7,9]^{\mathrm T}$ 与 $[2,4,6]^{\mathrm T}$ 是矩阵的三个成员，可是向量 $[2,4,6]^{\mathrm T}$ 可以由向量 $[1,2,3]^{\mathrm T}$ 的 2 倍来表示，于是向量 $[2,4,6]^{\mathrm T}$ 就是“多余”的，不是独立的信息．
 
-注(1)从性质上来讲，用初等变换直接得出结果值，我们只在意这个值是否为零,
+**【问题 1】** 向量研究什么？
 
-(2)[A =0，则向量组线性相关；A≠0，则向量组线性无关:
+**答：** 要用相应的运算，研究数据和数据之间的关系，也就是研究向量和向量之间的关系．
+
+在行列式的运算中，用初等变换，把一个行列式 $|\boldsymbol A|$ 化成“$12+1$”型行列式．
+
+> **注**（1）从性质上来讲，用初等变换直接得出结果值，我们只在意这个值是否为零．
+>
+> （2）$|\boldsymbol A|=0$，则向量组线性相关；$|\boldsymbol A|\neq0$，则向量组线性无关．
 
 在矩阵中：
 
-(1)用矩阵运算方法（加减、数乘等）研究矩阵A中向量与向量之间的关系；
+（1）用矩阵运算方法（加减、数乘等）研究矩阵 $\boldsymbol A$ 中向量与向量之间的关系；
 
-(2)用初等变换把矩阵化简.研究在空间里这两个向量的位置关系（是否平行）.
+（2）用初等变换把矩阵化简．研究在空间里这两个向量的位置关系（是否平行）．
 
-在示例中，我们可以看出2a,=a，a,是a,的线性倍数，我们称a,，α,线性相关，而a,，a,是线性无关的.
+在示例中，我们可以看出 $2\boldsymbol{\alpha}_1=\boldsymbol{\alpha}_3$，$\boldsymbol{\alpha}_3$ 是 $\boldsymbol{\alpha}_1$ 的线性倍数，我们称 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3$ 线性相关，而 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 是线性无关的．
 
-是a,的线性运算
+**【问题 2】** 在向量中，第一个要研究什么？
 
-【问题2】在向量中，第一个要研究什么？
+**答：** 要研究向量和向量之间能否线性表示．
 
-答：要研究向量和向量之间能否线性表示.
+从专业的角度来讲，一个向量 $\boldsymbol{\alpha}$ 如果在另一个向量 $\boldsymbol{\beta}$ 张成的空间上，$\boldsymbol{\alpha}$ 就可以被 $\boldsymbol{\beta}$ 线性表示；如果不在，$\boldsymbol{\alpha}$ 就不可以被 $\boldsymbol{\beta}$ 线性表示．
 
-从专业的角度来讲，一个向量α如果在另一个向量β张成的空间上，α就可以被β线性表示；如果不在，α就不可以被β线性表示.
+因此，首要任务是在一个矩阵或一个向量组中，找到这个向量组里所有能够表达其他向量的向量，然后剔除掉那些多余的向量．
 
-因此，首要任务是在一个矩阵或一个向量组中，找到这个向量组里所有能够表达其他向量的向量
+进一步地，我们可以通过仔细排查，找到在一个向量组中，能够代表该向量组里所有成员的一组向量，比如示例的向量组的 $[1,2,3]^{\mathrm T}$ 和 $[6,7,9]^{\mathrm T}$，把它们组成的向量组叫作原向量组的**极大线性无关组**，这个向量组就是原向量组的“代表”．往后会发现，这个“代表”中的向量的个数对于同一个向量组来说，是唯一的．事实上，“代表”中向量的个数就是独立信息的个数，这个个数叫作向量组的**秩**．秩就是独立信息的个数，就是“代表”中这几个独立信息就足够表示所有的信息了．
 
-在示例中，可以剔除掉α，只留下α，，即可构成一个平然后剔除掉那些多余的向量.
+极大线性无关组是向量组的“代表”，而矩阵是由向量组拼成的，所以**矩阵的秩、向量组的秩都反映了“代表”中向量的个数，本质完全相同**．
 
-面（3维空间中的某一个平面），故α,属于这个平面.
+> **总结** 从空间的角度：一组向量中能够张成空间的那几个向量，叫作向量组的极大线性无关组，同样，这几个向量的个数叫作向量组的秩．这些向量的信息代表了向量组的信息．
 
-进一步地，我们可以通过仔细排查，找到在一个向量组中，能够代表该向量组里所有成员的一组向量，比如示例的向量组的[1，2，3]和[6，7，9]T，把它们组成的向量组叫作原向量组的极大线性无关组，这个向量组就是原向量组的“代表”.往后会发现，这个“代表”中的向量的个数对于同一个向量就是独立信息的个数，就是“代表”中这几个独立信息就足够表示所有的信息了
+考生研读完这一部分就会得出下面这个重要结论：我们致力于搞清楚的就是向量与向量之间的关系——这种关系“非黑即白”——要么线性无关（“独立”），要么线性相关（“多余”）．在充斥着诸多抽象理论和方法的向量组问题上，只有把握住上述重要结论，才不会迷失方向．
 
-因此，这个空间的维数，也就是剩下向量的个数，即这个空间是几维，这个维数就是秩<
+### 二、向量与向量组的线性相关性
 
-ai，αz张成的空间就是我们讲的 n维空间的一个子空间，或者是2维空间本身,那么这样<
+#### 1. 向量的概念和运算
 
-一个空间表达的就是我们的最简向量组，称其为极大线性无关组
+$n$ 维向量　$n$ 个数构成的一个有序数组 $[a_1,a_2,\cdots,a_n]$ 称为一个 $n$ 维向量，记成 $\boldsymbol{\alpha}=[a_1,a_2,\cdots,a_n]$，并称 $\boldsymbol{\alpha}$ 为 $n$ 维行向量，$\boldsymbol{\alpha}^{\mathrm T}=[a_1,a_2,\cdots,a_n]^{\mathrm T}$ 称为 $n$ 维列向量，其中 $a_i$ 称为向量 $\boldsymbol{\alpha}$（或 $\boldsymbol{\alpha}^{\mathrm T}$）的第 $i$ 个分量．（$n$ 维行向量可看成 1 行 $n$ 列矩阵；$n$ 维列向量可看成 $n$ 行 1 列矩阵．）
 
-极大线性无关组是向量组的“代表”，而矩阵是由向量组拼成的，所以矩阵的秩、向量组的秩都反映了“代表”中向量的个数，本质完全相同.
+我们在研究 2 维、3 维向量时，用空间的思想很好理解，而扩大到 $n$ 维时我们很难去理解，但有这样的一个式子：
 
-@总结从空间的角度：一组向量中能够张成空间的那几个向量，叫作向量组的极大线性无关组，同样，这几个向量的个数叫作向量组的秩，这些向量的信息代表了向量组的信息：
+$$\cos\theta=\frac{(\boldsymbol{\alpha},\boldsymbol{\beta})}{\|\boldsymbol{\alpha}\|\cdot\|\boldsymbol{\beta}\|},$$
 
-考生研读完这一部分就会得出下面这个重要结论：我们致力于搞清楚的就是向量与向量之间的关系一一这种关系“非黑即白”一一要么线性无关（“独立”），要么线性相关（“多余”）.在充斥着诸多抽象理论和方法的向量组问题上，只有把握住上述重要结论，才不会迷失方向，
+其中 $(\boldsymbol{\alpha},\boldsymbol{\beta})$ 为点积，$\|\boldsymbol{\alpha}\|,\|\boldsymbol{\beta}\|$ 为向量的模．
 
-实际上，代数学研究的主要是两个问题：
+其中 $\boldsymbol{\alpha}=[a_1,a_2,\cdots,a_n]$，$\boldsymbol{\beta}=[b_1,b_2,\cdots,b_n]$，则
 
-## ①要把握代数表达式与几何之间的关系.
+$$(\boldsymbol{\alpha},\boldsymbol{\beta})=a_1b_1+a_2b_2+\cdots+a_nb_n,$$
 
-理解清楚每个代数式及其背后的几何问题，
+$$\|\boldsymbol{\alpha}\|=\sqrt{a_1^2+a_2^2+\cdots+a_n^2},$$
 
-## 用几何这一条线贯穿整个代数学习过程
+$$\|\boldsymbol{\beta}\|=\sqrt{b_1^2+b_2^2+\cdots+b_n^2},$$
 
-## ②一定要有一个向量空间的思考方式.
+由此，两向量的夹角就得出了．
 
-## 向量与向量组的线性相关性
+**相等** 若 $\boldsymbol{\alpha}=[a_1,a_2,\cdots,a_n]$，$\boldsymbol{\beta}=[b_1,b_2,\cdots,b_n]$ 都是 $n$ 维向量，则当且仅当 $a_i=b_i(i=1,2,\cdots,n)$ 时，$\boldsymbol{\alpha}=\boldsymbol{\beta}$．（对应元素都相等）
 
-## 向量的概念和运算
+**加法** $\boldsymbol{\alpha}+\boldsymbol{\beta}=[a_1+b_1,a_2+b_2,\cdots,a_n+b_n]$（$\boldsymbol{\alpha},\boldsymbol{\beta}$ 同上）．（对应元素相加）
 
-n维向量n个数构成的一个有序数组[a，az，…，a,]称为一个n维向量，记成α=[a，a²，…，a,],并称a为n维行向量，αT=[a，αz，，a,J称为n维列向量，其中a,称为向量α（或αT）的第i个分量.n维行向量[a，a2,，anlx可看成1行n列矩阵
+**数乘** $k\boldsymbol{\alpha}=[ka_1,ka_2,\cdots,ka_n]$（$\boldsymbol{\alpha}$ 同上，$k$ 为实数）．（用常数乘向量中每一个元素）
 
-我们在研究2维、3维向量时，用空间的思想很好理解，而扩大到n维时我们很难去理解，但有这样的一个式子：
+> **注** 可以把向量看成 $n\times1$ 或 $1\times n$ 的矩阵，当然这些性质也与矩阵类似．
 
-cosQ:其中α=[a, az, ., a, ],β=[b, b,, .., b,],则
+#### 2. 向量的内积与正交
 
-(a, β)=ab, +a,b, +...+a,bn  
-Ilal=Ja +a? +..+a ,  
-I βI= /b? +b2 +.. +b2 ,
+**内积** 设 $\boldsymbol{\alpha}=[a_1,a_2,\cdots,a_n]^{\mathrm T}$，$\boldsymbol{\beta}=[b_1,b_2,\cdots,b_n]^{\mathrm T}$，则称
 
-由此，两向量的夹角就得出了，
+$$(\boldsymbol{\alpha},\boldsymbol{\beta})=\boldsymbol{\alpha}^{\mathrm T}\boldsymbol{\beta}=\sum_{i=1}^{n}a_ib_i=a_1b_1+a_2b_2+\cdots+a_nb_n$$
 
-相等若α=[a，az，,a,],β=[b,b,，,b,]都是n维向量，则当且仅当a,=b,(i=1, 2,,n)时，α=β.（对应元素都相等）
+为向量 $\boldsymbol{\alpha},\boldsymbol{\beta}$ 的内积（或点积），记作 $(\boldsymbol{\alpha},\boldsymbol{\beta})$，即 $(\boldsymbol{\alpha},\boldsymbol{\beta})=\boldsymbol{\alpha}^{\mathrm T}\boldsymbol{\beta}$．
 
-加法 a+β=[a+b，a,+b，a,+b］（a，β同上）.（对应元素相加）
+$$\sum_{i=1}^{n}a_ib_i=(\boldsymbol{\alpha},\boldsymbol{\beta})=\|\boldsymbol{\alpha}\|\|\boldsymbol{\beta}\|\cos\theta\Rightarrow\cos\theta=\frac{(\boldsymbol{\alpha},\boldsymbol{\beta})}{\|\boldsymbol{\alpha}\|\cdot\|\boldsymbol{\beta}\|}.$$
 
-数乘 ka=[kaj，kaz，，ka,］（α同上，k为实数.（用常数乘向量中每一个元素）
+> **回顾知识** Gram 矩阵（以下是最简单的矩阵）．
 
-可以把向量看成nx1或1xn的矩阵，当然这些性质也与矩阵类似
+① 设矩阵 $\boldsymbol A=[a,b]$，则
 
-## 向量的内积与正交
+$$\boldsymbol A^{\mathrm T}\boldsymbol A=\begin{bmatrix}a\\b\end{bmatrix}[a,b]=\begin{bmatrix}a\cdot a&a\cdot b\\a\cdot b&b\cdot b\end{bmatrix}.$$
 
-内积设α=[a,α2,,a,］,β=[b,b，…,b,JT，则称
+② 有这样一个非方阵 $\boldsymbol A$，为了研究方便，我们对 $\boldsymbol A$ 左边乘 $\boldsymbol A^{\mathrm T}$，则 $\boldsymbol A^{\mathrm T}\boldsymbol A$ 是一个方阵．为了好理解，不妨设 $\boldsymbol A=[\boldsymbol{\alpha},\boldsymbol{\beta}]$（$\boldsymbol{\alpha},\boldsymbol{\beta}$ 为 3 维列向量），则
 
-(a, β)=a'β=Za,b, =ab +a,b, +...+a,b,
+$$\boldsymbol A^{\mathrm T}\boldsymbol A=\begin{bmatrix}\boldsymbol{\alpha}^{\mathrm T}\\\boldsymbol{\beta}^{\mathrm T}\end{bmatrix}[\boldsymbol{\alpha},\boldsymbol{\beta}]=\begin{bmatrix}\boldsymbol{\alpha}^{\mathrm T}\boldsymbol{\alpha}&\boldsymbol{\alpha}^{\mathrm T}\boldsymbol{\beta}\\\boldsymbol{\beta}^{\mathrm T}\boldsymbol{\alpha}&\boldsymbol{\beta}^{\mathrm T}\boldsymbol{\beta}\end{bmatrix}=\begin{bmatrix}\|\boldsymbol{\alpha}\|^2&\|\boldsymbol{\alpha}\|\|\boldsymbol{\beta}\|\cos\theta\\\|\boldsymbol{\alpha}\|\|\boldsymbol{\beta}\|\cos\theta&\|\boldsymbol{\beta}\|^2\end{bmatrix}.$$
 
-为向量α，β的内积（或点积），记作(a，β），即(α，β)=αβ.可看成[a，az，
+**正交** 当 $\boldsymbol{\alpha}^{\mathrm T}\boldsymbol{\beta}=0$ 时，称向量 $\boldsymbol{\alpha},\boldsymbol{\beta}$ 是正交向量．
 
-ab, =(a, β)=lalllβll cos→ cos = (a, β) 可研究向量之间的位置关系
+设 $\boldsymbol A=[\boldsymbol{\alpha},\boldsymbol{\beta}]$，若 $\boldsymbol{\alpha}\perp\boldsymbol{\beta}$，则 $\boldsymbol A^{\mathrm T}\boldsymbol A=\begin{bmatrix}\|\boldsymbol{\alpha}\|^2&0\\0&\|\boldsymbol{\beta}\|^2\end{bmatrix}$；又若 $\|\boldsymbol{\alpha}\|=\|\boldsymbol{\beta}\|=1$，则 $\boldsymbol A^{\mathrm T}\boldsymbol A=\begin{bmatrix}1&0\\0&1\end{bmatrix}=\boldsymbol E$．
 
-这个在之前我们有提到过，
+**模** $\|\boldsymbol{\alpha}\|=\sqrt{\sum_{i=1}^{n}a_i^2}$ 称为向量 $\boldsymbol{\alpha}$ 的模（长度）．
 
-回顾知识 Gram矩阵（以下是最简单的矩阵）.
+当 $\|\boldsymbol{\alpha}\|=1$ 时，称 $\boldsymbol{\alpha}$ 为单位向量．
 
-①设矩阵A=[a,b]，则
+**标准正交向量组** 若列向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 满足
 
-a.b
+$$\boldsymbol{\alpha}_i^{\mathrm T}\boldsymbol{\alpha}_j=\begin{cases}0,&i\neq j,\\1,&i=j,\end{cases}$$
 
-a.b b.b
+则称 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 为标准或单位正交向量组，也叫规范正交基．
 
-②有这样一个非方阵A，为了研究方便，我们对A左边乘AT，则AA是一个方阵.为了好理解，不妨设A=[aα，β]（a，β为3维列向量），则
+（比如 $\boldsymbol{\alpha}_1=\begin{bmatrix}1\\0\\\vdots\\0\end{bmatrix}$，$\boldsymbol{\alpha}_2=\begin{bmatrix}0\\1\\\vdots\\0\end{bmatrix}$，$\cdots$，$\boldsymbol{\alpha}_s=\begin{bmatrix}0\\0\\\vdots\\1\end{bmatrix}$，满足 $\boldsymbol{\alpha}_i^{\mathrm T}\boldsymbol{\alpha}_j=\begin{cases}0,&i\neq j,\\1,&i=j.\end{cases}$）
 
-Ilalpllcos
+#### 3. 正交矩阵
 
-Lla lI βllcosg I1 β 1I2
+行（列）向量长度为 1 的单位向量，且相互正交
 
-正交当αβ=O时，称向量a，β是正交向量.
+设 $\boldsymbol A$ 是 $n$ 阶方阵，满足 $\boldsymbol A^{\mathrm T}\boldsymbol A=\boldsymbol E$，则称 $\boldsymbol A$ 是正交矩阵．
 
-2维，3维；垂直
+$\boldsymbol A$ 是正交矩阵 $\Leftrightarrow\boldsymbol A^{\mathrm T}\boldsymbol A=\boldsymbol E\Leftrightarrow\boldsymbol A^{\mathrm T}=\boldsymbol A^{-1}\Leftrightarrow\boldsymbol A$ 的行（列）向量组是规范正交基．
 
-## 一种位置关系一
+> **注** 设 $\boldsymbol A=\begin{bmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{bmatrix}$，且记
+>
+> $$\boldsymbol{\alpha}=[a_1,a_2,a_3]^{\mathrm T},\quad\boldsymbol{\beta}=[b_1,b_2,b_3]^{\mathrm T},\quad\boldsymbol{\gamma}=[c_1,c_2,c_3]^{\mathrm T},$$
+>
+> 则由
+>
+> $$\boldsymbol A\boldsymbol A^{\mathrm T}=\begin{bmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{bmatrix}\begin{bmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{bmatrix}=\boldsymbol E=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix},$$
+>
+> 可得
+>
+> $$\begin{cases}a_1^2+a_2^2+a_3^2=1\Rightarrow\|\boldsymbol{\alpha}\|=1,\\b_1^2+b_2^2+b_3^2=1\Rightarrow\|\boldsymbol{\beta}\|=1,\\c_1^2+c_2^2+c_3^2=1\Rightarrow\|\boldsymbol{\gamma}\|=1,\\a_1b_1+a_2b_2+a_3b_3=0\Rightarrow(\boldsymbol{\alpha},\boldsymbol{\beta})=0,\text{即}\boldsymbol{\alpha}\text{与}\boldsymbol{\beta}\text{正交},\\a_1c_1+a_2c_2+a_3c_3=0\Rightarrow(\boldsymbol{\alpha},\boldsymbol{\gamma})=0,\text{即}\boldsymbol{\alpha}\text{与}\boldsymbol{\gamma}\text{正交},\\b_1c_1+b_2c_2+b_3c_3=0\Rightarrow(\boldsymbol{\beta},\boldsymbol{\gamma})=0,\text{即}\boldsymbol{\beta}\text{与}\boldsymbol{\gamma}\text{正交},\end{cases}$$
+>
+> 即 $\boldsymbol A$ 是由两两正交的单位向量组（称为规范正交基）组成的．
 
-4维及以上：正交
+正交矩阵的作用：将数据进行旋转．不妨看正交矩阵 $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$，如果将此 2 阶正交矩阵作用在向量上，则可以理解为将向量旋转 $\theta$ 角．
 
-II α 12
+**示例 1** 若 $\theta=\dfrac{\pi}{4}$，则正交矩阵为 $\begin{bmatrix}\dfrac{\sqrt2}{2}&-\dfrac{\sqrt2}{2}\\\dfrac{\sqrt2}{2}&\dfrac{\sqrt2}{2}\end{bmatrix}$，将 $\begin{bmatrix}\dfrac{\sqrt2}{2}&-\dfrac{\sqrt2}{2}\\\dfrac{\sqrt2}{2}&\dfrac{\sqrt2}{2}\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}0\\\sqrt2\end{bmatrix}$ 形象表达，如图 3-1 所示．
 
-设A=[α，β]，若αIβ，则A'A=
+> 图 3-1：正交矩阵作用下向量逆时针旋转 $\dfrac{\pi}{4}$，模长不变、形状不变，仅改变位置．
 
-## 模α=α 称为向量α的模（长度).
+**示例 2** 如图 3-2 所示，黑色图形是一个平面曲线，通过正交矩阵的作用，旋转到恰当位置（蓝色图形），此时可以通过图形，观察出最值．
 
-当α=1时，称α为单位向量.
+> 图 3-2：椭圆经正交矩阵旋转后，坐标轴方向分别对应最大值与最小值方向．
 
-标准正交向量组未若列向量组α，αz，…，α,满足
+> **注**（1）2 维坐标系下，两个坐标轴上的单位向量，同时朝着一个方向旋转，得到的仍是单位向量，且构成一个正交矩阵．
+>
+> （2）3 维坐标系同理．三个坐标轴上的单位向量，同时朝着一个方向旋转，得到的仍是单位向量，且构成一个正交矩阵．
 
-0, ij,  
-1, i=j,  
-=j.
+#### 4. 向量组的线性表示与线性相关的概念
 
-则称α，αz，…，α,为标准或单位正交向量组，也叫规范正交基
+**线性组合** 设有 $m$ 个 $n$ 维向量 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 及 $m$ 个数 $k_1,k_2,\cdots,k_m$，则向量
 
-③正交矩阵 行（列）向量长度为1的单位向量，且相互正交
+$$k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_m\boldsymbol{\alpha}_m$$
 
-设A是n阶方阵，满足ATA=E，则称A是正交矩阵，
+称为向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 的线性组合．
 
-A是正交矩阵ATA=EAT=A-A的行（列）向量组是规范正交基
+若有两个向量 $\boldsymbol{\alpha}_1=[1,0]$，$\boldsymbol{\alpha}_2=[0,1]$，对任意的 $k_1,k_2$，线性组合 $k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2$ 是 2 维平面内的所有向量，也就表示了平面内的所有点，称 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 张成一个 2 维平面．
 
-设A=b b, b, ,且记
+**线性表示** 若向量 $\boldsymbol{\beta}$ 能表示成向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 的线性组合，即存在 $m$ 个数 $k_1,k_2,\cdots,k_m$，使得
 
-[G C2C3]  
-α=[a,, az, a, JT, β=[b, b2, b,JT,  =[c,, c2, c,JT,
+$$\boldsymbol{\beta}=k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_m\boldsymbol{\alpha}_m,$$
 
-则由
+则称向量 $\boldsymbol{\beta}$ 能被向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性表示，即 $\boldsymbol{\beta}$ 就在由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 张成的空间中．
 
-a, a,
+**线性相关** 对于 $m$ 个 $n$ 维向量 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$，若存在一组不全为零的数 $k_1,k_2,\cdots,k_m$，使得
 
-AAT =b, b, b, C2  
-=E=
+$$k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_m\boldsymbol{\alpha}_m=\boldsymbol O,$$
 
-[c  c, c,a,可得
+则称向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性相关．
 
-α +a +a, =1=→all=1,  
-b2 +b +b, =1=→ [β=1,  
-c2 +c2 +cs =1=  =1,
+含有零向量或有成比例的向量的向量组必线性相关．
 
-a,b, +a,b, +a,b, =0→ (a, β)=0, 即α与β正交,
+为了更好理解线性相关，即张成空间为 $\boldsymbol O$ 这个概念，不妨设 $k_i\neq0$，于是
 
-a +a,c +a,c, =0→(a,)=0,即α与正交,
+$$-k_i\boldsymbol{\alpha}_i=k_1\boldsymbol{\alpha}_1+\cdots+k_{i-1}\boldsymbol{\alpha}_{i-1}+k_{i+1}\boldsymbol{\alpha}_{i+1}+\cdots+k_m\boldsymbol{\alpha}_m,$$
 
-[bc +b,c2 +b,c, =0→(β, )=0, 即β与正交,即A是由两两正交的单位向量组（称为规范正交基）组成的
+得
 
-cos0-sing
+$$\boldsymbol{\alpha}_i=-\frac{k_1}{k_i}\boldsymbol{\alpha}_1-\cdots-\frac{k_{i-1}}{k_i}\boldsymbol{\alpha}_{i-1}-\frac{k_{i+1}}{k_i}\boldsymbol{\alpha}_{i+1}-\cdots-\frac{k_m}{k_i}\boldsymbol{\alpha}_m,$$
 
-正交矩阵的作用：将数据进行旋转.不妨看正交矩阵
+则称 $\boldsymbol{\alpha}_i$ 是由 $\boldsymbol{\alpha}_1,\cdots,\boldsymbol{\alpha}_{i-1},\boldsymbol{\alpha}_{i+1},\cdots,\boldsymbol{\alpha}_m$ 张成空间中的一个向量，即 $\boldsymbol{\alpha}_i$ 可被表示，亦即至少有一个向量可由其他向量线性表示．
 
-Lsing在向量上，则可以理解为将向量旋转角，
+$0\times\boldsymbol{\alpha}_1+0\times\boldsymbol{\alpha}_2+\cdots+1\times\boldsymbol O=\boldsymbol O$，则含有零向量的向量组一定线性相关．
 
-## 示例 1 若= 则正交矩阵为
+$\boldsymbol{\beta}=k\boldsymbol{\alpha}\Rightarrow k\boldsymbol{\alpha}-\boldsymbol{\beta}=\boldsymbol O$，则有成比例的向量的向量组线性相关．
 
-N2
+**线性无关** 若不存在不全为零的数 $k_1,k_2,\cdots,k_m$，使得 $k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_m\boldsymbol{\alpha}_m=\boldsymbol O$ 成立，则称向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性无关；亦即只有当 $k_1=k_2=\cdots=k_m=0$ 时，才有 $k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_m\boldsymbol{\alpha}_m=\boldsymbol O$ 成立，则称向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性无关．
 
-所示.
+单个非零向量，两个不成比例的向量均线性无关．
 
-可以看到将向量逆 模长不，形状不变，仅
+向量组或线性相关或线性无关，二者必居其一且仅居其一．
 
-> 图3-1
+向量组中不存在任何一个向量可由其他向量线性表示的情况，则向量组线性无关．如果一组向量线性无关，说明这组向量没有一个是多余的，这些向量每一个都对它们张成的 $n$ 维空间有贡献．
 
-**示例 2** 如图3-2所示，黑色图形是一个平面曲线，通过正交矩阵的作用，旋转到恰当位置（蓝色图形），此时可以通过图形，观察出最值.
+线性无关的向量张成空间，与这些向量线性相关的向量在张成的空间中．
 
-> 图3-2
+#### 5. 判别线性相关性的七大定理　★（不需要掌握证明）
 
-(1)2维坐标系下，两个坐标轴上的单位向量，同时朝着一个方向旋转，得到的仍是单位向量，且构成一个正交矩阵，
+**定理 1** 向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n(n\geqslant2)$ 线性相关的充要条件是向量组中至少有一个向量可由其余的 $n-1$ 个向量线性表示．
 
-(2)3维坐标系同理.三个坐标轴上的单位向量，同时朝着一个方向旋转，得到的仍是单位向量，且构成一个正交矩阵
+> **注** 证　先证必要性．设向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n(n\geqslant2)$ 线性相关，则存在 $n$ 个不全为零的数 $k_1,k_2,\cdots,k_n$，使得
+>
+> $$k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_n\boldsymbol{\alpha}_n=\boldsymbol O.$$
+>
+> 不妨设 $k_1\neq0$，于是由向量的线性运算规则得
 
-## 向量组的线性表示与线性相关的概念
+$$\boldsymbol{\alpha}_1=-\frac{k_2}{k_1}\boldsymbol{\alpha}_2-\frac{k_3}{k_1}\boldsymbol{\alpha}_3-\cdots-\frac{k_n}{k_1}\boldsymbol{\alpha}_n.$$
 
-线性组合 设有m个n维向量aj，az，，am及m个数k，kz，，km，则向量
+再证充分性．不妨设 $\boldsymbol{\alpha}_1$ 可用 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_n$ 线性表示，即
 
-ka,+kza,+...+kmam
+$$\boldsymbol{\alpha}_1=l_2\boldsymbol{\alpha}_2+l_3\boldsymbol{\alpha}_3+\cdots+l_n\boldsymbol{\alpha}_n,$$
 
-称为向量组a，az，，am的线性组合
+于是有
 
-若有两个向量a,=[1,0]，α,=[0,1]，对任意的ki，kz，线性组合k,α,+k,α,是2维平面内的所有向量，也就表示了平面内的所有点，称α，αz张成一个2维平面.
+$$1\boldsymbol{\alpha}_1-l_2\boldsymbol{\alpha}_2-l_3\boldsymbol{\alpha}_3-\cdots-l_n\boldsymbol{\alpha}_n=\boldsymbol O,$$
 
-线性表示若向量β能表示成向量组ai，αz，，am的线性组合，即存在m个数k，kz，，km，使得
+显然 $1,-l_2,-l_3,\cdots,-l_n$ 不全为零，故向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性相关．
 
-β=ka, +k,a,+...+kmam'
+其逆否命题：向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n(n\geqslant2)$ 线性无关的充要条件是 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 中任一向量都不能由其余的 $n-1$ 个向量线性表示．
 
-则称向量β能被向量组aj，az，…，αm线性表示．即β就在由αi，α2，,αm张成的空间中
+设 $\boldsymbol{\alpha}_1=\begin{bmatrix}a_1\\a_2\\\vdots\\a_n\end{bmatrix}$ 是 $n$ 维空间中的一个向量，若有 $\boldsymbol{\alpha}_1=\begin{bmatrix}a_1\\a_2\\\vdots\\a_n\end{bmatrix}$ 张成一个空间，则这个空间为 $n$ 维空间里的 1 维子空间．
 
-线性相关对于m个n维向量α，α²，，am，若存在一组不全为零的数k，k²，，km，使得
+若有 $\boldsymbol{\alpha}_1=\begin{bmatrix}a_{11}\\a_{21}\\\vdots\\a_{n1}\end{bmatrix}$，$\boldsymbol{\alpha}_2=\begin{bmatrix}a_{12}\\a_{22}\\\vdots\\a_{n2}\end{bmatrix}$，$\cdots$，$\boldsymbol{\alpha}_m=\begin{bmatrix}a_{1m}\\a_{2m}\\\vdots\\a_{nm}\end{bmatrix}(n\geqslant m)$ 张成一个空间，则这个空间为 $n$ 维空间中的 $m$ 维子空间．
 
-k,a +k,a, +...+kmam =0,
+**定理 2** 若向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关，而 $\boldsymbol{\beta},\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性相关，则 $\boldsymbol{\beta}$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性表示，且表示法唯一．
 
-则称向量组α，az，…，am线性相关.
+> **注** 证　因为 $\boldsymbol{\beta},\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性相关，所以存在不全为零的数 $k,k_1,k_2,\cdots,k_n$，使得
+>
+> $$k\boldsymbol{\beta}+k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_n\boldsymbol{\alpha}_n=\boldsymbol O,$$
+>
+> 其中 $k\neq0$（如果 $k=0$，则由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关，得 $k_1,k_2,\cdots,k_n$ 必须全为零，这与 $k,k_1,k_2,\cdots,k_n$ 不全为零矛盾），于是 $\boldsymbol{\beta}$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性表示为
+>
+> $$\boldsymbol{\beta}=-\frac{k_1}{k}\boldsymbol{\alpha}_1-\frac{k_2}{k}\boldsymbol{\alpha}_2-\cdots-\frac{k_n}{k}\boldsymbol{\alpha}_n.$$
+>
+> 再证表示法唯一．设有两种不同的表示法，
 
-含有零向量或有成比例的向量的向量组必线性相关
+$$\boldsymbol{\beta}=l_1\boldsymbol{\alpha}_1+l_2\boldsymbol{\alpha}_2+\cdots+l_n\boldsymbol{\alpha}_n$$
 
-为了更好理解线性相关，即张成空间为0这个概念，不妨设k,≠0，于是
-
--k,a, =ka +..+k,a-- +kiai+ +...+kmam'
-
-则称a,是由αi，，αi--，αi+1，，αm张成空间中的一个向量，即a,可被表示，亦即至少有一个向量可由其他向量线性表示.
-
-0×α,+0×α,+.…+1×0=0，则含有零向量的向量组一定线性相关.
-
-β=ka=→ka-β=0，则有成比例的向量的向量组线性相关.
-
-## \>更加重要
-
-线性无关若不存在不全为零的数k，k²，，km，使得kα,+k,αz+.…+kmαm=0成立，则称向量组αi，αz，…，am线性无关；亦即只有当k,=k,=…=km=0时，才有kα,+k,αz+….+kmαm=0成立，则称向量组α，αz，，am线性无关.
-
-单个非零向量，两个不成比例的向量均线性无关.
-
-向量组或线性相关或线性无关，二者必居其一且仅居其一，
-
-向量组中不存在任何一个向量可由其他向量线性表示的情况，则向量组线性无关.如果一组向量线性无关，说明这组向量没有一个是多余的，这些向量每一个都对它们张成的n维空间有贡献.
-
-线性无关的向量张成空间，与这些向量线性相关的向量在张成的空间中.
-
-5判别线性相关性的七大定理 ★（不需要掌握证明）
-
-定理1向量组αi，α2，，α,(n≥2)线性相关的充要条件是向量组中至少有一个向量可由其余的n-1个向量线性表示.
-
-注 证 先证必要性, 设向量组 α, α2,, α,(n≥2)线性相关, 则存在 n 个不全为零的数ki,kz,..., k,，使得
-
-k,a, +k,a, +..+k,a, =0 .
-
-不妨设k ±0，于是由向量的线性运算规则得
-
-再证充分性.不妨设α,可用 az,αs,…,α,线性表示，即
-
-a, =la, +l,a, +... +l,an,
-
-## 于是有
-
-la, -l,az -la, -...-l,a, =0,
-
-显然 1,-l2,-ls,…,-l,不全为零，故向量组αi,aα2,…,a,线性相关.
-
-其逆否命题：向量组a，αz，，α,(n≥2)线性无关的充要条件是α，αz，，α,中任一向量都不能由其余的n-1个向量线性表示.一>α，α2，，α,刚好张成了某一个空间的子空间
-
-设 = 是n维空间中的一个向量，若有αj 张成一个空间，则这个空间为n维空间里的1
-
-Lan.维子空间.
-
-## 若有α =d21 022
-
-02m(n≥m)张成一个空间，则这个空间为n维空间中的
-
-Lan]m维子空间.
-
-定理2若向量组ai，αz，…，a,线性无关，而β，α，az，…，a,线性相关，则β可由a，az，…，an线性表示，且表示法唯一，
-
-至少有一个向量可由向量组中其他向量线性表示
-
-(2,3)
-
-把β添进来后这组向量线性相关，则β可由向量组中其他向量线性表示，即β=ka, +kzaz +.+k,an. 如(0,1) 个
-
-[3]2[9]
-
-其中,，",,为β在由α,z，,张成的空间中的坐标
-
-(1,0)
-
-注证 因为 β, aj, az,…, α,线性相关，所以存在不全为零的数 k, k, kz,…, k,，使得
-
-kβ +k,a, +k,a, +...+k,a. =0,
-
-其中 k±0（如果k=0，则由αj,α²,…,a,线性无关，得 kj,kz,…,k 必须全为零，这与k,ki,kz,….,k,不全为零矛盾),于是β可由ai,a²，,a,线性表示为
-
-再证表示法唯一.设有两种不同的表示法，
-
-β =la, +l,a, +...+,a.  
-=ha, +ha, +...+h,a,,
+$$=h_1\boldsymbol{\alpha}_1+h_2\boldsymbol{\alpha}_2+\cdots+h_n\boldsymbol{\alpha}_n,$$
 
 于是
 
-(l -h )a, +(l, - h, )a, +... +(l, - h, )a, =0,
+$$(l_1-h_1)\boldsymbol{\alpha}_1+(l_2-h_2)\boldsymbol{\alpha}_2+\cdots+(l_n-h_n)\boldsymbol{\alpha}_n=\boldsymbol O,$$
 
-因为α,,αz,…,α,线性无关，所以必有
+因为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关，所以必有
 
-I, -h, =0,即l, =h,i=1, 2, ..., n,
+$$l_i-h_i=0,\text{即}l_i=h_i,i=1,2,\cdots,n,$$
 
-与假设矛盾，故β由αj,α²，,a,线性表示的表示法唯一
+与假设矛盾，故 $\boldsymbol{\beta}$ 由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性表示的表示法唯一．
 
-定理3如果向量组β，β2，，β可由向量组a，αz，…，α,线性表示，且t>，则β，β2，…，β线性相关（以少表多，多的相关）.多的可以由妙的表示出来, >不管a,αz，…,α,是否线性相关
+**定理 3** 如果向量组 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$ 可由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示，且 $t>s$，则 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$ 线性相关（以少表多，多的相关）．
 
-## 那么多的一定是相关的
+由定理条件可知，若有 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3;\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$，且 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 在 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 张成的空间中，则在同一空间中的 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 线性相关，无论 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 是否线性相关．
 
-由定理条件可知，若有β,β2,β；a,αz，且β,β2,β,在aj,α,张成的空间中，则在同一空间中的β,β2,β,线性相关，无论αj,α,是否线性相关.
+若 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性相关，则 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 共线，那么由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性表示的 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 也在这条线上，即 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 线性相关．
 
-若a,α,线性相关，则a,α,共线，那么由α,,线性表示的β,β2,β,也在这条线上，即β,β2,β,线性相关.
+> **注** 证　以 $t=3,s=2$ 来证明，便于考生理解．
+>
+> 设 $\begin{cases}\boldsymbol{\beta}_1=k_{11}\boldsymbol{\alpha}_1+k_{21}\boldsymbol{\alpha}_2,\\\boldsymbol{\beta}_2=k_{12}\boldsymbol{\alpha}_1+k_{22}\boldsymbol{\alpha}_2,\\\boldsymbol{\beta}_3=k_{13}\boldsymbol{\alpha}_1+k_{23}\boldsymbol{\alpha}_2,\end{cases}$ 欲证 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 线性相关，只需证存在不全为零的数 $l_1,l_2,l_3$，使得
+>
+> $$l_1\boldsymbol{\beta}_1+l_2\boldsymbol{\beta}_2+l_3\boldsymbol{\beta}_3=\boldsymbol O,$$
+>
+> 即
+>
+> $$l_1(k_{11}\boldsymbol{\alpha}_1+k_{21}\boldsymbol{\alpha}_2)+l_2(k_{12}\boldsymbol{\alpha}_1+k_{22}\boldsymbol{\alpha}_2)+l_3(k_{13}\boldsymbol{\alpha}_1+k_{23}\boldsymbol{\alpha}_2)=\boldsymbol O,$$
+>
+> 整理得
+>
+> $$(k_{11}l_1+k_{12}l_2+k_{13}l_3)\boldsymbol{\alpha}_1+(k_{21}l_1+k_{22}l_2+k_{23}l_3)\boldsymbol{\alpha}_2=\boldsymbol O.\quad(*)$$
+>
+> 当 $\begin{cases}k_{11}l_1+k_{12}l_2+k_{13}l_3=0,\\k_{21}l_1+k_{22}l_2+k_{23}l_3=0\end{cases}$ 时，显然 $(*)$ 式成立，而这个方程组是 3 个未知数 $l_1,l_2,l_3$，2 个方程的情形，未知数个数大于方程个数，必有非零解，即存在不全为零的数 $l_1,l_2,l_3$，故 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 线性相关．
 
-以 t =3, s =2 来证明,便于考生理解
+其等价命题：如果向量组 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$ 可由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示，且 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$ 线性无关，则 $t\leqslant s$．
 
-a,, α,张成的空间,β,β2,β,是在这个空间里的
+**定理 4** 设 $m$ 个 $n$ 维向量 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$，其中
 
-[β, = kia, +k2iα2 ,
+$$\boldsymbol{\alpha}_1=[a_{11},a_{21},\cdots,a_{n1}]^{\mathrm T},$$
 
-证 设 β, =kiza, +k2zaz,欲证β, β2, β, 线性相关, 只需证存在不全为零的数 l, 2, l,, 使得
+$$\boldsymbol{\alpha}_2=[a_{12},a_{22},\cdots,a_{n2}]^{\mathrm T},$$
 
-[β, = k13a, +k23α2 ,  
-I,β, +I,β, +I,β, =0,
+$$\cdots\cdots$$
 
-I,(kija, +k2ja, )+l,(ki2a, +k22a,)+l,(ki3a, +k23a,)=0,
+$$\boldsymbol{\alpha}_m=[a_{1m},a_{2m},\cdots,a_{nm}]^{\mathrm T}.$$
 
-## 整理得
+向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性相关 $\Leftrightarrow$ 齐次线性方程组
 
-(ki1l, +k2l, +k13l, )a, +(k21l +k22l2 +k2sl,)a, =0 .
+$$[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m]\begin{bmatrix}x_1\\x_2\\\vdots\\x_m\end{bmatrix}=x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_m\boldsymbol{\alpha}_m=\boldsymbol O\quad(*)$$
 
-(\*)
+有非零解 $\Leftrightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m])<m$．
 
-ki +ki2/2 +ki3l, =0,时,显然(\*)式成立,而这个方程组是3个未知数 l,,l2,l,,2个方程的情形,
+> 图：方程组形式为 $\begin{cases}a_{11}x_1+a_{12}x_2+\cdots+a_{1m}x_m=0,\\a_{21}x_1+a_{22}x_2+\cdots+a_{2m}x_m=0,\\\cdots\cdots\\a_{n1}x_1+a_{n2}x_2+\cdots+a_{nm}x_m=0,\end{cases}$ 为 $n$ 个方程、$m$ 个未知量的方程组；向量组形式为 $x_1\begin{bmatrix}a_{11}\\a_{21}\\\vdots\\a_{n1}\end{bmatrix}+x_2\begin{bmatrix}a_{12}\\a_{22}\\\vdots\\a_{n2}\end{bmatrix}+\cdots+x_m\begin{bmatrix}a_{1m}\\a_{2m}\\\vdots\\a_{nm}\end{bmatrix}=\boldsymbol O$，$x_i$ 在方程组里叫解，在向量组里叫组合的系数．
 
-[k211 +k22l, +k23l, =0
+定理 4 的等价命题：$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性无关的充分必要条件是齐次线性方程组 $(*)$ 只有零解．
 
-未知数个数大于方程个数，必有非零解，即存在不全为零的数l,l2,l,，故β,β2，β,线性相关，
+向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性无关
 
-其等价命题：如果向量组β，β，…，β,可由向量组αi，αz，…，α,线性表示，且β，β2，…，β线性无关，则t≤s.
+$\Leftrightarrow$ 只有全为 0 的 $x_1,x_2,\cdots,x_m$，使 $x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_m\boldsymbol{\alpha}_m=\boldsymbol O$ 成立
 
-## 张成t维空间
+$$\Leftrightarrow[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m]\begin{bmatrix}x_1\\x_2\\\vdots\\x_m\end{bmatrix}=\boldsymbol O\text{ 只有零解}$$
 
-定理4设m个n维向量αi，az，…，am，其中
+$$\Leftrightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m])=m.$$
 
-a, =[a, a21, "", an JT  
-a +ai2x2 +...+amxm =0,  
-a, =[a12, a22, ."", an2 ] ,  
-a21X +a22X2 +...+a2mXm =0,
+> **注**（1）如果 $n<m$，即方程个数小于未知数个数，则齐次线性方程组 $(*)$ 求解时必有自由未知量，即必有非零解．因此，任何 $n+1$ 个 $n$ 维向量都是线性相关的．
+>
+> （2）$n$ 个 $n$ 维列向量 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性相关 $\Leftrightarrow|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n|=0$．
+>
+> （线性无关 $\Leftrightarrow|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n|\neq0$）
 
-[amx +an22 +...+amXm =0.  
-am =[aim, a2m,.", anm JT
+> **总结**（1）方程个数小于未知数个数，形如 $(m>n)$ 的矩阵，一定有非零解．
 
-向量组ai，αz，…，am线性相关台齐次线性方程组
+（2）方程个数等于未知数个数．
 
-存在，，…，不为零
+形如 $(m=n)$，取系数行列式，行列式为 0，有非零解；行列式不为 0，只有零解．
 
-[a,a2,."",am =xa, +x2a, +..+xmam=0
+（3）方程个数大于未知数个数．
 
-(\*)
+形如 $(m<n)$，这种形式的方程组是不存在的．
 
-..
+**定理 5** 向量 $\boldsymbol{\beta}$ 可由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示
 
-Xm
+$\Leftrightarrow$ 非齐次线性方程组 $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s]\begin{bmatrix}x_1\\x_2\\\vdots\\x_s\end{bmatrix}=x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_s\boldsymbol{\alpha}_s=\boldsymbol{\beta}$ 有解
 
-## 真实的约束个数
+$$\Leftrightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s])=r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\beta}]).$$
 
-a12
+反之则有，向量 $\boldsymbol{\beta}$ 不能由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示
 
-有非零解r([aj,αz，…,aml)<m .<未知数个数
+$$\Leftrightarrow[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s]\begin{bmatrix}x_1\\x_2\\\vdots\\x_s\end{bmatrix}=x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_s\boldsymbol{\alpha}_s=\boldsymbol{\beta}\text{ 无解}$$
 
-a21+X2  
-=0
+$$\Leftrightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s])\neq r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\beta}]).$$
 
-an Lan2.  
-Xa, +xa, +...+xmam=0
+**定理 6** 如果向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 中有一部分向量线性相关，则整个向量组也线性相关．
 
-## 作为方程组的解向量
+> **注** 证　不妨设 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_j(j<m)$ 线性相关，于是有不全为零的数 $k_1,k_2,\cdots,k_j$，使
+>
+> $$k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_j\boldsymbol{\alpha}_j=\boldsymbol O,$$
+>
+> 从而有不全为零的数 $k_1,k_2,\cdots,k_j,0,\cdots,0$，使
+>
+> $$k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_j\boldsymbol{\alpha}_j+0\boldsymbol{\alpha}_{j+1}+\cdots+0\boldsymbol{\alpha}_m=\boldsymbol O,$$
+>
+> 故 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 也线性相关．
 
-## 方程组有非零解
+其逆否命题：如果 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性无关，则其任一部分向量组都线性无关．
 
-定理4的等价命题：αr，αz，，am线性无关的充分必要条件是齐次线性方程组（\*)只有零解，
+$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_m$ 线性无关，说明这 $m$ 个向量张成 $m$ 维空间，那么即使去掉 $n(n<m)$ 个向量，剩下的 $m-n$ 个向量依然张成 $m-n$ 维空间，即这 $m-n$ 个向量线性无关．
 
-向量组ai，az，，am线性无关
+> **总结** 部分相关，整体必相关；整体无关，部分必无关．
 
-台只有全为0的x，x2，，xm，使xa,+xza,+.….+xmam=0成立
+**定理 7** 如果一组 $n$ 维向量 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性无关，那么把这些向量各任意添加 $m$ 个分量所得到的新向量 $(n+m)$ 维组 $\boldsymbol{\alpha}_1^*,\boldsymbol{\alpha}_2^*,\cdots,\boldsymbol{\alpha}_s^*$ 也是线性无关的．
 
-[a,,a2,"",am =0只有零解
+其逆否命题：如果 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关，那么它们各去掉相同的若干个分量所得到的新向量组也是线性相关的．
 
-[xm]
+> **注** 事实上，对于
+>
+> $$\boldsymbol A=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s],\quad\boldsymbol B=[\boldsymbol{\alpha}_1^*,\boldsymbol{\alpha}_2^*,\cdots,\boldsymbol{\alpha}_s^*],$$
+>
+> 其中 $\boldsymbol{\alpha}_1^*,\boldsymbol{\alpha}_2^*,\cdots,\boldsymbol{\alpha}_s^*$ 是分别在 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 后面任加 $m$ 个分量得到的．如果 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性无关，即齐次线性方程组 $\boldsymbol A\boldsymbol x=\boldsymbol O$ 只有零解，则 $\boldsymbol B\boldsymbol x=\boldsymbol O$ 显然也只有零解（即 $\boldsymbol{\alpha}_1^*,\boldsymbol{\alpha}_2^*,\cdots,\boldsymbol{\alpha}_s^*$ 也线性无关）；反之，如果 $\boldsymbol{\alpha}_1^*,\boldsymbol{\alpha}_2^*,\cdots,\boldsymbol{\alpha}_s^*$ 线性相关，即 $\boldsymbol B\boldsymbol x=\boldsymbol O$ 有非零解，则 $\boldsymbol A\boldsymbol x=\boldsymbol O$ 也有非零解（即 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 也线性相关）．
 
-台r([a, a2, ", am D)=m.
+> **总结** 原来无关，延长必无关；原来相关，缩短必相关．
 
-注 (1)如果n<m，即方程个数小于未知数个数,则齐次线性方程组(\*)求解时必有自由未知量,即必有非零解.因此，任何n+1个n维向量都是线性相关的.
+**例 3.1** 已知 $\boldsymbol{\alpha}_1=[1,4,0,2]^{\mathrm T}$，$\boldsymbol{\alpha}_2=[2,7,1,3]^{\mathrm T}$，$\boldsymbol{\alpha}_3=[0,1,-1,a]^{\mathrm T}$，$\boldsymbol{\beta}=[3,10,b,4]^{\mathrm T}$，问
 
-(2) n个n维列向量aj, a2, …., a, 线性相关aj, a2, …., a,|=0 . ②用已知的结论解决，
+（1）$a,b$ 取何值时，$\boldsymbol{\beta}$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示？$\Rightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3])+1=r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\beta}])$
 
-（线性无关一a,α2,…,a0）
+（2）$a,b$ 取何值时，$\boldsymbol{\beta}$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示？并写出此表达式．$\Rightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3])=r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\beta}])$
 
-## 白总结 (1)方程个数小于未知数个数.
+**分析** $\boldsymbol{\beta}=x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+x_3\boldsymbol{\alpha}_3$．
 
-形如
+若 $\boldsymbol{\beta}$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3$ 线性表示，则 $\boldsymbol{\beta}$ 不在由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 张成的空间中；
 
-... (u<u)
+若 $\boldsymbol{\beta}$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3$ 线性表示，则 $\boldsymbol{\beta}$ 在由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 张成的空间中．
 
-## 一定有非零解.
+$$\begin{bmatrix}1&2&0&3\\4&7&1&10\\0&1&-1&b\\2&3&a&4\end{bmatrix}\xrightarrow{\text{化为行阶梯形矩阵}}\begin{bmatrix}1&2&0&3\\0&-1&1&-2\\0&0&a-1&0\\0&0&0&b-2\end{bmatrix},$$
 
-## （2）方程个数等于未知数个数.
+再讨论 $a$ 和 $b$ 的取值．
 
-形如
+**解** 因为
 
-(u= u)
-
-取系数行列式，行列式为0，有非零解；行列式不为0，只有零解.
-
-## （3）方程个数大于未知数个数.
-
-形如
-
-(u>u)
-
-## 这种形式的方程组是不存在的.
-
-定理5向量β可由向量组α，αz，，α,线性表示
-
-X2
-
-非齐次线性方程组[a，α2，…，αs =xa +xα,+..+x,a,=β有解
-
-[x,]
-
-台r([a,, a,, ., a, J)=r(la, a,, ., a,, β) . β的加入不影响,2，"",,的秩
-
-## 系数矩阵
-
-反之则有，向量β不能由向量组a，az，…，α,线性表示
-
-x2
-
-[a, a2, .., as =xa,+xa+..+xa,=β无解
-
-[x]
-
-台r([a, a2, .., a, D+r([a, a, ..., as, β) . =r([a, a2,.., a,])+1=r([a,, a2,.., a,, β)
-
-定理6如果向量组α，αz，…，am中有一部分向量线性相关，则整个向量组也线性相关.
-
-证 不妨设aαj, αz,…., a,(j<m)线性相关，于是有不全为零的数k, kz,…, k,，使
-
-ka, +ka, +...+k,a, =0 ,
-
-从而有不全为零的数ki,k²,….,k,,0,…,0，使
-
-ka, +k,a, +...+k,a, +Oaj+ +...+Oam =0,
-
-故 a,, α2, …., aαm也线性相关,
-
-其逆否命题：如果αi，αz，，am线性无关，则其任一部分向量组都线性无关.
-
-ai，αz，，am线性无关，说明这m个向量张成m维空间，那么即使去掉n(n<m)个向量，剩下的m-n个向量依然张成m-n维空间，即这m-n个向量线性无关.
-
-部分相关，整体必相关；整体无关，部分必无关.
-
-定理7如果一组n维向量αi，αz，，α,线性无关，那么把这些向量各任意添加m个分量所得到的新向量(n+m维)组αi，α²，，a,也是线性无关的.
-
-其逆否命题：如果ai，α2，，α,线性相关，那么它们各去掉相同的若干个分量所得到的新向量组也是线性相关的，
-
-事实上，对于
-
-A=[a,, α,, ..., a, ], B=[a, , az , .., a,],
-
-其中ai,az，…,a,是分别在aj,az,…,a,后面任加m个分量得到的.如果aj,az,…,a,线性无关,即齐次线性方程组 Ax =0 只有零解，则 Bx =0 显然也只有零解（即 ai ,α²，…,α,也线性无关)；反之，如果ai ,α,…,a,线性相关，即 Bx =0 有非零解，则 Ax=0 也有非零解（即aα,aαz,…,a,也线性相关)
-
-白总结 原来无关，延长必无关；原来相关，缩短必相关.
-
-**例 3** .1 已知a,=[1,4,0,2],,=[2,7,1,3]T,,=[0,1,-1,],β=[3,10,b,4]，问
-
-(1)a,b取何值时，β不能由a，az,a,线性表示？→r([a，az，a,)+1=r([aαz，,β)
-
-(2)a,b取何值时，β可由a，aza,线性表示？并写出此表达式.→r([a，αz，a,)=r([a，az，，β)
-
-β=x,a, +x2a, +X3a3 .
-
-若β不能由a，az，a,线性表示，则β不在由aj，αz，,张成的空间中；
-
-若β可由α，z，,线性表示，则β在由ai，az，a,张成的空间中.
-
--2
-
-b-2
-
-## 再讨论a和b的取值.
-
-因为
-
-(-2)倍(-4)倍
-
-## 加至 加至
-
--1 -2  
-10 -1  
-a-1  
--1  
-b-2  
--1 -2  
--1
+$$\begin{bmatrix}1&2&0&3\\4&7&1&10\\0&1&-1&b\\2&3&a&4\end{bmatrix}\to\begin{bmatrix}1&2&0&3\\0&-1&1&-2\\0&1&-1&b\\0&-1&a&-2\end{bmatrix}\to\begin{bmatrix}1&2&0&3\\0&-1&1&-2\\0&0&a-1&0\\0&0&0&b-2\end{bmatrix},$$
 
 所以
 
-(1)当b2时，线性方程组[a，α2,α,lx=β无解，此时β不能由αi,αz,α,线性表示.若 b2,有 r([a, α2, a,D)+1=r([ap α2, as, βD),即β放入a,az’a中不是多余的→[aα2 a,x=β无解→β不能由a,azas线性表示.
+（1）当 $b\neq2$ 时，线性方程组 $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]\boldsymbol x=\boldsymbol{\beta}$ 无解，此时 $\boldsymbol{\beta}$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示．
 
-(2)当b=2,a≠1时，线性方程组[a，αz，α, lx=β有唯一解：
+（2）当 $b=2,a\neq1$ 时，线性方程组 $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]\boldsymbol x=\boldsymbol{\beta}$ 有唯一解：
 
-x =[x, X2, x,] =[-1, 2, 0]T ,  
-r([a, a2, a, ) =r([aj, α2, a, βJ) =3  
-[x +2x, =3,
+$$\boldsymbol x=[x_1,x_2,x_3]^{\mathrm T}=[-1,2,0]^{\mathrm T},$$
 
-可化为-+=-2,2
+于是 $\boldsymbol{\beta}$ 可唯一表示为 $\boldsymbol{\beta}=-\boldsymbol{\alpha}_1+2\boldsymbol{\alpha}_2$；
 
-[x =0
+当 $b=2,a=1$ 时，线性方程组 $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]\boldsymbol x=\boldsymbol{\beta}$ 有无穷多解：
 
-于是β可唯一表示为β=-α, +2αz;
+$$\boldsymbol x=[x_1,x_2,x_3]^{\mathrm T}=k[-2,1,1]^{\mathrm T}+[-1,2,0]^{\mathrm T},$$
 
-当b=2，a=1时，线性方程组[ai，αz，a,lx=β有无穷多解：
+其中 $k$ 为任意常数，这时 $\boldsymbol{\beta}$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示为
 
-x =[x, x2, x, ] =k[-2, 1, 1]T +[-1, 2, 0]T ,  
-r([a, α2, a, D) =r([a, 2, s, β)=2
+$$\boldsymbol{\beta}=-(2k+1)\boldsymbol{\alpha}_1+(k+2)\boldsymbol{\alpha}_2+k\boldsymbol{\alpha}_3.$$
 
-其中k为任意常数，这时β可由ai，α，α,线性表示为
+**例 3.2** 设向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关，$\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\alpha}_{s+1}$ 线性无关，问：
 
-β =-(2k +1)a, +(k +2)a, +ka; . -
+（1）$\boldsymbol{\alpha}_1$ 能否由 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s$ 线性表示？证明你的结论；
 
-即β放入,z,中是多余的=β可由a,z,线性表示
+（2）$\boldsymbol{\alpha}_{s+1}$ 能否由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示？证明你的结论．
 
-**例 3** .2 设向量组a，αz，…，a,线性相关，αz，，…，α，s线性无关，问：
+**解**（1）$\boldsymbol{\alpha}_1$ 能由 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s$ 线性表示．
 
-(1)a,能否由αz，as，，α,线性表示？证明你的结论；
+方法一　由已知 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\alpha}_{s+1}$ 线性无关，得 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s$ 线性无关，而 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关，故 $\boldsymbol{\alpha}_1$ 可由 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s$ 线性表示（且表示法唯一）．
 
-(2)as能否由αi，αz，，a,线性表示？证明你的结论.
+方法二　因 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关，故存在不全为零的数 $k_1,k_2,\cdots,k_s$，使得
 
-(1)a,能由αz，a，…"，a,线性表示.
+$$k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_s\boldsymbol{\alpha}_s=\boldsymbol O,$$
 
-方法一由已知az，a，…，α，as线性无关，得az，，…，,线性无关，而aj，az，…，a,线性相关，故α,可由αz，α，，,线性表示（且表示法唯一）.
+其中 $k_1\neq0$，因为若 $k_1=0$，则 $k_2,k_3,\cdots,k_s$ 不全为零，可得 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s$ 线性相关，从而 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\alpha}_{s+1}$ 线性相关，这和已知矛盾，故 $k_1\neq0$，则有
 
-方法二因aj，αz，，α,线性相关，故存在不全为零的数，k²，…，k，，使得
+$$\boldsymbol{\alpha}_1=-\frac{1}{k_1}(k_2\boldsymbol{\alpha}_2+k_3\boldsymbol{\alpha}_3+\cdots+k_s\boldsymbol{\alpha}_s)\overset{\text{记}}{=}l_2\boldsymbol{\alpha}_2+l_3\boldsymbol{\alpha}_3+\cdots+l_s\boldsymbol{\alpha}_s,\quad(*)$$
 
-ka +k,a, +...+k,a, =0,
+即 $\boldsymbol{\alpha}_1$ 可由 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_s$ 线性表示（且表示法唯一）．
 
-其中0，因为若=，则kz，k，…，k,不全为零，可得az，as，…，a,线性相关，从而az，，…,as，αs+线性相关，这和已知矛盾，故k,+0，则有
+（2）$\boldsymbol{\alpha}_{s+1}$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示．
 
-la, +la, +...+l,as,
+用反证法．设 $\boldsymbol{\alpha}_{s+1}$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示，且
 
-(\*)即a,可由αz，α，，α,线性表示（且表示法唯一）.
+$$\boldsymbol{\alpha}_{s+1}=\lambda_1\boldsymbol{\alpha}_1+\lambda_2\boldsymbol{\alpha}_2+\cdots+\lambda_s\boldsymbol{\alpha}_s,$$
 
-(2)as+不能由αt，az，…，α,线性表示.
+由 (1)，将 $(*)$ 式代入上式，得
 
-用反证法.设αs+可由a，αz，…，α,线性表示，且
+$$\boldsymbol{\alpha}_{s+1}=(\lambda_1l_2+\lambda_2)\boldsymbol{\alpha}_2+(\lambda_1l_3+\lambda_3)\boldsymbol{\alpha}_3+\cdots+(\lambda_1l_s+\lambda_s)\boldsymbol{\alpha}_s,$$
 
-as+ =a, +a, +... +Nas,
+则 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\cdots,\boldsymbol{\alpha}_{s+1}$ 线性相关，这和已知矛盾，故 $\boldsymbol{\alpha}_{s+1}$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示．
 
-由(1)，将(\*)式代人上式，得
+> **注** 考研真题"设向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性相关，向量组 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 线性无关．问：(1) $\boldsymbol{\alpha}_1$ 能否由 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示？证明你的结论．(2) $\boldsymbol{\alpha}_4$ 能否由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示？证明你的结论．"是由本题改编而得，而考生做得并不理想．
 
-\>当我们在证明时，若正着想不好想，可以用反证法
+**例 3.3** 设 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 是 $s$ 个 $n$ 维向量，下列论断正确的是（　　）．
 
-as+1 =(al, +)a, +(al +2,)a, +...+(al, +,)as,
+（A）若 $\boldsymbol{\alpha}_s$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性表示，则向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性无关
 
-则αz，a，…，αs+线性相关，这和已知矛盾，故aαs+不能由α，αz，…，α,线性表示.
+（B）已知存在不全为零的数 $k_1,k_2,\cdots,k_{s-1}$，使得 $k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+\cdots+k_{s-1}\boldsymbol{\alpha}_{s-1}+0\boldsymbol{\alpha}_s=\boldsymbol O$，则 $\boldsymbol{\alpha}_s$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性表示
 
-[注考研真题“设向量组 α,a,α, 线性相关,向量组 a,αs, a, 线性无关. 问: (1) α, 能否由αz,α,线性表示? 证明你的结论. (2) a,能否由 α,, αz, α,线性表示？证明你的结论”是由本题改编而得，而考生做得并不理想
+（C）若 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关，则任一向量均可由其余向量线性表示
 
-**例 3** .3 设aα，αz，…，a,是s个n维向量，下列论断正确的是（
+（D）若 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关，$\boldsymbol{\alpha}_s$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性表示，则 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性相关
 
-(A)若α,不能由a，αz，…，αs-线性表示，则向量组α，αz，，a,线性无关
+**解** 应选 (D)．
 
-(B)已知存在不全为零的数ki，kz，…,ks-1，使得ka,+k,a,+….+ks-αs-+0a,=0，则a,不能由α，α2，"，as-线性表示
+(A) 不正确．因 $\boldsymbol{\alpha}_s$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性表示，并不能排除别的向量能由其余向量线性表示，如 $\boldsymbol{\alpha}_1=[1,0]$，$\boldsymbol{\alpha}_2=[2,0]$，$\boldsymbol{\alpha}_3=[0,2]$，虽然 $\boldsymbol{\alpha}_3$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性表示，但 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性相关．
 
-(C)若αi，αz，…，α,线性相关，则任一向量均可由其余向量线性表示
+(B) 不正确．因使 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关的线性组合系数不唯一（特别是 $\boldsymbol{\alpha}_s=\boldsymbol O$ 时，显然 $\boldsymbol{\alpha}_s$ 仍可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性表示）．当存在另一组不全为零的数 $l_1,l_2,\cdots,l_s(l_s\neq0)$，使等式
 
-(D)若a，z，…，,线性相关，a,不能由α，αz，…，as--线性表示，则a，αz，，s线性相关
+$$l_1\boldsymbol{\alpha}_1+l_2\boldsymbol{\alpha}_2+\cdots+l_s\boldsymbol{\alpha}_s=\boldsymbol O$$
 
-应选(D).
+成立时，$\boldsymbol{\alpha}_s$ 仍可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性表示．例如：$\boldsymbol{\alpha}_1=[1,1]$，$\boldsymbol{\alpha}_2=[2,2]$，$\boldsymbol{\alpha}_3=[3,3]$，有 $2\boldsymbol{\alpha}_1-\boldsymbol{\alpha}_2+0\boldsymbol{\alpha}_3=\boldsymbol O$，但又有 $\boldsymbol{\alpha}_3=\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2$．
 
-(A)不正确.因α,不能由αi，α2，，αs-{线性表示，并不能排除别的向量能由其余向量线性表示，如a,=[1,0],αz=[2,0],,=[0，2]，虽然a,不能由a，α,线性表示，但，αz，a,线性相关.
+(C) 不正确．例如 $\boldsymbol{\alpha}_1=[0,0]$，$\boldsymbol{\alpha}_2=[1,0]$ 线性相关，$\boldsymbol{\alpha}_1$ 可由 $\boldsymbol{\alpha}_2$ 线性表示，但 $\boldsymbol{\alpha}_2$ 不能由 $\boldsymbol{\alpha}_1$ 线性表示．
 
-(B)不正确.因使α，α2，，a,线性相关的线性组合系数不唯一（特别是α,=0时，显然α,仍可由a，z，，as-线性表示）.当存在另一组不全为零的数，l2，，l(1,0)，使等式
+(D) 正确．因若 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性无关，而已知 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关，故由定理 2 知，$\boldsymbol{\alpha}_s$ 必可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性表示（且表示法唯一），这和已知矛盾，故 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_{s-1}$ 线性相关．
 
-la, +la, +...+i,a, =0
+**例 3.4** 已知 4 维列向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 线性无关，则下列向量组中线性无关的是（　　）．
 
-成立时，a,仍可由a，az，…，s-线性表示.例如：a,=[1,1]，a,=[2,2]，a,=[3,3]，有2a,-a,+0,=0，但又有,=a+a2·
+(A) $\boldsymbol{\alpha}_1-\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2-\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3-\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1$
 
-(C)不正确.例如α,=[0,0],α,=[1,0]线性相关，α,可由α,线性表示，但α不能由α,线性表示.
+(B) $\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_4+\boldsymbol{\alpha}_1$
 
-(D)正确.因若a，az，…，as-线性无关，而已知ai，αz，，a,线性相关，故由定理2知，a,必可由a，αz，…，αs-线性表示（且表示法唯一），这和已知矛盾，故α，αz，，αs-线性相关.
+(C) $\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3-\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1$
 
-## 4个4维列向量一方阵→行列式<
+(D) $\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1$
 
-).
+**分析** 题目的意思是找出一个选项，它的 4 个向量也可以表示由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 张成的这个空间，即找出 4 维空间的另一个基．
 
-**例 3** .4 已知4维列向量组ai，az，as，a线性无关，则下列向量组中线性无关的是（
+**解** 应选 (D)．
 
-(A) a -a, az -a, -a, ag-a  
-(B) a, +a2, a, +ag,a, +ay, a +a  
-(D) a, +az, a, +ag,a, +ag, a-a  
-(C) a, +az, a, a,a-a, a-a
+方法一　排除法．
 
-〇分析 题目的意思是找出一个选项，它的4个向量也可以表示由a，αz，αs，a张成的这个空间，即找出4维空间的另一个基.
+选项 (A)，$(\boldsymbol{\alpha}_1-\boldsymbol{\alpha}_2)+(\boldsymbol{\alpha}_2-\boldsymbol{\alpha}_3)+(\boldsymbol{\alpha}_3-\boldsymbol{\alpha}_4)+(\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1)=\boldsymbol O$；
 
-## 应选 (D)
+选项 (B)，$(\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2)-(\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3)+(\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4)-(\boldsymbol{\alpha}_4+\boldsymbol{\alpha}_1)=\boldsymbol O$；
 
-## 方法一排除法.
+选项 (C)，$(\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2)-(\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3)+(\boldsymbol{\alpha}_3-\boldsymbol{\alpha}_4)+(\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1)=\boldsymbol O$．
 
-选项 (A),(a, -a,)+(a, -α,)+(a, -aα)+(a -α,)=0 ;
+故选项 (A)，(B)，(C) 均是线性相关的向量组，由排除法，应选 (D)．
 
-选项(B),(a, +a,)-(a, +a,)+(a, +a.)-(α +a,)=0 ;
+方法二　
 
-选项 (C), (a, +a,)-(a, +a,)+(a, -a)+(a-a,)=0 .
+$$[\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1]=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4]\begin{bmatrix}1&0&0&-1\\1&1&0&0\\0&1&1&0\\0&0&1&1\end{bmatrix},$$
 
-故选项(A)，(B)，(C)均是线性相关的向量组，由排除法，应选(D).
+两边取行列式，因 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 线性无关，则 $|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4|\neq0$．又
 
--1
+$$\begin{vmatrix}1&0&0&-1\\1&1&0&0\\0&1&1&0\\0&0&1&1\end{vmatrix}=2\neq0,$$
 
-方法二 [a, +a2, a, +as, a, +as, as -a,]=[a, az, ag, as两边取行列式，因a，z，，a线性无关，则a，αz，，a0.又
+故 $|\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1|\neq0$，向量组 $\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_4-\boldsymbol{\alpha}_1$ 线性无关，应选 (D)．
 
--1  
-=2±0,
+**例 3.5** 设 $a_1,a_2,\cdots,a_s$ 是 $s$ 个互不相同的数，试讨论 $s$ 个 $n$ 维列向量 $\boldsymbol{\alpha}_i=[1,a_i,a_i^2,\cdots,a_i^{n-1}]^{\mathrm T}$ $(i=1,2,\cdots,s)$ 的线性相关性．
 
-故a,+az,+，,+a，-α0，向量组a,+az,a,+a,+a,-,线性无关，应选(D).
+**分析** 若 $s<n$，则
 
-**例 3** .5 设a，a²，…，a,是s个互不相同的数，试讨论s个n维列向量a,=[l，a,，，…，"-"jI(i=1,2，，s)的线性相关性.
+$$\boldsymbol A=\begin{bmatrix}1&1&\cdots&1\\a_1&a_2&\cdots&a_s\\a_1^2&a_2^2&\cdots&a_s^2\\\vdots&\vdots&&\vdots\\a_1^{s-1}&a_2^{s-1}&\cdots&a_s^{s-1}\\\vdots&\vdots&&\vdots\\a_1^{n-1}&a_2^{n-1}&\cdots&a_s^{n-1}\end{bmatrix}\xrightarrow{\text{范德蒙德行列式}}\prod_{1\leqslant j<i\leqslant s}(a_j-a_i)\neq0.$$
 
-as
+即 $\begin{bmatrix}1\\a_1\\a_1^2\\\vdots\\a_1^{s-1}\end{bmatrix},\begin{bmatrix}1\\a_2\\a_2^2\\\vdots\\a_2^{s-1}\end{bmatrix},\cdots,\begin{bmatrix}1\\a_s\\a_s^2\\\vdots\\a_s^{s-1}\end{bmatrix}$ 线性无关 $\Rightarrow\begin{bmatrix}1\\a_1\\a_1^2\\\vdots\\a_1^{n-1}\end{bmatrix},\cdots,\begin{bmatrix}1\\a_s\\a_s^2\\\vdots\\a_s^{n-1}\end{bmatrix}$ 线性无关 $\Rightarrow\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性无关．
 
-I (a,-a,)±0
+**解** 若 $s>n$，则 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关（向量个数超过向量维数时，向量组必线性相关）．
 
-若s<n，则A= ...
+若 $s=n$，则由范德蒙德行列式
 
-Kijss
+$$|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n|=\begin{vmatrix}1&1&\cdots&1\\a_1&a_2&\cdots&a_n\\\vdots&\vdots&&\vdots\\a_1^{n-1}&a_2^{n-1}&\cdots&a_n^{n-1}\end{vmatrix}=\prod_{1\leqslant j<i\leqslant n}(a_i-a_j)\neq0$$
 
-a2
+知，方程组 $x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_n\boldsymbol{\alpha}_n=\boldsymbol O$ 有唯一零解，故向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关．
 
-as
+若 $s<n$，则由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关（整体）知，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s(s<n)$ 线性无关（部分）．
 
-## 线性无关→
+综上，当 $s>n$ 时，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性相关；当 $s\leqslant n$ 时，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性无关．
 
-[a"]
+**例 3.6** 设 $\boldsymbol A$ 是 $n$ 阶矩阵，若存在正整数 $k$，使线性方程组 $\boldsymbol A^k\boldsymbol x=\boldsymbol O$ 有解向量 $\boldsymbol{\alpha}$，且 $\boldsymbol A^{k-1}\boldsymbol{\alpha}\neq\boldsymbol O$，证明：向量组 $\boldsymbol{\alpha},\boldsymbol A\boldsymbol{\alpha},\cdots,\boldsymbol A^{k-1}\boldsymbol{\alpha}$ 线性无关．（学习线性无关如何证明）
 
-若s>n，则α，αz，，a,线性相关（向量个数超过向量维数时，向量组必线性相关）.
+**证** 设有一组常数 $\lambda_1,\lambda_2,\cdots,\lambda_k$，使得
 
-若s=n，则由范德蒙德行列式
+$$\lambda_1\boldsymbol{\alpha}+\lambda_2\boldsymbol A\boldsymbol{\alpha}+\cdots+\lambda_k\boldsymbol A^{k-1}\boldsymbol{\alpha}=\boldsymbol O,\quad①$$
 
-an
+在式 ① 的两端左边乘 $\boldsymbol A^{k-1}$，得
 
-a,az,."",an
+$$\lambda_1\boldsymbol A^{k-1}\boldsymbol{\alpha}+\lambda_2\boldsymbol A^k\boldsymbol{\alpha}+\cdots+\lambda_k\boldsymbol A^{2k-2}\boldsymbol{\alpha}=\boldsymbol O.$$
 
-...
+由题设条件 $\boldsymbol A^k\boldsymbol{\alpha}=\boldsymbol O$，知 $\boldsymbol A^{k+1}\boldsymbol{\alpha}=\boldsymbol A^{k+2}\boldsymbol{\alpha}=\cdots=\boldsymbol A^{2k-2}\boldsymbol{\alpha}=\boldsymbol O$，从而得 $\lambda_1\boldsymbol A^{k-1}\boldsymbol{\alpha}=\boldsymbol O$．
 
-= II (a,-a,)±0 ，a可张成n维空间
+由于 $\boldsymbol A^{k-1}\boldsymbol{\alpha}\neq\boldsymbol O$，故 $\lambda_1=0$，代入式 ① 得
 
-sj<isn
+$$\lambda_2\boldsymbol A\boldsymbol{\alpha}+\lambda_3\boldsymbol A^2\boldsymbol{\alpha}+\cdots+\lambda_k\boldsymbol A^{k-1}\boldsymbol{\alpha}=\boldsymbol O.\quad②$$
 
-知，方程组xα +xzαz+…+x,α,=0有唯一零解，故向量组αi，αz，…，a,线性无关.
+在式 ② 的两端左边乘 $\boldsymbol A^{k-2}$，同上可证 $\lambda_2=0$．同理可证 $\lambda_3=\lambda_4=\cdots=\lambda_k=0$，从而得证 $\boldsymbol{\alpha},\boldsymbol A\boldsymbol{\alpha},\boldsymbol A^2\boldsymbol{\alpha},\cdots,\boldsymbol A^{k-1}\boldsymbol{\alpha}$ 线性无关．
 
-若s<n，则由α，αz，…，a,线性无关（整体）知，α，αz，，α,(s<n)线性无关（部分）.
+### 三、极大线性无关组、等价向量组、向量组的秩
 
-综上，当s>n时，α，αz，,a,线性相关；当s≤n时，α，αz，，α,线性无关.
+#### 1. 极大线性无关组
 
-四例 3.6 设A是n阶矩阵，若存在正整数k，使线性方程组A\*x=0有解向量α，且A\*-la±0，证明：向量组a，Aa，，A-"a线性无关.（学习线性无关如何证明）
+在向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 中，若存在部分组 $\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}$ 满足：
 
-设有一组常数，，…，，使得
+① $\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}$ 线性无关；
 
-α+Aa +... +MAk-la =0,
+② 向量组中任一向量 $\boldsymbol{\alpha}_i(i=1,2,\cdots,s)$ 均可由 $\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}$ 线性表示．
 
-在式①的两端左边乘Ak-1，得
+则称向量组 $\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}$ 是原向量组的极大线性无关组．
 
-Ak-la+,A\*a+...+A2k-2a =0 .
+向量组的极大线性无关组一般不唯一，只由一个零向量组成的向量组不存在极大线性无关组，一个线性无关向量组的极大线性无关组就是该向量组本身．
 
-由题设条件Aα =0，知 A\*lα=A+2α=.….=A2k-2α=0，从而得 Ak-lα=0 .
+#### 2. 等价向量组
 
-由于Ak-lα≠0，故,=0，代人式①得
+设两个向量组：(Ⅰ) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$，(Ⅱ) $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$．若 (Ⅰ) 中每个向量 $\boldsymbol{\alpha}_i(i=1,2,\cdots,s)$ 均可由 (Ⅱ) 中向量线性表示，则称向量组 (Ⅰ) 可由向量组 (Ⅱ) 线性表示；若向量组 (Ⅰ)，(Ⅱ) 可以相互线性表示，则称向量组 (Ⅰ) 与向量组 (Ⅱ) 是等价向量组，记作 (Ⅰ) $\cong$(Ⅱ)．
 
-Aa +A'a +...+A-la=0.
-
-在式②的两端左边乘Ak-2，同上可证=0.同理可证==.…==0，从而得证α，Aα，A"α，…Ak-la线性无关.
-
-## 极大线性无关组、等价向量组、向量组的秩
-
-## 极大线性无关组
-
-在向量组a，az，…，a,中，若存在部分组a,，a，…，a,满足：
-
-①ag，a，…，a,线性无关；
-
-②向量组中任一向量a,(i=1,2，…，s)均可由α,，，，a,线性表示. 里的极大线性无关组.在这
-
-则称向量组α，αi，，a,是原向量组的极大线性无关组.
-
-向量组的极大线性无关组一般不唯一，只由一个零向量组成的向量组不存在极大线性无关组，一个线性无关向量组的极大线性无关组就是该向量组本身，
-
-jα,=k,β, +ki2β, ,
-
-等价向量组 >不是所谓相等，是一组向量可由另一组向量线性表示，如
-
-la, =k,β, +k,β,
-
-设两个向量组：（I）α，αz，，α，（）β，β2，，β.若（I)中每个向量α,(i=1,2，，s)均可由(I)中向量线性表示，则称向量组（I)可由向量组（Ⅱ)线性表示；若向量组（I)，（IⅡ)可以相互线性表示，则称向量组（I）与向量组（ⅡI）是等价向量组，记作（I）兰（Ⅱ).
-
-充要条件：①r(ar，αz，…,as)=r(β，β2，…，β,），且可单方向表示．
-
-②与①思路相同. ★@r(a, a2, ., a,)=r(β, β2, .., β.)=r(a, az, .., as, βr, β2, , β,)
-
-在学了极大线性无关组后，去掉向量组中“躺平”的向量，即两个向量组等价，意味着两个向量组的极大无关组等价，
-
-不妨设a,,a,可由β,,,β表示→r(α,…,a,β,,,β)=r(β,,β.)
-
-=r(a,, ", a,)
-
-这个式子意味着β们加入α中，向量组的秩未改变=β，""，β
-
-也可以由α，"，,表示→a，，与，，β等价
+在学了极大线性无关组后，去掉向量组中“躺平”的向量，即两个向量组等价，意味着两个向量组的极大无关组等价．
 
 等价向量组满足：
 
-①（I)=（I)（反身性）;
+① (Ⅰ) $\cong$(Ⅰ)（反身性）；
 
-②若（I)兰（Ⅱ)，则（IⅡ）兰（I）（对称性）;
+② 若 (Ⅰ) $\cong$(Ⅱ)，则 (Ⅱ) $\cong$(Ⅰ)（对称性）；
 
-③若(I)=（IⅡ)，（I）=（Ⅱ），则(I)=（Ⅱ)（传递性）·矩阵等价要同型：A,B等价r(A)=r(B).
+③ 若 (Ⅰ) $\cong$(Ⅱ)，(Ⅱ) $\cong$(Ⅲ)，则 (Ⅰ) $\cong$(Ⅲ)（传递性）．
 
-向量组和它的极大线性无关组是等价向量组，
+向量组和它的极大线性无关组是等价向量组．
 
-## 考生应注意等价矩阵和等价向量组概念的区别
+> **注** 考生应注意等价矩阵和等价向量组概念的区别．
 
-定义：PAQ=B(P,Q 可逆)=→A,B等价
+#### 3. 向量组的秩
 
-判别法： A与B等价=→r(A)=r(B),
+向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 的极大线性无关组 $\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}$ 中所含向量的个数 $r$ 称为向量组的秩，记作
 
-## 向量组的秩
+$$r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s)=r.$$
 
-向量组ai，α²，…，α,的极大线性无关组aα，α，，,中所含向量的个数r称为向量组的秩）记作
+等价向量组具有相等的秩，反之未必成立．
 
-r(a, az,.", a,)=r.
+**示例** $\boldsymbol{\alpha}_1=\begin{bmatrix}1\\0\end{bmatrix}$，$\boldsymbol{\alpha}_2=\begin{bmatrix}0\\1\end{bmatrix}$，$r(\boldsymbol{\alpha}_1)=r(\boldsymbol{\alpha}_2)=1$，但 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性无关，即 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 不能相互线性表示，不能推出等价．
 
-等价向量组具有相等的秩，反之未必成立.
+#### 4. 有关秩的重要定理和公式
 
-(α)=r(a,)=1，但α,，a,线性无关，即a,，a,不能相互线性表示，
+(1) 三秩相等．
 
-示例 a,不能推出等价，
+$r(\boldsymbol A)$（矩阵的秩）$=\boldsymbol A$ 的行秩（$\boldsymbol A$ 的行向量组的秩）$=\boldsymbol A$ 的列秩（$\boldsymbol A$ 的列向量组的秩）．
 
-## 有关秩的重要定理和公式
+(2) 若 $\boldsymbol A\xrightarrow{\text{初等行变换}}\boldsymbol B$，则
 
-## (1)三秩相等.
+① $\boldsymbol A$ 的行向量组和 $\boldsymbol B$ 的行向量组是等价向量组；
 
-r(A）（矩阵的秩）=A的行秩（A的行向量组的秩）=A的列秩（A的列向量组的秩）.
+② $\boldsymbol A$ 和 $\boldsymbol B$ 的任何相应的部分列向量组具有相同的线性相关性．
 
-## ①A的行向量组和B的行向量组是等价向量组
+**示例 1** $\begin{bmatrix}\boldsymbol{\alpha}_1^{\mathrm T}\\\boldsymbol{\alpha}_2^{\mathrm T}\end{bmatrix}\xrightarrow{\text{行}}\begin{bmatrix}\boldsymbol{\beta}_1^{\mathrm T}\\\boldsymbol{\beta}_2^{\mathrm T}\end{bmatrix}$
 
-②A和B的任何相应的部分列向量组具有相同的线性相关性.
+$$\Rightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2])=r([\boldsymbol{\beta}_1,\boldsymbol{\beta}_2])=r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2]).$$
 
-**示例 1** 
+$\boldsymbol{\beta}_1^{\mathrm T}$ 和 $\boldsymbol{\beta}_2^{\mathrm T}$ 都是 $\boldsymbol{\alpha}_1^{\mathrm T}$ 和 $\boldsymbol{\alpha}_2^{\mathrm T}$ 经互换、倍乘、一行的 $k$ 倍加至另一行而来的，而 $\boldsymbol{\beta}_1^{\mathrm T}$ 和 $\boldsymbol{\beta}_2^{\mathrm T}$ 又可以变回去，即可相互表示．
 
-=r([a,, α, ) =r([βr, β, ) =r([ar, az, βr, β, D).
+**示例 2** $[\boldsymbol{\gamma}_1,\boldsymbol{\gamma}_2]\xrightarrow{\text{行}}[\boldsymbol{\tau}_1,\boldsymbol{\tau}_2]$，
 
-和β都是α,和α,经互换、倍乘、一行的k倍加到另一行而来的，而β和β又可以变回去，即可相互表示.
+$$[\boldsymbol{\gamma}_1,\boldsymbol{\gamma}_2]\begin{bmatrix}x_1\\x_2\end{bmatrix}=\boldsymbol O,[\boldsymbol{\tau}_1,\boldsymbol{\tau}_2]\begin{bmatrix}x_1\\x_2\end{bmatrix}=\boldsymbol O\Rightarrow x_1\boldsymbol{\gamma}_1+x_2\boldsymbol{\gamma}_2=x_1\boldsymbol{\tau}_1+x_2\boldsymbol{\tau}_2.$$
 
-**示例 2** [y, ,][, ,]
+两个方程组的解 $\begin{bmatrix}x_1\\x_2\end{bmatrix}$ 是相同的，也就是说 $\boldsymbol{\gamma}_1,\boldsymbol{\gamma}_2$ 与 $\boldsymbol{\tau}_1,\boldsymbol{\tau}_2$ 前的系数相同，也就意味着它们拥有相同的线性相关性．
 
-=0= XY +XY, =X,T, +X,T2.
+(3) 设向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 及 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$．若任一 $\boldsymbol{\beta}_i(i=1,2,\cdots,t)$ 均可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示，则
 
-两个方程组的解 是相同的，也就是说，,与t，,前的系数相同，也就意味着它们拥有相同的线性相关性.
+$$r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t)\leqslant r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s).$$
 
-(3)设向量组a，αz，…，α及，β2，…，β.若任一β,(i=12，…，t)均可由a，az，…，α线性表示，则
+**例 3.7** 设向量组
 
-r(βi, β2, "", β,)≤r(aj, az,\*", a)
+$\boldsymbol{\alpha}_1=[1,-1,2,4]^{\mathrm T}$，$\boldsymbol{\alpha}_2=[0,3,1,2]^{\mathrm T}$，$\boldsymbol{\alpha}_3=[3,0,7,14]^{\mathrm T}$，$\boldsymbol{\alpha}_4=[1,-2,2,0]^{\mathrm T}$，$\boldsymbol{\alpha}_5=[2,1,5,10]^{\mathrm T}$，
 
-## 例3.7 设向量组
+则该向量组的极大线性无关组是（　　）．
 
-a, =[1, -1, 2, 4]T, α, =[0, 3, 1, 2], α, =[3, 0, 7, 14]T, α =[1, -2, 2, 0]T, a, =[2, 1, 5, 10]T,
+(A) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$　　(B) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$　　(C) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_5$　　(D) $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_5$
 
-## 则该向量组的极大线性无关组是（ ).
+**分析** 将 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_5$ 拼成四行五列的矩阵，化成行阶梯形矩阵．
 
-(A) a, az, as
+**解** 应选 (B)．
 
-(C) aj, az, as
+将向量组合并成矩阵 $\boldsymbol A$，并作初等行变换，化成行阶梯形矩阵．（本题化成了行最简阶梯形矩阵）
 
-(D) az,as, as
+$$\boldsymbol A=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_5]=\begin{bmatrix}1&0&3&1&2\\-1&3&0&-2&1\\2&1&7&2&5\\4&2&14&0&10\end{bmatrix}\to\begin{bmatrix}1&0&3&1&2\\0&3&3&-1&3\\0&1&1&0&1\\0&2&2&-4&2\end{bmatrix}$$
 
-(B) a, a2, as
+$$\to\begin{bmatrix}1&0&3&1&2\\0&1&1&0&1\\0&3&3&-1&3\\0&2&2&-4&2\end{bmatrix}\to\begin{bmatrix}1&0&3&1&2\\0&1&1&0&1\\0&0&0&-1&0\\0&0&0&-4&0\end{bmatrix}\to\begin{bmatrix}1&0&3&0&2\\0&1&1&0&1\\0&0&0&-1&0\\0&0&0&0&0\end{bmatrix}.$$
 
-分析 将a,z,α,aa,α,拼成四行五列的矩阵，化成行阶梯形矩阵.
+$$=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3,\boldsymbol{\beta}_4,\boldsymbol{\beta}_5]=\boldsymbol B.$$
 
-应选(B).
+故 $r(\boldsymbol A)=3$，又 $\boldsymbol B$ 的极大线性无关组为 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_4$ 或 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_3,\boldsymbol{\beta}_4$ 或 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_4,\boldsymbol{\beta}_5$ 或 $\boldsymbol{\beta}_2,\boldsymbol{\beta}_3,\boldsymbol{\beta}_4$ 或 $\boldsymbol{\beta}_2,\boldsymbol{\beta}_4,\boldsymbol{\beta}_5$ 或 $\boldsymbol{\beta}_3,\boldsymbol{\beta}_4,\boldsymbol{\beta}_5$，故 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_5$ 对应的极大线性无关组为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 或 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 或 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_5$ 或 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 或 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_5$ 或 $\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4,\boldsymbol{\alpha}_5$．对照选项可知，应选 (B)．
 
-将向量组合并成矩阵A，并作初等行变换，化成行阶梯形矩阵（本题化成了行最简阶梯形矩阵）
+> **注**（1）列向量组经初等行变换，化成新的列向量组，即
+>
+> $$[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s]\xrightarrow{\text{初等行变换}}[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_s],$$
+>
+> 因 $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s]\boldsymbol x=\boldsymbol O$ 和 $[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_s]\boldsymbol x=\boldsymbol O$ 是同解方程组，故 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 和 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_s$ 有相同的线性相关性．同样，任何对应的部分向量组
+>
+> $$[\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}]\xrightarrow{\text{初等行变换}}[\boldsymbol{\beta}_{i_1},\boldsymbol{\beta}_{i_2},\cdots,\boldsymbol{\beta}_{i_t}],$$
+>
+> 因 $[\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}]\boldsymbol x=\boldsymbol O$ 和 $[\boldsymbol{\beta}_{i_1},\boldsymbol{\beta}_{i_2},\cdots,\boldsymbol{\beta}_{i_t}]\boldsymbol x=\boldsymbol O$ 同解，故 $\boldsymbol{\alpha}_{i_1},\boldsymbol{\alpha}_{i_2},\cdots,\boldsymbol{\alpha}_{i_t}$ 和 $\boldsymbol{\beta}_{i_1},\boldsymbol{\beta}_{i_2},\cdots,\boldsymbol{\beta}_{i_t}$ 有相同的线性相关性．
+>
+> （2）将向量组处理成行向量组并作初等列变换，其效果和将向量组处理成列向量组并作初等行变换是一样的．
+>
+> （3）向量组（或矩阵）的秩是唯一的，其极大线性无关组可以是不唯一的．本题中除 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 之外，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 等均是向量组的极大线性无关组，其余向量由极大线性无关组表示时，表示法唯一．
+>
+> （4）求向量组的极大线性无关组时，只能都作初等行变换（或都作初等列变换），不能既作初等行变换又作初等列变换．
+>
+> ★★★（5）事实上，本题 $\boldsymbol A=\begin{bmatrix}1&0&1\\-1&3&-2\\2&1&2\\4&2&0\end{bmatrix}\begin{bmatrix}1&0&3&0&2\\0&1&1&0&1\\0&0&0&-1&0\end{bmatrix}$．你是否看出来其中的道理了？若未看出，请看例 3.8．
 
-27  
--1  
-A=[a, az, a, as, a,]-  
--4
+**例 3.8** 设 $\boldsymbol A=\begin{bmatrix}1&-2&-1&2\\2&-3&-2&3\\2&-2&-2&2\\1&-1&-1&1\end{bmatrix}=\boldsymbol{BC}$，$\boldsymbol B=\begin{bmatrix}-1&-2\\-2&-3\\-2&-2\\-1&-1\end{bmatrix}$，则 $\boldsymbol{CB}=$（　　）．
 
-[1  
-)(-3)倍
+(A) $\begin{bmatrix}1&0\\-1&2\end{bmatrix}$　　(B) $\begin{bmatrix}1&0\\-1&-2\end{bmatrix}$　　(C) $\begin{bmatrix}-1&0\\-1&2\end{bmatrix}$　　(D) $\begin{bmatrix}-1&0\\-1&-2\end{bmatrix}$
 
-加至
+**分析** $\boldsymbol A=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4]=[\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_2]\boldsymbol C$，则 $\boldsymbol C=\begin{bmatrix}-1&0&1&0\\0&1&0&-1\end{bmatrix}$．
 
--4 (-2)倍
+**解** 应选 (D)．
 
--1
+$$\boldsymbol A\overset{\text{记}}{=}[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4]\xrightarrow{\text{初等行变换}}\begin{bmatrix}1&0&-1&0\\0&1&0&-1\\0&0&0&0\\0&0&0&0\end{bmatrix},$$
 
-=[βi, β2, β3, β4, β,]=B .
+由此可知 $\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_2$ 是 $\boldsymbol A$ 的一个极大线性无关组，且 $\boldsymbol{\alpha}_3=-\boldsymbol{\alpha}_1$，$\boldsymbol{\alpha}_2=-\boldsymbol{\alpha}_4$．故
 
-故r(A)=3，又B的极大线性无关组为β，β2，β或β，β，β或β，β4，β,或β2，β，β或β2，β4，β或β，β，β，故a，z，，a，对应的极大线性无关组为az，a或，a或a，，或az，s，或αz，a4，a,或a，a4，as.对照选项可知，应选(B)
+$$\boldsymbol A=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4]=[\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_2]\begin{bmatrix}-1&0&1&0\\0&1&0&-1\end{bmatrix}$$
 
-[注] (1)列向量组经初等行变换，化成新的列向量组，即因[aj, α2,…, a, x =0 和[βi, β2, .…, β, Ix =0 是同解方程组，故 ai, α,, …, a,和β, β2,…, β,有相同的线性相关性.同样，任何对应的部分向量组
+$$=\begin{bmatrix}-1&-2\\-2&-3\\-2&-2\\-1&-1\end{bmatrix}\begin{bmatrix}-1&0&1&0\\0&1&0&-1\end{bmatrix}=\boldsymbol{BC},$$
 
-[a, ag,…, a, ]初等行变换,[p,, β, .., , ],因 [a,, ag,…, a, x = 和 [β,, β,,, β, x = 同解,故 a,, a,,…, a, 和 β,, β,,, β, 有相同的线性相关性.
+于是 $\boldsymbol{CB}=\begin{bmatrix}-1&0&1&0\\0&1&0&-1\end{bmatrix}\begin{bmatrix}-1&-2\\-2&-3\\-2&-2\\-1&-1\end{bmatrix}=\begin{bmatrix}-1&0\\-1&-2\end{bmatrix}$，故选 (D)．
 
-(2)将向量组处理成行向量并作初等列变换，其效果和将向量组处理成列向量并作初等行变换是一样的.
+> **注** 本题的新意在于表面上给出矩阵方程 $\boldsymbol A=\boldsymbol{BC}$，又告之 $\boldsymbol A,\boldsymbol B$，让考生求出 $\boldsymbol C$，由于形状“怪异”，导致无从下手．但其实 $\boldsymbol B$ 是由 $\boldsymbol A$ 的极大线性无关组 $\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_2$ 组成的，$\boldsymbol C$ 的第 $i(i=1,2,3,4)$ 列是 $\boldsymbol{\alpha}_i$ 由 $\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_2$ 表示的系数．命题时未直接求 $\boldsymbol C$，是防止考生直接将选项代入，计算 $\boldsymbol{BC}$ 来排除，失去考查功能．更深层的，还可进一步考查
+>
+> $$\boldsymbol A^9=(\boldsymbol{BC})^9=\boldsymbol B(\boldsymbol{CB})^8\boldsymbol C$$
+>
+> $$=\boldsymbol B\begin{bmatrix}-1&0\\-1&-2\end{bmatrix}^8\boldsymbol C.$$
+>
+> 至此，例 3.7 的注 (5) 你也应该看懂了．至于如何求 $\begin{bmatrix}-1&0\\-1&-2\end{bmatrix}^8$，留到第 5 讲再研究．
 
-(3)向量组(或矩阵)的秩是唯一的,其极大线性无关组可以是不唯一的,本题中除aα,α2,α.之外,ai,αs,α. 等均是向量组的极大线性无关组，其余向量由极大线性无关组表示时，表示法唯一,
+**例 3.9** 证明：$r(\boldsymbol{AB})\leqslant\min\{r(\boldsymbol A),r(\boldsymbol B)\}$．（秩的不等式证明，结论要记住）
 
-(4)求向量组的极大线性无关组时，只能都作初等行变换（或都作初等列变换)，不能既作初等行变换又作初等列变换
+**分析** 证明秩的不等式，一般用向量组作为载体．对于向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 及 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$，若任一 $\boldsymbol{\beta}_i(i=1,2,\cdots,t)$ 均可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 线性表示，则 $r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t)\leqslant r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s)$．这是本题证明的依据．
 
--1 3-2
+**证** 不妨设 $\boldsymbol A_{m\times n}$，$\boldsymbol B_{n\times s}$．将 $\boldsymbol B$，$\boldsymbol{AB}$ 按行分块为 $\boldsymbol B=\begin{bmatrix}\boldsymbol{\beta}_1\\\boldsymbol{\beta}_2\\\vdots\\\boldsymbol{\beta}_n\end{bmatrix}$，$\boldsymbol{AB}=\boldsymbol C=\begin{bmatrix}\boldsymbol{\gamma}_1\\\boldsymbol{\gamma}_2\\\vdots\\\boldsymbol{\gamma}_m\end{bmatrix}$，于是
 
-★★★(5)事实上，本题A =看出，请看例3.8. 对矩阵作分解，不仅可使矩阵变简单，方便运算，而且能够体现矩阵的关键信息
+$$\boldsymbol{AB}=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix}\begin{bmatrix}\boldsymbol{\beta}_1\\\boldsymbol{\beta}_2\\\vdots\\\boldsymbol{\beta}_n\end{bmatrix}=\begin{bmatrix}a_{11}\boldsymbol{\beta}_1+a_{12}\boldsymbol{\beta}_2+\cdots+a_{1n}\boldsymbol{\beta}_n\\a_{21}\boldsymbol{\beta}_1+a_{22}\boldsymbol{\beta}_2+\cdots+a_{2n}\boldsymbol{\beta}_n\\\vdots\\a_{m1}\boldsymbol{\beta}_1+a_{m2}\boldsymbol{\beta}_2+\cdots+a_{mn}\boldsymbol{\beta}_n\end{bmatrix}=\begin{bmatrix}\boldsymbol{\gamma}_1\\\boldsymbol{\gamma}_2\\\vdots\\\boldsymbol{\gamma}_m\end{bmatrix},$$
 
-[-1 -2  
--2 -1  
--3 -2  
--2 -3
+所以 $\boldsymbol{AB}$ 的行向量 $\boldsymbol{\gamma}_i(i=1,2,\cdots,m)$ 均可由 $\boldsymbol B$ 的行向量线性表示，故
 
-## 例3.8 设A=
+$$r(\boldsymbol{AB})\leqslant r(\boldsymbol B).$$
 
-=BC, B =  
--2 -2  
-[1 -1
+同理可证 $r(\boldsymbol{AB})\leqslant r(\boldsymbol A)$，故有 $r(\boldsymbol{AB})\leqslant\min\{r(\boldsymbol A),r(\boldsymbol B)\}$．
 
-[-1 -1] 算起来很麻烦，我们只能去
+**例 3.10** 设 $\boldsymbol A,\boldsymbol B$ 均是 $m\times s$ 矩阵，证明：$r(\boldsymbol A+\boldsymbol B)\leqslant r([\boldsymbol A,\boldsymbol B])\leqslant r(\boldsymbol A)+r(\boldsymbol B)$．（不考证明，直接用）
 
-(A)
+**分析** 证明秩的不等式，一般用向量组作为载体．为方便理解，假设 $\boldsymbol A$，$\boldsymbol B$ 为 2 个列向量组成的矩阵．
 
-(B)
+① 令 $\boldsymbol A+\boldsymbol B=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]+[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2]=[\boldsymbol{\alpha}_1+\boldsymbol{\beta}_1,\boldsymbol{\alpha}_2+\boldsymbol{\beta}_2]$，$[\boldsymbol A,\boldsymbol B]=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2]$，且
 
--1  
--1 -2  
--1
+$$[\boldsymbol{\alpha}_1+\boldsymbol{\beta}_1,\boldsymbol{\alpha}_2+\boldsymbol{\beta}_2]=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2]\begin{bmatrix}1&0\\0&1\\1&0\\0&1\end{bmatrix},$$
 
-(C)
+则
 
-(D)
+$$r(\boldsymbol A+\boldsymbol B)\leqslant r([\boldsymbol A,\boldsymbol B]).$$
 
--1  
--1 -2
+② 秩的不等式的背景：本质上是空间维数的不等，因为空间中的向量间存在互相线性表示的关系．
 
-分析 A=[a,a,a,a,]=[a,a,]C,则 C =
+若 $r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2)=r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2)+r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2)$，说明在 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 的基础上添加 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2$ 两个向量，整体的秩就在原来的基础上增加了，说明 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2$ 独立于 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 而存在．但更多的情况是添进来的 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2$ 与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性相关，即 $r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2)<r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2)+r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2)\Rightarrow r([\boldsymbol A,\boldsymbol B])\leqslant r(\boldsymbol A)+r(\boldsymbol B)$．
 
-应选(D).
+**证** 设 $r(\boldsymbol A)=p$，$r(\boldsymbol B)=q$，将 $\boldsymbol A,\boldsymbol B$ 按列分块为
 
-## 初等行变换
-
-由此可知as，a,是A的一个极大线性无关组，
-
-[0
-
-且a,=-a, a, =-a.故
-
-A=[a,, a2, as, a,]=[as, a
-
-[-1 -27  
--3 -1
-
-BC,
-
--2  
--1  
-[-1-27  
--3 [-1
-
-于是CB
-
--1 -2 -2 -1 -2  
-{-] -1
-
-本题的新意在于表面上给出矩阵方程A=BC，又告之A, B，让考生求出 C，由于形状“怪异”，导致无从下手. 但其实B是由 A 的极大线性无关组 αs,α, 组成的，C的第(i=1, 2, 3, 4)列是a,由α,,a,表示的系数.命题时未直接求 C，是防止考生直接将选项代入，计算BC来排除，失去考查功能.更深层的，还可进一步考查
-
-A =(BC)° =B(CB)"C
-
-至此，例 3.7 的注(5)你也应该看懂了至于如何求-1 -2
-
-**例 3** .9 证明： r(AB)≤min(r(A),r(B)) .秩的不等式证明，结论要记佳
-
-〇分析 证明秩的不等式，一般用向量组作为载体.对于向量组a，az，，及β，β2，，β，若任一β,(i=1,2，，t)均可由ar，az，，a,线性表示，则r(β，β2，"，β)≤r(a，az，，a,）.这是本题证明的依据.
-
-两向量组，被表示的向量组秩小，即低维可用高维表示
-
-[B.]
-
-不妨设Ax，Bxs.将B，AB按行分块为B= AB=C 于是
-
-L?m
-
-12 an auβ, +a2β, +...+ainβn  
-a2n B2 a21β, +a22β, +...+a2nβ.  
-AB =a21 α22  
-Lamlam2  
-Lamβ, +am2β, +...+ammβ..
-
-所以AB的行向量(i=1，2，，m)均可由B的行向量线性表示，故
-
-r(AB)≤r(B) . 为方便证明，有(AB)=B'AT，由原证明过程,
-
-同理可证r(AB)≤r(A)，故有 r(AB)≤min(r(A), r(B)) . 有 r(BTAT)≤r(AT), 则 r(AB)≤r(A)
-
-**例 3** .10 设A,B均是m×s矩阵，证明：r(A+B)≤r([A,B))≤r(A)+r(B）.（不考证明，直接用）)
-
-〇分析 证明秩的不等式，一般用向量组作为载体.为方便理解，假设A，B为2个列向量组成的矩阵
-
-①令A+B=[a,a,]+[β,β,]=[a,+β,a,+β,],[A, B]=[a,a,,β,β,],且
-
-[a +β, a, +β,]=[a, a, β, β,.
-
-r(A+B)<r([A, B)) .
-
-②秩的不等式的背景：本质上是空间维数的不等，因为空间中的向量间存在互相线性表示的关系，
-
-若r(α,α,,β,β,)=r(a,a,)+r(β,β,)，说明在a，a,的基础上添加β，β,两个向量，整体的秩就在原来的基础上增加了，说明β，β,独立于a,，a,而存在.但更多的情况是添进来的β，β,与α，α,线性相关，即
-
-r(aj,α2,β1,β2)<r(a,,α, )+r(β,β,) =r([A, B)<≤r(A)+r(B) .
-
-设r(A)=p,r(B)=q，将A,B按列分块为
-
-A=[a,, a2, .", a,], B=[βi, β2, .., β,],  
-[A, B]=[a,, a2, ..., as, βi, β2, .., β,],
+$$\boldsymbol A=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s],\quad\boldsymbol B=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_s],$$
 
 于是
 
-A+B=[a, +β, a, +β2, ", a, +β,] .
+$$[\boldsymbol A,\boldsymbol B]=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_s],$$
 
-因a,+β(i=1,2,…，s)均可由向量组ai，az，…，α，β，β2，，β,线性表示，故
+$$\boldsymbol A+\boldsymbol B=[\boldsymbol{\alpha}_1+\boldsymbol{\beta}_1,\boldsymbol{\alpha}_2+\boldsymbol{\beta}_2,\cdots,\boldsymbol{\alpha}_s+\boldsymbol{\beta}_s].$$
 
-r(A+B)≤r([A, B) .
+因 $\boldsymbol{\alpha}_i+\boldsymbol{\beta}_i(i=1,2,\cdots,s)$ 均可由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_s$ 线性表示，故
 
-不妨设A，B的列向量组的极大线性无关组分别为α，az，，α,和β，β2，…，β，将A的极大线性无关组a，az，…，a扩充成[A，B]的极大线性无关组，不妨设为ai，az，…，a，β，β2，，βw，显然w≤q，故有
+$$r(\boldsymbol A+\boldsymbol B)\leqslant r([\boldsymbol A,\boldsymbol B]).$$
 
-r([A, B)=p+w≤p+q =r(A)+r(B),  
-故r(A +B)≤r([A, B)≤r(A)+r(B) .
+不妨设 $\boldsymbol A,\boldsymbol B$ 的列向量组的极大线性无关组分别为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_p$ 和 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_q$，将 $\boldsymbol A$ 的极大线性无关组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_p$ 扩充成 $[\boldsymbol A,\boldsymbol B]$ 的极大线性无关组，不妨设为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_p,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_w$，显然 $w\leqslant q$，故有
 
-**例 3** .11 设A是n(n≥2)阶方阵，A是A的伴随矩阵.证明：
+$$r([\boldsymbol A,\boldsymbol B])=p+w\leqslant p+q=r(\boldsymbol A)+r(\boldsymbol B),$$
 
-[n, r(A)=n,  
-r(A')={1, r(A)=n-1,  
-[0, r(A)<n-1.
+故 $r(\boldsymbol A+\boldsymbol B)\leqslant r([\boldsymbol A,\boldsymbol B])\leqslant r(\boldsymbol A)+r(\boldsymbol B)$．
 
-## 0分析 运用AA"=AE证明.
+**例 3.11** 设 $\boldsymbol A$ 是 $n(n\geqslant2)$ 阶方阵，$\boldsymbol A^*$ 是 $\boldsymbol A$ 的伴随矩阵．证明：
 
-当r(A)=n时，A可逆，A+O，由AA"=AE知，A和A均是可逆矩阵，故r(A")=n.（或两边取行列式，得AA|=A|A|=|[A|E|=A"，A|=|A"-"0,r(A")=n)
+$$r(\boldsymbol A^*)=\begin{cases}n,&r(\boldsymbol A)=n,\\1,&r(\boldsymbol A)=n-1,\\0,&r(\boldsymbol A)<n-1.\end{cases}$$
 
-\>A, 0
+**分析** 运用 $\boldsymbol A\boldsymbol A^*=|\boldsymbol A|\boldsymbol E$ 证明．
 
-当r(A)=n-1时，由矩阵的秩的定义知，IA|中存在n-1阶子式不等于零，而A 由|A|的元素ag的代数余子式A,组成，故r(A")≥1.又r(A)=n-1,A=0,AA"=AE=0，得r(A)+r(A")≤n，而r(A)=n-1，故r(A")≤1（或A'的每一列均是Ax=0的解向量，因r(A)=n-1，故r(A')≤1)，)所以r(A')=1 . 若 AB=0 , 则B的列向量β,是Ax =0 的解向量,则由 n-r(A)=s 可知金部线性无关解向量的
+**证** 当 $r(\boldsymbol A)=n$ 时，$\boldsymbol A$ 可逆，$|\boldsymbol A|\neq0$，由 $\boldsymbol A\boldsymbol A^*=|\boldsymbol A|\boldsymbol E$ 知，$\boldsymbol A$ 和 $\boldsymbol A^*$ 均是可逆矩阵，故 $r(\boldsymbol A^*)=n$．（或两边取行列式，得 $|\boldsymbol A\boldsymbol A^*|=|\boldsymbol A||\boldsymbol A^*|=|\boldsymbol A||\boldsymbol E|=|\boldsymbol A|^n$，$|\boldsymbol A^*|=|\boldsymbol A|^{n-1}\neq0$，$r(\boldsymbol A^*)=n$．）
 
-个数为s, 其中 s 也代表解向量张成的解空间的维数.由 r(B)≤s =n-r(A),则r(A)+r(B)≤n
+当 $r(\boldsymbol A)=n-1$ 时，由矩阵的秩的定义知，$|\boldsymbol A|$ 中存在 $n-1$ 阶子式不等于零，而 $\boldsymbol A^*$ 由 $|\boldsymbol A|$ 的元素 $a_{ij}$ 的代数余子式 $A_{ij}$ 组成，故 $r(\boldsymbol A^*)\geqslant1$．又 $r(\boldsymbol A)=n-1,|\boldsymbol A|=0$，$\boldsymbol A\boldsymbol A^*=|\boldsymbol A|\boldsymbol E=\boldsymbol O$，得 $r(\boldsymbol A)+r(\boldsymbol A^*)\leqslant n$，而 $r(\boldsymbol A)=n-1$，故 $r(\boldsymbol A^*)\leqslant1$（或 $\boldsymbol A^*$ 的每一列均是 $\boldsymbol A\boldsymbol x=\boldsymbol O$ 的解向量，因 $r(\boldsymbol A)=n-1$，故 $r(\boldsymbol A^*)\leqslant1$），所以 $r(\boldsymbol A^*)=1$．
 
-当r(A)<n-1时，由A的秩的定义知，A|的代数余子式全部为零，即A"的全部元素为零，A"=O，
+当 $r(\boldsymbol A)<n-1$ 时，由 $\boldsymbol A$ 的秩的定义知，$|\boldsymbol A|$ 的代数余子式全部为零，即 $\boldsymbol A^*$ 的全部元素为零，$\boldsymbol A^*=\boldsymbol O$，故 $r(\boldsymbol A^*)=0$．
 
-故r(A)=0.
+> **注**（1）上述过程是可逆的，即 $r(\boldsymbol A)=n\Leftrightarrow r(\boldsymbol A^*)=n$，$r(\boldsymbol A)=n-1\Leftrightarrow r(\boldsymbol A^*)=1$，$r(\boldsymbol A)<n-1\Leftrightarrow r(\boldsymbol A^*)=0$．考研也考过这些．
+>
+> （2）由本题可知，$\boldsymbol A^*$ 的秩只有三种情况：$n,1,0$．对 $\boldsymbol A^*$ 的行（列）向量组而言，只有三种情况：$n$ 行（列）线性无关；$n$ 行（列）两两成比例；行（列）向量全部是零向量．
 
-注(1) 上述过程是可逆的, 即 r(A)=nr(A')=n, r(A)=n-1r(A)=1, r(A)<n-1r(A)=0.考研也考过这些
+### 四、等价矩阵和等价向量组
 
-(2)由本题可知，A 的秩只有三种情况：n, 1, 0 .对A' 的行（列）向量组而言，只有三种情况:
+(1) 向量组等价和矩阵等价是两个不同的概念．矩阵等价要同型，当然行数、列数都要相等；向量组等价要同维，但向量个数可以不等．
 
-n行（列）线性无关；n行（列）两两成比例；行（列）向量全部是零向量
+(2) $\boldsymbol A,\boldsymbol B$ 同型时，$\boldsymbol A\cong\boldsymbol B\Leftrightarrow r(\boldsymbol A)=r(\boldsymbol B)\Leftrightarrow\boldsymbol P\boldsymbol A\boldsymbol Q=\boldsymbol B(\boldsymbol P,\boldsymbol Q$ 是可逆矩阵$)$．
 
-## 一记佳结论
+(3) $\boldsymbol{\alpha}_i,\boldsymbol{\beta}_j(i=1,2,\cdots,s;j=1,2,\cdots,t)$ 同维，则
 
-## 等价矩阵和等价向量组
+$$\{\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s\}\cong\{\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t\}$$
 
-(1)向量组等价和矩阵等价是两个不同的概念.矩阵等价要同型，，当然行数、列数都要相等；向量组等价要同维，但向量个数可以不等，
+$\Leftrightarrow\{\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s\}$ 与 $\{\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t\}$ 可以相互表示
 
-(2)A,B同型时，A=Br(A)=r(B）PAQ=B(P,Q是可逆矩阵).
+$$\Leftrightarrow r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s)=r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t),\text{且可单方向表示，即只需知 }\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s\text{ 与 }\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$$
 
-(3)a;，β,(i=1,2,.…",s;j=1,2,.…,t)同维，则
+这两个向量组中的某一个向量组可由另一个向量组线性表示
 
-[α, α2, , as} =(β,β2,."", β,]
+$$\Leftrightarrow r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s)=r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t)=r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t)\text{（三秩相同）}.$$
 
-台{α，αz，…，α}与(β，β，…，β}可以相互表示 >前面证明过了台r(a,αz，",a)=r(β，β,""，β)，且可单方向表示，即只需知a，az，…，a,与β，β2，…，β,
+**例 3.12** 设向量组 (Ⅰ) $\boldsymbol{\alpha}_1=[1,0,2]^{\mathrm T}$，$\boldsymbol{\alpha}_2=[0,1,1]^{\mathrm T}$，$\boldsymbol{\alpha}_3=[2,-1,a+4]^{\mathrm T}$，向量组 (Ⅱ) $\boldsymbol{\beta}_1=[1,2,4]^{\mathrm T}$，$\boldsymbol{\beta}_2=[1,-1,a+2]^{\mathrm T}$，$\boldsymbol{\beta}_3=[3,3,10]^{\mathrm T}$，矩阵 $\boldsymbol A=\begin{bmatrix}1&0&2\\0&1&-1\\2&1&a+4\end{bmatrix}$，$\boldsymbol B=\begin{bmatrix}1&1&3\\2&-1&3\\4&a+2&10\end{bmatrix}$．问：
 
-这两个向量组中的某一个向量组可由另一个向量组线性表示 >判别法台r(a,αz,, a,)=r(β,β2,",β)=r(αj,αz,.", αs,β,β2,.., β,) (三秩相同).
+(1) $\boldsymbol A,\boldsymbol B$ 是否等价？说明理由；
 
-三秩相同，代表这三组向量表示同一个向量空间
+(2) 向量组 (Ⅰ) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 与 (Ⅱ) $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 是否等价？说明理由．
 
-> **例3.12 ““]='d()鲁[+{-“]=‘[““0]=‘[“‘]=()鲁**
+**分析** (1) 矩阵是否等价，求 $\boldsymbol A$ 和 $\boldsymbol B$ 的秩即可，看 $r(\boldsymbol A)$ 与 $r(\boldsymbol B)$ 是否相等；
 
-[1
+(2) 向量组 (Ⅰ)，(Ⅱ) 要等价，需要 $r(Ⅰ)=r(Ⅱ)=r(Ⅰ,Ⅱ)$．
 
-4]T，β,=[1,-1,a+2]T，β,=[3,3,10]T，矩阵A= -1 ,B= -1
+**解** 将 $\boldsymbol A,\boldsymbol B$ 合并，一起作初等行变换．
 
-[2 a+4 a+210
+$$[\boldsymbol A:\boldsymbol B]=\begin{bmatrix}1&0&2&\vdots&1&1&3\\0&1&-1&\vdots&2&-1&3\\2&1&a+4&\vdots&4&a+2&10\end{bmatrix}\to\begin{bmatrix}1&0&2&\vdots&1&1&3\\0&1&-1&\vdots&2&-1&3\\0&1&a&\vdots&2&a&4\end{bmatrix}$$
 
-问：a,和α,拼成的矩阵与矩阵B等价吗？答：显然不等价，它们都不是同型矩阵.矩阵等价是将一个矩阵转化成它的等价标准形，此过程中使何一个矩阵都是与原矩阵等价的矩阵，此过程中一个两列的矩阵不可能变成三列，三列的矩阵也不可能变成两列，但是此时可以讨论向量组等价(1)A，B是否等价？说明理由;(2)向量组（I）α，αz，α与（）β，β2，β,是否等价？说明理由.
+$$\to\begin{bmatrix}1&0&2&\vdots&1&1&3\\0&1&-1&\vdots&2&-1&3\\0&0&a+1&\vdots&0&a+1&1\end{bmatrix},$$
 
-(1)矩阵是否等价，求A和B的秩即可，看r(A)与r(B)是否相等；(2)向量组(I)，（IⅡ)要等价，需要r(I)=r(Ⅱ)=r(I,Ⅱ)
+$$[\boldsymbol B:\boldsymbol A]=\begin{bmatrix}1&1&3&\vdots&1&0&2\\2&-1&3&\vdots&0&1&-1\\4&a+2&10&\vdots&2&1&a+4\end{bmatrix}\to\begin{bmatrix}1&1&3&\vdots&1&0&2\\0&-3&-3&\vdots&-2&1&-5\\0&a-2&-2&\vdots&-2&1&a-4\end{bmatrix}$$
 
-将A，B合并，一起作初等行变换.
+$$\to\begin{bmatrix}1&1&3&\vdots&1&0&2\\0&1&1&\vdots&\dfrac23&-\dfrac13&\dfrac53\\0&a-2&-2&\vdots&-2&1&a-4\end{bmatrix}\to\begin{bmatrix}1&1&3&\vdots&1&0&2\\0&1&1&\vdots&\dfrac23&-\dfrac13&\dfrac53\\0&a&0&\vdots&-\dfrac23&\dfrac13&a-\dfrac23\end{bmatrix}.$$
 
--1  
-[A:B] =  
-a+4 a+2 10
+(1) 当 $a\neq-1$ 且 $a\neq0$ 时，$r(\boldsymbol A)=r(\boldsymbol B)=3\Leftrightarrow\boldsymbol A\cong\boldsymbol B$；
 
-a+1 I+ p
+当 $a=-1$ 时，$r(\boldsymbol A)=2\neq r(\boldsymbol B)=3$，$\boldsymbol A$ 不等价于 $\boldsymbol B$；
 
--5  
-[B:A]= -1  
-a-2 -2 -2 a-4  
-L4 a+210 a+4 (-4)倍
+当 $a=0$ 时，$r(\boldsymbol A)=3\neq r(\boldsymbol B)=2$，$\boldsymbol A$ 不等价于 $\boldsymbol B$．
 
-5-  
--3  
-a-2 -21-2  
--3
+(2) 当 $a\neq-1$ 且 $a\neq0$ 时，$r(\boldsymbol A)=r(\boldsymbol B)=3$，故由克拉默法则知 $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]\boldsymbol x=\boldsymbol{\beta}_i(i=1,2,3)$，以及 $[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]\boldsymbol y=\boldsymbol{\alpha}_j(j=1,2,3)$ 均有解，故 (Ⅰ)，(Ⅱ) 可相互表示，即 (Ⅰ) $\cong$(Ⅱ)；
 
-(1)当aα±-1且a±0时，r(A)=r(B)=3 AB;
+当 $a=-1$ 时，$r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=2$，$r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\beta}_3)=3$，$\boldsymbol{\beta}_3$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示，(Ⅰ) 与 (Ⅱ) 不等价；
 
-当a=-1时，r(A)=2±r(B)=3，A不等价于B;
+当 $a=0$ 时，$r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=3$，$r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3)=2$，$r(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3,\boldsymbol{\alpha}_j)=3(j=1,2,3)$，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 均不能由 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 线性表示，故 (Ⅰ) 与 (Ⅱ) 不等价．
 
-当a=0时，r(A)=3±r(B)=2,A不等价于B .
+### 五、向量空间（仅数学一）
 
-(2)当α≠-1且a0时，r(A)=r(B)=3，故由克拉默法则知[α,α2,α,x=β,(i=1,2,3)，以及[βi，β2，β,ly=a,(j=1,2,3)均有解，故（I)，（ⅡI)可相互表示，即（I）=（IⅡ);
+（数学二、数学三的考生也要看）
 
-当a=-1时，r(a，az，α)=2,r(a，az,，β)=3,β,不能由a，az,a,线性表示，（I)与（I)不等价；
+#### 1. 基本概念
 
-当a=0时，r(a,az,a,)=3, r(β,β2,β,)=2, r(β, β2, β,a,)=3(j=1, 2, 3),α,az,a,均不能由β，β2，β,线性表示，故（I）与（Ⅱ)不等价.
+若 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 是 $n$ 维向量空间 $\boldsymbol R^n$ 中的线性无关的有序向量组，则任一向量 $\boldsymbol{\alpha}\in\boldsymbol R^n$ 均可由 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 线性表示，记为
 
-向量空间（仅数学一） (数学二、数学三的考生也要看)
+$$\boldsymbol{\alpha}=a_1\boldsymbol{\xi}_1+a_2\boldsymbol{\xi}_2+\cdots+a_n\boldsymbol{\xi}_n,$$
 
-## 基本概念
+称有序向量组 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 是 $\boldsymbol R^n$ 的一个基，基向量的个数 $n$ 称为向量空间的维数，而 $[a_1,a_2,\cdots,a_n]$（$[a_1,a_2,\cdots,a_n]^{\mathrm T}$）称为向量 $\boldsymbol{\alpha}$ 在基 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 下的坐标，或称为 $\boldsymbol{\alpha}$ 的坐标行（列）向量．
 
-若，2，，是n维向量空间R"中的线性无关的有序向量组，则任一向量αR"均可由i，2，…，,线性表示，记为即5，5，…，5.可以张成这个n维空间 R"
+#### 2. 基变换、坐标变换
 
-a=a5, +a,5, +...+a,5n,
+**定理 8** 若 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n$ 和 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 是 $\boldsymbol R^n$ 中的两个基，且有关系
 
-称有序向量组，2，…，,是R”的一个基，基向量的个数n称为向量空间的维数，而[a，α2，…，an](La，a2，…，a,JT）称为向量a在基，2，…，,下的坐标，或称为α的坐标行（列）向量.
+$$[\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n]=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n]\begin{bmatrix}c_{11}&c_{12}&\cdots&c_{1n}\\c_{21}&c_{22}&\cdots&c_{2n}\\\vdots&\vdots&&\vdots\\c_{n1}&c_{n2}&\cdots&c_{nn}\end{bmatrix}=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n]\boldsymbol C,\quad(*)$$
 
-## ②基变换、坐标变换
+其中 $\boldsymbol C$ 的第 $j$ 列 $[c_{1j},c_{2j},\cdots,c_{nj}]^{\mathrm T}$ 为 $\boldsymbol{\eta}_j$ 在基 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 下的坐标．
 
-定理8若n，n2，…，n和i，52，，,是R"中的两个基，且有关系
+则 $(*)$ 式称为由基 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 到基 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n$ 的基变换公式，矩阵 $\boldsymbol C$ 称为由基 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 到基 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n$ 的过渡矩阵，$\boldsymbol C$ 的第 $i$ 列即是 $\boldsymbol{\eta}_i$ 在基 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 下的坐标，且过渡矩阵 $\boldsymbol C$ 是可逆矩阵．
 
-C12 Cin  
-[n, n2, ., n.]=[5, 52, C21 C22 C2n [5, 52, .., 5,]C,
+**定理 9** 设 $\boldsymbol{\alpha}$ 在基 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 和基 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n$ 下的坐标分别是 $\boldsymbol x=[x_1,x_2,\cdots,x_n]^{\mathrm T}$，$\boldsymbol y=[y_1,y_2,\cdots,y_n]^{\mathrm T}$，即
 
-(\*)
+$$\boldsymbol{\alpha}=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n]\boldsymbol x=[\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n]\boldsymbol y.$$
 
-LCnCn2 Cnn
+又由基 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n$ 到基 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n$ 的过渡矩阵为 $\boldsymbol C$，即
 
-n.=c,5, +c,5, +.+ch5,, [c, Ca, , c] 为 n.在5, 5, , 5, 下的坐标
+$$[\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n]=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n]\boldsymbol C,$$
 
-n.=c,5 +c, ++c., [c Cn,, c.,]为 n,在5, ,,, 5, 下的坐标
+则
 
-[n.=C.5,+Cm5, +..tm,，[cn, Can，…, c.]为n.在,2,…,下的坐标
+$$\boldsymbol{\alpha}=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n]\boldsymbol x=[\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_n]\boldsymbol y=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_n]\boldsymbol C\boldsymbol y,$$
 
-也可理解为矩阵方程A = BC则(\*)式称为由基i，52，，,到基n，n2，，n的基变换公式，矩阵C称为由基，32，…，,到基nt，n2，…，n的过渡矩阵，C的第i列即是n.在基i，52，…，3,下的坐标，且过渡矩阵C是可逆矩阵.
+得
 
-定理9设α在基，2，…，,和基，2，…，n下的坐标分别是=[，，…，,，=[y，
+$$\boldsymbol x=\boldsymbol C\boldsymbol y\text{ 或 }\boldsymbol y=\boldsymbol C^{-1}\boldsymbol x.\quad(**)$$
 
-y2,",y,JT,即  
-α =[i, 2, .., 5, Ix =[n, n2, .., n, ly
+$(**)$ 式称为坐标变换公式．
 
-又由基i，52，…，,到基n，n2，…，n,的过渡矩阵为C，即
+**例 3.13** 设 $\boldsymbol R^3$ 中两个基 (Ⅰ) $\boldsymbol{\alpha}_1=[1,1,0]^{\mathrm T}$，$\boldsymbol{\alpha}_2=[0,1,1]^{\mathrm T}$，$\boldsymbol{\alpha}_3=[1,0,1]^{\mathrm T}$，(Ⅱ) $\boldsymbol{\beta}_1=[1,0,0]^{\mathrm T}$，$\boldsymbol{\beta}_2=[1,1,0]^{\mathrm T}$，$\boldsymbol{\beta}_3=[1,1,1]^{\mathrm T}$．
 
-[n, n2, ..., n. ]=[i, 52, ..., 5,JC,
+(1) 求由基 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 到基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 的过渡矩阵；
 
-当使用新的基时，向量在不同基下的坐标发生改变
+(2) 已知 $\boldsymbol{\xi}$ 在基 (Ⅱ) $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 下的坐标为 $[1,0,2]^{\mathrm T}$，求 $\boldsymbol{\xi}$ 在基 (Ⅰ) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 下的坐标．
 
-a =[5, 52, ..., 5, x =[n, n2, .., nny =[5, 52, \*., 5,]Cy,
+**解** (1) 设 $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]\boldsymbol C$，其中 $\boldsymbol C$ 是过渡矩阵，则
 
-(\*\*)
+$$\boldsymbol C=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]^{-1}[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]=\begin{bmatrix}1&1&1\\0&1&1\\0&0&1\end{bmatrix}^{-1}\begin{bmatrix}1&0&1\\1&1&0\\0&1&1\end{bmatrix}=\begin{bmatrix}0&-1&1\\1&0&-1\\0&1&1\end{bmatrix}.$$
 
-## (\*\*)式称为坐标变换公式.
+(2) 设 $\boldsymbol{\xi}=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]\begin{bmatrix}1\\0\\2\end{bmatrix}$，则
 
-**例 3** .13 设3中两个基（I)α, =[1,1,0]T,, =[0,1,1]T,,=[1,0,1]T，（I)β, =[1,0,]T,
+$$\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]^{-1}[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]\begin{bmatrix}1\\0\\2\end{bmatrix}$$
 
-β, =[1, 1, 0]T, β, =[1, 1, 1]T .
+$$=\begin{bmatrix}1&0&1\\1&1&0\\0&1&1\end{bmatrix}^{-1}\begin{bmatrix}1&1&1\\0&1&1\\0&0&1\end{bmatrix}\begin{bmatrix}1\\0\\2\end{bmatrix}$$
 
-(1)求由基β，β2，β,到基ααzα,的过渡矩阵；;
+$$=\frac12\begin{bmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{bmatrix}\begin{bmatrix}1&1&1\\0&1&1\\0&0&1\end{bmatrix}\begin{bmatrix}1\\0\\2\end{bmatrix}=\frac12\begin{bmatrix}3\\1\\3\end{bmatrix},$$
 
-(2)已知在基（）β，β2，β下的坐标为[1,0,2]，求在基（I）α，α2，,下的坐标.
+得 $\boldsymbol{\xi}$ 在基 (Ⅰ) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 下的坐标为 $\begin{bmatrix}\dfrac32\\\dfrac12\\\dfrac32\end{bmatrix}$．
 
-(1)设[a,az,α,]=[βi，β2，β,JC，其中C是过渡矩阵，则
+**例 3.14** 设向量空间 $V$ 是由向量 $\boldsymbol{\alpha}_1=\begin{bmatrix}1\\0\\1\end{bmatrix}$，$\boldsymbol{\alpha}_2=\begin{bmatrix}1\\2\\3\end{bmatrix}$，$\boldsymbol{\alpha}_3=\begin{bmatrix}2\\2\\4\end{bmatrix}$ 张成的，即 $V=\operatorname{span}\{\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3\}=\{k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+k_3\boldsymbol{\alpha}_3\mid k_1,k_2,k_3\in\boldsymbol R\}$，则 $V$ 的一个规范正交基为______．
 
-[0 -1  
-C =[β, β2, β,}'[ai, a2, a, ] =
-
-[]
-
-(2)设=[a, α2, ,] x2 =[β1,β2,β,]0，则
-
-[2]
-
-[]
-
-[1]  
-X2 [a,,}'[β,β2,β,]  
-[2]  
-[X3
-
-[2]
-
--1
-
-得在基（I）α，αz，α,下的坐标为
-
-**例 3** .14 设向量空间V是由向量a,kα,+k,α,+kga,/kj，kz，k,ER)，则V的一个规范正交基为
-
-〇分析 a,=,+a,，且a,α,不成比例，则a,,,α,可张成3维空间中的2维子空间.
+**分析** $\boldsymbol{\alpha}_3=\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2$，且 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 不成比例，则 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 可张成 3 维空间中的 2 维子空间．
 
 ★施密特正交化：
 
-β, =α,,β, =a,  
-(β,β,)
+$$\boldsymbol{\beta}_1=\boldsymbol{\alpha}_1,\quad\boldsymbol{\beta}_2=\boldsymbol{\alpha}_2-\frac{(\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1)}{(\boldsymbol{\beta}_1,\boldsymbol{\beta}_1)}\boldsymbol{\beta}_1.$$
 
-如何理解施密特正交化的过程呢？给出两个原向量αi，αz，如何构造一个与α,垂直的向量呢？可以结合向量内积的定义加以理解.如图3-3所示，从向量α,向向量a,作垂线，得向量，则向量的长度为α,cos，方向为
+如何理解施密特正交化的过程呢？给出两个原向量 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$，如何构造一个与 $\boldsymbol{\alpha}_1$ 垂直的向量呢？可以结合向量内积的定义加以理解．如图 3-3 所示，从向量 $\boldsymbol{\alpha}_2$ 向向量 $\boldsymbol{\alpha}_1$ 作垂线，得向量 $\boldsymbol{\gamma}$，则向量 $\boldsymbol{\gamma}$ 的长度为 $\|\boldsymbol{\alpha}_2\|\cos\theta$，方向为 $\dfrac{\boldsymbol{\alpha}_1}{\|\boldsymbol{\alpha}_1\|}$，故向量 $\boldsymbol{\gamma}$ 为 $\|\boldsymbol{\alpha}_2\|\cos\theta\cdot\dfrac{\boldsymbol{\alpha}_1}{\|\boldsymbol{\alpha}_1\|}$，向量 $\boldsymbol{\beta}_2=\boldsymbol{\alpha}_2-\boldsymbol{\gamma}=\boldsymbol{\alpha}_2-\|\boldsymbol{\alpha}_2\|\cos\theta\cdot\dfrac{\boldsymbol{\alpha}_1}{\|\boldsymbol{\alpha}_1\|}$ 即为与 $\boldsymbol{\alpha}_1$ 垂直的向量，又因为
 
-故向量为[a,icos 0,~，向量β,=az-=a,-a,cos 即为与 α,垂直的向量，又因为
+$$\boldsymbol{\beta}_2=\boldsymbol{\alpha}_2-\|\boldsymbol{\alpha}_2\|\cos\theta\cdot\frac{\boldsymbol{\alpha}_1}{\|\boldsymbol{\alpha}_1\|}$$
 
-β, =a, -a,lcos.  
-\>β  
-=a, -a,ll,lcos0
+$$=\boldsymbol{\alpha}_2-\|\boldsymbol{\alpha}_1\|\|\boldsymbol{\alpha}_2\|\cos\theta\cdot\frac{\boldsymbol{\alpha}_1}{\|\boldsymbol{\alpha}_1\|^2}$$
 
-Ja
+$$=\boldsymbol{\alpha}_2-\frac{(\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1)}{(\boldsymbol{\beta}_1,\boldsymbol{\beta}_1)}\boldsymbol{\beta}_1,$$
 
-(β,β)
+> 图 3-3：向量 $\boldsymbol{\alpha}_2$ 向 $\boldsymbol{\alpha}_1$ 作垂线，$\boldsymbol{\gamma}$ 长度为 $\|\boldsymbol{\alpha}_2\|\cos\theta$，加方向为 $\|\boldsymbol{\alpha}_2\|\cos\theta\cdot\dfrac{\boldsymbol{\alpha}_1}{\|\boldsymbol{\alpha}_1\|}$．
 
-> 图3-3
+便得到了施密特正交化中的 $\boldsymbol{\beta}_2$．
 
-## 便得到了施密特正交化中的β2
+**解** 应填 $\dfrac1{\sqrt2}\begin{bmatrix}1\\0\\1\end{bmatrix}$，$\dfrac1{\sqrt6}\begin{bmatrix}-1\\2\\1\end{bmatrix}$．
 
-应填
+由题设可得 $\boldsymbol{\alpha}_3=\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2$，所以 $V$ 中的任意向量均可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性表示，又 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性无关，故 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 为向量空间 $V$ 的一个基，将其标准正交化，得
 
-由题设可得a,=α,+αz，所以V中的任意向量均可由α，αz线性表示，又αi，α,线性无关，故αi，α,为向量空间V的一个基，将其标准正交化，得
+$$\boldsymbol{\beta}_1=\boldsymbol{\alpha}_1=\begin{bmatrix}1\\0\\1\end{bmatrix},\quad\boldsymbol{\beta}_2=\boldsymbol{\alpha}_2-\frac{(\boldsymbol{\beta}_1,\boldsymbol{\alpha}_2)}{(\boldsymbol{\beta}_1,\boldsymbol{\beta}_1)}\boldsymbol{\beta}_1=\begin{bmatrix}-1\\2\\1\end{bmatrix},$$
 
-[1]  
-(β,, a2  
-β =α, = (  
-(βi, β)
+$$\boldsymbol{\gamma}_1=\frac1{\|\boldsymbol{\beta}_1\|}\boldsymbol{\beta}_1=\frac1{\sqrt2}\begin{bmatrix}1\\0\\1\end{bmatrix},\quad\boldsymbol{\gamma}_2=\frac1{\|\boldsymbol{\beta}_2\|}\boldsymbol{\beta}_2=\frac1{\sqrt6}\begin{bmatrix}-1\\2\\1\end{bmatrix},$$
 
--17
+从而 $\dfrac1{\sqrt2}\begin{bmatrix}1\\0\\1\end{bmatrix}$，$\dfrac1{\sqrt6}\begin{bmatrix}-1\\2\\1\end{bmatrix}$ 为向量空间 $V$ 的一个规范正交基．
 
-从而
+### 基础习题精练
 
-为向量空间V的一个规范正交基. 因为此向量空间的维数是2.
+**习题**
 
-## 基础习题精练
+**3.1** 设 $\boldsymbol A$ 是 4 阶矩阵，且 $|\boldsymbol A|=0$，则 $\boldsymbol A$ 中（　　）．
 
-3.1设A是4阶矩阵，且A=0，则A中（
+(A) 必有一列元素全为 0
 
-## (A)必有一列元素全为 0
+(B) 必有两列元素对应成比例
 
-## (B)必有两列元素对应成比例
+(C) 必有一列向量是其余列向量的线性组合
 
-## (C)必有一列向量是其余列向量的线性组合
+(D) 任一列向量是其余列向量的线性组合
 
-## (D)任一列向量是其余列向量的线性组合
+**3.2** 设 $\boldsymbol{\alpha}_1=\begin{bmatrix}0\\0\\c_1\end{bmatrix}$，$\boldsymbol{\alpha}_2=\begin{bmatrix}0\\1\\c_2\end{bmatrix}$，$\boldsymbol{\alpha}_3=\begin{bmatrix}1\\-1\\c_3\end{bmatrix}$，$\boldsymbol{\alpha}_4=\begin{bmatrix}-1\\1\\c_4\end{bmatrix}$，其中 $c_1,c_2,c_3,c_4$ 为任意常数，则下列向量组线性相关的为（　　）．
 
-[o] [o]
+(A) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$　　(B) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$
 
-[-1]  
-3.2设a, =
+(C) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$　　(D) $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$
 
-,其中c，C²，Cs，c为任意常数，则下列向量组线性
+**3.3** 设 $\boldsymbol{\alpha}_1=\begin{bmatrix}\lambda\\1\\1\end{bmatrix}$，$\boldsymbol{\alpha}_2=\begin{bmatrix}1\\\lambda\\1\end{bmatrix}$，$\boldsymbol{\alpha}_3=\begin{bmatrix}1\\1\\\lambda\end{bmatrix}$，$\boldsymbol{\alpha}_4=\begin{bmatrix}1\\\lambda\\\lambda^2\end{bmatrix}$．若向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 线性表示，则 $\lambda$ 的取值范围是（　　）．
 
-, 0 -1,α=  
-[5] [3] [C3  
-[C4]
+(A) $\{1,-1\}$　　(B) $\{\lambda\mid\lambda\in\boldsymbol R,\lambda\neq1\}$
 
-## 相关的为（ ).
+(C) $\{\lambda\mid\lambda\in\boldsymbol R,\lambda\neq-1\}$　　(D) $\{\lambda\mid\lambda\in\boldsymbol R,\lambda\neq1,\lambda\neq-1\}$
 
-(B) aj, a2, as
+**3.4** 设 $n(n\geqslant3)$ 维向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性无关，若向量组 $l\boldsymbol{\alpha}_2-\boldsymbol{\alpha}_1,m\boldsymbol{\alpha}_3-2\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_1-3\boldsymbol{\alpha}_3$ 线性相关，则 $m,l$ 应满足条件（　　）．
 
-(A) aj, az, as
+(A) $lm=6$　　(B) $lm=-6$　　(C) $l+m=6$　　(D) $l+m=-6$
 
-(D) az, as, a.s
+**3.5** 设向量组 (Ⅰ) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$ 的秩为 $r_1$，向量组 (Ⅱ) $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$ 的秩为 $r_2$，向量组 (Ⅲ) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$ 的秩为 $r_3$，则下列结论不正确的是（　　）．
 
-(C) a, ag, as
+(A) 若 (Ⅰ) 可由 (Ⅱ) 线性表示，则 $r_2=r_3$
 
-[a]
+(B) 若 (Ⅱ) 可由 (Ⅰ) 线性表示，则 $r_1=r_3$
 
-3.3设α= , αz =
+(C) 若 $r_1=r_3$，则 $r_2>r_1$
 
-,α = , α4 = .若向量组，αz，,可由α，z，线性表示，则
+(D) 若 $r_2=r_3$，则 $r_1\leqslant r_2$
 
-[2?
+**3.6** 设 $n$ 维向量组 (Ⅰ) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s$，(Ⅱ) $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$，记
 
-## 的取值范围是（ ).
+$$\boldsymbol A=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s],\quad\boldsymbol B=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t].$$
 
-(A) (1, -1)  
-(B) (a[aeR,+l)  
-(C)([R, ±-1)  
-(D)([R, 1, -1)
+则下列结论正确的是（　　）．
 
-3.4设n(n≥3)维向量组αi,αz,a,线性无关，若向量组 laz-α,ma,-2αz,a,-3a,线性相关，则m，l应满足条件（
+(A) 若 $r(Ⅰ)=r(Ⅱ)$，则 $\boldsymbol A\cong\boldsymbol B$
 
-(A) lm =6  
-(B) lm =-6  
-(C) / +m=6  
-(D) I+m =-6
+(B) 若 (Ⅰ) 可由 (Ⅱ) 线性表示，则 (Ⅰ) $\cong$(Ⅱ)
 
-3.5设向量组（I）α，αz，，α,的秩为，向量组（Ⅱ）β，β2，，β,的秩为，向量组（Ⅲ）a，α2，，αs，β，β2，，β,的秩为r，则下列结论不正确的是（
+(C) 若 $r(\boldsymbol A)=r(\boldsymbol B)$，且 (Ⅱ) 可由 (Ⅰ) 线性表示，则 (Ⅰ) $\cong$(Ⅱ)
 
-(A)若（I)可由（ⅡI)线性表示，则r=r
+(D) 若 $r(\boldsymbol A)=r(\boldsymbol B)$，则 (Ⅰ) $\cong$(Ⅱ)
 
-(B)若(I)可由（I)线性表示，则r=r
+**3.7** 设向量组 $\boldsymbol{\alpha}_1=[1,0,-1,2]^{\mathrm T}$，$\boldsymbol{\alpha}_2=[2,-1,-2,6]^{\mathrm T}$，$\boldsymbol{\alpha}_3=[3,1,t,4]^{\mathrm T}$ 线性无关，则参数 $t$ 满足______．
 
-(C)若r=r，则r>r
+**3.8** 已知 $\boldsymbol{\alpha}_1=[1,0,2,3]^{\mathrm T}$，$\boldsymbol{\alpha}_2=[1,1,3,5]^{\mathrm T}$，$\boldsymbol{\alpha}_3=[1,-1,a+2,1]^{\mathrm T}$，$\boldsymbol{\alpha}_4=[1,2,4,a+8]^{\mathrm T}$ 及 $\boldsymbol{\beta}_1=[1,1,b+3,5]^{\mathrm T}$．
 
-(D)若=，则r≤r
+(1) $a,b$ 为何值时，$\boldsymbol{\beta}$ 不能表示成 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 的线性组合？
 
-3.6设n维向量组(I)a，az，…,α，（I)β，β2，…,β,，记
+(2) $a,b$ 为何值时，$\boldsymbol{\beta}$ 有 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 唯一的线性表示式？并写出该表示式．
 
-A=[a, α2, ..", α, ], B=[βr, β2, .., β,] .
+**3.9** 求向量组
 
-## 则下列结论正确的是（
+$$\boldsymbol{\alpha}_1=[1,2,-5]^{\mathrm T},\boldsymbol{\alpha}_2=[2,-1,2]^{\mathrm T},\boldsymbol{\alpha}_3=[4,3,-8]^{\mathrm T},\boldsymbol{\alpha}_4=[7,-1,1]^{\mathrm T}$$
 
-(A)若r（I)=r（I)，则A=B
+的秩、极大线性无关组，并将其余向量由极大线性无关组线性表示．
 
-(B)若(I)可由(Ⅱ)线性表示，则(I)兰(Ⅱ)
+**3.10** 已知向量组 $\boldsymbol{\beta}_1=\begin{bmatrix}0\\1\\-1\end{bmatrix}$，$\boldsymbol{\beta}_2=\begin{bmatrix}a\\2\\1\end{bmatrix}$，$\boldsymbol{\beta}_3=\begin{bmatrix}b\\1\\0\end{bmatrix}$ 与向量组 $\boldsymbol{\alpha}_1=\begin{bmatrix}1\\2\\-3\end{bmatrix}$，$\boldsymbol{\alpha}_2=\begin{bmatrix}3\\0\\1\end{bmatrix}$，$\boldsymbol{\alpha}_3=\begin{bmatrix}9\\6\\-7\end{bmatrix}$ 具有相同的秩，且 $\boldsymbol{\beta}_3$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示，求 $a,b$ 的值．
 
-(C)若r(A)=r(B)，且(Ⅱ)可由(I)线性表示，则(I)兰(IⅡ)
+**3.11** 设 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 为两两正交的非零向量，证明：$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性无关．
 
-(D)若r(A)=r(B)，则(I)兰(I)
+**3.12**（仅数学一）已知 $\boldsymbol R^3$ 的两个基 $\boldsymbol{\alpha}_1=[1,0,-1]^{\mathrm T}$，$\boldsymbol{\alpha}_2=[2,1,1]^{\mathrm T}$，$\boldsymbol{\alpha}_3=[1,1,1]^{\mathrm T}$ 与 $\boldsymbol{\beta}_1=[0,1,1]^{\mathrm T}$，$\boldsymbol{\beta}_2=[-1,1,0]^{\mathrm T}$，$\boldsymbol{\beta}_3=[1,2,1]^{\mathrm T}$．
 
-3.7设向量组α,=[1,0，-1,2]T，α,=[2，-1，-2,6]T,α,=[3,1,t，4]线性无关，则参数t满足
+(1) 求由基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 到基 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 的过渡矩阵；
 
-3.8 已知 a, =[1, 0, 2, 3], α, =[1,1, 3, 5], α, =[1,-1, a+2, 1]T, α =[1, 2, 4, a+8] 及β, =[1,
+(2) 求 $\boldsymbol{\gamma}=[9,6,5]^{\mathrm T}$ 在这两个基下的坐标；
 
-1,b+3,5JT.
+(3) 求向量 $\boldsymbol{\delta}$，使它在这两个基下有相同的坐标．
 
-(1)a，b为何值时，β不能表示成a，αz，αs，a的线性组合？
+### 解答
 
-(2)a，b为何值时，β有α，αz，α3，α唯一的线性表示式？并写出该表示式，
+**3.1** (C) **解** 对于方阵 $\boldsymbol A$，由于 $|\boldsymbol A|=0\Leftrightarrow\boldsymbol A$ 的列（行）向量组线性相关，由向量组线性相关的充要条件即知 (C) 正确．
 
-## 3.9求向量组
+**3.2** (C) **解** 首先，当 $c_1=1$ 时，行列式 $|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3|=-1$，$|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4|=1$，所以此时向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 都线性无关，即选项 (A) 与 (B) 排除．
 
-α, =[1, 2, -5]T, α, =[2, -1, 2]T, α, =[4, 3, -8]T, a4 =[7, -1, 1]T
+其次，当 $c_2=0$，$c_3=c_4=1$ 时，行列式 $|\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4|=-2$，即此时向量组 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 也是线性无关的，选项 (D) 排除，故选 (C)．
 
-的秩、极大线性无关组，并将其余向量由极大线性无关组线性表示，
+事实上，当 $c_1=0$ 时，知 $\boldsymbol{\alpha}_1$ 为零向量，故 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 线性相关；当 $c_1\neq0$ 时，有
 
-[b]
+$$(c_3+c_4)\boldsymbol{\alpha}_1-c_1(\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4)=\boldsymbol O,$$
 
-[3]
+所以，对任意的常数 $c_1,c_3,c_4$ 而言，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 都是线性相关的．选 (C)．
 
-[o]
+**3.3** (C) **解** 若向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 线性表示，可知 $\boldsymbol{\alpha}_3$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 线性表示，所以方程组 $x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+x_3\boldsymbol{\alpha}_4=\boldsymbol{\alpha}_3$ 有解，其系数行列式
 
-3.10已知向量组β=1，β,=2，β=1与向量组α,= 02
+$$|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4|=\begin{vmatrix}\lambda&1&1\\1&\lambda&\lambda\\1&1&\lambda^2\end{vmatrix}=(\lambda^2-1)^2,$$
 
-[-3]  
-[-1]
+当 $|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4|=(\lambda^2-1)^2\neq0$，即 $\lambda\neq1,\lambda\neq-1$ 时，$\boldsymbol{\alpha}_3$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 线性表示．
 
-[o]
+当 $\lambda=1$ 时，有 $\boldsymbol{\alpha}_1=\boldsymbol{\alpha}_2=\boldsymbol{\alpha}_3=\boldsymbol{\alpha}_4=\begin{bmatrix}1\\1\\1\end{bmatrix}$，可知 $\boldsymbol{\alpha}_3$ 仍可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 线性表示；
 
--7
+当 $\lambda=-1$ 时，对增广矩阵 $\bar{\boldsymbol A}$ 作初等行变换：
 
-秩，且β,可由a，az，a,线性表示，求a，b的值，
+$$\bar{\boldsymbol A}=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4:\boldsymbol{\alpha}_3]=\begin{bmatrix}-1&1&1&1\\1&-1&-1&1\\1&1&1&-1\end{bmatrix}\to\begin{bmatrix}-1&1&1&1\\-1&1&1&1\\1&1&1&-1\end{bmatrix}\to\begin{bmatrix}1&-1&-1&1\\0&0&0&2\\0&2&2&-2\end{bmatrix}$$
 
-3.11设αj，αz，α,为两两正交的非零向量，证明：a，αz，α,线性无关.
+$$\to\begin{bmatrix}1&-1&-1&1\\0&1&1&-1\\0&0&0&1\end{bmatrix}\to\begin{bmatrix}1&0&0&0\\0&1&1&0\\0&0&0&1\end{bmatrix},$$
 
-3.12（仅数学一）已知R3的两个基a,=[1,0，-1]T，a,=[2,1,1]T，a,=[1,1,1]T与β,=[0,1,1]T
+可知 $r(\bar{\boldsymbol A})=3$，$r(\boldsymbol A)=2$，此时 $\boldsymbol{\alpha}_3$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 线性表示．
 
-β, =[-1, 1, 0]T, β, =[1, 2, 1]T .
+**3.4** (A) **解** $[l\boldsymbol{\alpha}_2-\boldsymbol{\alpha}_1,m\boldsymbol{\alpha}_3-2\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_1-3\boldsymbol{\alpha}_3]=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]\begin{bmatrix}-1&0&1\\l&-2&0\\0&m&-3\end{bmatrix}$．
 
-(1)求由基α，αz，,到基β，β2，β,的过渡矩阵；
+因为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性无关，所以 $r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3])=3$，则
 
-(2)求=[9,6,5]T在这两个基下的坐标;
+$$r([l\boldsymbol{\alpha}_2-\boldsymbol{\alpha}_1,m\boldsymbol{\alpha}_3-2\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_1-3\boldsymbol{\alpha}_3])=r\left(\begin{bmatrix}-1&0&1\\l&-2&0\\0&m&-3\end{bmatrix}\right)<3\text{（相关）},$$
 
-(3)求向量，使它在这两个基下有相同的坐标.
+$$\text{所以 }\begin{vmatrix}-1&0&1\\l&-2&0\\0&m&-3\end{vmatrix}=0,\text{ 则 }lm=6.$$
 
-3.1（C）解对于方阵A，由于A=0台A的列（行）向量组线性相关，由向量组线性相关的充要条件即知(C)正确.
+> **注** 本题与例 3.4 的方法二很相似，但这里 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 是 $n(n\geqslant3)$ 维列向量，故使用 $|\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3|$ 是不妥的，这里用到一个更一般的秩的结论：
+>
+> 若 $r(\boldsymbol A_{m\times n})=n$（列满秩），则 $r(\boldsymbol A_{m\times n}\boldsymbol B_{n\times s})=r(\boldsymbol B_{n\times s})$．
 
-3.2(C）解首先，当c,=1时，行列式a，αz，=-1,ai，αz，α=1，所以此时向量组α，αz,α,与α，αz，α.都线性无关，即选项(A)与(B)排除.
+**3.5** (C) **解** 这里 (Ⅰ) 显然可由 (Ⅲ) 线性表示，若再有 $r_1=r_3$，则 (Ⅰ) 和 (Ⅲ) 等价，此时 (Ⅲ) 便可由 (Ⅰ) 线性表示，即此时 (Ⅱ) 便可由 (Ⅰ) 线性表示，则 $r_2\leqslant r_1$，故 (C) 错误，同理可知 (D) 正确，而 (A) 和 (B) 显然是正确的．
 
-其次，当c=0，c,=c=1时，行列式αz，s，a=-2，即此时向量组αz，α，α也是线性无关的，选项(D)排除，故选(C)
+**3.6** (C) **解** $\boldsymbol A\cong\boldsymbol B$ 有一个大前提，要求同型．尽管 $r(\boldsymbol A)=r(Ⅰ)$，$r(\boldsymbol B)=r(Ⅱ)$，由 $r(Ⅰ)=r(Ⅱ)$ 可知 $r(\boldsymbol A)=r(\boldsymbol B)$，但 $\boldsymbol A,\boldsymbol B$ 未必同型，所以 $\boldsymbol A,\boldsymbol B$ 无等价可言，故 (A) 不成立．
 
-事实上，当c=0时，知α,为零向量，故α，αs，α线性相关；当c±0时，有
+(Ⅰ) $\cong$(Ⅱ) $\Leftrightarrow$(Ⅰ)，(Ⅱ) 可以相互线性表示．仅由 (Ⅰ) 可由 (Ⅱ) 线性表示不能说明 (Ⅰ) $\cong$(Ⅱ)，故 (B) 不成立．
 
-(c, +c )a, -c(a, +a,)=0 ,
+取 $\boldsymbol A=\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]$，$\boldsymbol B=\begin{bmatrix}0&1&-1\\0&0&0\\1&1&1\end{bmatrix}=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]$，$r(\boldsymbol A)=r(\boldsymbol B)=2$，但 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 和 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 之间不能相互表示，故 (D) 不成立．
 
-所以，对任意的常数cj，Cs，c而言，α，αs，a都是线性相关的.选(C).
+由排除法可知，应选 (C)．
 
-3.3(C）解若向量组α，，,可由α，αz，a线性表示，可知α,可由α，αz，线性表示，所以方程组x+xzα,+xa=a,有解，其系数行列式
+对于 (C)，由 $r(\boldsymbol A)=r(\boldsymbol B)$，知 $r(Ⅰ)=r(Ⅱ)$，并设其秩为 $r$，且设 (Ⅰ)，(Ⅱ) 的极大线性无关组分别为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_r$；$\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_r$．
 
-α, αz, α4=1 =(a2 -1)2 ,
+记向量组 (Ⅲ) 为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_s,\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_t$．由于 (Ⅱ) 可由 (Ⅰ) 线性表示，故 (Ⅰ) 的极大线性无关组也是 (Ⅲ) 的极大线性无关组，$r(Ⅲ)=r$，又任意 $r$ 个线性无关的向量为向量组 (Ⅲ) 的一个极大线性无关组，则 (Ⅱ) 的极大线性无关组也是 (Ⅲ) 的极大线性无关组，故 (Ⅰ) 中任一向量均可由 (Ⅱ) 的极大线性无关组线性表示，故 (Ⅰ)，(Ⅱ) 可相互表示，(Ⅰ) $\cong$(Ⅱ) 得证．
 
-当,,=(-1)0，即1,-1时，,可由,,线性表示.
+**3.7** $t\neq-3$ **解** $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]=\begin{bmatrix}1&2&3\\0&-1&1\\-1&-2&t\\2&6&4\end{bmatrix}\to\begin{bmatrix}1&2&3\\0&1&-1\\0&0&t+3\\0&2&-2\end{bmatrix}\to\begin{bmatrix}1&2&3\\0&1&-1\\0&0&t+3\\0&0&0\end{bmatrix}$，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性无关 $\Leftrightarrow t\neq-3$．
 
-当=1时,有α, =α,=,=α= 可知α,仍可由α，αz，α线性表示；
+**3.8** **解** 设 $\boldsymbol{\beta}=x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+x_3\boldsymbol{\alpha}_3+x_4\boldsymbol{\alpha}_4$，即
 
-[1]
+$$\begin{cases}x_1+x_2+x_3+x_4=1,\\x_2-x_3+2x_4=1,\\2x_1+3x_2+(a+2)x_3+4x_4=b+3,\\3x_1+5x_2+x_3+(a+8)x_4=5,\end{cases}\quad(*)$$
 
-当入=-1时，对增广矩阵A作初等行变换：
+对方程组的增广矩阵作初等行变换
 
--1  
-A=[a, α2, αia,] = -1  
--2  
--1
+$$\begin{bmatrix}1&1&1&1&\vdots&1\\0&1&-1&2&\vdots&1\\2&3&a+2&4&\vdots&b+3\\3&5&2&a+8&\vdots&5\end{bmatrix}\to\begin{bmatrix}1&1&1&1&\vdots&1\\0&1&-1&2&\vdots&1\\0&1&a&2&\vdots&b+1\\0&2&2&a+5&\vdots&2\end{bmatrix}\to\begin{bmatrix}1&1&1&1&\vdots&1\\0&1&-1&2&\vdots&1\\0&0&a+1&0&\vdots&b\\0&0&0&a+1&\vdots&0\end{bmatrix}.$$
 
-Lo0
+(1) 当 $a=-1$ 且 $b\neq0$ 时，方程组 $(*)$ 无解，此时 $\boldsymbol{\beta}$ 不能表示成 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 的线性组合．
 
-## -1 1倍加至
+(2) 当 $a\neq-1$ 时，因为方程组 $(*)$ 的系数行列式不等于零，所以该方程组有唯一解，即 $\boldsymbol{\beta}$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 线性表示，且表示式唯一．易求得
 
-10
+$$\boldsymbol{\beta}=-\frac{2b}{a+1}\boldsymbol{\alpha}_1+\frac{a+b+1}{a+1}\boldsymbol{\alpha}_2+\frac{b}{a+1}\boldsymbol{\alpha}_3+0\cdot\boldsymbol{\alpha}_4.$$
 
-/1倍加至可知r(A)=3,r(A)=2，此时α,不能由ai,αz，aα,线性表示.
+**3.9** **解** $[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4]=\begin{bmatrix}1&2&4&7\\2&-1&3&-1\\-5&2&-8&1\end{bmatrix}\to\begin{bmatrix}1&2&4&7\\0&-5&-5&-15\\0&12&12&36\end{bmatrix}\to\begin{bmatrix}1&2&4&7\\0&1&1&3\\0&1&1&3\end{bmatrix}=[\boldsymbol{\alpha}_1',\boldsymbol{\alpha}_2',\boldsymbol{\alpha}_3',\boldsymbol{\alpha}_4'].$
 
-[-1  
-3.4 (A解[la, -aj,ma,-2a2,a,-3a,]=[a,az,a,] -2  
--3
+由 $\boldsymbol{\alpha}_1',\boldsymbol{\alpha}_2',\boldsymbol{\alpha}_3',\boldsymbol{\alpha}_4'$ 知 $r(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4)=2$，极大线性无关组为 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$（不唯一），且 $\boldsymbol{\alpha}_3=2\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2$，$\boldsymbol{\alpha}_4=\boldsymbol{\alpha}_1+3\boldsymbol{\alpha}_2$．
 
-因为α,αz，α,线性无关，所以r([a，αz，α,)=3，则
+**3.10** **解** 因为 $\boldsymbol{\alpha}_1$ 和 $\boldsymbol{\alpha}_2$ 线性无关，$\boldsymbol{\alpha}_3=3\boldsymbol{\alpha}_1+2\boldsymbol{\alpha}_2$，所以向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性相关，且秩为 2，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 是它的一个极大线性无关组．
 
-{-1
+由于向量组 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 具有相同的秩，故 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 线性相关，从而
 
-r([lα, -α , ma, -2az, a -3a, I) =r -2 <3（相关),
+$$\begin{vmatrix}0&a&b\\1&2&1\\-1&1&0\end{vmatrix}=0,$$
 
--3
+由此解得 $a=3b$．
 
-[-1
+又 $\boldsymbol{\beta}_3$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示，从而可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 线性表示，所以 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\beta}_3$ 线性相关．于是
 
-所以1 -2 =0，则lm=6.
+$$\begin{vmatrix}1&3&b\\2&0&1\\-3&1&0\end{vmatrix}=0,$$
 
--3
+解得 $2b-10=0$，于是得 $a=15,b=5$．
 
-本题与例 3.4 的方法二很相似,但这里 aj, az, a,是 n(n≥3)维列向量,故使用|α,, α2, α|是不妥的，这里用到一个更一般的秩的结论:
+**3.11** **证明** 设有一组常数 $k_1,k_2,k_3$，使
 
-若r(Amx)=n（列满秩),则r(AmxBx)=r(Bx）.
+$$k_1\boldsymbol{\alpha}_1+k_2\boldsymbol{\alpha}_2+k_3\boldsymbol{\alpha}_3=\boldsymbol O,$$
 
-3.5(C）解这里（I)显然可由（Ⅲ)线性表示，若再有r=r，则（I）和（Ⅲ）等价，此时（Ⅲ）便可由（I)线性表示，即此时（IⅡ)便可由（I)线性表示，则r≤ri，故(C)错误，同理可知(D)正确，而(A)和(B)显然是正确的.
+两边与 $\boldsymbol{\alpha}_1$ 作内积，由 $(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2)=0$，$(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3)=0$ 得
 
-3.6(C) 解A=B有一个大前提，要求同型.尽管r(A)=r(I)，r(B)=r(I)，由r(I)= r (IⅡ)可知r(A)=r(B)，但A，B未必同型，所以A，B无等价可言，故(A)不成立.
+$$k_1(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_1)+k_2(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2)+k_3(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3)=k_1(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_1)=0,$$
 
-(I)=（Ⅱ)台（I)，（I)可以相互线性表示.仅由(I)可由(ⅡI)线性表示不能说明(I)兰（IⅡ)，故(B)不成立.
+又因为 $\boldsymbol{\alpha}_1\neq\boldsymbol O$，$(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_1)>0$，故 $k_1=0$．
 
-取A=0 1=[a,, a,1, B=
+同理可得 $k_2=0$，$k_3=0$，故 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性无关．
 
-=[β,β2,β,], r(A)=r(B)=2，但a,α,和β,β2,β,之间不能相互表示，故(D)不成立.
+**3.12** **解** (1) 设从基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 到基 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 的过渡矩阵是 $\boldsymbol C$，则
 
-由排除法可知，应选(C).
+$$[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]\boldsymbol C,$$
 
-对于(C)，由r(A)=r(B)，知r（I)=r（Ⅱ)，并设其秩为r，且设（I)，（Ⅱ)的极大线性无关组分别为a,a,….,ar;,β2,…,β,.
+故
 
-记向量组（Ⅲ）为α，αz，，α，β，β2，，β.由于（I）可由（I）线性表示，故（I）的极大线性无关组也是（Ⅲ）的极大线性无关组，r（Ⅱ)=r，又任意r个线性无关的向量为向量组（Ⅲ）的一个极大线性无关组，则（Ⅱ）的极大线性无关组也是（Ⅲ）的极大线性无关组，故（I）中任一向量均可由（ⅡI）的极大线性无关组线性表示，故（I），（ⅡI）可相互表示，（I）兰（IⅡ）得证.
+$$\boldsymbol C=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3]^{-1}[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3]$$
 
-[1  
--1  
-×(-1)  
-3.7t±-3 解[a,z,g  
-t+3  
--2
+$$=\begin{bmatrix}1&2&1\\0&1&1\\-1&1&1\end{bmatrix}^{-1}\begin{bmatrix}0&-1&1\\1&1&2\\1&0&1\end{bmatrix}=\begin{bmatrix}0&1&1\\-1&-3&-2\\2&4&4\end{bmatrix}.$$
 
-(-2)倍加至线性无关台t±-3
+(2) 设 $\boldsymbol{\gamma}$ 在基 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 下的坐标是 $[y_1,y_2,y_3]^{\mathrm T}$，即 $y_1\boldsymbol{\beta}_1+y_2\boldsymbol{\beta}_2+y_3\boldsymbol{\beta}_3=\boldsymbol{\gamma}$，亦即
 
-3.8解设β=xa+xzaz+xa+xa4，即
+$$\begin{cases}-y_2+y_3=9,\\y_1+y_2+2y_3=6,\\y_1+y_3=5,\end{cases}\text{ 解得 }y_1=0,y_2=-4,y_3=5.$$
 
-X +x +x, +x4 =1,  
-X2 -x +2x4 =1,
+设 $\boldsymbol{\gamma}$ 在基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 下的坐标是 $[x_1,x_2,x_3]^{\mathrm T}$，按坐标变换公式 $\boldsymbol x=\boldsymbol C\boldsymbol y$，有
 
-(\*)
+$$\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}0&1&1\\-1&-3&-2\\2&4&4\end{bmatrix}\begin{bmatrix}0\\-4\\5\end{bmatrix}=\begin{bmatrix}1\\2\\4\end{bmatrix},$$
 
-2x +3x, +(a+2)x, +4x =b +3,  
-3x) +5x, +x, +(a +8)x4 =5,
+可见 $\boldsymbol{\gamma}$ 在这两个基下的坐标分别是 $[1,2,4]^{\mathrm T}$ 和 $[0,-4,5]^{\mathrm T}$．
 
-## 对方程组的增广矩阵作初等行变换
+(3) 设 $\boldsymbol{\delta}=x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+x_3\boldsymbol{\alpha}_3=x_1\boldsymbol{\beta}_1+x_2\boldsymbol{\beta}_2+x_3\boldsymbol{\beta}_3$，即
 
--1  
-(-3)倍
-
-## 加至 a+2 b+3
-
-a+1  
-[0 a+1  
--2 a+5  
-8+p
-
-(1)当α=-1且b0时，方程组(\*)无解，此时β不能表示成αi，αz，αs，a 的线性组合.
-
-(2)当α≠-1时，因为方程组(\*)的系数行列式不等于零，所以该方程组有唯一解，即β可由αi，αz，s，α,线性表示，且表示式唯一.易求得
-
-2b a+b+1  
-+0.
-
-a,
-
-a+1  
-I+p a+1
-
-3.9解 [a, az, as, as]
-
-## 5倍加至 -5 -8
-
-12 12 36  
-12  
-[1
-
-[ai, a?, a', a'] .
-
-(-1)倍
-
-加至
-
-由知r(a，)=2，极大线性无关组为（不唯一），且=2z，=
-
-a, +3az :
-
-3.10解因为α,和a,线性无关，,=3a,+2αz，所以向量组α，αz，a,线性相关，且秩为2,αi，α,是它的一个极大线性无关组.
-
-由于向量组β，β2，β与a，αz，α,具有相同的秩，故β，β2，β,线性相关，从而
-
-bl
-
-1=0,
-
-## 由此解得a=3b.
-
-又β,可由α，αz，,线性表示，从而可由a，α,线性表示，所以a，αz，β,线性相关.于是
-
-3b  
-=0,
-
-解得2b-10=0，于是得a=15，b=5，
-
-3.11 证明设有一组常数k，k²，k,，使
-
-ka +k,a, +kga, =0,
-
-两边与a,作内积，由(α，a)=0，(a，)=0得
-
-k,(ar,a,)+k,(aj,a,)+k,(ar, a,)=k(aj,a,)=0,
-
-又因为α0，(α，a)>0，故=0.
-
-同理可得,=0，k,=0，故α，αz，,线性无关.
-
-3.12解(1)设从基αi，αz，α,到基β，β2，β,的过渡矩阵是C，则
-
-[βi, β2, β,]=[a , az2, a,]C,
-
-C=[a,, α2, a,]-'[βi, β2, β,]  
--1  
--1 -3 -2
-
-(2)设在基β，β2，β下的坐标是[y，2，，即β+2βyβ,=，亦即
-
--y2 +y, =9,
-
-+2+2y=6,解得y=0,2=-4,=5.
-
-[y+y, =5,
-
-设在基a，αz，a,下的坐标是[x，x，,]，按坐标变换公式x=Cy，有
-
-X2 -1 -3 -2  
--4
-
-可见在这两个基下的坐标分别是[1，2，4]T和[0，-4，5]T
-
-(3)设=x++a=xβ+x+，即
-
-x (a -β)+x, (az -β,)+xg(ag -β,)=0,
+$$x_1(\boldsymbol{\alpha}_1-\boldsymbol{\beta}_1)+x_2(\boldsymbol{\alpha}_2-\boldsymbol{\beta}_2)+x_3(\boldsymbol{\alpha}_3-\boldsymbol{\beta}_3)=\boldsymbol O,$$
 
 亦即
 
-X +3x, =0,
+$$\begin{cases}x_1+3x_2=0,\\-x_1-x_3=0,\\-2x_1+x_2=0,\end{cases}\text{ 解得 }x_1=x_2=x_3=0.$$
 
---=0，解得===0.
-
-[-2x +x2 =0,
-
-所以，仅零向量在这两个基下有相同的坐标.
-
-## 页边批注与图注残片
-
-> 以下为扫描页边的图注、思维导图标签与手写批注的 OCR 残片，非正文，已集中列于讲末，未按原位置排入正文。
-
-- 向量定义
-- 向量的内积与正交
-- 正交矩阵
-- 线性组合
-- 能表示
-- 线性表示
-- 不能表示
-- 相关
-- 线性相关性
-- 无关
-- 判别的七大定理
-- 定义
-- 极大线性无关组
-- 求法
-- 向量组的秩
-- 重要定理和公式
-- 概念 坐标
-- 维数
-- 变换公式
-- 过渡矩阵
-- 向量组
-- a,无论如何伸缩都表示不了α,
-- n维列向量 可看成n行1列矩阵
-- (a, β)一→ 点积
-- IlαI·lβI 向量的模
-- \>数与数之间夹角为0
-- 又若Iαl=Ilβ=1,，则 AA E.
-- 比如α
-- 计j,
-- 满足a,aj
-- 如果将此2阶正交矩阵作用
-- 形象表达，如图3-1
-- 在正交矩阵作用下，向量
-- 时针旋转了 改变位置.
-- 刁最大值
-- 最小值
-- 一个向量作为向量组的情形：
-- ①如果a=0，叫作线性相关：
-- ②如果a≠0，叫作线性无关
-- 是线性无关的，但
-- 高维空间能表示低维空间，低维空间不
-- 能表示高维空间
-- 方程组形式
-- n个方程，m个未知量的方程组
-- \>向量组形式
-- X,在方程组里叫解,在向量组里叫
-- 组合的系数
-- 如果n>m，①见第4讲：
-- \>考试中都是（1）与（2）的出题形式
-- β在由a,a2，,as张成的空间中
-- 增广矩阵
-- \>β不在由a,az,",a,张成的空间中
-- \>转化成方程组问题
-- 10化为行阶梯
-- 形矩阵 a-1
-- 1倍加至
-- (-1)倍
-- -1 -2 加至
-- 范德蒙德行列式
-- 线性无关=a，az，，a,线性无关.
-- 一组向量中，找出“躺平”
-- 的向量，剥下的就是我们这
-- 其中向量的“身份”可能发
-- 生转变，即极大线性无关组
-- 不唯一
-- 向量组等价要同维：
-- (I)，(I)等价r(I)=r(Ⅱ)=r(I,Ⅱ)
-- 向量组中极大线性无关组张成的空间维数
-- 加至(-2)倍
-- 加至
-- 互换
-- (-4)倍
-- 14 10 加至
-- 求极大线性无关组的
-- 步骤：
-- 1倍
-- ①将列向量们组成矩阵
-- A，作初等行变换，化
-- 为行阶梯形矩阵，并确
-- -4 加至
-- 定r(A) ;
-- ②按列找出一个秩为
-- r(A)的子矩阵，即为
-- 一个极大线性无关组.
-- 只有三个向量有用，也就是极大无关组
-- 有时[a,α,,…, a,]看起来比
-- 较复杂，我们通过初等行变换
-- 化为较简单的[β,β,,…,β,]
-- 推荐只作行变换
-- .你是否看出来其中的道理了？若未
-- 则CB=（）.
-- 若用待定系数法求矩阵C
-- 理解矩阵的含义
-- \>4维空间中的2维子空间
-- ，a，在基，a
-- 下的坐标矩阵
-- 选a，az的原因是B=[as，a,].
-- 故选(D).
-- 留到第 5 讲再研究,
-- 如 a, =α2
-- 秩相同的同型矩阵，它们一定
-- 可以相互转化
-- B是由A经过若千次初等行变
-- \>判别法
-- 换、初等列变换得到的
-- 两个向量组等价，实际上它们
-- 表示同一个向量空间
-- .问：
-- (-2)倍加至
-- (-1)倍加至
-- (-2)倍
-- 加至 -3 -31-2
-- )2倍
-- a-4匕加至
-- 求秩可以列变换，两列互换后可能更清楚
-- 确定唯一的过渡矩阵C
-- x=Cy或y=C-x .
-- 张成的，即V=span(aj，az，as} =
-- 长度：la,icose
-- 加方向： a,icos
-- 这里填两个向量而不是三个向量，这是
-- 习题
-- 具有相同的
-- \1倍加至
-- t+3 (-2)倍
-- -2 加至
-- (-2)倍 [1
-- b+1加至
-- -1加至 -5 -5 -15
+所以，仅零向量在这两个基下有相同的坐标．

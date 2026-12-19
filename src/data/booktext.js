@@ -63,7 +63,7 @@ export const textBooks = [
     id: 'book-zy-30j-xd', subject: 'math',
     title: '2027 张宇考研数学基础30讲·线性代数分册', author: '张宇',
     edition: '2027 版', publisher: '北京理工大学出版社', pages: 206,
-    note: '据公开流传的 2027 版《基础30讲·线性代数分册》扫描件逐页 OCR 收录第 0–6 讲（零基础课——线性代数入门、行列式、矩阵、向量组、线性方程组、特征值与特征向量、二次型）：基础知识结构、基础内容精讲、例题与基础习题精练按书内页顺序整理为文字稿；第 1 讲《行列式》、第 2 讲《矩阵》已对照原扫描件逐页重校（LaTeX 公式、原书图注保留），其余各讲仍为 OCR 阅读稿，公式、矩阵与图形符号存在识别误差，请以原书为准。',
+    note: '据公开流传的 2027 版《基础30讲·线性代数分册》扫描件逐页 OCR 收录第 0–6 讲（零基础课——线性代数入门、行列式、矩阵、向量组、线性方程组、特征值与特征向量、二次型）：基础知识结构、基础内容精讲、例题与基础习题精练按书内页顺序整理为文字稿；全 7 讲（第 0–6 讲）均已对照原扫描件逐页重校（LaTeX 公式、原书图注保留），请以原书为准。',
     text: { base: 'booktext/zy-30j-xd', md: true, math: true, sections: zy30jxd.chapters.reduce((n, c) => n + c.children.length, 0), chars: zy30jxd.chars },
     chapters: zy30jxd.chapters
   },

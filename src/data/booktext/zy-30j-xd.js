@@ -2,7 +2,7 @@
 export default {
  "book": "zy-30j-xd",
  "title": "2027 张宇考研数学基础30讲·线性代数分册",
- "chars": 237958,
+ "chars": 428508,
  "fmt": "markdown",
  "chapters": [
   {

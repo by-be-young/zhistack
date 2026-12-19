@@ -1,1520 +1,947 @@
 # 第6讲 二次型
 
-> 本讲由原书扫描件 OCR 自动识别整理，公式、矩阵与插图的符号存在识别误差，仅作阅读参考，请以原书为准。
+> 本讲已对照原书扫描件逐页校对，公式改用 LaTeX 重排；原书插图以文字图注保留。
 
 ## 基础知识结构
 
-## 二次型的定义与矩阵表示
-
-## ★化二次型为标准形与规范形
-
-对图形来说，封闲和兆封闲 (此为这一讲的核心)都很重要凡是正定二次型，在3维空间中是抛物面形状的，用z=1去截，如图所示，截出来的是一条封阅的曲线
-
-## 正定二次型
-
-在4维空间中，用z=1去切，切成的是一个椭球面类的图形，如图所示
-
-## (也是封闭的)
+- **二次型的定义与矩阵表示**
+- **★化二次型为标准形与规范形**（此为这一讲的核心）
+  - 配方法
+  - 正交变换法
+  - 合同
+  - 惯性定理
+- **正定二次型**
+  - 定义
+  - 充要条件
+  - 必要条件
+  - 判定
 
 ## 基础内容精讲
 
 二次型是将相似理论应用在一个重要的研究对象（二次齐次式）上
 
-## 二次型的定义及其矩阵表达式
+### 一、二次型的定义及其矩阵表达式
 
-n元变量，x2，，x,的二次齐次多项式 令a2=a21，故a2+a2= 2aj2x2
+$n$ 元变量 $x_1,x_2,\cdots,x_n$ 的二次齐次多项式
 
-f(i, X2,.., x,)=ax +2ai2xx +...+2anxn
+$$f(x_1,x_2,\cdots,x_n)=a_{11}x_1^2+2a_{12}x_1x_2+\cdots+2a_{1n}x_1x_n+a_{22}x_2^2+\cdots+2a_{2n}x_2x_n+\cdots+a_{nn}x_n^2$$
 
-（当i=j=l时，,=)< +a\*2 +..+2a2nXxn
+称为 $n$ 元二次型，简称二次型．
 
-+..
+考研只研究系数 $a_{ij}\in\mathbf{R}$（$i\leqslant j$；$i,j=1,2,\cdots,n$）的情况，故称此二次型 $f$ 为实二次型．
 
-称为n元二次型，简称二次型，
+因为 $x_ix_j=x_jx_i$，若令 $a_{ij}=a_{ji}$（$i,j=1,2,\cdots,n$），则 $2a_{ij}x_ix_j=a_{ij}x_ix_j+a_{ji}x_jx_i$，于是
 
-考研只研究系数a,eR(i≤j；i，j=1，2，…，n)的情况，故称此二次型f为实二次型，
+$$f(x_1,x_2,\cdots,x_n)=a_{11}x_1^2+a_{12}x_1x_2+\cdots+a_{1n}x_1x_n+a_{21}x_2x_1+a_{22}x_2^2+\cdots+a_{2n}x_2x_n+\cdots+a_{n1}x_nx_1+a_{n2}x_nx_2+\cdots+a_{nn}x_n^2 \qquad(*)$$
 
-因为xx,=x，若令ag=an(i,j=1,2，…，n)，则2agxx,=agx,+a，于是
+$$=\sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}x_ix_j,\quad\text{典型的二次齐次式} \qquad(**)$$
 
-f(x, X2, \*\*,.)=a +a2x, +..+ainx, +a2x2x +a2x? +..+a2nx, +...+  
-anx,X +an2Xx, +...+ax?
+其中 $(*)$ 式称为完全展开式，$(**)$ 式称为和式．令
 
-(\*)
+$$\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}\end{bmatrix},\quad \boldsymbol{x}=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix},$$
 
-(\*\*)其中(\*)式称为完全展开式，(\*\*)式称为和式.令
+则二次型可表示为
 
-f(x x2)=a.,X +2aixx2 +a22x2  
-a12  
-a2n X2  
-a12  
-A=  
-,x=  
-Lan!an2
+$$f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x} \tag{***}$$
 
-a.
+$(***)$ 式称为二次型 $f(x_1,x_2,\cdots,x_n)$ 的矩阵表达式，实对称矩阵 $\boldsymbol{A}$ 称为二次型 $f(\boldsymbol{x})$ 的矩阵．这里需要着重多说几句．
 
-=x"Ax
-
-## 则二次型可表示为
-
-f(x)=x Ax .
-
-(\*\*\*)
-
-(\*\*\*)式称为二次型f(x，x2，，x）的矩阵表达式，实对称矩阵A称为二次型f(x)的矩阵.这里需要着重多说几句
-
-二次型的矩阵A是一个对称矩阵，其中A=(a，）n，a=aj，即满足AT=A.为什么要强调这一点？
+二次型的矩阵 $\boldsymbol{A}$ 是一个对称矩阵，其中 $\boldsymbol{A}=(a_{ij})_{n\times n}$，$a_{ij}=a_{ji}$，即满足 $\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}$．为什么要强调这一点？
 
 事实上，一个二次型可以有不同的写法，例如三元二次型
 
-f(x, x2, )=X +x +x +4x)
+$$f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+4x_1x_2,$$
 
-## 可以写成
+可以写成
 
-f(x, x2, xg)=x +x2 +x +x)+3x2m),
+$$f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+x_1x_2+3x_2x_1,$$
 
-## 也可以写成
+也可以写成
 
-f(，x2，)=+x++2x+2x将“4”拆成"2"和“2"等.对应的用矩阵表示也有多种形式：
+$$f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2x_1x_2+2x_2x_1.$$
 
-X2 =[x,4x, +X2,X]X2  
-f(,X2,)=[,X2,
+等．对应的用矩阵表示也有多种形式：
 
-[]
+$$f(x_1,x_2,x_3)=[x_1,x_2,x_3]\begin{bmatrix}1&4&0\\0&1&0\\0&0&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=[x_1,4x_1+x_2,x_3]\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$$
 
-=[，X2，X3  
-X2
+（①）
 
-今后研究的时候，f一定
+$$=[x_1,x_2,x_3]\begin{bmatrix}1&1&0\\3&1&0\\0&0&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$$
 
-要写成对称矩阵，保证
+（②）
 
-(A+A)
+$$=[x_1,x_2,x_3]\begin{bmatrix}1&2&0\\2&1&0\\0&0&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$$
 
-## 唯一性.
+（③）
 
-=[X, X2, X3  
-X2
+这样，代表二次型的矩阵就不唯一了，不利于研究二次型问题．现在我们立了“规矩”，规定二次型的矩阵必须是对称矩阵，代表二次型的矩阵就是唯一的．所以只有对称矩阵才是二次型的矩阵，也只有用对称矩阵表达的式子才是二次型的矩阵表达式，上面第③种形式是按“规矩”写的．
 
-实对称矩阵一定可以相似对角化，即实对称矩阵一定可以用正交矩阵相似对角化.
+**例 6.1** 写出三元二次型 $f(x_1,x_2,x_3)=2x_1^2+2x_2^2+2x_3^2-2x_1x_2-2x_2x_3+2x_1x_3$ 的二次型矩阵 $\boldsymbol{A}$．
 
-这样，代表二次型的矩阵就不唯一了，不利于研究二次型问题.现在我们立了“规矩”，规定二次型的矩阵必须是对称矩阵，代表二次型的矩阵就是唯一的.所以只有对称矩阵才是二次型的矩阵，也只有用对称矩阵表达的式子才是二次型的矩阵表达式，上面第③种形式是按“规矩”写的.
+**解** 将二次型表示成矩阵形式是基本要求，方法：$\boldsymbol{A}$ 的主对角线元素 $a_{ii}$ 是平方项 $x_i^2$ 的系数，$a_{ij}$ 是混合项 $x_ix_j$ 的系数的 $\dfrac12$，即
 
-**例 6** .1 写出三元二次型f(x，x2，x)=2x+2x +2x-2x2-2xz +2x, 的二次型矩阵A.
+$$f(x_1,x_2,x_3)=[x_1,x_2,x_3]\begin{bmatrix}2&-1&1\\-1&2&-1\\1&-1&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix},$$
 
-将二次型表示成矩阵形式是基本要求，方法：A的主对角线元素α是平方项x?的系数，α,是混合项xx,的系数的
+得
 
-f(x, X2, x)=[x, x2, x] -1 x2
+$$\boldsymbol{A}=\begin{bmatrix}2&-1&1\\-1&2&-1\\1&-1&2\end{bmatrix}.$$
 
-A=  
--1  
-A(=AT)
+> **注** 系数矩阵 $\boldsymbol{A}$ 的秩即为二次型 $f(\boldsymbol{x})$ 的秩．比如本题中，$\boldsymbol{A}=\begin{bmatrix}2&-1&1\\-1&2&-1\\1&-1&2\end{bmatrix}$，其秩 $r(\boldsymbol{A})=3$，故其对应的二次型的秩也是 3．
 
-[2 -117
+### 二、合同变换，二次型的合同标准形、规范形
 
-系数矩阵 A 的秩即为二次型f(x)的秩. 比如本题中， A=-1 2 -1 ,其秩r(A)=3,
+#### 1. 线性变换的定义
 
-1 -1 2]
+对于 $n$ 元二次型 $f(x_1,x_2,\cdots,x_n)$，若令
 
-## 故其对应的二次型的秩也是 3.
+$$\begin{cases}
+x_1=c_{11}y_1+c_{12}y_2+\cdots+c_{1n}y_n,\\
+x_2=c_{21}y_1+c_{22}y_2+\cdots+c_{2n}y_n,\\
+\cdots\cdots\\
+x_n=c_{n1}y_1+c_{n2}y_2+\cdots+c_{nn}y_n,
+\end{cases} \tag{*}$$
 
-合同变换，二次型的合同标准形、规范形
 
-## 线性变换的定义
+记 $\boldsymbol{x}=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}$，$\boldsymbol{C}=\begin{bmatrix}c_{11}&c_{12}&\cdots&c_{1n}\\c_{21}&c_{22}&\cdots&c_{2n}\\\vdots&\vdots&&\vdots\\c_{n1}&c_{n2}&\cdots&c_{nn}\end{bmatrix}$，$\boldsymbol{y}=\begin{bmatrix}y_1\\y_2\\\vdots\\y_n\end{bmatrix}$，则 $(*)$ 式可写为
 
-## 即n元函数
+$$\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y},$$
 
-对于(n元二次型f(x，x2，…，x），若令
+其中 $(*)$ 式称为线性变换．若线性变换的系数矩阵 $\boldsymbol{C}$ 可逆，即 $|\boldsymbol{C}|\neq0$，则称为可逆线性变换．现给出 $f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$，令 $\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y}$，则
 
-特殊的n元函数，每一项 把所有x换成y，x可以用
+$$f(\boldsymbol{x})=(\boldsymbol{C}\boldsymbol{y})^{\mathrm{T}}\boldsymbol{A}(\boldsymbol{C}\boldsymbol{y})=\boldsymbol{y}^{\mathrm{T}}(\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C})\boldsymbol{y}.$$
 
-## 都是二次的
+记 $\boldsymbol{B}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}$，则
 
-## [补充]想到二重积分换元
+$$f(\boldsymbol{x})=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{y}=g(\boldsymbol{y}).$$
 
-## 法中的线性变换
+此时，二次型 $f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$ 通过线性变换 $\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y}$ 得到一个新二次型 $g(\boldsymbol{y})=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{y}$．
 
-(\*)
+#### 2. 矩阵合同的定义与性质
 
-[x = au +bv,
+考生不难发现，上述二次型 $f(\boldsymbol{x})$ 与 $g(\boldsymbol{y})$ 的系数矩阵 $\boldsymbol{A}$ 与 $\boldsymbol{B}$ 有下述关系
 
-并且
+$$\boldsymbol{B}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C},$$
 
-y =cu +dv,  
-Cniyi+cniy  
-x=au+by,
+这种关系叫什么呢？下面就给出数学上的描述．
 
-## 则不属于线性变换
+**定义** 设 $\boldsymbol{A},\boldsymbol{B}$ 为 $n$ 阶矩阵，若存在可逆矩阵 $\boldsymbol{C}$，使得
 
-y=uy,
+$$\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{B},$$
 
-## 这里是乘法 （只能有加法和数乘）
+则称 $\boldsymbol{A}$ 与 $\boldsymbol{B}$ 合同，记作 $\boldsymbol{A}\simeq\boldsymbol{B}$．此时称其对应的二次型 $f(\boldsymbol{x})$ 与 $g(\boldsymbol{y})$ 为合同二次型．
 
-## 实数求变量
+可以看出，在二次型背景下，$\boldsymbol{A}$ 表征的是 $f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$ 的“形态”，$\boldsymbol{B}$ 表征的是 $g(\boldsymbol{y})=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{y}$ 的“形态”，但是毕竟 $f(\boldsymbol{x})=g(\boldsymbol{y})$ 是同一个东西，之所以 $\boldsymbol{A},\boldsymbol{B}$ 分别表征了不同的“形态”，无非是因为在 $\boldsymbol{x}=[x_1,x_2,\cdots,x_n]^{\mathrm{T}}$ 的参照系下与在 $\boldsymbol{y}=[y_1,y_2,\cdots,y_n]^{\mathrm{T}}$ 的参照系下看到的是同一个事物的不同“形态”罢了．
 
-C12  
-记x= , C=C21 C22 C2n  
-X2
+后面会知道，如果 $\boldsymbol{C}^{-1}=\boldsymbol{C}^{\mathrm{T}}$，称 $\boldsymbol{C}$ 为正交矩阵，这是一种特殊的可逆线性变换．在变换 $\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y}$ 下，如果 $\boldsymbol{C}^{-1}\neq\boldsymbol{C}^{\mathrm{T}}$，这种可逆线性变换一般会改变图形的形状，使其“扭曲”，但图形的类型不会变，比如 $f=1$，原来是封闭曲面，可逆线性变换后仍是封闭曲面．若在 $\boldsymbol{x}=[x_1,x_2,x_3]^{\mathrm{T}}$ 的参照系下，“$f(\boldsymbol{x})=$ 某常数 $a$”的图形是“正”着放的，如图 6-1 所示，则在 $\boldsymbol{y}=[y_1,y_2,y_3]^{\mathrm{T}}$ 的参照系下，“$g(\boldsymbol{y})=$ 某常数 $a$”的图形是“歪”着放的，如图 6-2 所示（考生只需将头稍稍歪一下，使 $y_3$ 轴平行于你的鼻梁，即可看到图形在 $\boldsymbol{y}=[y_1,y_2,y_3]^{\mathrm{T}}$ 的参照系下的“歪”的形态）．
 
-LCnlCn2
+> 图 6-1：坐标系中 $f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=$ 某常数 $a$ 的封闭曲面（椭球面类），经 $\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y}$、$\boldsymbol{C}^{-1}=\boldsymbol{C}^{\mathrm{T}}$ 正交变换前后的示意．
 
-[yn..
+> 图 6-2：同一封闭曲面在 $\boldsymbol{y}$ 参照系下“歪”放的示意，$g(\boldsymbol{y})=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{y}=$ 某常数 $a$．
 
-x =Cy,
-
-f(x)=x'Ax，令x =Cy，则
-
-## \>变换手段
-
-将A换成了 CTAC T(x)=3x:照着二次型写\*T.3.xⅡ一个数)
-
-## 用“穿脱原则”打开
-
-f(x)=(Cy)T A(Cy)= yT(CTAC)y +=2)(2y)T.3.2y 通过线性变换
-
-= yT.2-3.2.y 3x² =12y2
-
-记B=CTAC，则 这个过程即为合同变换
-
-= 4.3y2  
-12y2  
-f(x)=yTBy=g(y).
-
-此时，二次型f(x)=xTAx通过线性变换x=Cy得到一个新二次型g(y)=yTBy.
-
-唯一对应二次型的矩阵A,
-
-## 矩阵合同的定义与性质
-
-考生不难发现，上述二次型f(x)与g(y)的系数矩阵A与B有下述关系
-
-B=CTAC,
-
-这种关系叫什么呢？下面就给出数学上的描述.
-
-定义设A，B为n阶矩阵，若存在可逆矩阵C，使得
-
-CTAC =B,
-
-则称A与B合同，记作A=:B.此时称其对应的二次型f(x)与g(y)为合同二次型
-
-## 二合同
-
-## 三等价
-
-～相似
-
-再如：一个二次型从原来空间到另外一个新
-
-## 不是一个表达形式而已
-
-可以看出，在二次型背景下，A表征的是f(x)=xTAx的“形态”，B表征的是g(y)=yTBy的“形态”，但是毕竟f(x)=g(y)是同一个东西，之所以A，B分别表征了不同的“形态”，无非是因为在x=[x，x2，…，x,JT的参照系下与在y=[y，2，，,J的参照系下看到的是同一个事物的不同“形态”罢了.
-
-后面会知道，如果C-1=CT，称C为正交矩阵，这是一种特殊的可逆线性变换.在变换x=Cy下，如果C-+CT，这种可逆线性变换一般会改变图形的形状，使其“扭曲”，但图形的类型不会变，比如f=1，原来是封闭曲面，可逆线性变换后仍是封闭曲面.若在x=[x，x²，x,］的参照系下，“f(x)=某常数a”的图形是“正”着放的，如图6-1所示，则在y=[yi，2，ys]的参照系下，“g(y)=某常数α”的图形是“歪”着放的，如图6-2所示（考生只需将头稍稍歪一下，使y,轴平行于你的鼻梁，即可看到图形在=[yi，2，J的参照系下的“歪”的形态）.
-
-4 X3  
-y3(x)  
-y2 (x2)  
-x=Cy, C-l=CT
-
-椭球面类的表达式：
-
-0.  
-X2
-
-对于此坐标系，表达
-
-y(x)
-
-## 式应为
-
-> **++=1 f(x)=xTAx=某常数a**
-
-262
-
-> 图6-2
-
-> 图6-1
-
-## 关于的一个
-
-## 二次齐次式等于1
-
-上面这段分析让我们理解到：在二次型中，A与B的合同，就是指同一个二次型在可逆线性变换下的两个不同状态的联系。
+上面这段分析让我们理解到：在二次型中，$\boldsymbol{A}$ 与 $\boldsymbol{B}$ 的合同，就是指同一个二次型在可逆线性变换下的两个不同状态的联系．
 
 合同有以下三个性质：
 
-(1)A=A（反身性);
+(1) $\boldsymbol{A}\simeq\boldsymbol{A}$（反身性）；
 
-(2)若A=B，则B=A（对称性);
+(2) 若 $\boldsymbol{A}\simeq\boldsymbol{B}$，则 $\boldsymbol{B}\simeq\boldsymbol{A}$（对称性）；
 
-(3)若A=B，且B=C，则A=C (传递性)。>可逆矩阵
+(3) 若 $\boldsymbol{A}\simeq\boldsymbol{B}$，且 $\boldsymbol{B}\simeq\boldsymbol{C}$，则 $\boldsymbol{A}\simeq\boldsymbol{C}$（传递性）．
 
-可逆矩阵的转置也是可逆矩阵←CiAC=B（可逆矩阵乘上A 不改变 A的秩，故r(A)= r(B))
+特别需要指出的是，由矩阵合同的定义知，若 $\boldsymbol{A}\simeq\boldsymbol{B}$，则有 $r(\boldsymbol{A})=r(\boldsymbol{B})$，因此有重要结论：可逆线性变换不会改变二次型的秩．顺便再说一句，由于在二次型中，二次型的矩阵都是对称矩阵，因此和对称矩阵合同的矩阵也必是对称矩阵．这是因为若 $\boldsymbol{A}\simeq\boldsymbol{B}$，即存在可逆矩阵 $\boldsymbol{C}$，使得 $\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{B}$，其中 $\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}$，则
 
-特别需要指出的是，由矩阵合同的定义知，若A=B，则有r(A)=r(B），因此有重要结论：可逆线性变换不会改变二次型的秩.顺便再说一句，由于在二次型中，二次型的矩阵都是对称矩阵，因此和对称矩阵合同的矩阵也必是对称矩阵.这是因为若A=B，即存在可逆矩阵C，使得CTAC=B，其中
+$$\boldsymbol{B}^{\mathrm{T}}=(\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C})^{\mathrm{T}}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}\boldsymbol{C}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{B}.$$
 
-AT=A，则  
-BT =(CTAC)T =CTAC=CTAC =B .
-
-①矩阵合同一定等价，②矩阵相似一定等价 考研中，在A，B均为对称矩阵溺条件下，研究合同.等价的结论是最弱的 合同是对二次型关系来说的，且二次型矩阵一定是对称矩阵,
-
-③二次型的标准形、规范形 >二次型什么时候的形态是“最佳”的呢？对于二次型来说,
+#### 3. 二次型的标准形、规范形
 
 若二次型中只含有平方项，没有交叉项（即所有交叉项的系数全为零），即形如
 
-d,x? +d,x+ +..+d,x?
+$$d_1x_1^2+d_2x_2^2+\cdots+d_nx_n^2$$
 
-的二次型称为标准形 >一般不唯一,
+的二次型称为标准形．
 
-若标准形中，系数d,(i=1,2,…，n)的取值范围为(1，-1,0)，即形如x +…+x-xp--…-xp的
+若标准形中，系数 $d_i$（$i=1,2,\cdots,n$）的取值范围为 $\{1,-1,0\}$，即形如 $x_1^2+\cdots+x_p^2-x_{p+1}^2-\cdots-x_{p+q}^2$ 的二次型称为规范形．
 
-如果d, 0,1,-1,则可以通过伸缩变换将系数变为0,±1. 例如f中出现了d,则d ==→(dx=二次型称为规范形 >在不考虑d,顺序时，唯一,
+★**定理 1** 任何二次型 $f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$ 均可通过配方法（作可逆线性变换 $\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y}$）化成标准形及规范形，用矩阵语言表述：任何实对称矩阵 $\boldsymbol{A}$，必存在可逆矩阵 $\boldsymbol{C}$，使得 $\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{\Lambda}$，其中
 
-给出一个二次型，如(，z）=x+2x+3x2 既含平方项又含交叉项或不含平方项
+> 标准形：$\boldsymbol{A}=\begin{bmatrix}d_1&&\\&d_2&\\&&\ddots&\\&&&d_n\end{bmatrix}$，平方项前的系数，其他位置必须都为 0；规范形：将“1”写在开头，将“$-1$”写在中间，将“0”写在最后．
 
-交叉项 只含交叉项，叫作一般形，只含平方
+> **注** 此处 $\boldsymbol{C}$ 的列向量一般不是 $\boldsymbol{A}$ 的特征向量，$d_i$（$i=1,2,\cdots,n$）一般也不是 $\boldsymbol{A}$ 的特征值．
 
-对于一个二次型来说，不论怎么作可逆线性变换，只要是合
+★**定理 2** 任何二次型 $f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$ 也可以通过正交变换 $\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$ 化成标准形，用矩阵语言表述：任何实对称矩阵 $\boldsymbol{A}$，一定存在正交矩阵 $\boldsymbol{Q}$，使得
 
-同的状态，其规范形是一样的
+$$\boldsymbol{Q}^{-1}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{\Lambda},$$
 
-★定理1任何二次型f(x）=xTAx均可通过配方法（作可逆线性变换x=C）化成标准形及规范形，用矩阵语言表述：任何实对称矩阵A，必存在可逆矩阵C，使得CTAC=A，其中
 
-f = x Ax--(Cy) ACy = y'c'ACy
+其中
 
-## 可逆矩阵C不是唯一的
+$$\boldsymbol{\Lambda}=\begin{bmatrix}\lambda_1&&\\&\lambda_2&\\&&\ddots&\\&&&\lambda_n\end{bmatrix}.$$
 
-4=
+$$f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}\xlongequal{\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}}(\boldsymbol{Q}\boldsymbol{y})^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}\boldsymbol{y}=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}\boldsymbol{y}=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{\Lambda}\boldsymbol{y}$$
 
-平方项前的系数，其他
+> **注** 此处 $\boldsymbol{Q}$ 的列向量均是 $\boldsymbol{A}$ 的特征向量，$\lambda_i$（$i=1,2,\cdots,n$）均是 $\boldsymbol{A}$ 的特征值．
 
-## 位置必须都为0
+### 三、惯性定理
 
-## （标准形）
+无论选取什么样的可逆线性变换，将二次型化成标准形或规范形，其正项个数 $p$、负项个数 $q$ 都是不变的，$p$ 称为正惯性指数，$q$ 称为负惯性指数．
 
-因为只要其他位置有不为0的数，就意味着一定含有交又项
+> **注** 若二次型的秩为 $r$，则 $r=p+q$，可逆线性变换不改变正、负惯性指数．
 
-此处C的列向量一般不是A 的特征向量,，d,(i =1, 2,, n)一般也不是A 的特征值 .
+两个二次型（或实对称矩阵）合同的充要条件是有相同的正、负惯性指数，或有相同的秩及正（或负）惯性指数，或有相同的正、负特征值个数．
 
-V使何实对称矩阵A，必存在可逆矩阵C，使得CTAC=4(即A和4合同)
+> **注** 配方法（可逆线性变换）：$\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y}$，$\boldsymbol{C}$ 可逆，使得 $f=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{\Lambda}\boldsymbol{y}$，其中 $\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{\Lambda}$（使 $\boldsymbol{A}$ 合同于对角矩阵）．正交变换法（可逆线性变换）：$\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$（这里的 $\boldsymbol{Q}$ 不仅可逆，还满足 $\boldsymbol{Q}^{-1}=\boldsymbol{Q}^{\mathrm{T}}$），使得 $f=\boldsymbol{y}^{\mathrm{T}}\boldsymbol{\Lambda}\boldsymbol{y}$，其中 $\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{Q}^{-1}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{\Lambda}$．
+>
+> ★二者区别：在配方法中，$\boldsymbol{C}$ 只满足可逆，所以 $\boldsymbol{C}^{-1}$ 不一定等于 $\boldsymbol{C}^{\mathrm{T}}$，但是在正交变换法中，变换手段 $\boldsymbol{Q}$ 满足 $\boldsymbol{Q}^{-1}=\boldsymbol{Q}^{\mathrm{T}}$．
+>
+> 二者相同点：它们的正、负惯性指数是相同的．
 
-存在可逆矩阵C，使得C-AC=4,即A和4相似，记A～4
+**例 6.2** 化二次型
 
-> **其中 C是由A的特征向量拼成的 （或A可以相似对角化）**
+$$f(x_1,x_2,x_3)=x_1^2+2x_1x_2+2x_1x_3-x_2^2-2x_2x_3-x_3^2$$
 
-其中 CT 不一定是 C-1 .若 CT 和 C-1 不相同, 则 CT 中的 C 不是由 A 的特征向量拼成的.
+为标准形，并写出所作的可逆线性变换．
 
-中的C也是由A的特征向量拼成的，（对于正交矩阵来说，合同跟相似是一回事）
+**分析** $f=x_1^2+2x_1x_2+2x_1x_3-x_2^2-2x_2x_3-x_3^2$
 
-★定理2·任何二次型f(x)=xAx也可以通过正交变换x=Oy化成标准形，用矩阵语言表述：任
+$$=(x_1+x_2+x_3)^2-2x_2^2-4x_2x_3-2x_3^2$$
 
-Q-"AQ=QTAQ = 4,
+$$=(x_1+x_2+x_3)^2-2(x_2+x_3)^2.$$
 
-正交矩阵Q不是唯一的其中
+**解** 先对 $x_1^2$ 及所有含 $x_1$ 的混合项 $2x_1x_2$，$2x_1x_3$ 配完全平方，有
 
-4=
+$$f(x_1,x_2,x_3)=(x_1+x_2+x_3)^2-x_2^2-x_3^2-2x_2x_3-x_2^2-2x_2x_3-x_3^2$$
 
-x =Qy  
-f(x) =xt Ax (Qy)T AQy = yTQTAQ y = yAy
+$$=(x_1+x_2+x_3)^2-2x_2^2-4x_2x_3-2x_3^2.$$
 
-此处Q的列向量均是A 的特征向量， a,(i=1, 2, …, n)均是A 的特征值,
+再对 $2x_2^2$ 及所有含 $x_2$ 的混合项 $-4x_2x_3$ 配完全平方，有
 
-> **惯性定理 合同变换下的不变量是正、负惯性指数**
+$$f(x_1,x_2,x_3)=(x_1+x_2+x_3)^2-2(x_2+x_3)^2+0x_3^2.$$
 
-## \>配方法、正交变换法、成对初等变换法等
+作线性变换
 
-无论选取什么样的可逆线性变换，将二次型化成标准形或规范形，其正项个数p、负项个数q都是不变的，p称为正惯性指数，q称为负惯性指数.
+$$\begin{cases}y_1=x_1+x_2+x_3,\\ y_2=x_2+x_3,\\ y_3=x_3,\end{cases}\quad\text{即}\quad\begin{cases}x_1=y_1-y_2,\\ x_2=y_2-y_3,\\ x_3=y_3,\end{cases}$$
 
-## 相似变换下的不变量是k阶豆子式之和
-
-## 等于使意k个特征值乘积之和
-
-若二次型的秩为r，则r=p+q，可逆线性变换不改变正、负惯性指数.
-
-两个二次型（或实对称矩阵)合同的充要条件是有相同的正、负惯性指数，或有相同的秩及正（或负）惯性指数，或有相同的正、负特征值个数.
-
-在AT=A的条件下，相似 合同
-
-特征值相同，P=P9=B 仅能得出PA=PBAA=AB
-
-》配方法（可逆线性变换）：x=Cy，C可逆.
-
-使得F=CyT4y,其中 CTAC=4(使A 合同于对角矩阵),
-
-## 两种方法
-
-## 一定要搞
-
-清楚, 不 f(x)= x' Ax =
-
-## 要只会套 AT=A条件下
-
-正交变换法（可逆线性变换）：x=Qy（这里的Q不仅可逆，还满足
-
-公式
-
-Q-"=QT）, 使得f=y'4y,其中QTAQ-Q-"AQ=4.
-
-★二者区别：在配方法中，C只满足可逆，所以C-l不一定等于CT，但是在正交变换法中，变换手段Q满足Q=QT
-
-二者相同点：它们的正、负惯性指数是相同的.
-
-## 例 6.2 化二次型
-
-f(x,x2,xg)=x1+2x2+2x-2-2x2-
-
-为标准形，并写出所作的可逆线性变换.
-
-> **0分析 f =x +2xx2 +2x-x2 -2x2xg-x**
-
-这三项均有X，配成此式
-
-=(x +x2 +x)-2x2-4x25i-2x3
-
-拿此项跟原式作比 这两项均有X2，
-
-较，缺什么补什么 继续配成完平方
-
-=(x +x, +x,) -2(x2 +x)
-
-先对x及所有含x的混合项2xx2，2x配完全平方，有
-
-f(, X2, g)=( +x +x) -x -x -2x -x2 -2x2g -x  
-=(x +x, +x, ) -2x -4x2g -2x .
-
-再对2x2及所有含x的混合项-4xx配完全平方，有
-
-f(x, x2, xg)=(x+x2+x)2 -2(x2 +x)2 . +0x3 可逆的
-
-## 三元函数
-
-## 作线性变换
-
-要将三个变量改为另外三个 y =x+x+x Xi =yi- y2,
-
-变量，故此步必不可妙 y2 =x2 +x X2 = 2-y3,
-
-[x, =y3,  
-Y2  
-X2
-
-把二次型化为标准形f(x，x，)=1(22+0s.
+把二次型化为标准形 $f(x_1,x_2,x_3)\xlongequal{\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y}}1\cdot y_1^2-2y_2^2+0\cdot y_3^2$．
 
 将线性变换表示成矩阵形式，即
 
-1,-2,0不一定是A的特征值
+$$\boldsymbol{x}=\boldsymbol{C}\boldsymbol{y},$$
 
-（正惯性指数P=1，负惯性指数9.=1）
+其中 $\boldsymbol{C}=\begin{bmatrix}1&-1&0\\0&1&-1\\0&0&1\end{bmatrix}$．由于 $|\boldsymbol{C}|=\begin{vmatrix}1&-1&0\\0&1&-1\\0&0&1\end{vmatrix}=1\neq0$，故所作变换是可逆线性变换．
 
-## 不一定是A的特征向量
+> **注** (1) 用配方法化二次型为标准形时，要遵循“将某个变量的平方项及与其有关的混合项一次配完，配成一个完全平方，减少一个未配完全平方的变量，使得总的平方项的项数小于等于变量个数”．目的是保证所用变换是可逆的．
 
-x =Cy,
+> **注** (2) 当总的完全平方项的项数小于变量个数时，例如本题是三元二次型，完全平方项个数是 2，应视作
+>
+> $$f(x_1,x_2,x_3)=(x_1+x_2+x_3)^2-2(x_2+x_3)^2+0x_3^2,$$
+>
+> 变换为
+>
+> $$\begin{cases}y_1=x_1+x_2+x_3,\\ y_2=x_2+x_3,\\ y_3=x_3.\end{cases}$$
+>
+> 如变换为
+>
+> $$\begin{cases}y_1=x_1+x_2+x_3,\\ y_2=x_2+x_3,\end{cases}$$
+>
+> 显然是不可逆的．
+>
+> (3) 配方法中配方次序可以不同，故所作可逆线性变换不唯一，标准形不唯一，但标准形中不为零的项数 $(r(f))$、正项个数（正惯性指数）、负项个数（负惯性指数）是不变的．
+>
+> (4) 本题用矩阵语言表述：设 $\boldsymbol{A}=\begin{bmatrix}1&1&1\\1&-1&-1\\1&-1&-1\end{bmatrix}$，求可逆矩阵 $\boldsymbol{C}$，使得 $\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{\Lambda}$，并写出对角矩阵 $\boldsymbol{\Lambda}$．
 
-## 其中C=
+**例 6.3** 将二次型 $f(x_1,x_2,x_3)=x_1x_2+x_1x_3-x_2x_3$ 化为规范形，并求所用的可逆线性变换．
 
-.由于C=
+**解** 令
 
-(1)用配方法化二次型为标准形时，要遵循“将某个变量的平方项及与其有关的混合项次配完，配成一个完全平方，减少一个未配完全平方的变量，使得总的平方项的项数小于等于变量个数”，目的是保证所用变换是可逆的
+$$\begin{cases}x_1=y_1+y_2,\\ x_2=y_1-y_2,\\ x_3=y_3,\end{cases}$$
 
-(2)当总的完全平方项的项数小于变量个数时，例如本题是三元二次型，完全平方项个数是2,应视作
+则
 
-f(x, x2, x,) =(x, +x2 +x,) -2(x2 +x,) +0x3,
+$$f(x_1,x_2,x_3)=y_1^2-y_2^2+y_1y_3+y_2y_3-y_1y_3+y_2y_3=y_1^2-y_2^2+2y_2y_3$$
 
-## 变换为
+$$=y_1^2-(y_2-y_3)^2+y_3^2.$$
 
-yi =x +x2 +x3,  
-y2 = x, +x3,  
-[y3 = x.
+令
 
-## 如变换为
+$$\begin{cases}z_1=y_1,\\ z_2=y_2-y_3,\\ z_3=y_3,\end{cases}\quad\text{即}\quad\begin{cases}y_1=z_1,\\ y_2=z_2+z_3,\\ y_3=z_3,\end{cases}$$
 
-[yi =X, +x +x,  
-[y2 =x, +x3,
+得二次型的规范形为
 
-显然是不可逆的。
+$$f(x_1,x_2,x_3)\xlongequal{\boldsymbol{x}=\boldsymbol{C}\boldsymbol{z}}z_1^2-z_2^2+z_3^2.$$
 
-(3)配方法中配方次序可以不同，故所作可逆线性变换不唯一，标准形不唯一，但标准形中不为零的项数(r(f))、正项个数（正惯性指数)、负项个数（负惯性指数）是不变的.
+所用线性变换为
 
-[111]
 
-(4) 本题用矩阵语言表述: 设 A =1 -1 -1 ，求可逆矩阵C，使得CTAC=Λ，并写出对角矩
+$$\begin{cases}x_1=y_1+y_2,\\ x_2=y_1-y_2,\\ x_3=y_3,\end{cases}\quad\text{与}\quad\begin{cases}y_1=z_1,\\ y_2=z_2+z_3,\\ y_3=z_3,\end{cases}$$
 
-[1 -1 -1  
-阵4.
+得
 
-**例 6** .3 将二次型f(，，)=+-化为规范形，并求所用的可逆线性变换.
+$$\begin{cases}x_1=z_1+z_2+z_3,\\ x_2=z_1-z_2-z_3,\\ x_3=z_3.\end{cases}$$
 
-xy +y2,  
-X2y1-y2,
+用矩阵表示为
 
--X2x3  
-XX2  
-f(x, x2 , x, ) =yi.- y2+iyya.tyzysyiys.ty2yaj= yr - y2. +2y2ys  
-= -(2) +
+$$\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}1&1&1\\1&-1&-1\\0&0&1\end{bmatrix}\begin{bmatrix}z_1\\z_2\\z_3\end{bmatrix}\stackrel{\text{记}}{=}\boldsymbol{C}\boldsymbol{z},$$
 
-3 =(, y =Z1,
+其中 $|\boldsymbol{C}|=\begin{vmatrix}1&1&1\\1&-1&-1\\0&0&1\end{vmatrix}=-2\neq0$，故 $\boldsymbol{x}=\boldsymbol{C}\boldsymbol{z}$ 是可逆线性变换．
 
-[33 =03, [y3 =Z3,
+> **注** (1) 用配方法化二次型为标准形、规范形，若有平方项，应将平方项及其有关混合项配成完全平方（如例 6.2）．没有平方项时，作可逆线性变换 $\begin{cases}x_1=y_1+y_2,\\ x_2=y_1-y_2,\\ x_3=y_3,\end{cases}$ 使其出现平方项，然后再配完全平方（如本题）．这样，任何二次型总可以用配方法化成标准形、规范形，且所作变换均是可逆线性变换．用矩阵的语言表述：任何实对称矩阵 $\boldsymbol{A}$，必存在可逆矩阵 $\boldsymbol{C}$，使得 $\boldsymbol{C}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{C}=\boldsymbol{\Lambda}$，其中 $\boldsymbol{\Lambda}$ 是对角矩阵，或是对角元素取值范围为 $\{1,-1,0\}$ 的对角矩阵．
+>
+> (2) 配方是中学已经掌握的内容，并不难，但为我们提供了①所作的可逆线性变换；②与 $\boldsymbol{A}$ 合同的对角矩阵；③二次型（或 $\boldsymbol{A}$）的秩；④正、负惯性指数；⑤是否正定等二次型的重要信息，故在解决上述问题时，别忘了有一招是配方法．
 
-## 得二次型的规范形为
+**例 6.4** 用正交变换化二次型
 
-## 所用线性变换为
+$$f(x_1,x_2,x_3)=2x_1^2+5x_2^2+5x_3^2+4x_1x_2-4x_1x_3-8x_2x_3$$
 
-1(二重)，1不一定为二次型f对应矩阵的特征值，
+为标准形，并求所作的正交变换．
 
-X, =yi +y2,  
-X2 =yi-y2, Y2 = Z2 +Z3  
-[, =y3  
-X =Z, +Z2 +Z3 ,  
-X2 = Z) - Z2 - Z3 ,  
--1  
-=23
+**解** 二次型的对应矩阵为
 
-## 用矩阵表示为
+$$\boldsymbol{A}=\begin{bmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{bmatrix}.$$
 
-Z2  
-Z3  
--1  
-X2
+由例 5.1 知 $\boldsymbol{A}$ 有特征值 $\lambda_1=\lambda_2=1$，$\lambda_3=10$．
 
-其中|C=1 -1=-2+0，故x=Cz是可逆线性变换
+当 $\lambda_1=\lambda_2=1$ 时，基础解系为 $\boldsymbol{\xi}_1=[-2,1,0]^{\mathrm{T}}$，$\boldsymbol{\xi}_2=[2,0,1]^{\mathrm{T}}$．
 
-(1)用配方法化二次型为标准形、规范形，若有平方项，应将平方项及其有关混合项配成
+当 $\lambda_3=10$ 时，基础解系为 $\boldsymbol{\xi}_3=[1,2,-2]^{\mathrm{T}}$．
 
-Xi = yi+y2,
+将 $\lambda_1=\lambda_2=1$ 对应的特征向量 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2$ 标准正交化．
 
-完全平方（如例 6.2).没有平方项时，作可逆线性变换}x²=yi-y2,使其出现平方项，然后再配完全
+取
 
-[x, =y3,
+$$\boldsymbol{\eta}_1=\boldsymbol{\xi}_1=[-2,1,0]^{\mathrm{T}},$$
 
-平方（如本题).这样，任何二次型总可以用配方法化成标准形、规范形，且所作变换均是可逆线性变换.用矩阵的语言表述：任何实对称矩阵A，必存在可逆矩阵 C，使得CTAC=Λ，其中Λ是对角矩阵，或是对角元素取值范围为(1,-1,0) 的对角矩阵
+$$\boldsymbol{\eta}_2=\boldsymbol{\xi}_2-\frac{(\boldsymbol{\eta}_1,\boldsymbol{\xi}_2)}{(\boldsymbol{\eta}_1,\boldsymbol{\eta}_1)}\boldsymbol{\eta}_1=[2,0,1]^{\mathrm{T}}-\frac{-4}{5}[-2,1,0]^{\mathrm{T}}=\left[\frac25,\frac45,1\right]^{\mathrm{T}},$$
 
-(2)配方是中学已经掌握的内容，并不难，但为我们提供了①所作的可逆线性变换;②与A合同的对角矩阵；③二次型（或A）的秩；④正、负惯性指数；③是否正定等二次型的重要信息，故在解决上述问题时，别忘了有一招是配方法
+不妨取 $\boldsymbol{\eta}_2=[2,4,5]^{\mathrm{T}}$．
 
-## 例 6.4 用正交变换化二次型
+再将 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\xi}_3$ 单位化，
 
-012  
-a23 Q32  
-a22 33  
-f(x, x2, xg)=2x +5x +5x +4xx2=4xx8x2x
+$$\boldsymbol{\eta}_1^{\circ}=\begin{bmatrix}-\frac{2}{\sqrt5}\\\frac{1}{\sqrt5}\\0\end{bmatrix},\quad \boldsymbol{\eta}_2^{\circ}=\begin{bmatrix}\frac{2}{3\sqrt5}\\\frac{4}{3\sqrt5}\\\frac{5}{3\sqrt5}\end{bmatrix},\quad \boldsymbol{\eta}_3^{\circ}=\begin{bmatrix}\frac13\\\frac23\\-\frac23\end{bmatrix},$$
 
-为标准形，并求所作的正交变换.
+得正交矩阵 $\boldsymbol{Q}=[\boldsymbol{\eta}_1^{\circ},\boldsymbol{\eta}_2^{\circ},\boldsymbol{\eta}_3^{\circ}]$，令 $\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$，则原二次型化为标准形
 
--2 -4
+$$f(x_1,x_2,x_3)=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}\xlongequal{\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}}\boldsymbol{y}^{\mathrm{T}}\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}\boldsymbol{y}=y_1^2+y_2^2+10y_3^2,$$
 
-## 二次型的对应矩阵为
+其中正交变换为
 
-①加头：写A= -4
+$$\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}=\begin{bmatrix}-\frac{2}{\sqrt5}&\frac{2}{3\sqrt5}&\frac13\\\frac{1}{\sqrt5}&\frac{4}{3\sqrt5}&\frac23\\0&\frac{5}{3\sqrt5}&-\frac23\end{bmatrix}\begin{bmatrix}y_1\\y_2\\y_3\end{bmatrix}.$$
 
-f = xT Ax =(Qy)T AQy = yQTAQy  
--2 -4
+> **注** (1) 正交变换只能化二次型为标准形，不能化为规范形（除非特征值都属于 $\{1,-1,0\}$）．
+>
+> (2) 正交变换不唯一，但经正交变换所得标准形是唯一的（不考虑 $\lambda_i$ 的顺序），求得特征值后即可得标准形为
+>
+> $$\lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_ny_n^2.$$
+>
+> (3) $\lambda_1=\lambda_2=1$ 是二重根，方程组 $(\boldsymbol{E}-\boldsymbol{A})\boldsymbol{x}=\begin{bmatrix}-1&-2&2\\-2&-4&4\\2&4&-4\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\boldsymbol{0}$ 有两个线性无关解，为避免后面的正交化计算，可在解此方程组时，同时考虑正交化．$\lambda_1=\lambda_2=1$，对应特征向量应满足
+>
+> $$-x_1-2x_2+2x_3=0.$$
 
-## ②求特征值、特征向量
+> **注** (4) 计算过程还可作如下验算：① $\sum\limits_{i=1}^3\lambda_i=\sum\limits_{i=1}^3a_{ii}$，$|\boldsymbol{A}|=\prod\limits_{i=1}^3\lambda_i$；② 当 $\lambda_1\neq\lambda_3$ 时，$(\boldsymbol{\xi}_1,\boldsymbol{\xi}_3)=0$．
+>
+> (5) 本题用矩阵语言表述：设 $\boldsymbol{A}=\begin{bmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{bmatrix}$，求正交矩阵 $\boldsymbol{Q}$，使得 $\boldsymbol{Q}^{-1}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{\Lambda}$，并写出对角矩阵 $\boldsymbol{\Lambda}$．
 
-=y'Q-"AQy= yTAy
+**例 6.5** 设二次型 $f(x_1,x_2,x_3)$ 在正交变换 $\boldsymbol{x}=\boldsymbol{P}\boldsymbol{y}$ 下的标准形为 $2y_1^2+y_2^2-y_3^2$，其中 $\boldsymbol{P}=[\boldsymbol{e}_1,\boldsymbol{e}_2,\boldsymbol{e}_3]$．若 $\boldsymbol{Q}=[\boldsymbol{e}_1,-\boldsymbol{e}_3,\boldsymbol{e}_2]$，则 $f(x_1,x_2,x_3)$ 在正交变换 $\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$ 下的标准形为（　　）．
 
-由例5.1知A有特征值==1，=10.
+(A) $2y_1^2-y_2^2+y_3^2$　　(B) $2y_1^2+y_2^2-y_3^2$　　(C) $2y_1^2-y_2^2-y_3^2$　　(D) $2y_1^2+y_2^2+y_3^2$
 
-=Ay? +...+My?.
+**解** 应选（A）．
 
-当 = =1 时，基础解系为 , =[-2, 1, 0]T, , =[2, 0, 1]T .与与2不正交，故作施密特正交化使
+设二次型矩阵为 $\boldsymbol{A}$，则
 
-当 , =10时，基础解系为5,=[1,2,-2]T.
+$$\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P}=\boldsymbol{P}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{P}=\begin{bmatrix}2&0&0\\0&1&0\\0&0&-1\end{bmatrix},$$
 
-将 ==1对应的特征向量，,标准正交化.
+则 $\boldsymbol{e}_1,\boldsymbol{e}_2,\boldsymbol{e}_3$ 分别是 $\boldsymbol{A}$ 的对应于特征值 $2,1,-1$ 的特征向量，于是 $-\boldsymbol{e}_3$ 也是 $\boldsymbol{A}$ 的对应于特征值 $-1$ 的特征向量．因此
 
-n =§ =[-2, 1, 0]T,
+$$\boldsymbol{Q}^{-1}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}=\begin{bmatrix}2&0&0\\0&-1&0\\0&0&1\end{bmatrix},$$
 
-## ③正交化、单位化
+从而 $f$ 在正交变换 $\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$ 下的标准形为 $2y_1^2-y_2^2+y_3^2$．
 
-(n, 52)  
-=[2, 0, 1]T \_-[-2, 1, 0]T  
-12 =52
 
-(ni, n不妨取n2 =[2, 4,5]T ,
+**例 6.6** 设二次型 $f(x_1,x_2)=x_1^2-4x_1x_2+ax_2^2$ 经过正交变换 $\begin{bmatrix}x_1\\x_2\end{bmatrix}=\boldsymbol{Q}\begin{bmatrix}y_1\\y_2\end{bmatrix}$ 化为二次型
 
-再将n，n2，5,单位化，
+$$g(y_1,y_2)=4y_1^2+4y_1y_2+by_2^2.$$
 
-2-3  
-, n2
+(1) 求 $a,b$ 的值；
 
-[3]5]
+(2) 求正交矩阵 $\boldsymbol{Q}$．
 
-④加尾得正交矩阵Q=[ni，n2，ni]，令x=Qy，则原二次型化为标准形
+**解** (1) 由题意，二次型 $f(x_1,x_2)$ 与 $g(y_1,y_2)$ 的矩阵分别为
 
-f(x,  )=x Ax=yQTAQy= + +10,
+$$\boldsymbol{A}=\begin{bmatrix}1&-2\\-2&a\end{bmatrix},\quad \boldsymbol{B}=\begin{bmatrix}4&2\\2&b\end{bmatrix},$$
 
-## 其中正交变换为
+且 $\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{B}$．由于 $\boldsymbol{Q}$ 为正交矩阵，于是 $\boldsymbol{Q}^{-1}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{B}$，因此 $\mathrm{tr}(\boldsymbol{A})=\mathrm{tr}(\boldsymbol{B})$，$|\boldsymbol{A}|=|\boldsymbol{B}|$，即
 
-3V5  
-2-  
-x =Qy  
-3V5 -3
+$$\begin{cases}1+a=4+b,\\ a-4=4b-4,\end{cases}$$
 
-3V5
+解得 $a=4,b=1$．
 
-(1)正交变换只能化二次型为标准形，不能化为规范形(除非特征值都属于(1,-1, 0) ),
+(2) 由于 $|\lambda\boldsymbol{E}-\boldsymbol{A}|=|\lambda\boldsymbol{E}-\boldsymbol{B}|=\lambda(\lambda-5)$，因此矩阵 $\boldsymbol{A},\boldsymbol{B}$ 的特征值均为 $\lambda_1=0,\lambda_2=5$．
 
-(2)正交变换不唯一，但经正交变换所得标准形是唯一的（不考虑,的顺序)，求得特征值后即可得标准形为
+矩阵 $\boldsymbol{A}$ 的属于特征值 $\lambda_1=0$ 的单位特征向量 $\boldsymbol{\alpha}_1=\frac{1}{\sqrt5}\begin{bmatrix}2\\1\end{bmatrix}$；
 
-Ay +hy? +...+a,y?  
-[-1-2 2 7
+矩阵 $\boldsymbol{A}$ 的属于特征值 $\lambda_2=5$ 的单位特征向量 $\boldsymbol{\alpha}_2=\frac{1}{\sqrt5}\begin{bmatrix}1\\-2\end{bmatrix}$．
 
-(3)  = =1 是二重根, 方程组 (E - A)x = -2 -4 4 =0有两个线性无关解，为避免后
+令 $\boldsymbol{Q}_1=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2]=\frac{1}{\sqrt5}\begin{bmatrix}2&1\\1&-2\end{bmatrix}$，则 $\boldsymbol{Q}_1$ 为正交矩阵，且 $\boldsymbol{Q}_1^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}_1=\begin{bmatrix}0&0\\0&5\end{bmatrix}$．
 
-[2  4  -4][x]
+由 (1) 知，
 
-面的正交化计算，可在解此方程组时，同时考虑正交化：2 = =1，对应特征向量应满足
+$$\boldsymbol{B}=\begin{bmatrix}4&2\\2&1\end{bmatrix}.$$
 
--x - 2x2 +2x, =0 .
+矩阵 $\boldsymbol{B}$ 的属于特征值 $\lambda_1=0$ 的单位特征向量 $\boldsymbol{\beta}_1=\frac{1}{\sqrt5}\begin{bmatrix}1\\-2\end{bmatrix}$；
 
-取 5, =[-2, 1, 0]T,再求≤, 时，可先令 三, 和, 正交, 取≤, =[1, 2, a]JT(s,,5,)=0, a待定), 再
+矩阵 $\boldsymbol{B}$ 的属于特征值 $\lambda_2=5$ 的单位特征向量 $\boldsymbol{\beta}_2=\frac{1}{\sqrt5}\begin{bmatrix}2\\1\end{bmatrix}$．
 
-(4)计算过程还可作如下验算: ①,-a,IMI-;②当 4\*, 时， (51, 5)=0 .
+令 $\boldsymbol{Q}_2=[\boldsymbol{\beta}_1,\boldsymbol{\beta}_2]=\frac{1}{\sqrt5}\begin{bmatrix}1&2\\-2&1\end{bmatrix}$，则 $\boldsymbol{Q}_2$ 为正交矩阵，且 $\boldsymbol{Q}_2^{\mathrm{T}}\boldsymbol{B}\boldsymbol{Q}_2=\begin{bmatrix}0&0\\0&5\end{bmatrix}$．
 
-[2 2  -2]
+由于 $\boldsymbol{Q}_1^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}_1=\boldsymbol{Q}_2^{\mathrm{T}}\boldsymbol{B}\boldsymbol{Q}_2=\begin{bmatrix}0&0\\0&5\end{bmatrix}$，因此 $(\boldsymbol{Q}_1\boldsymbol{Q}_2^{\mathrm{T}})^{\mathrm{T}}\boldsymbol{A}(\boldsymbol{Q}_1\boldsymbol{Q}_2^{\mathrm{T}})=\boldsymbol{B}$，故 $\boldsymbol{Q}=\boldsymbol{Q}_1\boldsymbol{Q}_2^{\mathrm{T}}=\frac15\begin{bmatrix}4&-3\\-3&-4\end{bmatrix}$ 为所求矩阵．
 
-(5)本题用矩阵语言表述:设A= 2 5 -4 ，求正交矩阵 Q，使得Q-IAQ=QTAQ=, 并写
+**例 6.7** 设二次型 $f(x_1,x_2,x_3)=x_1^2-x_2^2+2ax_1x_3+4x_2x_3$ 的负惯性指数为 1，则 $a$ 的取值范围是____．
 
-[-2 -4  5 ]
-
-## 出对角矩阵 1
-
-看到正交变换一定要想到2，1，-1为二次型f对应矩阵的特征值
-
-口例6.5 设二次型f(x，x2，)在正交变换x=Py下的标准形为2y+-，其中PP为对应于特征值2，1,-1的特征向量,[ej，e2，e,].若Q=[e，-es，e,]，则f(x，x2，x)在正交变换x=Qy下的标准形为（ ).
-
-(A) 2y -2 +y (B) 2 +- (C) 2-- (D) 2 + +
-
-[e, e2, e,}'A[e, e2, e,]-
-
-还是ei，故
-
-## 对应的特征
-
-## 值不变
-
-[e, , e,}'A[e, -es, e,]-
-
-应选(A).
-
-设二次型矩阵为A，则
-
-P-IAP = PTAP = 1.0
-
-则e，e2，e,分别是A的对应于特征值2,1，-1的特征向量，于是-e,也是A的对应于特征值-1的特征向量.因此
-
-Q-"AQ=QTAQ= -1  
-[0
-
-从而f在正交变换x=Qy下的标准形为2-+，
-
-口例 6.6 设二次型f(x，xz)=x-4xx+axz经过正交变换
-
-X2
-
-g(y1, y2)=4y +4yiy2 +by?
-
-(1)求a,b的值;
-
-## (2)求正交矩阵Qα .
-
-(1)由题意，二次型f(x，xz)与g(yi，y2)的矩阵分别为且QTAQ=B.由于Q为正交矩阵，于是Q-"AQ=B，因此tr(A)=tr(B)，A=B，即
-
-[1+a=4+b,  
-[a-4 =4b-4,
-
-解得a=4,b=1
-
-(2)由于E-A=E-B=(-5)，因此矩阵A,B的特征值均为=0,=5.
-
-因为A，B相似，故特征值相同
-
-## 矩阵A的属于特征值=0的单位特征向量αr
-
-> **矩阵A的属于特征值=5的单位特征向量αz 下5[-2]**
-
-令, =[a; 2
-
-由(1)知,
-
-## 矩阵B的属于特征值=0的单位特征向量β
-
-> **矩阵B的属于特征值=5的单位特征向量β2**
-
-令=[]  
--2
-
-由于 QTAQ, =Q,BQ2
-
--3
-
-**例 6** .7 设二次型f(，2，)=-+2ax+4x的负惯性指数为1，则α的取值范围
-
-对于此类型的题，有两个方法：
-
-方法一：采用配方法，配平方之后只有1个平方项前的系数是负的
-
-方法二：写二次型矩阵A，求其特征值，保证只有1个负的特征值
-
-而对于本题来说，用配方法更好.
-
-应填[-2,2].
-
-f(x, x2, x)=x -x +2ax +4x2x3
+**解** 应填 $[-2,2]$．
 
 因为
 
-=x +2ax +α'x -x +4xzg -4x +4x -a²x  
-=(x +ax, ) -(x -2x, ) +(4-a²)x3 ,
+$$f(x_1,x_2,x_3)=x_1^2-x_2^2+2ax_1x_3+4x_2x_3$$
 
-又因为f的负惯性指数为1，所以4-α²≥0，故-2≤a≤2.
+$$=x_1^2+2ax_1x_3+a^2x_3^2-x_2^2+4x_2x_3-4x_3^2+4x_3^2-a^2x_3^2$$
 
-## 例 6.8 设A=
+$$=(x_1+ax_3)^2-(x_2-2x_3)^2+(4-a^2)x_3^2,$$
 
-也可以配方：f =x +x + +4xz =(x +2x)-3x +
+又因为 $f$ 的负惯性指数为 1，所以 $4-a^2\geqslant0$，故 $-2\leqslant a\leqslant2$．
 
-[1  
-[1  
-[-1
+**例 6.8** 设 $\boldsymbol{A}=\begin{bmatrix}1&2&0\\2&1&0\\0&0&1\end{bmatrix}$，则下列矩阵中与 $\boldsymbol{A}$ 合同的是（　　）．
 
-(A)
+(A) $\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}$　(B) $\begin{bmatrix}1&0&0\\0&1&0\\0&0&-1\end{bmatrix}$　(C) $\begin{bmatrix}1&0&0\\0&-1&0\\0&0&-1\end{bmatrix}$　(D) $\begin{bmatrix}-1&0&0\\0&-1&0\\0&0&-1\end{bmatrix}$
 
-(B)
+**分析** 在“对称条件”下谈合同，知
 
-(C) -1  
-(D) -1  
-[0 -1  
--1
+$$\boldsymbol{A}\simeq\boldsymbol{B}\Leftrightarrow p_A=p_B=2,\quad q_A=q_B=1.$$
 
-分析 在“对称条件”下谈合同，知
+**解** 应选 (B)．
 
-A=BP=P=2, qA=B=1 .
+**方法一** $\boldsymbol{A}$ 对应的二次型为
 
-应选(B).
+$$f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+4x_1x_2,$$
 
-## 方法一A对应的二次型为
+经配方法化为
 
-f(x, x2, x)=x +x +x +4xx2,
+$$f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+4x_1x_2=(x_1+2x_2)^2-3x_2^2+x_3^2,$$
 
-## 经配方法化为
+知 $r(f)=3$，正惯性指数 $p=2$，与选项 (B) 相同，故应选 (B)．
 
-f(, x2, x)=x +x +x +4xx, =(x +2x,) -3x +x,
+**方法二** 求 $\boldsymbol{A}$ 的特征值．由
 
-知r(f)=3，正惯性指数p=2，与选项(B)相同，故应选(B)
+$$|\lambda\boldsymbol{E}-\boldsymbol{A}|=\begin{vmatrix}\lambda-1&-2&0\\-2&\lambda-1&0\\0&0&\lambda-1\end{vmatrix}=(\lambda-1)(\lambda^2-2\lambda-3)=(\lambda-1)(\lambda-3)(\lambda+1)=0,$$
 
-## 方法二求A的特征值.由
+知 $\boldsymbol{A}$ 的特征值为 $\lambda_1=1,\lambda_2=3,\lambda_3=-1$，且 $\boldsymbol{A}$ 对应的二次型在正交变换下化为标准形 $y_1^2+3y_2^2-y_3^2$，与选项 (B) 的正、负惯性指数相同，即
 
-[a-1  
-[E-A| =-2 -1  
-=(-1)(a2-2-3)=(-1)(-3)(a+1)=0,  
-0.
+$$\boldsymbol{A}\simeq\begin{bmatrix}1&0&0\\0&1&0\\0&0&-1\end{bmatrix},$$
 
-知A的特征值为=1，=3，=-1，且A对应的二次型在正交变换下化为标准形+3-，与选项(B)的正、负惯性指数相同，即
+故应选 (B)．
 
-A~
+**例 6.9** 设 $\boldsymbol{A}$ 为 3 阶实对称矩阵，互换 $\boldsymbol{A}$ 的 1，2 行得到矩阵 $\boldsymbol{B}$，再互换 $\boldsymbol{B}$ 的 1，2 列得到矩阵 $\boldsymbol{C}$，则矩阵 $\boldsymbol{A}$ 与矩阵 $\boldsymbol{C}$（　　）．
 
--1
+(A) 合同但不相似　　(B) 相似但不合同　　(C) 合同且相似　　(D) 不合同也不相似
 
-## 故应选(B).
+**解** 应选 (C)．
 
-**例 6** .9 设A为3阶实对称矩阵，互换A的1，2行得到矩阵B，再互换B的1，2列得到矩阵C，则矩阵A与矩阵（
+由题设互换 $\boldsymbol{A}$ 的 1，2 行得到矩阵 $\boldsymbol{B}$，则有 $\boldsymbol{P}\boldsymbol{A}=\boldsymbol{B}$，其中 $\boldsymbol{P}=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$．再互换 $\boldsymbol{B}$ 的 1，2 列得到矩阵 $\boldsymbol{C}$，则有 $\boldsymbol{B}\boldsymbol{P}=\boldsymbol{C}$，从而 $\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}=\boldsymbol{C}$．由于初等矩阵 $\boldsymbol{P}=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$ 满足 $\boldsymbol{P}^{\mathrm{T}}=\boldsymbol{P}$，$\boldsymbol{P}^{-1}=\boldsymbol{P}$，因此 $\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P}=\boldsymbol{C}$，$\boldsymbol{P}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{P}=\boldsymbol{C}$，即矩阵 $\boldsymbol{A}$ 与矩阵 $\boldsymbol{C}$ 合同且相似，故正确选项为 (C)．
 
-## (A)合同但不相似
+### 四、正定二次型及其判别
 
-## (C)合同且相似
+#### 1. 定义
 
-B=E2A  
-C =BE,2 =E12AE2  
-"avila-
+$n$ 元二次型 $f(x_1,x_2,\cdots,x_n)=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$．若对任意的 $\boldsymbol{x}=[x_1,x_2,\cdots,x_n]^{\mathrm{T}}\neq\boldsymbol{0}$，均有 $\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}>0$，则称 $f$ 为正定二次型，称二次型的对应矩阵 $\boldsymbol{A}$ 为正定矩阵．
 
-应选(C).
+> **注** 正定的 $f$ 有一个特性：令 $f$ 是一正的常数，其反映出来的几何图形是封闭的．
 
-由题设互换A的1，2行得到矩阵B，则有PA=B，其中P=
 
-Lo到矩阵C，则有BP=C，从而PAP=C.由于初等矩阵P= 满足pT=P,P-1=P，因此P-IAP=C，PTAP=C，即矩阵A与矩阵C合同且相似，故正确选项为(C).
+#### 2. 二次型正定的充要条件
 
-## 正定二次型及其判别
+$n$ 元二次型 $f=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$ 正定 $\Leftrightarrow$ 对任意 $\boldsymbol{x}\neq\boldsymbol{0}$，有 $\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}>0$（定义）
 
-定义
+$\Leftrightarrow f$ 的正惯性指数 $p=n$
 
-n元二次型f(，x2，，）=xAx.若对任意的x=[x，2，"，x,J0，均有xTAx>0，则称f为正定二次型，称二次型的对应矩阵A为正定矩阵.
+$\Leftrightarrow$ 存在可逆矩阵 $\boldsymbol{D}$，使 $\boldsymbol{A}=\boldsymbol{D}^{\mathrm{T}}\boldsymbol{D}$
 
-在二元情况下，z=f(x,x2)，形成了一个空间坐标系，若f为正定二次型,
+$\Leftrightarrow \boldsymbol{A}\simeq\boldsymbol{E}$
 
-并且f=1（不一定非得是1，可以是何大于0的常数），则图形是封闭的
+$\Leftrightarrow \boldsymbol{A}$ 的特征值 $\lambda_i>0$（$i=1,2,\cdots,n$）
 
-正定的f有一个特性：令f是一正的常数，其反映出来的几何图形是封闭的。
+★$\Leftrightarrow \boldsymbol{A}$ 的全部顺序主子式均大于 0．
 
-## 2二次型正定的充要条件
+> **注** 设 $\boldsymbol{A}=(a_{ij})_{n\times n}$，则
+>
+> $$|\boldsymbol{A}_k|=\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1k}\\a_{21}&a_{22}&\cdots&a_{2k}\\\vdots&\vdots&&\vdots\\a_{k1}&a_{k2}&\cdots&a_{kk}\end{vmatrix}$$
+>
+> 称为 $n$ 阶矩阵 $\boldsymbol{A}$ 的 $k$ 阶顺序（或左上角）主子式．当 $k$ 取 $1,2,\cdots,n$ 时，就得到 $\boldsymbol{A}$ 的 $n$ 个顺序主子式．
 
-xT Ax = yT Ay  
-=ay? +..+ay?
+#### 3. 二次型正定的必要条件
 
-n元二次型f=xTAx正定对任意x±0，有xTAx>0（定义）
+(1) $a_{ii}>0$（$i=1,2,\cdots,n$）．
 
-## \>台f的正惯性指数p=n
+(2) $|\boldsymbol{A}|>0$．
 
-意味着系数含正，即特征值全正，故入>0 通过伸缩变换成z+…+z（规
+**例 6.10** 判别二次型
 
-## 用得發多
+$$f(x_1,x_2,x_3)=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_1x_3+2x_2x_3$$
 
-台存在可逆矩阵D，使A=DD
+的正定性．
 
-A-E
+**解**
 
-\>台A的特征值,>0(i=1,2，…，n)
+$$f(x_1,x_2,x_3)=[x_1,x_2,x_3]\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix},$$
 
-A=(CT)'C-1  
-=(C-I)TC-I
+故 $f(x_1,x_2,x_3)$ 的对应矩阵是
 
-## ★台A的全部顺序主子式均大于0.
+$$\boldsymbol{A}=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}.$$
 
-=D'D
+**方法一** 判别对应矩阵 $\boldsymbol{A}$ 的各阶顺序主子式是否大于零．
 
-设A=(a,)mn，则
+由
 
-an ark
+$$2>0,\quad \begin{vmatrix}2&1\\1&2\end{vmatrix}=3>0,$$
 
-ak2
+$$|\boldsymbol{A}|=\begin{vmatrix}2&1&1\\1&2&1\\1&1&2\end{vmatrix}=4>0,$$
 
-称为n 阶矩阵A的k阶顺序（或左上角）主子式当k取1,2,…,n时，就得到A 的n个顺序主子式
+故 $\boldsymbol{A}$ 正定，$f$ 是正定二次型．
 
-## 3二次型正定的必要条件
+**方法二** 判别对应矩阵 $\boldsymbol{A}$ 的特征值是否全部大于零．
 
-(1) au >0(i=1, 2, ."\*, n) .  
-(2) [A|>0 .
+由
 
-## 例6.10 判别二次型
+$$|\lambda\boldsymbol{E}-\boldsymbol{A}|=\begin{vmatrix}\lambda-2&-1&-1\\-1&\lambda-2&-1\\-1&-1&\lambda-2\end{vmatrix}=(\lambda-4)(\lambda-1)^2=0,$$
 
-f(x,X2,xg)=2x +2x2 +2x +22 +2xxg +2x2x3
+知 $\boldsymbol{A}$ 的特征值 $\lambda_1=4,\lambda_2=\lambda_3=1$ 全部大于零，故 $\boldsymbol{A}$ 正定，$f$ 是正定二次型．
 
-## 的正定性.
+**方法三** 利用配方法化为标准形，判别 $f$ 的正惯性指数 $p$ 是否等于 $n$（未知量个数）．
 
-f(, X2, xg)=[, X2, X  
-X2
+$$f=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_1x_3+2x_2x_3$$
 
-故f(x，x2，)的对应矩阵是
+$$=2\left(x_1+\frac{x_2}{2}+\frac{x_3}{2}\right)^2+\frac32x_2^2+\frac32x_3^2+x_2x_3$$
 
-A=
+$$=2\left(x_1+\frac{x_2}{2}+\frac{x_3}{2}\right)^2+\frac32\left(x_2+\frac13x_3\right)^2+\frac43x_3^2,$$
 
-方法一 判别对应矩阵A的各阶顺序主子式是否大于零
+由二次型的标准形知，$f$ 的正惯性指数 $p=3=n$，故 $f$ 是正定二次型．
 
-## 1阶顺序主子式
+**方法四** 用定义，验证是否对任意的 $\boldsymbol{x}=[x_1,x_2,x_3]^{\mathrm{T}}\neq\boldsymbol{0}$，有 $\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}>0$．将二次型配成完全平方和（注意：这里配完全平方和的做法与方法三中的配方法不同，这里没有要求将某平方项及与其有关的混合项一次配完），即
 
-## (最常用)
+$$f(x_1,x_2,x_3)=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_1x_3+2x_2x_3$$
 
-2>0 =3>0,
+$$=(x_1+x_2)^2+(x_2+x_3)^2+(x_3+x_1)^2,$$
 
-## 1倍加至 提出4
+故有 $f\geqslant0$，且
 
-## 3阶顺序主子式
+$$f=0\Leftrightarrow\begin{cases}x_1+x_2=0,\\ x_2+x_3=0,\\ x_3+x_1=0.\end{cases} \tag{*}$$
 
--4
+因方程组 $(*)$ 的系数行列式
 
-1倍加至故A正定，f是正定二次型.
+$$\begin{vmatrix}1&1&0\\0&1&1\\1&0&1\end{vmatrix}=2\neq0,$$
 
-方法二判别对应矩阵A的特征值是否全部大于零.
+故方程组 $(*)$ 只有零解，故 $f=0\Leftrightarrow x_1=x_2=x_3=0$．
 
-## 1倍加至/倍加至
+因此，当 $\boldsymbol{x}=[x_1,x_2,x_3]^{\mathrm{T}}\neq\boldsymbol{0}$ 时，恒有 $f(x_1,x_2,x_3)>0$，从而知 $f$ 是正定二次型．
 
-=2  
--1 2-4 -1  
-=(α-4)[1 -2  
-[E-A|= -2 -4 -2  
--2 2-4 -1 -2  
--1 -2
+**方法五** 由方法四知，$f(x_1,x_2,x_3)$ 可配完全平方和
 
-=(a-4)0 -1  
-=(α-4)(-1)2 =0,  
--1
+$$f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2+x_3)^2+(x_3+x_1)^2,$$
 
-知A的特征值=4，==1全部大于零，故A正定，f是正定二次型，
+且利用内积可表示成如下矩阵形式
 
-方法三利用配方法化为标准形，判别f的正惯性指数p是否等于n（未知量个数）.
+$$f(x_1,x_2,x_3)=[x_1+x_2,x_2+x_3,x_3+x_1]\begin{bmatrix}x_1+x_2\\x_2+x_3\\x_3+x_1\end{bmatrix}$$
 
-f =2x +2x +2x +2xx, +2xx +2x2x
+$$=[x_1,x_2,x_3]\begin{bmatrix}1&0&1\\1&1&0\\0&1&1\end{bmatrix}\begin{bmatrix}1&1&0\\0&1&1\\1&0&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$$
 
-由二次型的标准形知，f的正惯性指数p=3=n，故f是正定二次型.
+$$\stackrel{\text{记}}{=}\boldsymbol{x}^{\mathrm{T}}\boldsymbol{D}^{\mathrm{T}}\boldsymbol{D}\boldsymbol{x}\stackrel{\text{记}}{=}\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x},$$
 
-方法四用定义，验证是否对任意的x=[x，x2，xJ0，有xAx>0.将二次型配成完全平方和（注意：这里配完全平方和的做法与方法三中的配方法不同，这里没有要求将某平方项及与其有关的混合项一次配完），即
+其中 $\boldsymbol{A}=\boldsymbol{D}^{\mathrm{T}}\boldsymbol{D}$，$|\boldsymbol{D}|=\begin{vmatrix}1&1&0\\0&1&1\\1&0&1\end{vmatrix}=2\neq0$，$\boldsymbol{D}$ 可逆，故 $\boldsymbol{A}$ 合同于单位矩阵，是正定矩阵，即 $f(x_1,x_2,x_3)$ 是正定二次型．
 
-f(x, x2, xg)=2x +2x +2x +2xx +2xg +2x2x;  
-=(x) +x,) +(x, +x,)+(x +x),
+> **注** 以上五种方法利用定义及 4 个充要条件判别二次型是否正定．对具体的数值二次型（或实对称矩阵）主要用方法一，即判别顺序主子式是否全部大于零，其他问题要具体分析并根据对这些充要条件的熟练程度作出选择．
 
-故有f≥0，且
+**例 6.11** 设二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2+x_3)^2+(ax_3+x_1)^2$ 正定，则 $a$ 的取值范围是____．
 
-X +x =0,  
-f =0x +x, =0,
+**解** 应填 $a\neq-1$．
 
-(\*)
+如例 6.10 的方法四，由于 $f(x_1,x_2,x_3)\geqslant0$，且
 
-+x =0.
+$$f(x_1,x_2,x_3)=0\Leftrightarrow\begin{cases}x_1+x_2=0,\\ x_2+x_3=0,\\ ax_3+x_1=0,\end{cases}$$
 
-## 因方程组（\*）的系数行列式
+因方程组的系数行列式为
 
-=2±0,
+$$\begin{vmatrix}1&1&0\\0&1&1\\1&0&a\end{vmatrix}=\begin{vmatrix}1&1&0\\0&1&1\\0&-1&a\end{vmatrix}=a+1,$$
 
-故方程组(\*)只有零解，故f=0台x=x=x,=0.
 
-因此，当x=[x，2，］0时，恒有f(，x2，)>0，从而知f是正定二次型.
+① 当 $a+1\neq0$ 时，$f(x_1,x_2,x_3)=0\Leftrightarrow x_1=x_2=x_3=0$，故当 $a\neq-1$ 时，$f(x_1,x_2,x_3)$ 正定．
 
-方法五日由方法四知，(，²，)可配完全平方和
+② 当 $a=-1$ 时，存在 $[x_1,x_2,x_3]^{\mathrm{T}}\neq\boldsymbol{0}$，使得 $f$ 等于 0（与 $f$ 正定的定义相悖）．
 
-f(x, X2,x)=(x +x,) +(x +xg) +(x, +),
+> **注** 对于 $f(x_1,x_2,x_3)=(a_1x_1+a_2x_2+a_3x_3)^2+(b_1x_1+b_2x_2+b_3x_3)^2+(c_1x_1+c_2x_2+c_3x_3)^2$ 的情形，可总结如下做题方法：
+>
+> 令 $f=0$，即 $\begin{cases}a_1x_1+a_2x_2+a_3x_3=0,\\ b_1x_1+b_2x_2+b_3x_3=0,\\ c_1x_1+c_2x_2+c_3x_3=0,\end{cases}$ 计算 $|\boldsymbol{A}|=\begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}$，若 $|\boldsymbol{A}|\neq0$，则 $f$ 正定；若 $|\boldsymbol{A}|=0$，则 $f$ 不正定．
 
-## 且利用内积可表示成如下矩阵形式
+**例 6.12** 设实二次型 $f(x_1,x_2,\cdots,x_n)=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$，其中 $\boldsymbol{A}=(a_{ij})_{n\times n}$ 是实对称矩阵，则 $f(x_1,x_2,\cdots,x_n)$ 为正定二次型的充要条件是（　　）．
 
-X, +x2
+(A) $\boldsymbol{A}^*$ 是正定矩阵　　(B) $\boldsymbol{A}^{-1}$ 是正定矩阵
 
-f(x, X2, xg) =[x +x2,x, +xg, +x]X2 +x3 （写成内积的形式）
+(C) $f(x_1,x_2,\cdots,x_n)$ 的负惯性指数为零　　(D) 存在 $n$ 阶实矩阵 $\boldsymbol{C}$，使得 $\boldsymbol{A}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{C}$
 
-x"D'Dx X' Ax,其中 A=DD,D=0 =2±0，D可逆，故A合同于单位矩阵，是正定矩阵，即f(x，x2，x）是正定二次型.
+**分析** 对于 (A)：① $(\boldsymbol{A}^*)^{\mathrm{T}}=(|\boldsymbol{A}|\boldsymbol{A}^{-1})^{\mathrm{T}}=|\boldsymbol{A}|(\boldsymbol{A}^{\mathrm{T}})^{-1}=|\boldsymbol{A}|\boldsymbol{A}^{-1}=\boldsymbol{A}^*$；② $\boldsymbol{A}$ 正定 $\Rightarrow\lambda>0\Rightarrow\dfrac{|\boldsymbol{A}|}{\lambda}>0\Rightarrow\boldsymbol{A}^*$ 正定．
 
-以上五种方法利用定义及4个充要条件判别二次型是否正定.对具体的数值二次型（或实对称矩阵）主要用方法一，即判别顺序主子式是否全部大于零，其他问题要具体分析并根据对这些充要条件的熟练程度作出选择，
+**解** 应选 (B)．
 
-有些学生看到这个式子觉得于一定正定，这个是错误的，必须用拉
+因 $\boldsymbol{A}$ 正定，且 $\boldsymbol{A}$ 为实对称矩阵，有 $\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}$，且 $\boldsymbol{A}$ 的特征值 $\lambda>0$．两边求逆，得 $(\boldsymbol{A}^{\mathrm{T}})^{-1}=\boldsymbol{A}^{-1}=(\boldsymbol{A}^{-1})^{\mathrm{T}}$，所以 $\boldsymbol{A}^{-1}$ 是实对称矩阵，且其特征值 $\dfrac1\lambda>0$，故 $\boldsymbol{A}^{-1}$ 是正定矩阵．
 
-格朗日配方法配方成标准形式，才能说厂正定，该式显然不是由拉
+反之，因 $\boldsymbol{A}^{-1}$ 正定，故 $(\boldsymbol{A}^{-1})^{\mathrm{T}}=\boldsymbol{A}^{-1}$，且 $\boldsymbol{A}^{-1}$ 的特征值 $\dfrac1\lambda>0$．两边求逆，得 $\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}$，所以 $\boldsymbol{A}$ 为实对称矩阵，且 $\boldsymbol{A}$ 的特征值 $\lambda>0$，故 $\boldsymbol{A}$ 是正定矩阵．
 
-格朗日配方法得到的，所以不能说它一定正定，
+综上，$\boldsymbol{A}$ 正定 $\Leftrightarrow\boldsymbol{A}^{-1}$ 正定，应选 (B)．
 
-**例 6** .11 设二次型f(x，x2，x)=(x+x,）+(x+x）+(ax,+x）正定，则a的取值范围是
+选项 (A)，$\boldsymbol{A}^*$ 正定是 $\boldsymbol{A}$ 正定的必要条件，但不充分，如
 
-f=(x+x +(x,+x, +(x-x,)
+$$\boldsymbol{A}=\begin{bmatrix}-1&0&0\\0&-1&0\\0&0&-1\end{bmatrix}=-\boldsymbol{E},\quad \boldsymbol{A}^*=|\boldsymbol{A}|\boldsymbol{A}^{-1}=-1(-\boldsymbol{E})^{-1}=\boldsymbol{E}^{-1}=\boldsymbol{E},$$
 
-应填a±-1.
+$\boldsymbol{A}^*$ 是正定矩阵，但 $\boldsymbol{A}$ 不是正定矩阵，故 (A) 不成立；
 
-Y2  
-[X +x2 =yi
+选项 (C)，$f$ 的负惯性指数为零，但正惯性指数 $p$ 不一定为 $n$，即可能 $p=r(f)<n$，故 (C) 不成立；
 
-如例6.10的方法四，由于f(x，x2，x)≥0，且
+选项 (D)，$\boldsymbol{A}$ 正定 $\Leftrightarrow$ 存在 $n$ 阶实可逆矩阵 $\boldsymbol{C}$，使 $\boldsymbol{A}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{C}$，但 (D) 中没有要求 $\boldsymbol{C}$ 可逆，故 (D) 不成立．例如取
 
-x +x =0, X -x, =y3  
-f(, X2, xg)=0x, +x =0,  
-[ax +x =0,
+$$\boldsymbol{C}=\begin{bmatrix}1&1\\0&0\end{bmatrix},$$
 
-## 因方程组的系数行列式为
+此时，
 
-(-1)倍加至 0|= "I+D= 封闲的图形，但是通过这种不可逆的
+$$\boldsymbol{A}=\boldsymbol{C}^{\mathrm{T}}\boldsymbol{C}=\begin{bmatrix}1&0\\1&0\end{bmatrix}\begin{bmatrix}1&1\\0&0\end{bmatrix}=\begin{bmatrix}1&1\\1&1\end{bmatrix},$$
 
-①当α+10时，f(x，，)=0台 ==x=0，故当α-1时，f(，，)正定.
+$|\boldsymbol{A}|=0$，$\boldsymbol{A}$ 不正定．
 
-(f>0x2±0)  
-[3]
+### 基础习题精练
 
-②当α=-1时，存在 ≠0，使得f等于0（与f正定的定义相悖）
+**习题**
 
-[]
+**6.1** 二次型 $f(x_1,x_2,x_3)=2x_2^2+2x_3^2+4x_1x_2-4x_1x_3+8x_2x_3$ 的规范形为（　　）．
 
-对于f(x, x2, x,)=(a,x +a,x, +a,x,) +(b,x, +b,xz +b,x,) +(cx +c,x, +cjx,) 的情形, 可总结如下做题方法：
+(A) $y_1^2+y_2^2+y_3^2$　(B) $y_1^2+y_2^2-y_3^2$　(C) $y_1^2-y_2^2-y_3^2$　(D) $y_1^2-y_2^2$
 
-a +a,x +agx =0,
+**6.2** 设 $f(x_1,x_2)=x_1^2+3x_2^2+4x_1x_2$，则 $f(x_1,x_2)$ 对应的矩阵与下列矩阵不合同的是（　　）．
 
-> **f‘0=以‘‘0以 =以0=x+x+‘0=**
+(A) $\begin{bmatrix}-1&1\\1&2\end{bmatrix}$　(B) $\begin{bmatrix}1&2\\2&1\end{bmatrix}$　(C) $\begin{bmatrix}0&-1\\-1&1\end{bmatrix}$　(D) $\begin{bmatrix}1&1\\1&2\end{bmatrix}$
 
-[c +c,x2 +c,x, =0,  
-[C  C2 c]
+**6.3** 下列矩阵中，为正定矩阵的是（　　）．
 
-不正定,
+(A) $\begin{bmatrix}4&2&3\\2&2&1\\3&1&-1\end{bmatrix}$　(B) $\begin{bmatrix}1&2&2\\2&1&2\\2&2&4\end{bmatrix}$　(C) $\begin{bmatrix}1&2&2\\2&1&0\\2&0&2\end{bmatrix}$　(D) $\begin{bmatrix}3&0&1\\0&2&1\\1&1&2\end{bmatrix}$
 
-凹例6.12 设实二次型f(x，X2，…，x）=xTAx，其中A=(a,）是实对称矩阵，则f(x，x2，，x）为正定二次型的充要条件是（
+**6.4** 设二次型 $f(x_1,x_2,x_3)=2x_1^2+4x_2^2+ax_3^2+4x_1x_2+4x_1x_3+4x_2x_3$ 的秩为 2，则参数 $a=$____．
 
-## (A)A'是正定矩阵
+**6.5** 二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2-x_3)^2+(x_3+x_1)^2$ 的秩为____．
 
-(C)f(x，x2，…，x)的负惯性指数为零 (D)存在n阶实矩阵C，使得A=CTC
+**6.6** 设二次型 $f(x_1,x_2,x_3)=x_1^2+3x_2^2+x_3^2+2x_1x_2+2x_1x_3+2x_2x_3$，则 $f$ 的正惯性指数为____．
 
-（第1步先判断对称矩阵，一个矩阵是正定矩阵前提是它为对称矩阵）
+**6.7** $f(x_1,x_2,x_3)=x_1^2+2tx_1x_2-2x_1x_3+x_2^2+4x_2x_3+5x_3^2$ 正定，则 $t$ 的取值范围是____．
 
-分析,=(-=-()= (-)=I() : ()
+**6.8** 设矩阵
 
-## ②A正定→1>0= >0=A正定.
+$$\boldsymbol{B}=\begin{bmatrix}1&2&3\\-2&0&1\\0&4&5\end{bmatrix},\quad \boldsymbol{x}=\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}.$$
 
-## （第2步用前面说的五种方法判断）
+问 $f(x_1,x_2,x_3)=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{x}$ 是否为关于 $x_1,x_2,x_3$ 的二次型？$\boldsymbol{B}$ 是否为 $f$ 的矩阵？写出 $f$ 的矩阵表达式．
 
-应选 (B).
+**6.9** 设二次型
 
-因A正定，且A为实对称矩阵，有AT=A，且A的特征值>0.两边求逆，得（AT)I=A-I=(A-")T，所以A-是实对称矩阵，且其特征值二>0，故A是正定矩阵.
+$$f(x_1,x_2,x_3)=kx_1^2+2x_2^2-2x_3^2+2mx_1x_3\ (m>0),$$
 
-反之，因A-"正定，故（A-")T=A-I，且A-"的特征值->0.两边求逆，得AT=A，所以A为实对称矩阵，且A的特征值元>0，故A是正定矩阵，
+其中二次型的矩阵的特征值之和为 1，特征值之积为 $-12$．
 
-综上，A正定台A-"正定，应选(B).
+(1) 求 $k,m$ 的值；
 
-选项（A)，A正定是A正定的必要条件，但不充分，如
+(2) 用正交变换化二次型为标准形，并求所作的正交变换及对应的正交矩阵．
 
-[-1  
-A= -1 =-E, A' =AA-I =-1(-E)-I =E-1 =E,  
--1
+**6.10** 已知二次型 $f(x_1,x_2,x_3)=5x_1^2+5x_2^2+cx_3^2-2x_1x_2+6x_1x_3-6x_2x_3$ 的秩为 2．
 
-A"是正定矩阵，但A不是正定矩阵，故（A)不成立；
+(1) 求参数 $c$ 及此二次型对应矩阵的特征值；
 
-选项(C)，f的负惯性指数为零，但正惯性指数p不一定为n，即可能p=r(f)<n，故(C)不成立；
+(2)（仅数学一）指出方程 $f(x_1,x_2,x_3)=1$ 表示何种二次曲面？
 
-选项(D)，A正定台存在n阶实可逆矩阵C，使A=CTC，但(D)中没有要求C可逆，故(D)不成立.例如取此时,
+**6.11** 已知二次型 $f(x_1,x_2,x_3)=2x_1^2+3x_2^2+3x_3^2+2ax_2x_3\ (a>0)$，通过正交变换化为标准形 $f=y_1^2+2y_2^2+5y_3^2$，求参数 $a$ 及所用的正交变换矩阵．
 
-A=CT(
+**6.12** 已知二次型 $f(x_1,x_2,x_3)=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$ 在正交变换 $\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$ 下的标准形为 $y_1^2+y_2^2$，且 $\boldsymbol{Q}$ 的第 3 列为 $\left[\dfrac{\sqrt2}{2},0,\dfrac{\sqrt2}{2}\right]^{\mathrm{T}}$．
 
-[A =0, A不正定.
+(1) 求矩阵 $\boldsymbol{A}$；
 
-## 基础习题精练
+(2) 证明 $\boldsymbol{A}+\boldsymbol{E}$ 为正定矩阵，其中 $\boldsymbol{E}$ 为 3 阶单位矩阵．
 
-6.1二次型f(，2，)=2+2+4x-4x+8x的规范形为（
+**6.13** 已知 $\boldsymbol{A}$ 是 $n$ 阶实对称方阵，有特征值 $\lambda_1<\lambda_2<\cdots<\lambda_n$，问：
 
-(A)++ (B) +- (C) --  
-(D) -
+(1) $a$ 满足什么条件时，$a\boldsymbol{E}+\boldsymbol{A}$ 正定？
 
-6.2 设f(x，x）=x+3x²+4xx2，则f(x，x)对应的矩阵与下列矩阵不合同的是（
+(2) 正数 $\varepsilon$ 满足什么条件时，$\boldsymbol{E}+\varepsilon\boldsymbol{A}$ 正定？
 
--1
+### 解答
 
-(A)
+**6.1**（B）**解** 方法一
 
-(B)
+$$f(x_1,x_2,x_3)=2x_2^2+2x_3^2+4x_1x_2-4x_1x_3+8x_2x_3=2(x_1+x_2+2x_3)^2-2x_1^2-6x_3^2-12x_1x_3$$
 
-(C)
+$$=2(x_1+x_2+2x_3)^2-2(x_1+3x_3)^2+12x_3^2,$$
 
-(D)
+故 $f$ 的规范形为 $y_1^2+y_2^2-y_3^2$．
 
--1
+方法二 二次型 $f$ 对应的矩阵为
 
-6.3 下列矩阵中，为正定矩阵的是（
+$$\boldsymbol{A}=\begin{bmatrix}0&2&-2\\2&2&4\\-2&4&2\end{bmatrix}.$$
 
-(B)
 
-(C)
+故
 
-(D)
+$$|\lambda\boldsymbol{E}-\boldsymbol{A}|=\begin{vmatrix}\lambda&-2&2\\-2&\lambda-2&-4\\2&-4&\lambda-2\end{vmatrix}=(\lambda-6)(\lambda+4)(\lambda-2)=0,$$
 
-(A)
+得 $\boldsymbol{A}$ 的特征值为 $\lambda_1=6,\lambda_2=2,\lambda_3=-4$，故 $f$ 的规范形为 $y_1^2+y_2^2-y_3^2$．故应选 (B)．
 
-6.4 设二次型f(x，x2，）=2x+4x+ax+4xxz+4x+4xz的秩为2，则参数a=
+**6.2**（D）**解** 由题设，二次型为 $f(x_1,x_2)=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=x_1^2+3x_2^2+4x_1x_2=(x_1+2x_2)^2-x_2^2$．
 
-6.5 二次型f(，2，)=(++(-）+(x+）的秩为
+可知二次型的正惯性指数 $p=1$，负惯性指数 $q=1$．
 
-6.6 设二次型f(x，x2，）=x+3x++2xz+2x,+2x2，则f的正惯性指数为
+选项 (A) 对应的二次型为 $f=\boldsymbol{x}^{\mathrm{T}}\begin{bmatrix}-1&1\\1&2\end{bmatrix}\boldsymbol{x}=-x_1^2+2x_2^2+2x_1x_2=-(x_1-x_2)^2+3x_2^2$；
 
-6.7 f(x，x2，x）=x+2txx2-2x,+x+4xz+5x正定，则t的取值范围是
+选项 (B) 对应的二次型为 $f=\boldsymbol{x}^{\mathrm{T}}\begin{bmatrix}1&2\\2&1\end{bmatrix}\boldsymbol{x}=x_1^2+x_2^2+4x_1x_2=(x_1+2x_2)^2-3x_2^2$；
 
-## 6.8 设矩阵
+选项 (C) 对应的二次型为 $f=\boldsymbol{x}^{\mathrm{T}}\begin{bmatrix}0&-1\\-1&1\end{bmatrix}\boldsymbol{x}=x_2^2-2x_1x_2=(x_2-x_1)^2-x_1^2$；
 
-B =  
-X2
+选项 (D) 对应的二次型为 $f=\boldsymbol{x}^{\mathrm{T}}\begin{bmatrix}1&1\\1&2\end{bmatrix}\boldsymbol{x}=x_1^2+2x_2^2+2x_1x_2=(x_1+x_2)^2+x_2^2$．
 
-问f(x，x，）=xBx是否为关于x，x2，的二次型？B是否为f的矩阵？写出f的矩阵表达式.
+显然只有选项 (D) 对应的二次型与题干中二次型的正、负惯性指数不同．
 
-## 6.9设二次型
+故应选 (D)．
 
-f(xj, X2, x,) =kx? +2x2 -2x +2mxjx (m >0),
+**6.3**（D）**解** 利用正定矩阵的必要条件及顺序主子式判别．
 
-其中二次型的矩阵的特征值之和为1，特征值之积为-12.
+选项 (A) 中矩阵元素 $a_{33}=-1<0$，不正定．
 
-(1)求k，m的值;
+选项 (B)、选项 (C) 中矩阵 2 阶顺序主子式 $\begin{vmatrix}1&2\\2&1\end{vmatrix}=-3<0$，不正定．
 
-(2)用正交变换化二次型为标准形，并求所作的正交变换及对应的正交矩阵，
+由排除法，应选 (D)．
 
-6.10已知二次型f(x，x2，x)=5 +5x+cx-2xxz+6x-6xz,的秩为2.
+对选项 (D)，各阶顺序主子式为
 
-(1)求参数c及此二次型对应矩阵的特征值;
+$$\Delta_1=3>0,\quad \Delta_2=6>0,\quad \Delta_3=\begin{vmatrix}3&0&1\\0&2&1\\1&1&2\end{vmatrix}=\begin{vmatrix}3&-2&1\\0&0&1\\1&-3&2\end{vmatrix}=-\begin{vmatrix}3&-2\\1&-3\end{vmatrix}=7>0,$$
 
-(2）（仅数学一）指出方程f(x，x2，x）=1表示何种二次曲面？
+故其是正定矩阵，应选 (D)．
 
-6.11已知二次型f(x，xz，)=2x+3x+3x+2axz(a>0)，通过正交变换化为标准形f=y?+2y2+5ys，求参数α及所用的正交变换矩阵.
+**6.4** $2$ **解** $f$ 对应的矩阵 $\boldsymbol{A}=\begin{bmatrix}2&2&2\\2&4&2\\2&2&a\end{bmatrix}$，对 $\boldsymbol{A}$ 作初等行变换，
 
-6.12已知二次型f(x2)=xAx在正交变换x=Qy下的标准形为+，且Q的第3列为
+$$\boldsymbol{A}=\begin{bmatrix}2&2&2\\2&4&2\\2&2&a\end{bmatrix}\rightarrow\begin{bmatrix}2&2&2\\0&2&0\\0&0&a-2\end{bmatrix},$$
 
-V2
+于是 $r(\boldsymbol{A})=r(f)=2\Leftrightarrow a=2$．
 
-(1)求矩阵A;
+**6.5** $2$ **解** 二次型 $f$ 的矩阵为 $\boldsymbol{A}=\begin{bmatrix}2&1&1\\1&2&-1\\1&-1&2\end{bmatrix}$．对 $\boldsymbol{A}$ 作初等变换得 $\boldsymbol{A}\rightarrow\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}$，从而 $r(\boldsymbol{A})=2$，即二次型的秩为 2．
 
-(2)证明A+E为正定矩阵，其中E为3阶单位矩阵.
+> **注** 有些考生认为二次型的标准形是 $f=y_1^2+y_2^2+y_3^2$，从而得到秩是 3，这是错误的，因为 $\begin{cases}y_1=x_1+x_2,\\ y_2=x_2-x_3,\\ y_3=x_1+x_3,\end{cases}$ 这个变换并不是正交变换，因为 $\boldsymbol{C}=\begin{bmatrix}1&1&0\\0&1&-1\\1&0&1\end{bmatrix}$ 不可逆．
 
-6.13已知A是n阶实对称方阵，有特征值<<…<n，问：
-
-(1)a满足什么条件时，aE+A正定？
-
-(2)正数ε满足什么条件时，E+8A正定？
-
-## 6.1(B)解方法一
-
-f(x, x2, xg)=2x2 +2x +4xx2 -4xx, +8x2x =2(x +x2 +2x, > -2x -6x -12xx3  
-=2(x +x, +2x,) -2(x, +3x,) +12x3 ,
-
-## 故f的规范形为+-.
-
-## 方法二二次型f对应的矩阵为
-
--2  
-A=  
--2
-
--2  
-[E-A| =-2 -2 -4 =(a-6)(+4)(-2)=0,  
--4 -2
-
-得A的特征值为=6，=2，=-4，故f的规范形为+-.故应选(B)
-
-6.2(D）解由题设，二次型为f(x，）=Ax=+3x+4x=(+2x）-
-
-可知二次型的正惯性指数p=1，负惯性指数q=1.
-
-x +2x +2xx2 =-(x -x) +3x2 ;
-
-选项(A)对应的二次型为f=：
-
-选项(B)对应的二次型为f=x x =x +x2 +4xx =(x +2x,) -3x2 ;
-
--1
-
-选项(C)对应的二次型为f=x x=x2 -2xx, =(x -x) -x ;
-
--1
-
-选项(D)对应的二次型为f=x x =x +2x +2xx2 =(x +x,) +x2 .
-
-显然只有选项(D)对应的二次型与题干中二次型的正、负惯性指数不同。
-
-## 故应选(D).
-
-6.3(D）解利用正定矩阵的必要条件及顺序主子式判别.
-
-选项(A)中矩阵元素a33=-1<0，不正定.
-
-选项(B)、选项(C)中矩阵2阶顺序主子式 -3<0，不正定.
-
-由排除法，应选(D).
-
-对选项(D)，各阶顺序主子式为
-
--2  
--2  
-4 =3>0,4 =6>0, 4 =  
-=7>0,  
--3  
--3
-
-故其是正定矩阵，应选(D).
-
-## 6.42解f对应的矩阵A=
-
-(-1)倍
-
-加至
-
-a-2
-
-## 于是r(A)=r(f)=2台α=2 .
-
-[2
-
-6.52解二次型f的矩阵为A= -1 .对A作初等变换得A→ ，从而r(A)=2,即二次型的秩为2.
-
-有些考生认为二次型的标准形是f=+y+，从而得到秩是3，这是错误的，因为
-
-yi =xi +x2,  
-110
-
-y2 =x2 -x，这个变换并不是正交变换， 因为 C = -1不可逆
-
-[y, =x +x3
-
-6.6　2解　方法一求二次型矩阵A的特征值.
+**6.6** $2$ **解** 方法一 求二次型矩阵 $\boldsymbol{A}$ 的特征值．
 
 因为
 
-A=
-
-[a-1
+$$\boldsymbol{A}=\begin{bmatrix}1&1&1\\1&3&1\\1&1&1\end{bmatrix},$$
 
 所以
 
-E-A=-1 -3  
--1  
-=(a-1)(a-4) ,
+$$|\lambda\boldsymbol{E}-\boldsymbol{A}|=\begin{vmatrix}\lambda-1&-1&-1\\-1&\lambda-3&-1\\-1&-1&\lambda-1\end{vmatrix}$$
 
-即A的特征值为=0，=1，=4，原二次型的标准形为=+4y，其正惯性指数p=2.
+$$=\lambda(\lambda-1)(\lambda-4),$$
 
-方法二配方法：
+即 $\boldsymbol{A}$ 的特征值为 $\lambda_1=0,\lambda_2=1,\lambda_3=4$，原二次型的标准形为 $f=y_2^2+4y_3^2$，其正惯性指数 $p=2$．
 
-f =x +2x(x +xg)+(x, +x ) +2x2  
-=(x +x +x,) +2x2 ,
+方法二 配方法．
 
-## 因此原二次型的正惯性指数p=2.
+$$f=x_1^2+2x_1(x_2+x_3)+(x_2+x_3)^2+2x_2^2$$
 
-## 6.7 <t<0解二次型的对应矩阵为
+$$=(x_1+x_2+x_3)^2+2x_2^2,$$
 
-A=
+因此原二次型的正惯性指数 $p=2$．
 
-## A的各阶顺序主子式为
+**6.7** $-\dfrac45<t<0$ **解** 二次型的对应矩阵为
 
-4 =1,
+$$\boldsymbol{A}=\begin{bmatrix}1&t&-1\\t&1&2\\-1&2&5\end{bmatrix}.$$
 
-## (-t)倍加至
+$\boldsymbol{A}$ 的各阶顺序主子式为
 
-1-t? 2 +t=4(1-t2)-(2 +t)2 =-5t² - 4t .  
-[-1 2+t
+$$\Delta_1=1,$$
 
-1-t >0, -1<t<1,
+$$\Delta_2=\begin{vmatrix}1&t\\t&1\end{vmatrix}=1-t^2,$$
 
-于是，f正定台A正定
+$$\Delta_3=\begin{vmatrix}1&t&-1\\t&1&2\\-1&2&5\end{vmatrix}=\begin{vmatrix}1&0&0\\t&1-t^2&2+t\\-1&2+t&4\end{vmatrix}=4(1-t^2)-(2+t)^2=-5t^2-4t.$$
 
-0>1>  
-[-t(5t +4) > 0 0>1>
+于是，$f$ 正定 $\Leftrightarrow\boldsymbol{A}$ 正定 $\Leftrightarrow\begin{cases}1-t^2>0,\\ -t(5t+4)>0,\end{cases}\Leftrightarrow\begin{cases}-1<t<1,\\ -\frac45<t<0,\end{cases}\Leftrightarrow-\frac45<t<0$．
 
-6.8解f是关于xi，x2，x,的二次型，但B不是的矩阵（因为B不是对称矩阵）.求f的矩阵有以下两种方法.
+**6.8** **解** $f$ 是关于 $x_1,x_2,x_3$ 的二次型，但 $\boldsymbol{B}$ 不是 $f$ 的矩阵（因为 $\boldsymbol{B}$ 不是对称矩阵）．求 $f$ 的矩阵有以下两种方法．
 
-## 方法　由于
+**方法一** 由于
 
-f(,X2,)=[,X2,g
+$$f(x_1,x_2,x_3)=[x_1,x_2,x_3]\begin{bmatrix}1&2&3\\-2&0&1\\0&4&5\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$$
 
-x +2x2 +3x3  
-=[x, X2, X] -2x, +x3  
-4x, +5x  
-= +2xx, +3xxg-2xx2 +xxg +4x2x, +5x  
-=x +5x +3xx, +5x2x,
+$$=[x_1,x_2,x_3]\begin{bmatrix}x_1+2x_2+3x_3\\-2x_1+x_3\\4x_2+5x_3\end{bmatrix}$$
 
-## 因此f的矩阵为
+$$=x_1^2+2x_1x_2+3x_1x_3-2x_1x_2+x_2x_3+4x_2x_3+5x_3^2$$
 
--2  
-5-  
-A-  
-5-  
-[2
+$$=x_1^2+5x_3^2+3x_1x_3+5x_2x_3,$$
 
-## 即f的矩阵表达式为f(x)=xAx.
+因此 $f$ 的矩阵为
 
-方法二江注意xBx是1x1矩阵，故其转置不变，因而有
+$$\boldsymbol{A}=\begin{bmatrix}1&0&\frac32\\0&0&\frac52\\\frac32&\frac52&5\end{bmatrix},$$
 
-f(x)=x"Bx =(xTBx)T : x Bx +(x Bx)T
+即 $f$ 的矩阵表达式为 $f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$．
 
-(xBx +x'BTx) =
+**方法二** 注意 $\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{x}$ 是 $1\times1$ 矩阵，故其转置不变，因而有
 
-X,由于三(B+BT)是对称矩阵，故f的矩阵为
+$$f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{x}=(\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{x})^{\mathrm{T}}=\frac12\left[\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{x}+(\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{x})^{\mathrm{T}}\right]$$
 
-37 -2
+$$=\frac12(\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}\boldsymbol{x}+\boldsymbol{x}^{\mathrm{T}}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{x})=\frac12\boldsymbol{x}^{\mathrm{T}}(\boldsymbol{B}+\boldsymbol{B}^{\mathrm{T}})\boldsymbol{x}=\boldsymbol{x}^{\mathrm{T}}\frac{\boldsymbol{B}+\boldsymbol{B}^{\mathrm{T}}}{2}\boldsymbol{x},$$
 
-3- 5-  
-12
+由于 $\frac12(\boldsymbol{B}+\boldsymbol{B}^{\mathrm{T}})$ 是对称矩阵，故 $f$ 的矩阵为
 
-## f的矩阵表达式同方法一
+$$\boldsymbol{A}=\frac12(\boldsymbol{B}+\boldsymbol{B}^{\mathrm{T}})=\frac12\left(\begin{bmatrix}1&2&3\\-2&0&1\\0&4&5\end{bmatrix}+\begin{bmatrix}1&-2&0\\2&0&4\\3&1&5\end{bmatrix}\right)$$
 
-## 6.9解(1)二次型f的对应矩阵为
+$$=\begin{bmatrix}1&0&\frac32\\0&0&\frac52\\\frac32&\frac52&5\end{bmatrix},$$
 
-A=  
--2
 
-设A的特征值为，，，由题设条件，得
+$f$ 的矩阵表达式同方法一．
 
-+ + =k+2-2=1,  
-^2 =A| =-4k-2m² =-12,
+**6.9** **解** (1) 二次型 $f$ 的对应矩阵为
 
-解得k=1，m=±2，已知m>0，故m=2，即k=1,m=2.
+$$\boldsymbol{A}=\begin{bmatrix}k&0&m\\0&2&0\\m&0&-2\end{bmatrix}.$$
 
-## (2)由矩阵A 的特征方程
+设 $\boldsymbol{A}$ 的特征值为 $\lambda_1,\lambda_2,\lambda_3$，由题设条件，得
 
-[α-1 -2  
-[E- A| =10 -2  
-=(-2)(2 +-6)=(-2)( +3)=0,  
--2 +2
+$$\lambda_1+\lambda_2+\lambda_3=k+2-2=1,$$
 
-对==2，由
+$$\lambda_1\lambda_2\lambda_3=|\boldsymbol{A}|=-4k-2m^2=-12,$$
 
--2  
-(2E- A)x =  
-X2 =0,  
-[-2
+解得 $k=1,m=\pm2$，已知 $m>0$，故 $m=2$，即 $k=1,m=2$．
 
-解得基础解系为,=[0,1,0]T，5,=[2,0,1]T
+(2) 由矩阵 $\boldsymbol{A}$ 的特征方程
 
-对=-3，由
+$$|\lambda\boldsymbol{E}-\boldsymbol{A}|=\begin{vmatrix}\lambda-1&0&-2\\0&\lambda-2&0\\-2&0&\lambda+2\end{vmatrix}=(\lambda-2)(\lambda^2+\lambda-6)=(\lambda-2)^2(\lambda+3)=0,$$
 
--4  
-(-3E-A)x = -5 X2=0,  
--2
+知 $\boldsymbol{A}$ 的特征值为 $\lambda_1=\lambda_2=2,\lambda_3=-3$，故二次型的标准形为 $2y_1^2+2y_2^2-3y_3^2$．
 
-解得基础解系为,=[1,0,-2]T
+对 $\lambda_1=\lambda_2=2$，由
 
-因，52，5,已两两正交，故只需单位化，得
+$$(2\boldsymbol{E}-\boldsymbol{A})\boldsymbol{x}=\begin{bmatrix}1&0&-2\\0&0&0\\-2&0&4\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\boldsymbol{0},$$
 
-5' =[0, 1, 0]T, 5,
+解得基础解系为 $\boldsymbol{\xi}_1=[0,1,0]^{\mathrm{T}}$，$\boldsymbol{\xi}_2=[2,0,1]^{\mathrm{T}}$．
 
-## 则所求正交矩阵
+对 $\lambda_3=-3$，由
 
-Q =[51, 52, 53]=  
--2
+$$(-3\boldsymbol{E}-\boldsymbol{A})\boldsymbol{x}=\begin{bmatrix}-4&0&-2\\0&-5&0\\-2&0&-1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\boldsymbol{0},$$
 
-故x=Qy即为所求正交变换，且有
+解得基础解系为 $\boldsymbol{\xi}_3=[1,0,-2]^{\mathrm{T}}$．
 
-[2  
-y=2y? +2y2 -3y? .  
--3
+因 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 已两两正交，故只需单位化，得
 
--1
+$$\boldsymbol{\xi}_1^{\circ}=[0,1,0]^{\mathrm{T}},\quad \boldsymbol{\xi}_2^{\circ}=\left[\frac{2}{\sqrt5},0,\frac{1}{\sqrt5}\right]^{\mathrm{T}},\quad \boldsymbol{\xi}_3^{\circ}=\left[\frac{1}{\sqrt5},0,-\frac{2}{\sqrt5}\right]^{\mathrm{T}},$$
 
-6.10解(1)二次型对应的矩阵为A=-1 -3 .因r(A)=2，故
+则所求正交矩阵
 
--3  
-15 -1  
-[A| = -3=0,  
--3
+$$\boldsymbol{Q}=[\boldsymbol{\xi}_1^{\circ},\boldsymbol{\xi}_2^{\circ},\boldsymbol{\xi}_3^{\circ}]=\begin{bmatrix}0&\frac{2}{\sqrt5}&\frac{1}{\sqrt5}\\1&0&0\\0&\frac{1}{\sqrt5}&-\frac{2}{\sqrt5}\end{bmatrix},$$
 
-解得c=3，容易验证，此时A的秩是2.A的特征多项式为
+故 $\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$ 即为所求正交变换，且有
 
-[-5 -3  
-[E - A| = -5 =(a-4)(-9),  
--3
+$$f=\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}\xlongequal{\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}}\boldsymbol{y}^{\mathrm{T}}\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}\boldsymbol{y}=\boldsymbol{y}^{\mathrm{T}}\begin{bmatrix}2&&\\&2&\\&&-3\end{bmatrix}\boldsymbol{y}=2y_1^2+2y_2^2-3y_3^2.$$
 
-故所求特征值为=0，=4，=9，
+**6.10** **解** (1) 二次型对应的矩阵为 $\boldsymbol{A}=\begin{bmatrix}5&-1&3\\-1&5&-3\\3&-3&c\end{bmatrix}$．因 $r(\boldsymbol{A})=2$，故
 
-## (2)二次型f的标准形为
+$$|\boldsymbol{A}|=\begin{vmatrix}5&-1&3\\-1&5&-3\\3&-3&c\end{vmatrix}=0,$$
 
-f =4y2 +9y3
+解得 $c=3$，容易验证，此时 $\boldsymbol{A}$ 的秩是 2．$\boldsymbol{A}$ 的特征多项式为
 
-由此可知f(x，x2，x）=1所表示的曲面是椭圆柱面.
+$$|\lambda\boldsymbol{E}-\boldsymbol{A}|=\begin{vmatrix}\lambda-5&1&-3\\1&\lambda-5&3\\-3&3&\lambda-3\end{vmatrix}=\lambda(\lambda-4)(\lambda-9),$$
 
-## 6.11解二次型f的矩阵A=
+故所求特征值为 $\lambda_1=0,\lambda_2=4,\lambda_3=9$．
 
-0. 0.  
-E-A= -3 =(-2)(2-6+9-a)=0 .  
-D- -3
+(2) 二次型 $f$ 的标准形为
 
-由二次型的标准形可知，A的特征值为=1，=2，=5.将=1（或=5）代人特征方程，得α²-4=0，a=±2.由于a>0，故a=2，
+$$f=4y_2^2+9y_3^2,$$
 
-此处也可根据A=，得0 =1×2×5，即9-α²=5，所以a=±2，由于a>0，故a=2.
+由此可知 $f(x_1,x_2,x_3)=1$ 所表示的曲面是椭圆柱面．
 
-此时,
+**6.11** **解** 二次型 $f$ 的矩阵 $\boldsymbol{A}=\begin{bmatrix}2&0&0\\0&3&a\\0&a&3\end{bmatrix}$，特征方程为
+
+$$|\lambda\boldsymbol{E}-\boldsymbol{A}|=\begin{vmatrix}\lambda-2&0&0\\0&\lambda-3&-a\\0&-a&\lambda-3\end{vmatrix}=(\lambda-2)(\lambda^2-6\lambda+9-a^2)=0.$$
+
+由二次型的标准形可知，$\boldsymbol{A}$ 的特征值为 $\lambda_1=1,\lambda_2=2,\lambda_3=5$．将 $\lambda_1=1$（或 $\lambda_3=5$）代入特征方程，得 $a^2-4=0,a=\pm2$．由于 $a>0$，故 $a=2$．
+
+此处也可根据 $|\boldsymbol{A}|=\lambda_1\lambda_2\lambda_3$，得 $\begin{vmatrix}2&0&0\\0&3&a\\0&a&3\end{vmatrix}=1\times2\times5$，即 $9-a^2=5$，所以 $a=\pm2$，由于 $a>0$，故 $a=2$．
+
+此时，
+
+$$\boldsymbol{A}=\begin{bmatrix}2&0&0\\0&3&2\\0&2&3\end{bmatrix}.$$
 
 以下逐一求出对应于每一特征值的特征向量，并将其单位化：
 
-当=1时，由(E-A)x=0，即
+当 $\lambda_1=1$ 时，由 $(\boldsymbol{E}-\boldsymbol{A})\boldsymbol{x}=\boldsymbol{0}$，即
 
--1  
-X2  
--2 -2
+$$\begin{bmatrix}-1&0&0\\0&-2&-2\\0&-2&-2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix},$$
 
-## 解得对应的特征向量=
+解得对应的特征向量 $\boldsymbol{\xi}_1=\begin{bmatrix}0\\1\\-1\end{bmatrix}$；
 
-[-1
+当 $\lambda_2=2$ 时，由 $(2\boldsymbol{E}-\boldsymbol{A})\boldsymbol{x}=\boldsymbol{0}$，即
 
-当^ =2时,由(2E-A)x=0,即
+$$\begin{bmatrix}0&0&0\\0&-1&-2\\0&-2&-1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix},$$
 
--1 -2 X2  
--2
+解得对应的特征向量 $\boldsymbol{\xi}_2=\begin{bmatrix}1\\0\\0\end{bmatrix}$；
 
-## 解得对应的特征向量
+当 $\lambda_3=5$ 时，由 $(5\boldsymbol{E}-\boldsymbol{A})\boldsymbol{x}=\boldsymbol{0}$，即
 
-当2=5时，由(5E-A)x=0，即
+$$\begin{bmatrix}3&0&0\\0&2&-2\\0&-2&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix},$$
 
--2 X2  
--2
+解得对应的特征向量 $\boldsymbol{\xi}_3=\begin{bmatrix}0\\1\\1\end{bmatrix}$．
 
-## 解得对应的特征向量53
+将 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 单位化，得
 
-将，2，5单位化，得
+$$\boldsymbol{p}_1=\frac{\boldsymbol{\xi}_1}{\|\boldsymbol{\xi}_1\|}=\begin{bmatrix}0\\\frac1{\sqrt2}\\-\frac1{\sqrt2}\end{bmatrix},\quad \boldsymbol{p}_2=\boldsymbol{\xi}_2=\begin{bmatrix}1\\0\\0\end{bmatrix},\quad \boldsymbol{p}_3=\frac{\boldsymbol{\xi}_3}{\|\boldsymbol{\xi}_3\|}=\begin{bmatrix}0\\\frac1{\sqrt2}\\\frac1{\sqrt2}\end{bmatrix},$$
 
-P2=5 P3  
--1
+故所用的正交变换矩阵为
 
-## 故所用的正交变换矩阵为
+$$\boldsymbol{P}=[\boldsymbol{p}_1,\boldsymbol{p}_2,\boldsymbol{p}_3]=\begin{bmatrix}0&1&0\\\frac1{\sqrt2}&0&\frac1{\sqrt2}\\-\frac1{\sqrt2}&0&\frac1{\sqrt2}\end{bmatrix}.$$
 
-P=[P, P2, P,]=
+**6.12** (1) **解** 因为二次型 $\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}$ 在正交变换 $\boldsymbol{x}=\boldsymbol{Q}\boldsymbol{y}$ 下的标准形为 $y_1^2+y_2^2$，所以其系数 $1,1,0$ 就是矩阵 $\boldsymbol{A}$ 的特征值，即
 
-6.12(1)解因为二次型xTAx在正交变换x=Qy下的标准形为+，所以其系数1，1，0就是矩阵A的特征值，即
 
-Q-"AQ=QTAQ:
+$$\boldsymbol{Q}^{-1}\boldsymbol{A}\boldsymbol{Q}=\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}=\begin{bmatrix}1&&\\&1&\\&&0\end{bmatrix},$$
 
-且矩阵Q的第3列就是属于特征值0的特征向量.
+且矩阵 $\boldsymbol{Q}$ 的第 3 列就是属于特征值 0 的特征向量．
 
-设[xi，x2，x,］T为A的属于特征值1的特征向量.由于实对称矩阵属于不同特征值的特征向量是正交的，故有
+设 $[x_1,x_2,x_3]^{\mathrm{T}}$ 为 $\boldsymbol{A}$ 的属于特征值 1 的特征向量．由于实对称矩阵属于不同特征值的特征向量是正交的，故有
 
-X2 =0,
+$$\left[\frac{\sqrt2}{2},0,\frac{\sqrt2}{2}\right]\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=0,$$
 
-即+=0,解得
+即 $x_1+x_3=0$，解得 $\boldsymbol{\xi}_2=\left[\frac{\sqrt2}{2},0,-\frac{\sqrt2}{2}\right]^{\mathrm{T}}$，$\boldsymbol{\xi}_3=[0,1,0]^{\mathrm{T}}$，即为属于特征值 1 的两个正交单位特征向量．以 $\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 分别为 $\boldsymbol{Q}$ 的第 1，2 列（或第 2，1 列）得到
 
-5，=[0，1，0]T,即为属于特征值1的两个正交单位特征向量.以2，分别为Q的第1，2列（或第2，1列）得到
+$$\boldsymbol{Q}=\begin{bmatrix}\frac{\sqrt2}{2}&0&\frac{\sqrt2}{2}\\0&1&0\\-\frac{\sqrt2}{2}&0&\frac{\sqrt2}{2}\end{bmatrix}$$
 
-V2
+或
+
+$$\boldsymbol{Q}=\begin{bmatrix}0&\frac{\sqrt2}{2}&\frac{\sqrt2}{2}\\1&0&0\\0&-\frac{\sqrt2}{2}&\frac{\sqrt2}{2}\end{bmatrix},$$
 
 并有
 
-QTAQ =
+$$\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{Q}=\begin{bmatrix}1&&\\&1&\\&&0\end{bmatrix},$$
 
-## 从而得
+从而得
 
-A=Q
+$$\boldsymbol{A}=\boldsymbol{Q}\begin{bmatrix}1&&\\&1&\\&&0\end{bmatrix}\boldsymbol{Q}^{\mathrm{T}}=\frac12\begin{bmatrix}1&0&-1\\0&2&0\\-1&0&1\end{bmatrix}.$$
 
-(2)证明因A的特征值为1，1，0，所以矩阵A+E的特征值为2，2，1.又AT=A，则A+E为实对称矩阵，故A+E是正定矩阵（实对称矩阵正定的一个充要条件是其所有特征值均为正数）
+(2) **证明** 因 $\boldsymbol{A}$ 的特征值为 $1,1,0$，所以矩阵 $\boldsymbol{A}+\boldsymbol{E}$ 的特征值为 $2,2,1$．又 $\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{A}$，则 $\boldsymbol{A}+\boldsymbol{E}$ 为实对称矩阵，故 $\boldsymbol{A}+\boldsymbol{E}$ 是正定矩阵（实对称矩阵正定的一个充要条件是其所有特征值均为正数）．
 
-[注 第(2) 间也可计算 A +E 的序主子式 4 >0, 4 =3>0, 4, =4>0, 故A+E正定.6.13解(1)A有特征值(i=1,2，，n)，则aE+A有特征值a+2,(i=1,2，…，n)，由题设条件，知
+> **注** 第 (2) 问也可计算 $\boldsymbol{A}+\boldsymbol{E}$ 的顺序主子式 $\Delta_1=\dfrac32>0$，$\Delta_2=3>0$，$\Delta_3=4>0$，故 $\boldsymbol{A}+\boldsymbol{E}$ 正定．
 
-a+<a+<.<a+
+**6.13** **解** (1) $\boldsymbol{A}$ 有特征值 $\lambda_i$（$i=1,2,\cdots,n$），则 $a\boldsymbol{E}+\boldsymbol{A}$ 有特征值 $a+\lambda_i$（$i=1,2,\cdots,n$），由题设条件，知
 
-当a+>0，即a>-时，有a+>0(i=1,2，…，n),aE+A是正定矩阵.(②)A有特征值(i=1,2，，n)，则E+εA有特征值1+ε,(i=1,2，…，n）.因ε>0，由题设条件，知
+$$a+\lambda_1<a+\lambda_2<\cdots<a+\lambda_n.$$
 
-1+ <1+, <...<1+
+当 $a+\lambda_1>0$，即 $a>-\lambda_1$ 时，有 $a+\lambda_i>0$（$i=1,2,\cdots,n$），$a\boldsymbol{E}+\boldsymbol{A}$ 是正定矩阵．
 
-当≥0时，对任意的ε>0，有1+>0(i=1,2，，n)，E+εA正定；当<0时，只需1+>0，即>-1, 0<< 就有1+>0(i=1,2,，n)，从而E+εA正定.
+(2) $\boldsymbol{A}$ 有特征值 $\lambda_i$（$i=1,2,\cdots,n$），则 $\boldsymbol{E}+\varepsilon\boldsymbol{A}$ 有特征值 $1+\varepsilon\lambda_i$（$i=1,2,\cdots,n$）．因 $\varepsilon>0$，由题设条件，知
 
-## 页边批注与图注残片
+$$1+\varepsilon\lambda_1<1+\varepsilon\lambda_2<\cdots<1+\varepsilon\lambda_n.$$
 
-> 以下为扫描页边的图注、思维导图标签与手写批注的 OCR 残片，非正文，已集中列于讲末，未按原位置排入正文。
+当 $\lambda_1\geqslant0$ 时，对任意的 $\varepsilon>0$，有 $1+\varepsilon\lambda_i>0$（$i=1,2,\cdots,n$），$\boldsymbol{E}+\varepsilon\boldsymbol{A}$ 正定；
 
-- 配方法
-- 正交变换法
-- 合同
-- 惯性定理
-- 定义
-- 对于封闭曲面，具有重要的研究意义
-- 充要条件
-- 比如，对于源的研究（这个源在不在封
-- 闲空间里面？里面是否有源头？）
-- 必要条件
-- 这个问题用曲面
-- 判定
-- 积分就能解决
-- xx(当i=j=2时,xx,=x)
-- 刁两个变量 平分成两项，分别
-- 写在a,和a,的位置
-- 例如：
-- 下标ij(交叉项）
-- 主对角线写平方
-- a12 [X2]项前面的系数
-- 将f写成矩阵形式（此为对称矩阵，记为A）
-- 形式要记佳
-- 行×一个方阵×一列=一个数，
-- 将“4”拆成"1"和"3"
-- 3+1 关于主对角线对称
-- 位置的元素相加除
-- 以2即得对称矩阵
-- 即可化为 即可化为
-- 对称矩阵
-- \>平方项前的系数
-- \>A的秩即为f的秩
-- 对应
-- J,2，""，y,的线性组合表示
-- Y2 则(\*)式可写为
-- x=2y也为可逆线性变换
-- 看成一个1阶矩阵，是可逆的
-- “x"（因为x是
-- 通过线性变换（换元）， 例如:
-- 当x取2时，即y取1，实际上作的
-- 是“伸缩变换”（将x换到，从
-- 一元函数的角度来说，即换元法）
-- 唯一对应二次型的矩阵B.
-- 二次型合同，也称矩阵合同，
-- 例如，空间向量的伸缩：
-- 从原来一个空间变成另一个空间，所有的向量
-- 都进行了伸缩.
-- 空间作了旋转的变换，这两个二次型实际上是
-- 同一个二次型，这两个二次型为合同关系，
-- 即在一个新的坐标系下的状态
-- 正交变换
-- g(y)=y"By=某常数a
-- 穿脱原则>必须有的限制
-- 化成标谁形是够了，但化成规范形更完美，
-- 项，不含交又项，叫作标准形
-- 平方项
-- C只保证可逆，达不到正交矩阵的标准，
-- 也叫拉格朗日配方法
-- A合同于对角矩阵
-- 将“1"写在开头
-- 或4=
-- [淫]并不是一定要
-- 将“-1"
-- 按照“1,-1,0”
-- 在中间
-- 这个顺序写，只
-- 是这个顺序较为
-- 美观.
-- 将“0”写在
-- 最后
-- （规范形）
-- 4是由A的特征值拼成的
-- 当Q为正交矩阵时，A和△的合同
-- 与A和A的相似是一回事，
-- Q一定是由A的特征向量拼成的,
-- A一定是由A的特征值拼成的
-- 二次型的标准形
-- 正的系数的项负的系数的
-- 的个数为p 项的个数为q
-- C不一定由A的特征向量拼成，
-- 4也不一定是由A的特征值拼成的
-- 既含有平方项，又含有交叉项，
-- 故此二次型为一般形，即
-- 交叉项
-- 保证变量
-- 的个数.
-- x=Cy（切忌写成y=Cx的形式）
-- =1≠0，故所作变换是可逆线性变换
-- 一般形
-- 变量有几个就作几次变换
-- 一一定要写出来，否则写不出来3阶矩阵
-- 配y2，写成-(y2-y）与原
-- 式差了一个，故补一个
-- 2 =(2-,即2=2, +z3,
-- 既是标准形也是规范形，
-- 对应的变换手段也不一定是它的特征向量，
-- 分成"2"和"2”分成“-4"和"-4"
-- 对应主对角线元素 分成“-2"和"-2"
-- a13 a31 ①加头：由f写出A=
-- ①求A的几与;
-- 令Q=[n,n2,…", n,]
-- ④加尾：令x=Qy=
-- 二者正交
-- 2万 35 -3
-- 取整数得  =[2, 4, 5]T
-- 因为e,的特征值为-1,
-- 故-es 也为对应于特征
-- 值为-1的特征向量
-- 化为二次型
-- 因为是正交变换，所以
-- A,B既合同也相似
-- 则α为正交矩阵，且QTAQ
-- 考纲中要求的 (A直接化成标准形)
-- 中间经历的
-- 则Q,为正交矩阵，且Q,BQ
-- 因此(QT)A(Q,)=B，故Q=T
-- 为所求矩阵.
-- 可以求A的特征值
-- 则下列矩阵中与A合同的是（
-- \>按此行展开
-- (B)相似但不合同
-- (D)不合同也不相似
-- =E2 AE12 （互换初等矩阵的逆是其自身：
-- 互换初等矩阵的转置是其自身）
-- .再互换B的1，2列得
-- 椭圆类（封阅曲线）
-- f(）=1，椭球面类（封闭曲线）
-- 要保证其始终大于0，要求
-- α，α2，….，an金是正的即可.
-- 范形，系数为“1”）
-- （理论价值大，抽象矩阵推导时用得偏多）
-- 故存在可逆矩阵C，使得
-- CTAC=E，即“A-E”，则
-- 1阶顺序主子式2阶顺序主子式
-- [4.] - a21 a22 a2k k阶顺序主子式
-- 2阶顺序主子式
-- 1)倍加至
-- Z(-1)倍=40 =4>0,
-- 加至
-- 提出 (a-4)
-- -1 (-1)倍
-- L加至
-- (-1)倍
-- 淫：这里不是配方法
-- 当 a=-1时,
-- 令x+x=2，即
-- 因为其行列式为0，所以此矩阵不可
-- 逆，故此变换为不可逆线性变换，会
-- 改变原图形的性质，也即原图形为
-- 线性变换使图形变成封闭的了，也就
-- 是把整个问题的性质改变了.
-- 证明二次型正定充要条件的步骤：
-- ①先说明A=AT：②再用充要条件
-- (B)A- 是正定矩阵
-- 习题
-- 解答
-- (-2)倍加至
-- 按此行展开
-- ，对A作初等行变换，
-- 特征方程为
+当 $\lambda_1<0$ 时，只需 $1+\varepsilon\lambda_1>0$，即 $\varepsilon\lambda_1>-1$，$0<\varepsilon<-\dfrac1{\lambda_1}$，就有 $1+\varepsilon\lambda_i>0$（$i=1,2,\cdots,n$），从而 $\boldsymbol{E}+\varepsilon\boldsymbol{A}$ 正定．

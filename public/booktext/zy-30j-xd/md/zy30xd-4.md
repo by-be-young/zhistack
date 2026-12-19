@@ -1,1341 +1,919 @@
 # 第4讲 线性方程组
 
-> 本讲由原书扫描件 OCR 自动识别整理，公式、矩阵与插图的符号存在识别误差，仅作阅读参考，请以原书为准。
+> 本讲已对照原书扫描件逐页校对，公式改用 LaTeX 重排；原书插图以文字图注保留。
 
 ## 基础知识结构
 
-齐次线性方程组这部分主要考查求解（平时多意提升计算能力）
+- ① 齐次线性方程组
+  - 有解的条件
+  - 解的性质
+  - 基础解系和解的结构
+  - ★★ 求解方法与步骤（通法）：需要熟练掌握，属于必考知识点
+- ② 非齐次线性方程组
+  - 有解的条件
+  - 解的性质
+  - 求解方法与步骤（通法）：需要熟练掌握求解步骤，注重强化计算能力
+- 两个方程组的公共解
+- 同解方程组
 
-## 非齐次线性方程组 解的性质
-
-## 两个方程组的公共解
-
-## 同解方程组
+（这部分主要考查求解，平时多注意提升计算能力．）
 
 ## 基础内容精讲
 
-线性方程组与向量组其实是一回事我们来看一般的非齐次线性方程组
+### 一、线性方程组与向量组其实是一回事
 
-aux, +ai2x, +...+ainxn =b,,  
-a2i,+a22x2+...+a2nx,=b2,
+我们来看一般的非齐次线性方程组
 
-[amXj+am2X,+...+amnX,=bm
+$$\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\cdots\cdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m,
+\end{cases}$$
 
-## 该方程组的系数矩阵
+该方程组的系数矩阵（由未知数 $x_i$ 前的系数 $a_{ij}$ 组成的矩阵）
 
-由未知数x,前的系数a组成的矩阵
+$$\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix}$$
 
-a12 ain  
-a21 α22 a2n
+就是若干个列向量拼成的，且其增广矩阵（系数矩阵；自由项：由方程组等号右边的 $b_i$ 组成的列向量）
 
-..
+$$[\boldsymbol{A}\vdots\boldsymbol{b}]=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}&b_1\\a_{21}&a_{22}&\cdots&a_{2n}&b_2\\\vdots&\vdots&&\vdots&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}&b_m\end{bmatrix}$$
 
-Lamlam2 amm
-
-就是若干个列向量拼成的，且其增广矩阵 系数矩阵 自由项：由方程组等号右边的b,组成的列向量
-
-d12  
-a21 422  
-b2
-
-am2.
-
-就是系数矩阵再添加一个列向量拼成的，
-
-\>增广矩阵=[A:b]=[系数矩阵:自由项]
+就是系数矩阵再添加一个列向量拼成的，即增广矩阵 $[\boldsymbol{A}\vdots\boldsymbol{b}]=[$ 系数矩阵 $:$ 自由项 $]$．
 
 仔细观察，把上述方程组写成向量的形式便不难看出，该方程组的未知数就是向量组中各成员的系数：
 
-xa, +xzaz+.….+xa,=β,>向量的线性组合
+$$x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_n\boldsymbol{\alpha}_n=\boldsymbol{\beta},$$
 
-理解：(x，x2，…，x）为非齐次方程组的解向量,
+即向量的线性组合．
 
-则解向量的各分量，x2，…,x为向量组a，a2，，a,表示向量β的组合系数其中
-
-[b]
-
-b2  
-j=l,2,,n,β=
-
-所以从本质上说，方程组问题就是向量组问题，方程组和向量组是同一个问题的两种表现形式
-
-其本质一样所以解决方法也一样。考查>求解线性方程组，就是对增广矩阵作初等行变换，化成行阶梯形矩阵，然后求解.这个基本方法贯
-
-## 穿这门课程始终
-
-初等行变换，不改变未知数的值，属于同解变换
-
-## （仅数学一）用解空间表示
-
-用线性无关的向量（在方程组中，称为“基础解系”）表示
-
-## （仅数学一）即向量空间中的基
-
-## 也为解向量的极大线性无关组
-
-接下来，该方程组有无穷多解时，如何表示出所有的解？这又是某个（无穷）向量组用什么“代表”来表示的问题，这个“代表”就是基础解系.于是，解线性方程组便成了这一部分的关键.希望考生能发现：解方程组所得到的解xi，x2，，x,就是描述向量与向量之间关系的表示系数
-
-①自由项β被a，αz，，a,线性表示的组合系数；
-
-白总结 [，，,]表示 ②（仅数学一）a，αz，…，αn在基下的坐标；
-
-## ③方程组的解.
-
-不同场合下,
-
-## 有不同的名字
-
-## 齐次线性方程组
-
-ax +ai2x, +...+anxn =0,  
-a21X, +a22X, +...+a2nX, =0,
-
-(I)
-
-[am) +am2X, +...+amnx, =0
-
-称为m个方程，n个未知量的齐次线性方程组.
-
-## 其向量形式为
-
-Xa, +x,a, +...+x,an =0, >向量组的线性组合为零向量，其中
-
-j=l,2,...,n. 金为0的数，使等式成立，则称
-
-## 其矩阵形式为
-
-AmxnX =0,
+**理解**：$(x_1,x_2,\cdots,x_n)^{\mathrm{T}}$ 为非齐次方程组的解向量，则解向量的各分量 $x_1,x_2,\cdots,x_n$ 为向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 表示向量 $\boldsymbol{\beta}$ 的组合系数．
 
 其中
 
-12 ain  
-α21 422 a2n  
-,x=
+$$\boldsymbol{\alpha}_j=\begin{bmatrix}a_{1j}\\a_{2j}\\\vdots\\a_{mj}\end{bmatrix},\ j=1,2,\cdots,n,\quad \boldsymbol{\beta}=\begin{bmatrix}b_1\\b_2\\\vdots\\b_m\end{bmatrix}.$$
 
-...
+（上一讲向量组已经解决了形式上的问题，这一讲主要落实到求解具体数字．）
 
-am!am2 amn
+所以从本质上说，方程组问题就是向量组问题，方程组和向量组是同一个问题的两种表现形式，其本质一样，所以解决方法也一样．
 
-## 有解的条件
+求解线性方程组，就是对增广矩阵作初等行变换，化成行阶梯形矩阵，然后求解．这个基本方法贯穿这门课程始终．初等行变换不改变未知数的值，属于同解变换；目的是方便得出真实约束的个数并求未知数．
 
-①当r(A)=n（αi，αz，，α,线性无关）时，方程组(I)有唯一零解；
+（仅数学一）可用解空间表示：用线性无关的向量（在方程组中称为“基础解系”）表示；（仅数学一）即向量空间中的基；也为解向量的极大线性无关组．
 
-理解：Amx（m行n列），当r(A)=n时，A的列向量组满秩，所以Ax=0只有唯一解，又因为齐次方程组必有零解，故方程组Ax=0只有零解.此外，从向量组的线性表示的角度看，a，αz，…，a,是线性无关的，故只有组合系数x，x2，，x,全为0时，才能表示零向量.
+接下来，该方程组有无穷多解时，如何表示出所有的解？这又是某个（无穷）向量组用什么“代表”来表示的问题，这个“代表”就是基础解系．于是，解线性方程组便成了这一部分的关键．希望考生能发现：解方程组所得到的解 $x_1,x_2,\cdots,x_n$ 就是描述向量与向量之间关系的表示系数．
 
-★★★★★②当r(A)=r<n（αj，αz，，a,线性相关）时，方程组（I)有非零解（无穷多解），且有n-r个线性无关解.主要考查有非零解的情形
+> **总结** $[x_1,x_2,\cdots,x_n]^{\mathrm{T}}$ 表示：
+>
+> ① 自由项 $\boldsymbol{\beta}$ 被 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性表示的组合系数；
+>
+> ②（仅数学一）$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 在基下的坐标；
+>
+> ③ 方程组的解．
+>
+> （不同场合下，有不同的名字．）
 
-理解：当r(A)<n时，列向量组ai，αz，，a,是线性相关的，α，αz，，a在线性表示为零向量时，i，x2，，x,可以不全为零，即Ax=0存在非零解，而非零解一定有无穷多个，因为真实约束小于未知数的个数，所以有n-r(A)个自由变量取值是不受限制的.
+### 二、齐次线性方程组
 
-## 〉未知量的个数 (也称自由度)
+方程组
 
-自由变量的个数s=n-r(A)一>真实约束个数一一个真实约束限制一个变量
+$$\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=0,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=0,\\
+\cdots\cdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=0
+\end{cases}\quad(\mathrm{I})$$
 
-## （（仅数学一）也称解空间的维数)
+称为 $m$ 个方程，$n$ 个未知量的齐次线性方程组．
 
-## 基础解系所含向量的个数
+其向量形式为
 
-## ②解的性质
+$$x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_n\boldsymbol{\alpha}_n=\boldsymbol{0},$$
 
-①若A, =0, A5, =0,则A(k5 +k,52)=0,其中k，k,是任意常数.
+即向量组的线性组合为零向量．若只有 $x_1,x_2,\cdots,x_n$ 全为 $0$ 时才为零向量，则称向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关；反之，如果 $x_1,x_2,\cdots,x_n$ 存在一组不全为 $0$ 的数，使等式成立，则称 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性相关．
 
-理解：齐次线性方程组的解向量线性组合后形成的新向量仍是该方程组解
+其中
 
-②类消去律：若 Amxn，r(A)=n，AB=AC,则 B=C.
+$$\boldsymbol{\alpha}_j=\begin{bmatrix}a_{1j}\\a_{2j}\\\vdots\\a_{mj}\end{bmatrix},\ j=1,2,\cdots,n.$$
 
-注 证 因 r(A)=n, A 列满秩, 于是n-r(A)=0, Ax=0 只有零解, 故由 AB=AC, 有A(B-C)=0 ,于是 B=C.形式上好像在等号两边消去 A，故称类消去律,
+其矩阵形式为
 
-## 3基础解系和解的结构
+$$\boldsymbol{A}_{m\times n}\boldsymbol{x}=\boldsymbol{0},$$
 
-\>r(A)<n
+其中
 
-(1)基础解系：设，52，…，n-,满足
+$$\boldsymbol{A}_{m\times n}=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix},\quad \boldsymbol{x}=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}.$$
 
-①是方程组Ax=0的解； 系数矩阵的秩（真实约束的个数）<未知数的个
+#### 1. 有解的条件
 
-数时，出现了自由变量，即有无穷多解，这无穷
+① 当 $r(\boldsymbol{A})=n$（$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关）时，方程组（I）有唯一零解；
 
-充要条件 ②线性无关；
+**理解**：$\boldsymbol{A}_{m\times n}$（$m$ 行 $n$ 列），当 $r(\boldsymbol{A})=n$ 时，$\boldsymbol{A}$ 的列向量组满秩，所以 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 只有唯一解，又因为齐次方程组必有零解，故方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 只有零解．此外，从向量组的线性表示的角度看，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 是线性无关的，故只有组合系数 $x_1,x_2,\cdots,x_n$ 全为 $0$ 时，才能表示零向量．
 
-③方程组Ax=0的任一解均可由i，52，…，5n-,线性表示，则称i，52，…，5n-,为Ax=0的基础解系.
+② 当 $r(\boldsymbol{A})=r<n$（$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性相关）时，方程组（I）有非零解（无穷多解），且有 $n-r$ 个线性无关解．主要考查有非零解的情形．
 
-## 个数为s=n-r(A)
+**理解**：当 $r(\boldsymbol{A})<n$ 时，列向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 是线性相关的，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 在线性表示为零向量时，$x_1,x_2,\cdots,x_n$ 可以不全为零，即 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 存在非零解，而非零解一定有无穷多个，因为真实约束小于未知数的个数，所以有 $n-r(\boldsymbol{A})$ 个自由变量取值是不受限制的．
 
-(2)通解：设，2，…，n-,是Ax=0的基础解系，则k+kz52+.…+kn-,5n-,是方程组Ax=0的通解，其中k，kz，，k-,是任意常数.
+自由变量的个数 $s=n-r(\boldsymbol{A})$：未知量的个数（也称自由度）减真实约束的个数（一个真实约束限制一个变量）；（仅数学一）也称解空间的维数；即基础解系所含向量的个数．
 
-(仅数学一)，三2，…"，n-,为解空间的基，解空间内的使意一个向量都可以通过基来线性表示,
+#### 2. 解的性质
 
-所以可用基础解系来表示方程组Ax=0 的所有解向量，即
+① 若 $\boldsymbol{A}\boldsymbol{\xi}_1=\boldsymbol{0}$，$\boldsymbol{A}\boldsymbol{\xi}_2=\boldsymbol{0}$，则 $\boldsymbol{A}(k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2)=\boldsymbol{0}$，其中 $k_1,k_2$ 是任意常数．
 
-X =k5 +k252 +... +kn-r5n-
+**理解**：齐次线性方程组的解向量线性组合后形成的新向量仍是该方程组的解．
 
-4求解方法与步骤 >必须是行变换，因为行变换不改变各向量间的系数，属于同解变换
+② 类消去律：若 $\boldsymbol{A}_{m\times n}$，$r(\boldsymbol{A})=n$，$\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}\boldsymbol{C}$，则 $\boldsymbol{B}=\boldsymbol{C}$．
 
-①将系数矩阵A作初等行变换化成行阶梯形矩阵B（或行最简阶梯形矩阵B），（初等行变换将方程组化为同解方程组，故Ax=0和Bx=0同解，只需解Bx=0即可.）阶梯数为r，并记r(A)=r，
+> **注** 证 因 $r(\boldsymbol{A})=n$，$\boldsymbol{A}$ 列满秩，于是 $n-r(\boldsymbol{A})=0$，$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 只有零解，故由 $\boldsymbol{A}\boldsymbol{B}=\boldsymbol{A}\boldsymbol{C}$，有 $\boldsymbol{A}(\boldsymbol{B}-\boldsymbol{C})=\boldsymbol{0}$，于是 $\boldsymbol{B}=\boldsymbol{C}$．形式上好像在等号两边消去 $\boldsymbol{A}$，故称类消去律．
 
-G12 ...  
-C22
+#### 3. 基础解系和解的结构
 
-## 初等行变换
+（$r(\boldsymbol{A})<n$）
 
-B=
+(1) 基础解系：设 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 满足
 
-其中，m是原方程组中方程个数，n是未知量个数.
+① 是方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解；② 线性无关；③ 方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的任一解均可由 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 线性表示，则称 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 为 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系．
 
-②按列找出一个秩为r的子矩阵，剩余列位置的未知数设为自由变量，n-r(A)个自由变量
+（系数矩阵的秩（真实约束的个数）$<$ 未知数的个数时，出现了自由变量，即有无穷多解，这无穷多解无法一一列举，只有通过基础解系来表示．）
 
-③按基础解系定义求出5i，52，…，5n-r，并写出通解
+个数为 $s=n-r(\boldsymbol{A})$．
 
-即x=k, +k52 +...+kn-rn-r（k,k，…,kn-为径意常数）
+（仅数学一）表示“解空间”：$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的所有解的集合构成一个“解空间”．
 
-## 例 4.1 求齐次线性方程组
+(2) 通解：设 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系，则 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r}$ 是方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的通解，其中 $k_1,k_2,\cdots,k_{n-r}$ 是任意常数．
 
-X +x -3x4 -X, =0,
+（仅数学一）$\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 为解空间的基，解空间内的任意一个向量都可以通过基来线性表示，所以可用基础解系来表示方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的所有解向量，即
 
-X -X2 +2x -x4 =0, 注重业握思路和方法，切忌用中学的
+$$\boldsymbol{x}=k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r}.$$
 
-4x, -2x, +6x, +3x4-4xs =0,  
-2x +4x2 -2x, +4x4 -7xs =0
+#### 4. 求解方法与步骤
 
-## 的通解.
+（必须是行变换，因为行变换不改变各向量间的系数，属于同解变换．）
 
-将系数矩阵作初等行变换，化成行阶梯形矩阵.
+① 将系数矩阵 $\boldsymbol{A}$ 作初等行变换化成行阶梯形矩阵 $\boldsymbol{B}$（或行最简阶梯形矩阵 $\boldsymbol{B}$），（初等行变换将方程组化为同解方程组，故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 和 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 同解，只需解 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 即可．）阶梯数为 $r$，并记 $r(\boldsymbol{A})=r$，
 
--3 -17  
--3
+$$\boldsymbol{A}\xrightarrow{\text{初等行变换}}\boldsymbol{B}=\begin{bmatrix}c_{11}&c_{12}&\cdots&c_{1r}&\cdots&c_{1n}\\0&c_{22}&\cdots&c_{2r}&\cdots&c_{2n}\\\vdots&\vdots&&\vdots&&\vdots\\0&0&\cdots&c_{rr}&\cdots&c_{rm}\\0&0&\cdots&0&\cdots&0\\\vdots&\vdots&&\vdots&&\vdots\\0&0&\cdots&0&\cdots&0\end{bmatrix}_{m\times n},$$
 
-## (-1)倍加至
+（理解：矩阵的行向量组的秩与列向量组的秩是相等的，也等于矩阵的秩；阶梯数为真实约束个数，即为行向量组的秩．其中前 $r$ 列系数为非自由变量，剩余列系数为自由变量．）
 
-[A=
+其中，$m$ 是原方程组中方程个数，$n$ 是未知量个数．
 
--3 -1  
--2
+② 按列找出一个秩为 $r$ 的子矩阵，剩余列位置的未知数设为自由变量，共 $n-r(\boldsymbol{A})$ 个自由变量．
 
-步骤1：初等行变换
+③ 按基础解系定义求出 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$，并写出通解．
 
-## 化为行阶梯形矩阵
+即 $\boldsymbol{x}=k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r}$（$k_1,k_2,\cdots,k_{n-r}$ 为任意常数）．
 
--3  
-12 -4
+**例 4.1** 求齐次线性方程组
 
--3
+$$\begin{cases}
+x_1+x_2-3x_4-x_5=0,\\
+x_1-x_2+2x_3-x_4=0,\\
+4x_1-2x_2+6x_3+3x_4-4x_5=0,\\
+2x_1+4x_2-2x_3+4x_4-7x_5=0
+\end{cases}$$
 
--3
+的通解．
 
--3-11 确定秩为3后，按列找出一个秩为3的子矩阵，
+（注重掌握思路和方法，切忌用中学的消元代入法来做．）
 
--2
+**解** 将系数矩阵作初等行变换，化成行阶梯形矩阵．
 
-=B, 此阶梯数为3，为行向量的秩，也等于矩阵的秩，
+$$\boldsymbol{A}=\begin{bmatrix}1&1&0&-3&-1\\1&-1&2&-1&0\\4&-2&6&3&-4\\2&4&-2&4&-7\end{bmatrix}\to\begin{bmatrix}1&1&0&-3&-1\\0&-2&2&2&1\\0&-6&6&15&0\\0&2&-2&10&-5\end{bmatrix}$$
 
-步骤2
+$$\to\begin{bmatrix}1&1&0&-3&-1\\0&-2&2&2&1\\0&0&0&9&-3\\0&0&0&12&-4\end{bmatrix}\to\begin{bmatrix}1&1&0&-3&-1\\0&-2&2&2&1\\0&0&0&9&-3\\0&0&0&0&0\end{bmatrix}=\boldsymbol{B}.$$
 
-0. .0]
+（目的：化成行阶梯形矩阵后，方便看出矩阵的秩和判断哪些向量前的系数为自由变量；阶梯数为 $3$，即为真实约束的个数、矩阵的秩．确定秩为 $3$ 后，按列找出一个秩为 $3$ 的子矩阵，而其余列位置的未知数为自由变量，此阶梯数为 $3$，为行向量的秩，也等于矩阵的秩，故自由变量的个数为 $5-r(\boldsymbol{A})=5-3=2$．）
 
-则Ax=0和Bx=0是同解方程组，且r(A)=r(B）=3.
+则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 和 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 是同解方程组，且 $r(\boldsymbol{A})=r(\boldsymbol{B})=3$．
 
-按列找出一个秩为3的子矩阵，可取第一、二、四列，则剩余第三、五列位置的元素x，x,即设为自由未知量.
+按列找出一个秩为 $3$ 的子矩阵，可取第一、二、四列，则剩余第三、五列位置的元素 $x_3,x_5$ 即设为自由未知量．
 
-取自由未知量x,=ki，xs=3k²，代人方程组得
+取自由未知量 $x_3=k_1$，$x_5=3k_2$，代入方程组得
 
-步骤3： ①s =n-r(A)
+（步骤 3：求基础解系（$\boldsymbol{\xi}_1,\boldsymbol{\xi}_2$）：① $s=n-r(\boldsymbol{A})$，确定基础解系中有几个向量；② 线性无关，取 $|\boldsymbol{A}_s|$（$s$ 阶子式）$\neq0$，即可确定线性无关的向量组；③ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解，$\boldsymbol{\xi}_1,\boldsymbol{\xi}_2$ 是与行向量垂直的向量．）
 
-②线性无关 →取溺A|（s阶子式）≠0，即可确定线性无关的向量组
+$$x_4=k_2,$$
 
-## 求基础解系
+$$x_2=x_3+x_4+\frac12x_5=k_1+\frac52k_2,$$
 
-(51,52) 是Ax =0 的解 与,32 是与行向量垂直的向量
+$$x_1=-x_2+3x_4+x_5=-k_1+\frac72k_2.$$
 
-4 =k2,
+由此得通解
 
-X2 =Xg+x4
+$$\begin{bmatrix}x_1\\x_2\\x_3\\x_4\\x_5\end{bmatrix}=\begin{bmatrix}-k_1+\frac72k_2\\k_1+\frac52k_2\\k_1+0\\0+k_2\\0+3k_2\end{bmatrix}=k_1\begin{bmatrix}-1\\1\\1\\0\\0\end{bmatrix}+k_2\begin{bmatrix}\frac72\\\frac52\\0\\1\\3\end{bmatrix},$$
 
-X =-x, +3x4 +xs
+其中 $k_1,k_2$ 是任意常数．
 
-## 由此得通解
+（自由变量的取值是随意的，但为保证基础解系是线性无关的，故 $x_3,x_5$ 的两次取值须不成比例，且为方便求解其他未知量，一般先定一个为 $1$，其余为 $0$．）
 
-[-1]  
-5-  
-X2
+> **注** (1) 由阶梯形矩阵 $\boldsymbol{B}$ 知，未知量 $x_2,x_3$ 地位等同，同样 $x_4,x_5$ 的地位也等同，自由未知量也可以取为 $x_2,x_4$ 或 $x_2,x_5$ 或 $x_3,x_4$．
+>
+> (2) 方程组求解的回代过程也可以用初等行变换来实现，即对阶梯形矩阵 $\boldsymbol{B}$ 继续作初等行变换，化成行最简阶梯形矩阵．
+>
+> $$\boldsymbol{B}=\begin{bmatrix}1&1&0&-3&-1\\0&-2&2&2&1\\0&0&0&3&-1\\0&0&0&0&0\end{bmatrix}\to\begin{bmatrix}1&1&0&-3&-1\\0&1&-1&-1&-\frac12\\0&0&0&1&-\frac13\\0&0&0&0&0\end{bmatrix}$$
 
-+k2 其中ki，k是任意常数 便求解其他未知量，
+$$\to\begin{bmatrix}1&0&1&-2&-\frac12\\0&1&-1&-1&-\frac12\\0&0&0&1&-\frac13\\0&0&0&0&0\end{bmatrix}\to\begin{bmatrix}1&0&1&0&-\frac76\\0&1&-1&0&-\frac56\\0&0&0&1&-\frac13\\0&0&0&0&0\end{bmatrix}=\boldsymbol{C}.$$
 
-X4 k +0  
-[X] 0+k2  
-0+3kz  
-X4
+取自由未知量 $x_3=k_1$，$x_5=3k_2$，则
 
-注(1)由阶梯形矩阵B知，未知量x2,x, 地位等同，同样x4,x, 的地位也等同，自由未知量也可以取为x2, x或x2，x,或xg，x4 .
+$$x_4=k_2,\quad x_2=\frac52k_2+k_1,\quad x_1=\frac72k_2-k_1,$$
 
-(2)方程组求解的回代过程也可以用初等行变换来实现，即对阶梯形矩阵B继续作初等行变换，化成行最简阶梯形矩阵.
+故通解为
 
--3  
--1 21  
--2
+$$\begin{bmatrix}x_1\\x_2\\x_3\\x_4\\x_5\end{bmatrix}=\begin{bmatrix}\frac72k_2-k_1\\\frac52k_2+k_1\\k_1\\k_2\\3k_2\end{bmatrix}=k_2\begin{bmatrix}\frac72\\\frac52\\0\\1\\3\end{bmatrix}+k_1\begin{bmatrix}-1\\1\\0\\0\\0\end{bmatrix},$$
 
-[0
+其中 $k_1,k_2$ 是任意常数．
 
--1  
--2  
-=C.
+或者取自由未知量 $x_3=1,x_5=0$ 及 $x_3=0,x_5=3$ 分别代入，求得基础解系
 
-取自由未知量x =k,, x, =3k,，则
+$$\boldsymbol{\xi}_1=[-1,1,1,0,0]^{\mathrm{T}},\quad \boldsymbol{\xi}_2=\begin{bmatrix}\frac72\\\frac52\\0\\1\\3\end{bmatrix}^{\mathrm{T}},$$
 
-=k,5-号h,+k,可-号h,-kh,故通解为
+故通解为 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2$，其中 $k_1,k_2$ 是任意常数．
 
--k  
-[-1]
+**例 4.2** 与向量 $\boldsymbol{\alpha}_1=[2,-1,-3]$，$\boldsymbol{\alpha}_2=[-3,1,5]$ 都正交的单位向量 $\boldsymbol{\beta}^*=\underline{\hspace{2cm}}$．
 
-k2+k=k2 +k1，其中k,,k,是任意常数
+**分析** 要使 $\boldsymbol{\beta}^*$ 与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 都正交，需满足 $\begin{cases}(\boldsymbol{\alpha}_1,\boldsymbol{\beta}^*)=0,\\(\boldsymbol{\alpha}_2,\boldsymbol{\beta}^*)=0.\end{cases}$
 
-X4
+**解** 应填 $\pm\frac1{\sqrt6}[2,1,1]$．
 
-[x]
+设向量 $\boldsymbol{\beta}=[x_1,x_2,x_3]$ 与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 都正交，则有
 
-3k2 L3
+$$\begin{cases}(\boldsymbol{\alpha}_1,\boldsymbol{\beta})=2x_1-x_2-3x_3=0,\\(\boldsymbol{\alpha}_2,\boldsymbol{\beta})=-3x_1+x_2+5x_3=0.\end{cases}\quad(*)$$
 
-或者取自由未知量x, =1, x, =0 及x, =0,xs =3分别代入,求得基础解系
+解方程组 $(*)$，由
 
-5, =[-1, 1, 1, 0, 0]T, 52[3号, 0. 1,3]
+$$\begin{bmatrix}2&-1&-3\\-3&1&5\end{bmatrix}\to\begin{bmatrix}-1&0&2\\-3&1&5\end{bmatrix}\to\begin{bmatrix}-1&0&2\\0&1&-1\end{bmatrix}$$
 
-故通解为 ks, +k,52,其中 k, k, 是任意常数 .
+（初等行变换后，确定矩阵的秩和自由变量；求出基础解系：$s=3-2=1$，只有一个向量；线性无关，非零向量；是方程组的解，$\boldsymbol{\xi}_1=[2,1,1]$．）
 
-**例 4** .2 与向量α,=[2，-1，-3],a,=[-3,1,5]都正交的单位向量β°=
+解得 $\boldsymbol{\beta}=k[2,1,1]$，$k$ 是任意常数．
 
-(at, β")=0,
+取 $\boldsymbol{\beta}^*=\frac{\pm\boldsymbol{\beta}}{\|\boldsymbol{\beta}\|}=\pm\frac1{\sqrt6}[2,1,1]$，则 $\boldsymbol{\beta}^*$ 为所求的与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 都正交的单位向量．
 
-分析 要使β与α，α,都正交，需满足
+> 图 4-1：与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 都正交的单位向量有两个方向 $\boldsymbol{\beta}_1^*,\boldsymbol{\beta}_2^*$．
 
-[(az, β°)=0.
+（注意：这里正交的单位向量 $\boldsymbol{\beta}^*$ 有两个方向，别忘了加正负号．）
 
-应填土 [2, 1, 1] ,
+> **注** 与 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$ 都正交的单位向量有两个，即 $\boldsymbol{\beta}^*=\pm\frac{\boldsymbol{\beta}}{\|\boldsymbol{\beta}\|}$．
 
-V6
+**例 4.3** 设 $\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\end{bmatrix}$，$\boldsymbol{B}=\begin{bmatrix}b_{11}&b_{12}\\b_{21}&b_{22}\\b_{31}&b_{32}\end{bmatrix}$，若 $\boldsymbol{A}\boldsymbol{B}=\begin{bmatrix}1&0\\2&1\end{bmatrix}$，则齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，$\boldsymbol{B}\boldsymbol{y}=\boldsymbol{0}$ 线性无关解的个数分别是（　　）．
 
-设向量β=[，，]与a，α,都正交，则有
+(A) $0,1$　　(B) $1,0$　　(C) $2,1$　　(D) $2,0$
 
-[(ai, β)=2x -x2 -3x, =0,
+**分析** 应熟知的重要结论：齐次线性方程组线性无关解的个数 $s=$ 未知量个数 $-$ 真实约束的个数 $=n-r$（系数矩阵的秩）．
 
-(\*)
+**解** 应选 (B)．
 
-[(a2, β)=-3x +x, +5x, =0.
+齐次线性方程组线性无关解的个数取决于其系数矩阵的秩．
 
-解方程组(\*)，由
+由 $\boldsymbol{A}\boldsymbol{B}=\begin{bmatrix}1&0\\2&1\end{bmatrix}$，知 $r(\boldsymbol{A}\boldsymbol{B})=2$，即有
 
--1
+$$2=r(\boldsymbol{A}\boldsymbol{B})\leqslant\min\{r(\boldsymbol{A}),r(\boldsymbol{B})\}\leqslant\min\{2,3\}.$$
 
-## ①1倍加至
+因此 $r(\boldsymbol{A})=r(\boldsymbol{B})=2$，所以齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，$\boldsymbol{B}\boldsymbol{y}=\boldsymbol{0}$ 线性无关解的个数分别为 $3-r(\boldsymbol{A})=1$，$2-r(\boldsymbol{B})=0$，故本题应选 (B)．
 
--3
+**例 4.4** 设 $\boldsymbol{A}=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4]$ 是 4 阶矩阵，$\boldsymbol{A}^*$ 为 $\boldsymbol{A}$ 的伴随矩阵，若 $[1,0,1,0]^{\mathrm{T}}$ 是方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的一个基础解系，则 $\boldsymbol{A}^*\boldsymbol{x}=\boldsymbol{0}$ 的基础解系可以为（　　）．
 
-## s =3-2=1 >只有一个向量
+(A) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3$　　(B) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2$　　(C) $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$　　(D) $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$
 
-## ②求出基础解系 线性无关 >非零向量
+**分析** 由题设，应想到一个重要结论：$\boldsymbol{A}\boldsymbol{A}^*=\boldsymbol{A}^*\boldsymbol{A}=|\boldsymbol{A}|\boldsymbol{E}$．
 
-是方程组的解 →>, =[2, 1, 1]解得β=k[2,1,1],k是任意常数,
+**解** 应选 (D)．
 
-取β° ±β [2,1,1]，则β°为所求的与αj，α,都正交的单位向量.
+依题设，知 $r(\boldsymbol{A})=4-1=3$，$|\boldsymbol{A}|=0$，且 $r(\boldsymbol{A}^*)=1$．
 
-II II V6
+又由 $\boldsymbol{A}^*\boldsymbol{A}=|\boldsymbol{A}|\boldsymbol{E}=\boldsymbol{O}$，知 $\boldsymbol{A}$ 的列向量都为方程组 $\boldsymbol{A}^*\boldsymbol{x}=\boldsymbol{0}$ 的解，由 $r(\boldsymbol{A}^*)=1$，知 $\boldsymbol{A}^*\boldsymbol{x}=\boldsymbol{0}$ 的基础解系由三个线性无关解构成．又因 $[1,0,1,0]^{\mathrm{T}}$ 是方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的一个解，有 $1\boldsymbol{\alpha}_1+0\boldsymbol{\alpha}_2+1\boldsymbol{\alpha}_3+0\boldsymbol{\alpha}_4=\boldsymbol{0}$，知 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_3$ 线性相关，从而知 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 或 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_4$ 是 $\boldsymbol{A}^*\boldsymbol{x}=\boldsymbol{0}$ 的一个基础解系，故选择 (D)．
 
-注意：这里正交的单位向量β有两个方向，别忘了加正负号,
+**例 4.5** 设 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 是方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系，则下列向量组中也是方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系的是（　　）．
 
-β2
+(A) $\boldsymbol{\xi}_1-\boldsymbol{\xi}_2,\boldsymbol{\xi}_2-\boldsymbol{\xi}_3,\boldsymbol{\xi}_3-\boldsymbol{\xi}_1$
+(B) $\boldsymbol{\xi}_1+\boldsymbol{\xi}_2,\boldsymbol{\xi}_2-\boldsymbol{\xi}_3,\boldsymbol{\xi}_3+\boldsymbol{\xi}_1$
+(C) $\boldsymbol{\xi}_1+\boldsymbol{\xi}_2-\boldsymbol{\xi}_3,\boldsymbol{\xi}_1+2\boldsymbol{\xi}_2+\boldsymbol{\xi}_3,2\boldsymbol{\xi}_1+3\boldsymbol{\xi}_2$
+(D) $\boldsymbol{\xi}_1+\boldsymbol{\xi}_2,\boldsymbol{\xi}_2+\boldsymbol{\xi}_3,\boldsymbol{\xi}_3+\boldsymbol{\xi}_1$
 
-与α,,α,都正交的单位向量有两个，即β=
+**分析** 向量组作为基础解系要满足的 3 个条件：向量个数 $s=n-r(\boldsymbol{A})$；★★★★ 线性无关；向量是方程组的解．
 
-[bb12
+本题基础解系应由三个线性无关的解向量组成，题设的四个选项，均是三个向量，且由解的性质知，三个向量均是解向量，故关键是看哪个选项是线性无关向量组．
 
-## 例 4.3 设A= a12
+**解** 应选 (D)．
 
-[α21  
-bs1b32]
+$$(\boldsymbol{\xi}_1-\boldsymbol{\xi}_2)+(\boldsymbol{\xi}_2-\boldsymbol{\xi}_3)+(\boldsymbol{\xi}_3-\boldsymbol{\xi}_1)=\boldsymbol{0};$$
 
-## By=0线性无关解的个数分别是（
+$$-(\boldsymbol{\xi}_1+\boldsymbol{\xi}_2)+(\boldsymbol{\xi}_2-\boldsymbol{\xi}_3)+(\boldsymbol{\xi}_3+\boldsymbol{\xi}_1)=\boldsymbol{0};$$
 
-(A)0, 1  
-(C)2, 1  
-(B)1, 0  
-(D)2, 0
+$$(\boldsymbol{\xi}_1+\boldsymbol{\xi}_2-\boldsymbol{\xi}_3)+(\boldsymbol{\xi}_1+2\boldsymbol{\xi}_2+\boldsymbol{\xi}_3)-(2\boldsymbol{\xi}_1+3\boldsymbol{\xi}_2)=\boldsymbol{0}.$$
 
-应熟知的重要结论：
+故 (A)，(B)，(C) 中向量组都是线性相关的，由排除法，应选 (D)．
 
-齐次线性方程组线性无关解的个数s=未知量个数-真实约束的个数=n-r（系数矩阵的秩），
+对于 (D)，
 
-应选(B).
+$$[\boldsymbol{\xi}_1+\boldsymbol{\xi}_2,\boldsymbol{\xi}_2+\boldsymbol{\xi}_3,\boldsymbol{\xi}_3+\boldsymbol{\xi}_1]=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3]\begin{bmatrix}1&0&1\\1&1&0\\0&1&1\end{bmatrix},$$
 
-齐次线性方程组线性无关解的个数取决于其系数矩阵的秩.
+其中 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 线性无关，又
 
-知r(AB)=2，即有
+$$\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=2\neq0,$$
 
-由AB
+因此 $\boldsymbol{\xi}_1+\boldsymbol{\xi}_2,\boldsymbol{\xi}_2+\boldsymbol{\xi}_3,\boldsymbol{\xi}_3+\boldsymbol{\xi}_1$ 是线性无关的，故应选 (D)．
 
-2 =r(AB)≤min(r(A), r(B)) ≤min[2, 3) .
+### 三、非齐次线性方程组
 
-因此r(A)=r(B)=2，所以齐次线性方程组Ax=0，By=0线性无关解的个数分别为3-r(A)=1,2-r(B)=0，故本题应选(B)
+方程组（非齐次线性方程组的自由项不全为 $0$）
 
-口例4.4 设A=[a，αz，αs，αa]是4阶矩阵，A为A的伴随矩阵，若[1,0,1,0]T是方程组Ax=0的一个基础解系，则Ax=0的基础解系可以为（
+$$\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\cdots\cdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m
+\end{cases}\quad(\mathrm{II})$$
 
-(B) aj, a2
+称为 $m$ 个方程，$n$ 个未知量的非齐次线性方程组．
 
-(A) aj, as
+其向量形式为 $x_1\boldsymbol{\alpha}_1+x_2\boldsymbol{\alpha}_2+\cdots+x_n\boldsymbol{\alpha}_n=\boldsymbol{b}$，其中
 
-(C) ag, az, as
+$$\boldsymbol{\alpha}_j=\begin{bmatrix}a_{1j}\\a_{2j}\\\vdots\\a_{mj}\end{bmatrix},\ j=1,2,\cdots,n;\quad \boldsymbol{b}=\begin{bmatrix}b_1\\b_2\\\vdots\\b_m\end{bmatrix}.$$
 
-(D) a2,as, αs
+其矩阵形式为 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$，其中（系数矩阵）
 
-〇分析 由题设，应想到一个重要结论：AA"=AA=AE，
+$$\boldsymbol{A}=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix},\quad \boldsymbol{x}=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}.$$
 
-应选(D).
+矩阵
 
-依题设，知r(A)=4-1=3，A=0，且r(A")=1.
+$$\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}&b_1\\a_{21}&a_{22}&\cdots&a_{2n}&b_2\\\vdots&\vdots&&\vdots&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}&b_m\end{bmatrix}$$
 
-又由AA=AE=O，知A的列向量都为方程组Ax=0的解，由r(A)=1，知Ax=0的基础解系由三个线性无关解构成.又因[1,0,1,0]是方程组Ax=0的一个解，有lα,+0α,+lα,+0α4=0，知αi，α,线性相关，从而知azαs，α或aα，αz，a,是A'x=0的一个基础解系，故选择(D).
+称为矩阵 $\boldsymbol{A}$ 的增广矩阵，简记成 $[\boldsymbol{A}\vdots\boldsymbol{b}]$．（将系数矩阵和自由项拼起来即为增广矩阵．）
 
-**例 4** .5 设i，2，,是方程组Ax=0的基础解系，则下列向量组中也是方程组Ax=0的基础解系的是（ ).
+#### 1. 有解的条件
 
-(A) 51 -52, 52 -53, 5, -5)  
-(B) 5, +52, 52 -53, 53 +5)  
-(C) 51 +52 -53, 51 +252 +53, 25 +352  
-(D) 5i +52, 52 +53, 5, +5)
+若 $r(\boldsymbol{A})\neq r([\boldsymbol{A},\boldsymbol{b}])$（$\boldsymbol{b}$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性表示），则方程组（II）无解；
 
-〇分析 向量组作为基础解系要满足的3个条件： ★★★★线性无关；
+若 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])=n$（即 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性无关，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n,\boldsymbol{b}$ 线性相关），则方程组（II）有唯一解；
 
-本题基础解系应由三个线性无关的解向量组成，题设的四个选项，均是三个向量，且由解的性质知，三个向量均是解向量，故关键是看哪个选项是线性无关向量组.
+若 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])=r<n$，则方程组（II）有无穷多解．
 
-应选(D)
+#### 2. 解的性质
 
-(5 -52)+(2 -5,)+(5, -5)) =0 ;  
--(5/ +52)+(52 -53)+(5 +5)=0 ;  
-(5, +52 -5,)+(5, +252 +5,)-(25 +352)=0 .
+设 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\eta}$ 是非齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的解，$\boldsymbol{\xi}$ 是对应齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解，则：(1) $\boldsymbol{\eta}_1-\boldsymbol{\eta}_2$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解；(2) $k\boldsymbol{\xi}+\boldsymbol{\eta}$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的解．
 
-故(A)，(B)，(C)中向量组都是线性相关的，由排除法，应选(D).
+（非齐次方程组的通解形式．）
 
-[5, +52, 5, +53, 5, +5,]=[51, 52, 53]
+#### 3. 求解方法与步骤
 
-对于(D),其中，，,线性无关，又
+（又称非齐次方程组的导出组．）
 
-=2±0,
+① 写出 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的导出方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，并求 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的通解 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r}$．
 
-因此+2，52+3，5;+,是线性无关的，故应选(D).
+（齐次通解：① $\boldsymbol{A}\to$ 行阶梯形矩阵；② 确定矩阵的秩、自由变量和非自由变量；③ 求出基础解系．非齐次通解等于齐次通解加非齐次的一个特解．）
 
-## 非齐次线性方程组
+② 求出 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的一个特解 $\boldsymbol{\eta}$．
 
-a +ai2 +...+ainxn =t  
-a2i +a2x, +...+a2nx, =b,
+★★★ ③ $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解为 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r}+\boldsymbol{\eta}$，其中 $k_1,k_2,\cdots,k_{n-r}$ 为任意常数．
 
-(I)
+**示例**
 
-[amij +am22+...+ammx,=bm
+① $[\boldsymbol{A}\vdots\boldsymbol{b}]=\begin{bmatrix}1&2&0&\vdots&3\\0&-1&1&\vdots&-2\\0&0&0&\vdots&0\\0&0&0&\vdots&0\end{bmatrix}$，$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的通解为 $k\boldsymbol{\xi}_1=k[-2,1,1]^{\mathrm{T}}$，其中 $k$ 为任意常数．
 
-称为m个方程，n个未知量的非齐次线性方程组.
+② 求特解 $\boldsymbol{\eta}=[3,0,-2]^{\mathrm{T}}$．（特解中令自由变量全为 $0$．）
 
-其向量形式为xa,+xα,+…+x,a,=b，其中
+③ 非齐次线性方程组通解 $\boldsymbol{x}=k\boldsymbol{\xi}_1+\boldsymbol{\eta}$，其中 $k$ 为任意常数．
 
-aj
+$$\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=k\begin{bmatrix}-2\\1\\1\end{bmatrix}+\begin{bmatrix}3\\0\\-2\end{bmatrix}=\begin{bmatrix}-2k+3\\k\\k-2\end{bmatrix}\ (k\text{ 为任意常数}).$$
 
-a2j, j=l, 2,.,n; b=  
-b2
+故 $\boldsymbol{b}=(-2k+3)\boldsymbol{\alpha}_1+k\boldsymbol{\alpha}_2+(k-2)\boldsymbol{\alpha}_3$．
 
-...
+**例 4.6** 设非齐次线性方程组为 $\boldsymbol{A}_{m\times n}\boldsymbol{x}=\boldsymbol{b}$，则（　　）．
 
-ami
+(A) 当 $r(\boldsymbol{A})=m$ 时，方程组有解
+(B) 当 $r(\boldsymbol{A})=n$ 时，方程组有唯一解
+(C) 当 $m=n$ 时，方程组有唯一解
+(D) 当 $r(\boldsymbol{A})<n$ 时，方程组有无穷多解
 
-其矩阵形式为Ax=b，其中
+**分析** 考查非齐次线性方程组有解的条件：$r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])=n$，唯一解；$r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])<n$，无穷多解；$r(\boldsymbol{A})\neq r([\boldsymbol{A},\boldsymbol{b}])$，无解．
 
-a12  
-21 a22  
-X=
+$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有解（无解）$\Leftrightarrow r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])$（$r(\boldsymbol{A})\neq r([\boldsymbol{A},\boldsymbol{b}])$）．
 
-...
+题设条件未提及 $r([\boldsymbol{A},\boldsymbol{b}])$，这正是要求考生考虑的问题．
 
-...
+**解** 应选 (A)．
 
-Lamlam2  
-a12 ain
+因 $r(\boldsymbol{A})=m$ 时，$\boldsymbol{A}$ 的行向量组线性无关，增广矩阵在 $\boldsymbol{A}$ 的基础上增加一列，即行向量增加一个分量，仍线性无关，故有 $r(\boldsymbol{A})=m=r([\boldsymbol{A},\boldsymbol{b}])$，方程组有解，应选 (A)．
 
-矩阵21 422 a2n b2 称为矩阵A的增广矩阵，简记成[A:b】.
+选项 (B)，$r(\boldsymbol{A})=n$ 时也可能无解；选项 (C)，也可能无解或有无穷多解；选项 (D)，也可能无解，均排除．
 
-amlam2
+**例 4.7** 设 $\boldsymbol{A}$ 是 $m\times n$ 实矩阵，则对任意 $m$ 维列向量 $\boldsymbol{b}$，线性方程组 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{A}^{\mathrm{T}}\boldsymbol{b}$（　　）．
 
-bm
+(A) 无解　　(B) 有解　　(C) 必有唯一解　　(D) 必有无穷多解
 
-## 有解的条件
+**解** 应选 (B)．
 
-若r(A)±r([A,bJ(b不能由αi，αz，…，a,线性表示），则方程组（I)无解;
+对任意 $m$ 维列向量 $\boldsymbol{b}$，由于 $[\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\vdots\boldsymbol{A}^{\mathrm{T}}\boldsymbol{b}]=\boldsymbol{A}^{\mathrm{T}}[\boldsymbol{A}\vdots\boldsymbol{b}]$，故
 
-若r(A)=r([A,b)=n（即aj，α²，，a,线性无关，a，az，…，an，b线性相关），则方程组（II)有唯一解;
+$$r([\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A},\boldsymbol{A}^{\mathrm{T}}\boldsymbol{b}])\leqslant r(\boldsymbol{A}^{\mathrm{T}})=r(\boldsymbol{A}),$$
 
-若r(A)=r([A,bJ)=r<n，则方程组（IⅡ)有无穷多解.
+又 $r(\boldsymbol{A})=r(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})\leqslant r([\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A},\boldsymbol{A}^{\mathrm{T}}\boldsymbol{b}])$，故 $r(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})=r([\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A},\boldsymbol{A}^{\mathrm{T}}\boldsymbol{b}])$，因此 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{A}^{\mathrm{T}}\boldsymbol{b}$ 有解．由于不知 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$ 是否满秩，故 (C)，(D) 不正确，选 (B)．
 
-## 解的性质
+**例 4.8** 设 $\boldsymbol{A}=\begin{bmatrix}\lambda&1&1\\0&\lambda-1&0\\1&1&\lambda\end{bmatrix}$，$\boldsymbol{b}=\begin{bmatrix}a\\1\\1\end{bmatrix}$．已知线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 存在两个不同的解．
 
-设n，n2，n是非齐次线性方程组Ax=b的解，=是对应齐次线性方程组Ax=0的解，则：（1）ni-n2是Ax=0的解；(2）ks+n是Ax=b的解.
+（说明 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有无穷多解 $\Rightarrow r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])<3$．）
 
-## \>非齐次方程组的通解形式
+(1) 求 $\lambda,a$ 的值；
 
-## 3求解方法与步骤
+(2) 求方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解．
 
-## \>又称非齐次方程组的导出组
+**解** (1) 因为非齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有两个不同的解，所以系数行列式
 
-①写出Ax=b的导出方程组Ax=0，并求Ax=0的通解k5+k52+...+kn-rs
+$$|\boldsymbol{A}|=\begin{vmatrix}\lambda&1&1\\0&\lambda-1&0\\1&1&\lambda\end{vmatrix}=(\lambda-1)^2(\lambda+1)=0,$$
 
-齐次通解 ②确定矩阵的秩、自由变量和兆自由变量
+解得 $\lambda=-1$ 或 $1$．
 
-## 非齐次通解等于齐次通解加非齐次的一个特解
+当 $\lambda=1$ 时，对方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的增广矩阵作初等行变换，有
 
-②求出Ax=b的一个特解n：
+$$[\boldsymbol{A}\vdots\boldsymbol{b}]=\begin{bmatrix}1&1&1&\vdots&a\\0&0&0&\vdots&1\\1&1&1&\vdots&1\end{bmatrix}\to\begin{bmatrix}1&1&1&\vdots&1\\0&0&0&\vdots&1\\1&1&1&\vdots&a\end{bmatrix}\to\begin{bmatrix}1&1&1&\vdots&1\\0&0&0&\vdots&1\\0&0&0&\vdots&a-1\end{bmatrix},$$
 
-★★★③Ax=b的通解为ksi+k5,+….+kn-,sn-+n，其中k，kz，…，kn-为任意常数.
+则其增广矩阵的秩为 2，系数矩阵 $\boldsymbol{A}$ 的秩为 1，方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 无解，故 $\lambda=1$ 应舍去．
 
-示例
+当 $\lambda=-1$ 时，对方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的增广矩阵作初等行变换，有
 
--1  
-①[A:b] -
+$$[\boldsymbol{A}\vdots\boldsymbol{b}]=\begin{bmatrix}-1&1&1&\vdots&a\\0&-2&0&\vdots&1\\1&1&-1&\vdots&1\end{bmatrix}\to\begin{bmatrix}1&1&-1&\vdots&1\\0&-2&0&\vdots&1\\-1&1&1&\vdots&a\end{bmatrix}$$
 
-Ax=0的通解为ks,=k[-2,1,1]T，其中k为任意常数.
+$$\to\begin{bmatrix}1&1&-1&\vdots&1\\0&-2&0&\vdots&1\\0&0&0&\vdots&a+2\end{bmatrix}\xrightarrow{\times(-1)}\begin{bmatrix}1&1&-1&\vdots&1\\0&2&0&\vdots&-1\\0&0&0&\vdots&a+2\end{bmatrix}=\boldsymbol{B}.$$
 
-10
+因为方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有解，所以 $a+2=0$，即 $a=-2$．
 
-②求特解n=[3，0，-2]T.特解中令自由变量全为0
+综上，$\lambda=-1,a=-2$．
 
-③非齐次线性方程组通解x=ks,+n，其中k为任意常数.
+(2) 当 $\lambda=-1,a=-2$ 时，继续对 (1) 中的矩阵 $\boldsymbol{B}$ 作初等行变换，得
 
--2 [-2k +3  
-=k  
-k-2  
-故b =(-2k +3)a, +ka, +(k -2)asi
+$$\boldsymbol{B}\to\begin{bmatrix}1&0&-1&\vdots&\frac32\\0&1&0&\vdots&-\frac12\\0&0&0&\vdots&0\end{bmatrix},$$
 
-**例 4** .6 设非齐次线性方程组为Amxx=b，则（
+于是方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解为
 
-(A)当r(A)=m时，方程组有解
+$$\boldsymbol{x}=\frac12\begin{bmatrix}3\\-1\\0\end{bmatrix}+k\begin{bmatrix}1\\0\\1\end{bmatrix},$$
 
-(C)当m=n时，方程组有唯一解
+其中 $k$ 为任意常数．
 
-0分析 考查非齐次线性方程组有解的条件：^r(A)=r([A,bD<n，无穷多解；
+**例 4.9** 设 $r(\boldsymbol{A}_{4\times4})=2$，$\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\eta}_3$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的 3 个解向量，其中
 
-Ax=b有解(无解)台r(A)=r([A,bJ(r(A)+r([A,bD).
+$$\begin{cases}\boldsymbol{\eta}_1-\boldsymbol{\eta}_2=[-1,0,3,-4]^{\mathrm{T}},\\\boldsymbol{\eta}_1+\boldsymbol{\eta}_2=[3,2,1,-2]^{\mathrm{T}},\\\boldsymbol{\eta}_3+2\boldsymbol{\eta}_2=[5,1,0,3]^{\mathrm{T}},\end{cases}$$
 
-题设条件未提及r([A，b)，这正是要求考生考虑的问题.
+（$\boldsymbol{\eta}_1-\boldsymbol{\eta}_2$ 为齐次方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解）
 
-应选 (A).
+则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解是 $\underline{\hspace{2cm}}$．
 
-因r(A)=m时，A的行向量组线性无关，增广矩阵在A的基础上增加一列，即行向量增加一个分量，仍线性无关，故有r(A)=m=r([A,b)，方程组有解，应选(A)
+**解** 应填 $k_1[-1,0,3,-4]^{\mathrm{T}}+k_2[-1,4,3,-12]^{\mathrm{T}}+\begin{bmatrix}\frac32\\1\\\frac12\\-1\end{bmatrix}$，其中 $k_1,k_2$ 是任意常数．
 
-选项(B)，r(A)=n时也可能无解；选项(C)，也可能无解或有无穷多解；选项(D)，也可能无解，均排除.
+由题设 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$，$r(\boldsymbol{A})=2$，$n=4$，知 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解结构为
 
-★★★ 例4.7 设A是m×n实矩阵，则对任意m维列向量b，线性方程组ATAx=A"b（ ).
+$$k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\boldsymbol{\eta},$$
 
-## (A) 无解
+其中 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系，$\boldsymbol{\eta}$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的一个特解．
 
-## (C) 必有唯一解
+因 $\boldsymbol{A}(\boldsymbol{\eta}_1-\boldsymbol{\eta}_2)=\boldsymbol{b}-\boldsymbol{b}=\boldsymbol{0}$，$\boldsymbol{A}[3(\boldsymbol{\eta}_1+\boldsymbol{\eta}_2)-2(\boldsymbol{\eta}_3+2\boldsymbol{\eta}_2)]=6\boldsymbol{b}-6\boldsymbol{b}=\boldsymbol{0}$，故 $\boldsymbol{\eta}_1-\boldsymbol{\eta}_2$，$3(\boldsymbol{\eta}_1+\boldsymbol{\eta}_2)-2(\boldsymbol{\eta}_3+2\boldsymbol{\eta}_2)$ 为 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解向量，因此可取
 
-应选(B).
+$$\boldsymbol{\xi}_1=\boldsymbol{\eta}_1-\boldsymbol{\eta}_2=[-1,0,3,-4]^{\mathrm{T}},$$
 
-对任意m维列向量b，由于[ATA:A"b]=AT[A:b]，故
+$$\boldsymbol{\xi}_2=3(\boldsymbol{\eta}_1+\boldsymbol{\eta}_2)-2(\boldsymbol{\eta}_3+2\boldsymbol{\eta}_2)=[9,6,3,-6]^{\mathrm{T}}-[10,2,0,6]^{\mathrm{T}}=[-1,4,3,-12]^{\mathrm{T}},$$
 
-r([AT A, A'bD)≤r(AT)=r(A) ,
+显然 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2$ 线性无关．
 
-又r(A)=r(ATA)≤r([A"A，A"b)，故r(A'A)=r([AA，A"b)，因此ATAx=Ab有解.由于不知A"A是否满秩，故(C)，(D)不正确，选(B)
+又因 $\boldsymbol{A}\left[\frac12(\boldsymbol{\eta}_1+\boldsymbol{\eta}_2)\right]=\frac12(\boldsymbol{b}+\boldsymbol{b})=\boldsymbol{b}$，故 $\frac12(\boldsymbol{\eta}_1+\boldsymbol{\eta}_2)$ 为 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的一个特解，因此可取
 
-**例 4** .8 设A= -1 ,b= .已知线性方程组Ax=b存在两个不同的解
+$$\boldsymbol{\eta}=\frac12(\boldsymbol{\eta}_1+\boldsymbol{\eta}_2)=\begin{bmatrix}\frac32\\1\\\frac12\\-1\end{bmatrix}^{\mathrm{T}},$$
 
-[1]
+故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解为
 
-(1)求a,a的值;
+$$k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\boldsymbol{\eta}=k_1[-1,0,3,-4]^{\mathrm{T}}+k_2[-1,4,3,-12]^{\mathrm{T}}+\begin{bmatrix}\frac32\\1\\\frac12\\-1\end{bmatrix}^{\mathrm{T}},$$
 
-=→ r(A) =r([A,b)<3
+其中 $k_1,k_2$ 是任意常数．
 
-## (2)求方程组 Ax=b的通解.
+> **注** 还可以尝试使用如下方法解答：
+>
+> 因 $[\boldsymbol{\eta}_1-\boldsymbol{\eta}_2,\boldsymbol{\eta}_1+\boldsymbol{\eta}_2,\boldsymbol{\eta}_3+2\boldsymbol{\eta}_2]=[\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\eta}_3]\begin{bmatrix}1&1&0\\-1&1&2\\0&0&1\end{bmatrix}$，故
+>
+> $$[\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\eta}_3]=[\boldsymbol{\eta}_1-\boldsymbol{\eta}_2,\boldsymbol{\eta}_1+\boldsymbol{\eta}_2,\boldsymbol{\eta}_3+2\boldsymbol{\eta}_2]\begin{bmatrix}1&1&0\\-1&1&2\\0&0&1\end{bmatrix}^{-1},$$
+>
+> 由此可以直接求出 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\eta}_3$，从而得到通解为 $k_1(\boldsymbol{\eta}_1-\boldsymbol{\eta}_2)+k_2(\boldsymbol{\eta}_2-\boldsymbol{\eta}_3)+\boldsymbol{\eta}_3$，其中 $k_1,k_2$ 是任意常数．
 
-(1)因为非齐次线性方程组Ax=b有两个不同的解，所以系数行列式
+**例 4.10** 已知 $\boldsymbol{A}=[\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4]$，其中 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 是 4 维列向量，且 $\boldsymbol{\alpha}_1=2\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3$，$r(\boldsymbol{A})=3$．若 $\boldsymbol{\beta}=\boldsymbol{\alpha}_1+2\boldsymbol{\alpha}_2+3\boldsymbol{\alpha}_3+4\boldsymbol{\alpha}_4$，则线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{\beta}$ 的通解是 $\underline{\hspace{2cm}}$．
 
-[4 =|0 -1 =(α-1)(a +1)=0 ,
+**分析** 属于抽象型方程组求解，考查向量间的表示关系和非齐次方程组解的结构．
 
-## 解得元=-1或1.
+**解** 应填 $k[1,-2,-1,0]^{\mathrm{T}}+[1,2,3,4]^{\mathrm{T}}$，其中 $k$ 是任意常数．
 
-当入=1时，对方程组Ax=b的增广矩阵作初等行变换，有
+因 $\boldsymbol{\alpha}_1-2\boldsymbol{\alpha}_2-\boldsymbol{\alpha}_3=\boldsymbol{\alpha}_1-2\boldsymbol{\alpha}_2-\boldsymbol{\alpha}_3+0\boldsymbol{\alpha}_4=\boldsymbol{0}$，故 $\boldsymbol{\xi}=[1,-2,-1,0]^{\mathrm{T}}$ 是对应齐次线性方程组的非零解，又 $\boldsymbol{\eta}=[1,2,3,4]^{\mathrm{T}}$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{\beta}$ 的特解，$r(\boldsymbol{A})=3$，故线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{\beta}$ 的通解为 $k\boldsymbol{\xi}+\boldsymbol{\eta}$，其中 $k$ 是任意常数．
 
-[A:b] =
+> **注** 线性方程组系数矩阵列向量和解的关系．
+>
+> (1) 齐次线性方程组
+>
+> $$\boldsymbol{\alpha}_1x_1+\boldsymbol{\alpha}_2x_2+\cdots+\boldsymbol{\alpha}_nx_n=\boldsymbol{0}$$
+>
+> 的解是使 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 的线性组合为零向量时的线性组合的系数．
+>
+> (2) 非齐次线性方程组
+>
+> $$\boldsymbol{\alpha}_1x_1+\boldsymbol{\alpha}_2x_2+\cdots+\boldsymbol{\alpha}_nx_n=\boldsymbol{\beta}$$
+>
+> 的解是 $\boldsymbol{\beta}$ 由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\cdots,\boldsymbol{\alpha}_n$ 线性表示时的表示系数．
+>
+> ★★★★★ 简而言之，“方程组的解就是描述列向量组中各向量之间数量关系的系数”这个观点对于解题很有用处．
 
-则其增广矩阵的秩为2，系数矩阵A的秩为1，方程组Ax=b无解，故入=1应舍去.
+**例 4.11** 已知线性方程组
 
-当=-1时，对方程组Ax=b的增广矩阵作初等行变换，有
+$$\boldsymbol{\alpha}_1x_1+\boldsymbol{\alpha}_2x_2+\boldsymbol{\alpha}_3x_3+\boldsymbol{\alpha}_4x_4=\boldsymbol{\alpha}_5$$
 
-[A:b]= -2  
--1
+有通解 $[2,0,0,1]^{\mathrm{T}}+k[1,-1,2,0]^{\mathrm{T}}$，则下列说法正确的是（　　）．
 
-[1 -1:  
--1:  
--2  
--1 =B.  
-←×(-1)→  
-a+2  
-a+2
+（$1=s=4-r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4])\Rightarrow r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4])=3$．）
 
-因为方程组Ax=b有解，所以a+2=0，即a=-2
+(A) $\boldsymbol{\alpha}_5$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示
+(B) $\boldsymbol{\alpha}_4$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示
+(C) $\boldsymbol{\alpha}_5$ 不能由 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 线性表示
+(D) $\boldsymbol{\alpha}_4$ 不能由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_5$ 线性表示
 
-综上，=-1,a=-2.
+**解** 应选 (B)．
 
-(2)当=-1,α=-2时，继续对(1)中的矩阵B作初等行变换，得
+由题设条件知
 
-3-2
+$$\boldsymbol{\alpha}_5=(k+2)\boldsymbol{\alpha}_1-k\boldsymbol{\alpha}_2+2k\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4.$$
 
-## 于是方程组Ax=b的通解为
+$\boldsymbol{\alpha}_5$ 的表示式中必定有 $\boldsymbol{\alpha}_4$，故 $\boldsymbol{\alpha}_5$ 不可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示，排除 (A)；
 
-+k
+$\boldsymbol{\alpha}_5$ 可由 $\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4$ 线性表示，取 $k=-2$，即有 $\boldsymbol{\alpha}_5=2\boldsymbol{\alpha}_2-4\boldsymbol{\alpha}_3+\boldsymbol{\alpha}_4$，排除 (C)；
 
-## 其中k为任意常数.
+$\boldsymbol{\alpha}_4$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_5$ 线性表示，取 $k=0$，即有 $\boldsymbol{\alpha}_4=\boldsymbol{\alpha}_5-2\boldsymbol{\alpha}_1+0\boldsymbol{\alpha}_2$，排除 (D)．
 
-**例 4** .9 设r(A4x4)=2，n，n2，n,是Ax=b的3个解向量，其中
+由排除法，应选 (B)．
 
-[n -12 =[-1, 0, 3, -4]T,  为齐次方程组 Ax =0 的解
+对于 (B)，由题设条件知 $r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4])=3$．若 $\boldsymbol{\alpha}_4$ 可由 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示，因 $\boldsymbol{\alpha}_1-\boldsymbol{\alpha}_2+2\boldsymbol{\alpha}_3=\boldsymbol{0}$，则 $r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4])\leqslant2$，这和 $r([\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4])=3$ 矛盾，故 (B) 成立．
 
-n +n2 =[3, 2, 1, -2]T,  
-[n; +2n2 =[5, 1, 0, 3]T,
+### 四、两个方程组的公共解
 
-## 则Ax=b的通解是
+齐次线性方程组 $\boldsymbol{A}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$ 和 $\boldsymbol{B}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$ 的公共解是满足方程组 $\begin{bmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{bmatrix}\boldsymbol{x}=\boldsymbol{0}$ 的解，即联立求解．同理，可求 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{\alpha}$ 与 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{\beta}$ 的公共解．当给出 $\boldsymbol{A},\boldsymbol{B},\boldsymbol{\alpha},\boldsymbol{\beta}$ 的具体表达式时，对考生的计算能力要求较高，理论上没有什么难点．即求方程组 $\begin{cases}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{\alpha},\\\boldsymbol{B}\boldsymbol{x}=\boldsymbol{\beta}\end{cases}$，即 $\begin{bmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{bmatrix}\boldsymbol{x}=\begin{bmatrix}\boldsymbol{\alpha}\\\boldsymbol{\beta}\end{bmatrix}$ 的解．
 
-应填k[-1,0,3,-4]T +k,[-1, 4,3,-12]T ,
+★★★ 方程组求解的思路比较简单，但对计算能力要求高，平时要勤做练习，加强计算能力．
 
-由题设Ax=b，r(A)=2，n=4，知Ax=b的通解结构为
+> **注** 还有两种考查 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 与 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 公共解的角度：
+>
+> ① 若给出 $\boldsymbol{A}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_s$ 和 $\boldsymbol{B}$ 的具体表达式，则先写出 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的通解 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_s\boldsymbol{\xi}_s$，代入 $\boldsymbol{B}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$，求出 $k_i(i=1,2,\cdots,s)$ 之间的关系，代回 $\boldsymbol{A}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$ 的通解，即可得 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 与 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 的公共解．
+>
+> ② 若给出 $\boldsymbol{A}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_s$ 与 $\boldsymbol{B}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\cdots,\boldsymbol{\eta}_t$，则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 与 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 的公共解 $\boldsymbol{\gamma}=k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_s\boldsymbol{\xi}_s=l_1\boldsymbol{\eta}_1+l_2\boldsymbol{\eta}_2+\cdots+l_t\boldsymbol{\eta}_t$，即
+>
+> $$k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_s\boldsymbol{\xi}_s-l_1\boldsymbol{\eta}_1-l_2\boldsymbol{\eta}_2-\cdots-l_t\boldsymbol{\eta}_t=\boldsymbol{0},$$
+>
+> 解此式，求出 $k_i$ 或 $l_j$，$i=1,2,\cdots,s$；$j=1,2,\cdots,t$，即可求出 $\boldsymbol{\gamma}$．
 
-k,5i +k,5, +n,
+**例 4.12** 已知线性方程组
 
-其中i，S,是Ax=0的基础解系，n是Ax=b的一个特解.
+$$\text{(I)}\begin{cases}x_1+x_2=0,\\x_2-x_4=0,\end{cases}\quad \text{(II)}\begin{cases}x_1-x_2+x_3=0,\\x_2-x_3+x_4=0.\end{cases}$$
 
-因 A(n -n2)=b-b =0, A[3(n +n2)-2(n; +2n2)=6b-6b =0 , 故 n1 -n2, 3(n +n2)-2(n; +2n2) 为Ax=0的解向量，因此可取
+(1) 分别求方程组（I），（II）的基础解系；
 
-5i =n -n2 =[-1, 0, 3, -4]T,  
-≤, =3(n +n2)-2(n +2n2)=[9, 6, 3, -6]T -[10, 2, 0, 6]T =[-1, 4, 3, -12]T,
+(2) 求方程组（I），（II）的公共解．
 
-显然，线性无关.
+**解** (1) 由方程组（I）得其系数矩阵为
 
-又因A(n +n2) (b+b)=b，故=((n+n2)为Ax=b的一个特解，因此可取故Ax=b的通解为
+$$\boldsymbol{A}=\begin{bmatrix}1&1&0&0\\0&1&0&-1\end{bmatrix},$$
 
-k,5} +k,5, +n=k,[-1, 0, 3, -4] +k,[-1, 4, 3, -12]T
+解得其基础解系为
 
-其中k，k,是任意常数.
+$$\boldsymbol{\xi}_1=[0,0,1,0]^{\mathrm{T}},\ \boldsymbol{\xi}_2=[-1,1,0,1]^{\mathrm{T}}.$$
 
-还可以尝试使用如下方法解答：
+同理，方程组（II）的系数矩阵为
 
-因 [n -n2, n+n2, n;+2n,]=[n1, n2, n,] -1  1 2，故
+$$\boldsymbol{B}=\begin{bmatrix}1&-1&1&0\\0&1&-1&1\end{bmatrix},$$
 
-[n1, 12, n,]=[n1 -n2, n, + n2, n3+ 2n2] -1
+其基础解系为
 
-由此可以直接求出 ni, n2, n3, 从而得到通解为 k(ni-n2)+k,(n2 -ns)+ns, 其中 kj, k, 是任意常数
+$$\boldsymbol{\eta}_1=[0,1,1,0]^{\mathrm{T}},\ \boldsymbol{\eta}_2=[-1,-1,0,1]^{\mathrm{T}}.$$
 
-**例 4** .10 已知A=[α，2，，],其中，z，，是4维列向量，且,=2,+，r(A)=3.若β=a,+2α,+3α,+4α4，则线性方程组Ax=β的通解是
+(2) 方法一 直接解（I），（II）的联立方程组，即求解 $\begin{bmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{bmatrix}\boldsymbol{x}=\boldsymbol{0}$．因
 
-0分析 属于抽象型方程组求解，考查向量间的表示关系和非齐次方程组解的结构.
+$$\begin{bmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{bmatrix}=\begin{bmatrix}1&1&0&0\\0&1&0&-1\\1&-1&1&0\\0&1&-1&1\end{bmatrix}\to\begin{bmatrix}1&1&0&0\\0&1&0&-1\\0&-2&1&0\\0&0&-1&2\end{bmatrix}$$
 
-应填k[1，-2，-1,0]T+[1,2,3，4]T，其中k是任意常数.
+$$\to\begin{bmatrix}1&1&0&0\\0&1&0&-1\\0&0&1&-2\\0&0&-1&2\end{bmatrix}\to\begin{bmatrix}1&1&0&0\\0&1&0&-1\\0&0&1&-2\\0&0&0&0\end{bmatrix}\to\begin{bmatrix}1&0&0&1\\0&1&0&-1\\0&0&1&-2\\0&0&0&0\end{bmatrix},$$
 
-因a,-2a,-,=a,-2a,-a;+0a=0，故=[1，-2，-1,0]T 是对应齐次线性方程组的非零解，又n=[1,2,3，4]T是Ax=β的特解，r(A)=3，故线性方程组Ax=β的通解为k+n，其中k是任意常数.
+故得方程组（I），（II）的公共解为 $k[-1,1,2,1]^{\mathrm{T}}$，其中 $k$ 是任意常数．
 
-## 注线性方程组系数矩阵列向量和解的关系.
+方法二 在方程组（I）的通解中找出满足方程组（II）的解（或在（II）的通解中找出满足（I）的解），即是（I），（II）的公共解．
 
-## (1) 齐次线性方程组
+方程组（I）的通解为 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2=[-k_2,k_2,k_1,k_2]^{\mathrm{T}}$，代入方程组（II），得
 
-ax +a,x, +...+a,x, =0
+$$\begin{cases}-k_2-k_2+k_1=0,\\k_2-k_1+k_2=0.\end{cases}$$
 
-的解是使αj,α2,…,a,的线性组合为零向量时的线性组合的系数 .
+解得 $k_1=2k_2$，代入方程组（I）的通解，得方程组（I），（II）的公共解是
 
-## (2) 非齐次线性方程组
+$$[-k_2,k_2,2k_2,k_2]^{\mathrm{T}}=k_2[-1,1,2,1]^{\mathrm{T}},$$
 
-ajx +a,x, +...+anx =β
+其中 $k_2$ 是任意常数．
 
-的解是β由aj, αz,…, a,线性表示时的表示系数,
+方法三 从方程组（I），（II）的通解中找出公共解．
 
-★★★★★简而言之，“方程组的解就是描述列向量组中各向量之间数量关系的系数”这个观点对于解题很有用处，
+（I）的通解为 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2$，（II）的通解为 $l_1\boldsymbol{\eta}_1+l_2\boldsymbol{\eta}_2$，则公共解应满足 $k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2=l_1\boldsymbol{\eta}_1+l_2\boldsymbol{\eta}_2$，即
 
-## 例 4.11 已知线性方程组
+$$k_1\begin{bmatrix}0\\0\\1\\0\end{bmatrix}+k_2\begin{bmatrix}-1\\1\\0\\1\end{bmatrix}=l_1\begin{bmatrix}0\\1\\1\\0\end{bmatrix}+l_2\begin{bmatrix}-1\\-1\\0\\1\end{bmatrix}.$$
 
-ax+ax+ag+ax=as
+由上式可得 $k_2=l_2$，$k_2=l_1-l_2$，$k_1=l_1$．故
 
-有通解[2，0，0,1]T+k[1，-1,2，0]T, 则下列说法正确的是（
+$$k_2=l_1-l_2=k_1-k_2,\ \text{得}\ k_1=2k_2,$$
 
-).
+或
 
-\> 1=s=4-r([a, αz, αs, a J)→r([a, α2, as, α I)=3
-
-(A)α,可由α,αz,线性表示
-
-(C)α,不能由αz，αs，a.线性表示
-
-应选(B).
-
-## 由题设条件知
-
-a, =(k +2)a, -ka, +2ka, +as .
-
-a,的表示式中必定有a4，故a,不可由a，αz，a,线性表示，排除(A)；
-
-a,可由αz，α，a线性表示，取k=-2，即有as=2az-4a,+a4，排除(C);
-
-a可由a，αz，α,线性表示，取k=0，即有a4=as-2,+0αz，排除(D)
-
-由排除法，应选(B)
-
-对于(B)，由题设条件知r([α，2，，=3.若可由，，,线性表示，因,-+2=0，则r([ai,αz,as,a D)≤2,这和r([a,α2,α,,α I)=3矛盾，故(B)成立.
-
-## 两个方程组的公共解
-
-齐次线性方程组Amxx=0和Bmxx=0的公共解是满足方程组 x=0的解，即联立求解.同理，可求Ax=α与Bx=β的公共解.当给出A，B，a，β的具体表达式时，对考生的计算能力要求较高，理
-
-Ax =(
-
-## 论上没有什么难点. >即求方程组
-
-Bx =
-
-★★★方程组求解的思路比较简单，但对计算能力要求高，平时要勤做练习，加强计算能力.
-
-还有两种考查 Ax =0 与 Bx =0 公共解的角度:
-
-①若给出 Amnx =0 的基础解系 5, 52, …,3,和 B 的具体表达式，则先写出 Ax =0 的通解k,5, +k,52 +...+k,5,,代入Bmnx =0 ,求出 k,(i =1, 2, ..., s)之间的关系,代回 Amxnx =0 的通解，即可得 Ax =0 与 Bx =0 的公共解
-
-②若给出 Amx =0 的基础解系 5i, 52,.…, 3,与 Bmnx =0 的基础解系 ni, n2, …., n ，则 Ax =0 与Bx =0 的公共解 y = k,5 +k,5, +...+k,5, =l,n +1,n2 +.+1,n,, 即
-
-k5, +k25, +...+k,5, -ln -l2n2 -...-ln. =0,
-
-解此式，求出k,或l,,i=1, 2,, s; j=l, 2,….,t, 即可求出.
-
-## 例4.12 已知线性方程组
-
-X -x2 +x, =0,  
-X2-X4 [X2 -X +x =0.
-
-(1)分别求方程组（I)，（Ⅱ)的基础解系；
-
-(2)求方程组（I)，（I)的公共解
-
-(1)由方程组（I)得其系数矩阵为解得其基础解系为
-
-5, =[0, 0, 1, 0]T, 5, =[-1, 1, 0, 1]T
-
-同理，方程组（I）的系数矩阵为
-
--1
-
-n, =[0, 1, 1, 0], n2 =[-1, -1, 0, 1]T ,
-
-## 其基础解系为
-
-(2)方法一直接解(I)，（Ⅱ)的联立方程组，即求解 x=0.因
-
-(-1)倍
-
-## 加至(-1)倍
-
--1
-
-加至
-
--1
-
-2
-
--1  
--1  
--2  
--2  
--2
-
-1倍
-
-## 加至 -1
-
-故得方程组（I)，（Ⅱ）的公共解为k[-1,1,2，1]T，其中k是任意常数
-
-方法二在方程组（I)的通解中找出满足方程组（I)的解（或在（IⅡ）的通解中找出满足（I)的解），即是（I)，（I）的公共解.
-
-方程组（I)的通解为ks+k,s,=[-k,，k²，k，k,JT，代人方程组（Ⅱ)，得
-
-[-k, -k, +k =0,  
-[k -k +k, =0.
-
-解得k=2k²，代人方程组（I）的通解，得方程组（I），（Ⅱ）的公共解是
-
-[-k2, kz, 2kz, k,]T =k,[-1, 1, 2, 1]T,
-
-其中k,是任意常数.
-
-方法三从方程组（I），（I）的通解中找出公共解
-
-(I）的通解为k+k,52，（I）的通解为ln+22，则公共解应满足k5,+,5,=ln+,n2，即
-
-[-1] [0] [-1]  
-+k2 }= +12
-
-由上式可得k,=l2，k,=l,-l2，,=l.故
+$$k_2=l_2=l_1-l_2,\ \text{得}\ l_1=2l_2.$$
 
 因此，公共解为
 
-2k,5i +k,52 =k,(25, +52)=k,[-1, 1, 2, 1]T,
+$$2k_2\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2=k_2(2\boldsymbol{\xi}_1+\boldsymbol{\xi}_2)=k_2[-1,1,2,1]^{\mathrm{T}},$$
 
-其中k,是任意常数；
+其中 $k_2$ 是任意常数；
 
-2l,n: +l,n2 =l,(2n, +n2)=l,[-1, 1, 2, 1]T,
+$$2l_2\boldsymbol{\eta}_1+l_2\boldsymbol{\eta}_2=l_2(2\boldsymbol{\eta}_1+\boldsymbol{\eta}_2)=l_2[-1,1,2,1]^{\mathrm{T}},$$
 
-其中l,是任意常数.
+其中 $l_2$ 是任意常数．
 
-同解方程组 重要！！！经常用来
+### 五、同解方程组
 
-## 证明秩相等的问题 证r(A)=r(B)=
+（重要！！！经常用来证明秩相等的问题．证 $r(\boldsymbol{A})\leqslant r(\boldsymbol{B})$，常用向量组来证明；证 $a\leqslant\cdots\leqslant r(\boldsymbol{A})\leqslant r(\boldsymbol{B})\leqslant\cdots\leqslant a$ 或 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 与 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 同解；（仅数学一）解空间完全一样；此方法较方便．）
 
-若两个方程组Amxx=0和Bxx=0有完全相同的解，则称它们为同解方程组.
+若两个方程组 $\boldsymbol{A}_{m\times n}\boldsymbol{x}=\boldsymbol{0}$ 和 $\boldsymbol{B}_{s\times n}\boldsymbol{x}=\boldsymbol{0}$ 有完全相同的解，则称它们为同解方程组．
 
-于是， Ax=0，Bx=0是同解方程组
+于是，$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，$\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 是同解方程组
 
-台Ax=0的解满足Bx=0，且Bx=0的解满足Ax=0（互相把解代人求出结果即可）
+$\Leftrightarrow\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解满足 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$，且 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 的解满足 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$（互相把解代入求出结果即可）
 
-台r(A)=r(B)，且Ax=0的解满足Bx=0（或Bx=0 的解满足Ax=0)
+$\Leftrightarrow r(\boldsymbol{A})=r(\boldsymbol{B})$，且 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解满足 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$（或 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$ 的解满足 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$）
 
-台r(A)=r(B)= (三秩相同).★★★主要用该结论来证明方程组是否同解
+$\Leftrightarrow r(\boldsymbol{A})=r(\boldsymbol{B})=r\left(\begin{bmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{bmatrix}\right)$（三秩相同）．★★★ 主要用该结论来证明方程组是否同解．
 
-(1)以上三条是理论分析，着眼于客观试题,
+> **注** (1) 以上三条是理论分析，着眼于客观试题．
+>
+> (2) 对于齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 和 $\boldsymbol{B}\boldsymbol{x}=\boldsymbol{0}$，因其必有零公共解，故要求公共解，主要着眼于求非零公共解，联立方程组求解是基本办法．
 
-(2)对于齐次线性方程组 Ax=0 和 Bx=0，因其必有零公共解，故要求公共解，主要着眼于求非零公共解，联立方程组求解是基本办法.
+**例 4.13** 设线性方程组
 
-## 例4.13 设线性方程组
+$$\text{(I)}\begin{cases}x_1+3x_3+5x_4=0,\\x_1-x_2-2x_3+2x_4=0,\\2x_1-x_2+x_3+3x_4=0.\end{cases}$$
 
-X +3x, +5x4 =0,  
-(I) 3X -x2 -2x, +2x4 =0,  
-[2x -X, +x +3x4 =0.
+在（I）的基础上，添加一个方程 $4x_1+ax_2+bx_3+13x_4=0$，得
 
-在（I)的基础上，添加一个方程4x +ax,+bx,+13x4=0，得
+$$\text{(II)}\begin{cases}x_1+3x_3+5x_4=0,\\x_1-x_2-2x_3+2x_4=0,\\2x_1-x_2+x_3+3x_4=0,\\4x_1+ax_2+bx_3+13x_4=0.\end{cases}$$
 
-X +3x, +5x =0,  
-X -X2 -2x, +2x4 =0,
+(1) 求方程组（I）的通解；
 
-(I)
+(2) $a,b$ 满足什么条件时，方程组（I），（II）是同解方程组？
 
-2x -X2 +x, +3x4 =0,  
-4x +ax, +bx, +13x4 =0.
+**解** (1) 对方程组（I）的系数矩阵作初等行变换，即
 
-(1)求方程组(I)的通解;
+$$\begin{bmatrix}1&0&3&5\\1&-1&-2&2\\2&-1&1&3\end{bmatrix}\to\begin{bmatrix}1&0&3&5\\0&-1&-5&-3\\0&-1&-5&-7\end{bmatrix}\to\begin{bmatrix}1&0&3&5\\0&-1&-5&-3\\0&0&0&-4\end{bmatrix}.$$
 
-(2)α，b满足什么条件时，方程组（I)，（Ⅱ)是同解方程组？
+将自由未知量 $x_3$ 赋值为 $1$，代回方程组，得基础解系 $\boldsymbol{\xi}=[-3,-5,1,0]^{\mathrm{T}}$，故方程组（I）的通解为 $k[-3,-5,1,0]^{\mathrm{T}}$，$k$ 是任意常数．
 
-(1)对方程组（I）的系数矩阵作初等行变换，即
+(2) 由方程组（I），（II）同解，知（I）的解应满足（II）．因（I），（II）前 3 个方程相同，故只需满足第 4 个方程即可，将（I）的通解代入（II）的第 4 个方程，得
 
-[1
+$$4(-3k)+a(-5k)+bk+13(0k)=0,$$
 
-(-2)倍 (-1)倍
+即 $(-12-5a+b)k=0$，$k$ 是任意常数．故 $a,b$ 满足
 
--1 -2  
--5 -3  
--5 -3
+$$b-5a=12.$$
 
-## 加至 加至
+当 $b-5a=12$ 时，（I）的解满足（II），又（II）的前 3 个方程即是（I），所以（II）的解也满足（I），方程组（I），（II）是同解方程组．
 
--4
+**例 4.14** 设方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有解，证明：$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{x}=\boldsymbol{0}$ 和 $\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{b}^{\mathrm{T}}\end{bmatrix}\boldsymbol{x}=\boldsymbol{0}$ 是同解方程组．
 
-将自由未知量x赋值为1，代回方程组，得基础解系=[-3，-5，1，0]T，故方程组（I）的通解为k[-3，-5,1,0]T，k是任意常数.
+**证** ① 显然 $\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{b}^{\mathrm{T}}\end{bmatrix}\boldsymbol{x}=\boldsymbol{0}$ 的解必满足 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{x}=\boldsymbol{0}$．
 
-(2)由方程组（I)，（Ⅱ）)同解，知（I)的解应满足（I).因（I)，（I）前3个方程相同，故只需满足第4个方程即可，将（I）的通解代人（I）的第4个方程，得
+② 因 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有解，故 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])$，得 $r\left(\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{b}^{\mathrm{T}}\end{bmatrix}\right)=r(\boldsymbol{A}^{\mathrm{T}})$．故 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{x}=\boldsymbol{0}$ 和 $\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{b}^{\mathrm{T}}\end{bmatrix}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系中所含解向量个数相等．
 
-4(-3k)+a(-5k)+bk+13(0k)=0,
+由①，②知，方程组 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{x}=\boldsymbol{0}$ 和 $\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{b}^{\mathrm{T}}\end{bmatrix}\boldsymbol{x}=\boldsymbol{0}$ 是同解方程组．
 
-即（-12-5a+b)k=0，k是任意常数.故a，b满足
+> **注** 由 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])$，得 $r(\boldsymbol{A}^{\mathrm{T}})=r\left(\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{b}^{\mathrm{T}}\end{bmatrix}\right)$，此时 $\boldsymbol{b}$ 是一个列向量，但即便是 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{B}])$，其中 $\boldsymbol{A}_{m\times n}$，$\boldsymbol{B}_{m\times s}$，也有 $r(\boldsymbol{A}^{\mathrm{T}})=r\left(\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{B}^{\mathrm{T}}\end{bmatrix}\right)$．由 $r(\boldsymbol{A})=r(\boldsymbol{A},\boldsymbol{B})$，知 $\boldsymbol{B}$ 的每一列均可由 $\boldsymbol{A}$ 的列向量线性表示，于是 $\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{B}^{\mathrm{T}}\end{bmatrix}$ 表明 $\boldsymbol{B}^{\mathrm{T}}$ 的每一行均可由 $\boldsymbol{A}^{\mathrm{T}}$ 的行向量线性表示，故有 $r(\boldsymbol{A}^{\mathrm{T}})=r\left(\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{B}^{\mathrm{T}}\end{bmatrix}\right)$，由此 $r([\boldsymbol{A},\boldsymbol{B}])=r\left(\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{B}^{\mathrm{T}}\end{bmatrix}\right)$，但要注意，$r([\boldsymbol{A},\boldsymbol{B}])$ 与 $r([\boldsymbol{A}^{\mathrm{T}},\boldsymbol{B}^{\mathrm{T}}])$ 却不一定相等．如 $\boldsymbol{A}=\begin{bmatrix}1&0\\0&0\end{bmatrix}$，$\boldsymbol{B}=\begin{bmatrix}0&1\\0&0\end{bmatrix}$，则 $r([\boldsymbol{A},\boldsymbol{B}])=r\left(\begin{bmatrix}1&0&0&1\\0&0&0&0\end{bmatrix}\right)=1$，而 $r([\boldsymbol{A}^{\mathrm{T}},\boldsymbol{B}^{\mathrm{T}}])=r\left(\begin{bmatrix}1&0&0&0\\0&0&1&0\end{bmatrix}\right)=2$．究其原因，$[\boldsymbol{A}^{\mathrm{T}},\boldsymbol{B}^{\mathrm{T}}]$ 并不是 $[\boldsymbol{A},\boldsymbol{B}]^{\mathrm{T}}$，这一点可能会迷惑考生．（注意：$[\boldsymbol{A},\boldsymbol{B}]^{\mathrm{T}}=\begin{bmatrix}\boldsymbol{A}^{\mathrm{T}}\\\boldsymbol{B}^{\mathrm{T}}\end{bmatrix}$，而不是 $[\boldsymbol{A}^{\mathrm{T}},\boldsymbol{B}^{\mathrm{T}}]$，易错点．）
 
-b-5a=12 .
+**例 4.15** 设 $\boldsymbol{A}$ 是 $n$ 阶实矩阵，$\boldsymbol{A}^{\mathrm{T}}$ 是 $\boldsymbol{A}$ 的转置矩阵．证明：方程组（I）$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 和（II）$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 是同解方程组．
 
-当b-5a=12时，（I）的解满足（Ⅱ)，又（I）的前3个方程即是（I)，所以（Ⅱ）的解也满足（I)，方程组（I)，（Ⅱ）是同解方程组.
+**证** ① 若存在 $\boldsymbol{x}$，使 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，则在两端左边乘 $\boldsymbol{A}^{\mathrm{T}}$，得 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，故方程组（I）的解必是方程组
 
-**例 4** .14 设方程组Ax=b有解，证明：ATx=0和 x=0是同解方程组.
+（II）的解．
 
-## ①显然 x=0的解必满足Ax=0.
+② 若存在 $\boldsymbol{x}$，使 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，则在两端左边乘 $\boldsymbol{x}^{\mathrm{T}}$，得 $\boldsymbol{x}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=(\boldsymbol{A}\boldsymbol{x})^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=0$．
 
-②因Ax=b有解，故r(A)=r([A,b)，得 =r(AT).故ATx=0和 x=0的基础解系中所含解向量个数相等.
+因 $\boldsymbol{A}$ 是实矩阵，故 $\boldsymbol{A}\boldsymbol{x}$ 是实向量．设 $\boldsymbol{A}\boldsymbol{x}=[a_1,a_2,\cdots,a_n]^{\mathrm{T}}$，则 $(\boldsymbol{A}\boldsymbol{x})^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\sum_{i=1}^na_i^2=0$，得 $a_i=0(i=1,2,\cdots,n)$，故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$，从而知方程组（II）的解必是方程组（I）的解．
 
-由①，②知，方程组Ax=0和 x=0是同解方程组.
+由①，②知，方程组（I），（II）是同解方程组．
 
-此时 b 是一个列向量,但即便是r(A)=r([A, B),
+> **注** (1) 若 $\boldsymbol{A}$ 是 $m\times n$ 实矩阵，则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 和 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 也是同解方程组．
+>
+> (2) 方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 和 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 是同解方程组，从而有 $r(\boldsymbol{A})=r(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})$．
+>
+> ★★★ (3) 因 $r(\boldsymbol{A})=r(\boldsymbol{A}^{\mathrm{T}})$，故 $r(\boldsymbol{A})=r(\boldsymbol{A}^{\mathrm{T}})=r(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})=r(\boldsymbol{A}\boldsymbol{A}^{\mathrm{T}})$（四秩相同）．
+>
+> （经常用到，要牢记．）
 
-由 r(A)=r([A, b), 得r(AT)=
+### 基础习题精练
 
-bT其中 Amn, Bmxs, 也有 r(AT)= 由 r(A)=r(A, B), 知 B 的每一列均可由 A 的列向量线
+**习题**
 
-AT性表示，于是 表明BT 的每一行均可由 AT 的行向量线性表示，故有 r(AT)=
+**4.1** 设线性方程组 $\begin{cases}x_1+2x_2+\lambda x_3=\mu+1,\\x_1-4x_3=\mu-1,\\x_1+2x_2-2x_3=0\end{cases}$ 无解，则 $\lambda,\mu$ 应满足条件（　　）．
 
-BTr([A, B) =r 但要注意, r([A, BI) 与 r([AT,BTD) 却不一定相等,如A
+(A) $\lambda=-2,\ \mu\neq-1$　　(B) $\mu=0,\ \lambda\neq0$
+(C) $\lambda=0,\ \mu\neq1$　　(D) $\lambda=0,\ \mu\neq-1$
 
-1000  
-1001  
-=1, 而 r([AT, B'D)=  
-则 r([A, BI) =
+**4.2** 设 $\boldsymbol{A}$ 是 $m\times n$ 矩阵，$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 是非齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 所对应的齐次线性方程组，则下列结论正确的是（　　）．
 
-００００
+(A) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 仅有零解，则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有唯一解
+(B) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 有非零解，则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有无穷多解
+(C) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有无穷多解，则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 仅有零解
+(D) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有无穷多解，则 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 有非零解
 
-0010
+**4.3** 已知线性方程组 $\boldsymbol{A}_{4\times4}\boldsymbol{x}=\boldsymbol{0}$ 有基础解系
 
-是[A,B]T，这一点可能会迷惑考生
+$$\boldsymbol{\xi}_1=[1,2,-3,0]^{\mathrm{T}},\ \boldsymbol{\xi}_2=[2,-1,0,1]^{\mathrm{T}},\ \boldsymbol{\xi}_3=[1,0,-2,1]^{\mathrm{T}},$$
 
-**例 4** .15 设A是n阶实矩阵，AT是A的转置矩阵.证明：方程组（I）Ax=0和（I）ATAx=0是同解方程组.
+则下列向量是该方程组的解的是（　　）．
 
-①若存在x，使Ax=0，则在两端左边乘AT，得ATAx=0，故方程组（I）的解必是方程组(Ⅱ)的解.
+(A) $[-1,5,3,7]^{\mathrm{T}}$　　(B) $[0,4,-9,1]^{\mathrm{T}}$　　(C) $[1,2,-3,1]^{\mathrm{T}}$　　(D) $[2,-1,-2,0]^{\mathrm{T}}$
 
-②若存在x，使A"Ax=0，则在两端左边乘xT，得xTATAx=（Ax)TAx=0.
+**4.4** 设 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系，则该方程组的基础解系还可以表示成（　　）．
 
-因A是实矩阵，故Ax是实向量.设Ax=[α，α²，，a,JT，则（Ax)Ax=α=0，得a,=0(i=1,2，，n），故Ax=0，从而知方程组（ⅡI）的解必是方程组（I）的解.
+(A) $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 的一个等价向量组
+(B) $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 的一个等秩向量组
+(C) $\boldsymbol{\xi}_1+\boldsymbol{\xi}_2,\boldsymbol{\xi}_2+\boldsymbol{\xi}_3,\boldsymbol{\xi}_3+\boldsymbol{\xi}_1$
+(D) $\boldsymbol{\xi}_1-\boldsymbol{\xi}_2,\boldsymbol{\xi}_2-\boldsymbol{\xi}_3,\boldsymbol{\xi}_3-\boldsymbol{\xi}_1$
 
-由①，②知，方程组（I)，（Ⅱ)是同解方程组，
+**4.5** 设 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 是四元非齐次线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的三个解向量，且 $r(\boldsymbol{A})=3$，$\boldsymbol{\alpha}_1=[1,2,3,4]^{\mathrm{T}}$，$\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3=[0,1,2,3]^{\mathrm{T}}$，$C$ 表示任意常数，则线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解 $\boldsymbol{x}=$（　　）．
 
-(1)若 A 是 m×n 实矩阵,则 Ax =0 和 AT Ax =0 也是同解方程组,
+(A) $\begin{bmatrix}1\\2\\3\\4\end{bmatrix}+C\begin{bmatrix}1\\1\\1\\1\end{bmatrix}$　(B) $\begin{bmatrix}1\\2\\3\\4\end{bmatrix}+C\begin{bmatrix}0\\1\\2\\3\end{bmatrix}$　(C) $\begin{bmatrix}1\\2\\3\\4\end{bmatrix}+C\begin{bmatrix}2\\3\\4\\5\end{bmatrix}$　(D) $\begin{bmatrix}1\\2\\3\\4\end{bmatrix}+C\begin{bmatrix}3\\4\\5\\6\end{bmatrix}$
 
-(2)方程组 Ax =0 和 AT Ax =0 是同解方程组, 从而有 r(A)=r(ATA) ,
+**4.6** 已知 $\boldsymbol{\xi}_1=[-9,1,2,11]^{\mathrm{T}}$，$\boldsymbol{\xi}_2=[1,-5,13,0]^{\mathrm{T}}$，$\boldsymbol{\xi}_3=[-7,-9,24,11]^{\mathrm{T}}$ 是方程组
 
-★★★ (3) 因 r(A)=r(AT), 故 r(A)=r(AT)=r(ATA)=r(AAT) (四秩相同 ).
+$$\begin{cases}2x_1+a_2x_2+3x_3+a_4x_4=d_1,\\3x_1+b_2x_2+2x_3+b_4x_4=4,\\9x_1+4x_2+x_3+c_4x_4=d_3\end{cases}$$
 
-## 基础习题精练
+的三个解，则此方程组的通解为 $\underline{\hspace{2cm}}$．
 
-x +2x, +x, =μ+1,
+**4.7** 设 $\boldsymbol{\xi}_1=[1,3,-2]^{\mathrm{T}}$，$\boldsymbol{\xi}_2=[2,-1,3]^{\mathrm{T}}$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系，已知 $\boldsymbol{\eta}=[2,a,b]^{\mathrm{T}}$ 是方程组 $\begin{cases}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0},\\x_1+2x_2+x_3=-2\end{cases}$ 的解，则 $\boldsymbol{\eta}=\underline{\hspace{2cm}}$．
 
-4.1设线性方程组-4x,=-1, 无解，则，u应满足条件（
+**4.8** 求解非齐次线性方程组
 
-).
+$$\begin{cases}x_1+5x_2-x_3-x_4=-1,\\x_1-2x_2+x_3+3x_4=3,\\3x_1+8x_2-x_3+x_4=1,\\x_1-9x_2+3x_3+7x_4=7,\end{cases}$$
 
-[X +2x -2x, =0  
-(B)μ=0，0  
-(A) =-2, μ±-1  
-(C) =0，μ1  
-(D) =0, μ±-1
+并用对应的齐次线性方程组的基础解系表示通解．
 
-4.2设A是m×n矩阵，Ax=0是非齐次线性方程组Ax=b所对应的齐次线性方程组，则下列结论正确的是（ ).
+**4.9** 设
 
-(A)若Ax=0仅有零解，则Ax=b有唯一解
+$$\boldsymbol{A}=\begin{bmatrix}1&-1&-1\\-1&1&1\\0&-4&-2\end{bmatrix},\ \boldsymbol{\xi}_1=\begin{bmatrix}-1\\1\\-2\end{bmatrix}.$$
 
-(B)若Ax=0有非零解，则Ax=b有无穷多解
+(1) 求满足 $\boldsymbol{A}\boldsymbol{\xi}_2=\boldsymbol{\xi}_1$，$\boldsymbol{A}^2\boldsymbol{\xi}_3=\boldsymbol{\xi}_1$ 的所有向量 $\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$；
 
-(C)若Ax=b有无穷多解，则Ax=0仅有零解
+(2) 对 (1) 中的任意向量 $\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$，证明 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 线性无关．
 
-(D)若Ax=b有无穷多解，则Ax=0有非零解
+**4.10** 已知方程组（I）$\begin{cases}x_1+x_2-2x_4=-6,\\4x_1-x_2-x_3-x_4=1,\\3x_1-x_2-x_3=3\end{cases}$，和方程组（II）$\begin{cases}x_1+mx_2-x_3-x_4=-5,\\nx_2-x_3-2x_4=-11,\\x_3-2x_4=1-t.\end{cases}$
 
-## 4.3已知线性方程组A4x4x=0有基础解系
+(1) 求解方程组（I）；
 
-5, =[1, 2, -3, 0] T, 5, =[2, -1, 0, 1]T, 5, =[1, 0, -2, 1]T,
+(2) 求 $m,n,t$ 为何值时，方程组（I）与方程组（II）同解．
 
-## 则下列向量是该方程组的解的是（ ).
+### 解答
 
-(A) [-1, 5, 3, 7]T (B) [0, 4, -9, 1]T (C) [1, 2, -3, 1]T (D) [2, -1, -2, 0]T
+**4.1**（A）**分析** 对方程组的增广矩阵施以初等行变换，在此基础上依据 $r([\boldsymbol{A},\boldsymbol{b}])\neq r(\boldsymbol{A})$ 确定 $\lambda,\mu$ 应满足的条件．
 
-4.4设i，2，5,是Ax=0的基础解系，则该方程组的基础解系还可以表示成（ ).
+**解** 对方程组的增广矩阵施以初等行变换，有
 
-(A),2,5, 的一个等价向量组
+$$[\boldsymbol{A}\vdots\boldsymbol{b}]=\begin{bmatrix}1&2&\lambda&\vdots&\mu+1\\1&0&-4&\vdots&\mu-1\\1&2&-2&\vdots&0\end{bmatrix}\to\begin{bmatrix}1&2&\lambda&\vdots&\mu+1\\0&-2&-4-\lambda&\vdots&-2\\0&0&-2-\lambda&\vdots&-\mu-1\end{bmatrix}\to\begin{bmatrix}1&2&\lambda&\vdots&\mu+1\\0&1&\frac{\lambda}{2}+2&\vdots&1\\0&0&2+\lambda&\vdots&\mu+1\end{bmatrix}.$$
 
-(C) 5i +52, 52 +53, 5, +5  
-(D) 5 -52, 52 -53, 5, -5i
+若方程组无解，则 $r([\boldsymbol{A},\boldsymbol{b}])\neq r(\boldsymbol{A})$，故有 $\lambda=-2$，且 $\mu\neq-1$，故本题应选 (A)．
 
-4.5设α,α2,α,是四元非齐次线性方程组Ax=b的三个解向量，且r(A)=3，α,=[1,2,3，4]T,a,+a,=[0,1,2,3]T，C表示任意常数，则线性方程组Ax=b的通解x=（
+**4.2**（D）**解** 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 仅有零解，则 $r(\boldsymbol{A})=n$，此时 $r([\boldsymbol{A},\boldsymbol{b}])$ 可能是 $n$，也可能是 $n+1$，故 (A) 不成立；
 
-[1] [3]  
-[1] [0]  
-[1]
+若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 有非零解，则 $r(\boldsymbol{A})<n$，此时 $r([\boldsymbol{A},\boldsymbol{b}])$ 可能等于 $r(\boldsymbol{A})$，也可能不等于 $r(\boldsymbol{A})$，故 (B) 不成立；
 
-(B)
+若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有无穷多解，则 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])<n$，故此时 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 有无穷多解，即有非零解，故 (C) 不成立．应选 (D)．
 
-(D) +C  
-(C) +C
+> **注** (1) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 只有零解，则 $r(\boldsymbol{A})=n$（列满秩）不能推出 $r([\boldsymbol{A},\boldsymbol{b}])=n$，故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 可能有解，可能无解．
+>
+> (2) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 有无穷多解（有非零解），则 $r(\boldsymbol{A})<n$（列不满秩）不能推出 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])$，故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 可能有解，可能无解．
+>
+> (3) 若 $\boldsymbol{A}$ 行满秩，则 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])$，故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 必有解．
+>
+> (4) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有唯一解，则 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])=\boldsymbol{A}$ 的列数，故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 只有零解．
+>
+> (5) 若 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 有无穷多解，则 $r(\boldsymbol{A})=r([\boldsymbol{A},\boldsymbol{b}])<\boldsymbol{A}$ 的列数，故 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 有非零解．
+>
+> 由 (1)，(2) 可知，(4)，(5) 不能倒推．
 
-(A)
+**4.3**（B）**解** $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解向量可由基础解系线性表示，选项中的向量分别记为 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3,\boldsymbol{\beta}_4$．对于 $\boldsymbol{\beta}_i(i=1,2,3,4)$，若存在 $x_1,x_2,x_3$，使得
 
-[4] [6]  
-[4] [3]  
-[4]
+$$x_1\boldsymbol{\xi}_1+x_2\boldsymbol{\xi}_2+x_3\boldsymbol{\xi}_3=\boldsymbol{\beta}_i,$$
 
-4.6已知,=[-9,1,2,11]T，5,=[1,-5,13,0]T，5,=[-7,-9,24,11]T是方程组
+则 $\boldsymbol{\beta}_i$ 可由 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 线性表示，即是解向量．因
 
-[2x, +a,x, +3x, +agx4 =d,,  
-3x +b,x2 +2x, +bx4 =4,  
-[9x +4x, +x, +cx4 =d,
+$$[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3:\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3,\boldsymbol{\beta}_4]=\begin{bmatrix}1&2&1&\vdots&-1&0&1&2\\2&-1&0&\vdots&5&4&2&-1\\-3&0&-2&\vdots&3&-9&-3&-2\\0&1&1&\vdots&7&1&1&0\end{bmatrix}$$
 
-的三个解，则此方程组的通解为
+$$\to\begin{bmatrix}1&2&1&\vdots&-1&0&1&2\\0&-5&-2&\vdots&7&4&0&-5\\0&6&1&\vdots&0&-9&0&4\\0&1&1&\vdots&7&1&1&0\end{bmatrix}\to\begin{bmatrix}1&2&1&\vdots&-1&0&1&2\\0&-5&-2&\vdots&7&4&0&-5\\0&0&1&\vdots&7&-5&0&-1\\0&-5&0&\vdots&7&10&1&-4\end{bmatrix}$$
 
-4.7设, =[1,3,-2]T,5, =[2,-1,3]T是Ax=0 的基础解系，已知 n=[2,a,b]是方程组
+$$\to\begin{bmatrix}1&2&1&\vdots&-1&0&1&2\\0&-5&-2&\vdots&7&4&0&-5\\0&1&-1&\vdots&7&-5&0&-1\\0&0&2&\vdots&6&1&1&1\end{bmatrix}\to\begin{bmatrix}1&2&1&\vdots&-1&0&1&2\\0&1&-1&\vdots&7&-5&0&-1\\0&-5&-2&\vdots&7&4&0&-5\\0&0&2&\vdots&6&1&1&1\end{bmatrix}$$
 
-[Ax =0,
+$$\to\begin{bmatrix}1&2&1&\vdots&-1&0&1&2\\0&1&-1&\vdots&7&-5&0&-1\\0&0&-1&\vdots&42&-3&3&-7\\0&0&2&\vdots&0&6&1&1\end{bmatrix}\to\begin{bmatrix}1&2&1&\vdots&-1&0&1&2\\0&1&-1&\vdots&7&-5&0&-1\\0&0&-1&\vdots&42&-3&3&-7\\0&0&0&\vdots&84&0&7&-13\end{bmatrix},$$
 
-的解，则n=
+故 $[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3]\boldsymbol{x}=\boldsymbol{\beta}_2$ 有解，其他无解，应选 (B)．
 
-[X +2x +x, =-2
+**4.4**（C）**解** 和 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 等价的向量组不一定线性无关（此时向量个数大于秩），和 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 等秩的向量组中的向量不一定是解向量，由 $(\boldsymbol{\xi}_1-\boldsymbol{\xi}_2)+(\boldsymbol{\xi}_2-\boldsymbol{\xi}_3)+(\boldsymbol{\xi}_3-\boldsymbol{\xi}_1)=\boldsymbol{0}$，知 $\boldsymbol{\xi}_1-\boldsymbol{\xi}_2,\boldsymbol{\xi}_2-\boldsymbol{\xi}_3,\boldsymbol{\xi}_3-\boldsymbol{\xi}_1$ 线性相关，故 (A)，(B)，(D) 均应排除．而
 
-## 4.8求解非齐次线性方程组
+$$[\boldsymbol{\xi}_1+\boldsymbol{\xi}_2,\boldsymbol{\xi}_2+\boldsymbol{\xi}_3,\boldsymbol{\xi}_3+\boldsymbol{\xi}_1]=[\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3]\begin{bmatrix}1&0&1\\1&1&0\\0&1&1\end{bmatrix},\ \text{其中}\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=2\neq0,$$
 
-X +5x2 -Xg -x4 =-1,  
-X -2x, +x, +3x4 =3,  
-3x +8x2 -X +x4 =1,  
-[ -9x, +3x, +7x4 =7,
+又 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 线性无关，则 $\boldsymbol{\xi}_1+\boldsymbol{\xi}_2,\boldsymbol{\xi}_2+\boldsymbol{\xi}_3,\boldsymbol{\xi}_3+\boldsymbol{\xi}_1$ 线性无关，且均是解向量，故选 (C)．
 
-并用对应的齐次线性方程组的基础解系表示通解.
+**4.5**（C）**解** 由于 $r(\boldsymbol{A})=3$，故线性方程组 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系的个数为 $4-r(\boldsymbol{A})=1$．
 
-4.9设  
--1 -11 [-1]  
-A=-1  
--4 -2 [-2]
+由于 $\boldsymbol{A}\boldsymbol{\alpha}_1=\boldsymbol{b}$，$\boldsymbol{A}\boldsymbol{\alpha}_2=\boldsymbol{b}$，$\boldsymbol{A}\boldsymbol{\alpha}_3=\boldsymbol{b}$，故
 
-(1)求满足A,=，A,=的所有向量2,53;
+$$\boldsymbol{A}\left(\boldsymbol{\alpha}_1-\frac{\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3}{2}\right)=\boldsymbol{0},$$
 
-(2)对(1)中的任意向量2,53，证明51,52,5,线性无关
+所以 $2\left(\boldsymbol{\alpha}_1-\frac{\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3}{2}\right)=[2,3,4,5]^{\mathrm{T}}$ 是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解．
 
-x, +x2 -2x4 =-6,  
-X +mx2-X-x4 =-5,
+根据 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的解的结构理论，选项 (C) 为 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解．
 
-4.10已知方程组（I）4x-x²--x4=1，和方程组（I）nxz--2x4=-11,
+**4.6** $[-9,1,2,11]^{\mathrm{T}}+k_1[-10,6,-11,11]^{\mathrm{T}}+k_2[8,4,-11,-11]^{\mathrm{T}}$，其中 $k_1,k_2$ 为任意常数
 
-[x -2x4 =1-t.  
-[3x -x2 -x =3
+**分析** 求 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ 的通解关键是求 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的基础解系，$\boldsymbol{\xi}_1-\boldsymbol{\xi}_2$，$\boldsymbol{\xi}_2-\boldsymbol{\xi}_3$ 都是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解，关键是要求出 $r(\boldsymbol{A})$，以确定基础解系中解向量的个数．
 
-(1)求解方程组(I);
+**解** 系数矩阵 $\boldsymbol{A}$ 是 $3\times4$ 矩阵，$r(\boldsymbol{A})\leqslant3$，由于 $\boldsymbol{A}$ 中第 2，3 行不成比例，故 $r(\boldsymbol{A})\geqslant2$，又因
 
-(2)求m，n，t为何值时，方程组（I）与方程组（Ⅱ）同解.
+$$\boldsymbol{\eta}_1=\boldsymbol{\xi}_1-\boldsymbol{\xi}_2=[-10,6,-11,11]^{\mathrm{T}},\ \boldsymbol{\eta}_2=\boldsymbol{\xi}_2-\boldsymbol{\xi}_3=[8,4,-11,-11]^{\mathrm{T}}$$
 
-4.1(A）分析对方程组的增广矩阵施以初等行变换，在此基础上依据r([A,b)±r(A)确定 ,μ应满足的条件.
+是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的两个线性无关的解，于是 $4-r(\boldsymbol{A})\geqslant2$，因此 $r(\boldsymbol{A})=2$，所以 $\boldsymbol{\xi}_1+k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2$ 是此方程组的通解，其中 $k_1,k_2$ 为任意常数．
 
-解对方程组的增广矩阵施以初等行变换，有
+**4.7** $[2,-6,8]^{\mathrm{T}}$ **解** 将 $\boldsymbol{\eta}=[2,a,b]^{\mathrm{T}}$ 代入 $x_1+2x_2+x_3=-2$，得 $2+2a+b=-2$．
 
-I+n
+又 $\boldsymbol{\eta}=[2,a,b]^{\mathrm{T}}$ 也是 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解，于是 $\boldsymbol{\eta}=[2,a,b]^{\mathrm{T}}$ 能由 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2$ 表示，于是 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\eta}$ 线性相关，进而 $|\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\eta}|=\begin{vmatrix}1&2&2\\3&-1&a\\-2&3&b\end{vmatrix}=0$．于是 $a+b-2=0$，解得 $a=-6,b=8$，从而 $\boldsymbol{\eta}=[2,-6,8]^{\mathrm{T}}$．
 
-## (-1)倍加至
+**4.8** **解** 对增广矩阵作初等行变换化成阶梯形矩阵．
 
-[A:b]=  
--2 -4-  
-+2  
--2 --μ-1]<x(-1)
+$$[\boldsymbol{A}\vdots\boldsymbol{b}]=\begin{bmatrix}1&5&-1&-1&\vdots&-1\\1&-2&1&3&\vdots&3\\3&8&-1&1&\vdots&1\\1&-9&3&7&\vdots&7\end{bmatrix}\to\begin{bmatrix}1&5&-1&-1&\vdots&-1\\0&-7&2&4&\vdots&4\\0&-7&2&4&\vdots&4\\0&-14&4&8&\vdots&8\end{bmatrix}$$
 
-## (-1)倍加至
+$$\to\begin{bmatrix}1&5&-1&-1&\vdots&-1\\0&-7&2&4&\vdots&4\\0&0&0&0&\vdots&0\\0&0&0&0&\vdots&0\end{bmatrix}.$$
 
-2+I+n
+取自由未知量 $x_3=k_1$，$x_4=k_2$，代入得
 
-若方程组无解，则r([A,b)+r(A)，故有=-2，且μ≠-1，故本题应选(A).
+$$x_2=-\frac17(4-2k_1-4k_2)=-\frac47+\frac27k_1+\frac47k_2,$$
 
-4.2(D）解若Ax=0仅有零解,则r(A)=n,此时r([A,b)可能是n,也可能是n+1,故(A)不成立;
+$$x_1=-1+k_1+k_2-5\left(-\frac47+\frac27k_1+\frac47k_2\right)=\frac{13}{7}-\frac37k_1-\frac{13}{7}k_2,$$
 
-若Ax=0有非零解，则r(A)<n，此时r([A,b)可能等于r(A)，也可能不等于r(A)，故(B)不成立;
+得通解为
 
-若Ax=b有无穷多解，则r(A)=r([A,bI)<n，故此时Ax=0有无穷多解，即有非零解，故(C)不
+$$\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}\frac{13}{7}-\frac37k_1-\frac{13}{7}k_2\\-\frac47+\frac27k_1+\frac47k_2\\k_1\\k_2\end{bmatrix}=\begin{bmatrix}\frac{13}{7}\\-\frac47\\0\\0\end{bmatrix}+k_1\begin{bmatrix}-\frac37\\\frac27\\1\\0\end{bmatrix}+k_2\begin{bmatrix}-\frac{13}{7}\\\frac47\\0\\1\end{bmatrix},$$
 
-## 成立.应选(D)
+其中 $k_1,k_2$ 是任意常数，$\begin{bmatrix}-\frac37\\\frac27\\1\\0\end{bmatrix}^{\mathrm{T}}$，$\begin{bmatrix}-\frac{13}{7}\\\frac47\\0\\1\end{bmatrix}^{\mathrm{T}}$ 为对应的齐次线性方程组的基础解系．
 
-[注] (1)若 Ax=0 只有零解, 则 r(A)=n (列满秩)不能推出 r([A, b)=n,故 Ax=b 可能有解,可能无解.
+**4.9** (1) **解** 首先，对增广矩阵 $[\boldsymbol{A}:\boldsymbol{\xi}_1]$ 作初等行变换：
 
-(2)若Ax=0 有无穷多解(有非零解),则 r(A)<n (列不满秩)不能推出r(A)=r([A, bD), 故Ax=b可能有解，可能无解,
+$$[\boldsymbol{A}:\boldsymbol{\xi}_1]=\begin{bmatrix}1&-1&-1&\vdots&-1\\-1&1&1&\vdots&1\\0&-4&-2&\vdots&-2\end{bmatrix}\to\begin{bmatrix}1&-1&-1&\vdots&-1\\0&2&1&\vdots&1\\0&0&0&\vdots&0\end{bmatrix},$$
 
-(3)若 A 行满秩,则 r(A)=r([A, bD),故 Ax =b必有解.
+故得其基础解系为 $[1,-1,2]^{\mathrm{T}}$，一个特解为 $\begin{bmatrix}-\frac12\\\frac12\\0\end{bmatrix}^{\mathrm{T}}$，从而
 
-(4) 若 Ax =b 有唯一解，则 r(A)=r([A, b)= A 的列数,故 Ax =0 只有零解.
+$$\boldsymbol{\xi}_2=\begin{bmatrix}-\frac12\\\frac12\\0\end{bmatrix}^{\mathrm{T}}+C_1[1,-1,2]^{\mathrm{T}}\ \text{或}\ \boldsymbol{\xi}_2=\begin{bmatrix}-\frac12+C_1\\\frac12-C_1\\2C_1\end{bmatrix},$$
 
-(5) 若 Ax =b 有无穷多解,则 r(A)=r([A, b)< A 的列数, 故 Ax =0 有非零解
+其中 $C_1$ 为任意常数．
 
-由 (1),(2) 可知,(4),(5)不能倒推.
+其次，$\boldsymbol{A}^2=\begin{bmatrix}2&2&0\\-2&-2&0\\4&4&0\end{bmatrix}$，对增广矩阵 $[\boldsymbol{A}^2:\boldsymbol{\xi}_1]$ 作初等行变换：
 
-4.3(B）解Ax=0的解向量可由基础解系线性表示，选项中的向量分别记为β，β2，β，β4.对于β(i=1,2,3，4)，若存在x，x2，x，使得
+$$[\boldsymbol{A}^2:\boldsymbol{\xi}_1]=\begin{bmatrix}2&2&0&\vdots&-1\\-2&-2&0&\vdots&1\\4&4&0&\vdots&-2\end{bmatrix}\to\begin{bmatrix}1&1&0&\vdots&-\frac12\\0&0&0&\vdots&0\\0&0&0&\vdots&0\end{bmatrix},$$
 
-X5 +x252 +x5, =β,
+故得基础解系为 $[-1,1,0]^{\mathrm{T}}$，$[0,0,1]^{\mathrm{T}}$，一个特解为 $\begin{bmatrix}-\frac12\\0\\0\end{bmatrix}^{\mathrm{T}}$，从而
 
-则β,可由5，52，5,线性表示，即是解向量.因
+$$\boldsymbol{\xi}_3=C_2[-1,1,0]^{\mathrm{T}}+C_3[0,0,1]^{\mathrm{T}}+\begin{bmatrix}-\frac12\\0\\0\end{bmatrix}^{\mathrm{T}}\ \text{或}\ \boldsymbol{\xi}_3=\begin{bmatrix}-\frac12-C_2\\C_2\\C_3\end{bmatrix},$$
 
--1  
-[51, 52, 53:β1, β2, β3, β4] -  
--3  
--2 6- -3
+其中 $C_2,C_3$ 为任意常数．
 
--1  
--1  
--5  
--5 -2  
--5 -2  
-(-1)倍
+(2) **证明** 只需证明行列式 $|\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3|\neq0$ 即可．事实上，
 
-加至
+$$|\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3|=\begin{vmatrix}-1&-\frac12+C_1&-\frac12-C_2\\1&\frac12-C_1&C_2\\-2&2C_1&C_3\end{vmatrix}=\begin{vmatrix}-1&-\frac12&-\frac12-C_2\\1&\frac12&C_2\\-2&0&C_3\end{vmatrix}=\begin{vmatrix}0&0&-\frac12\\1&\frac12&C_2\\-2&0&C_3\end{vmatrix}=-\frac12\neq0,$$
 
-[1 1-1  
--5 -2
+故 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\boldsymbol{\xi}_3$ 线性无关．
 
--1  
--1 -5  
--1 -5  
--11 442 -3 -7 2倍  
-42 -3 -7  
-84 -13
+**4.10** **分析** (1) 对（I）的增广矩阵作初等行变换，计算它的通解．
 
-故[i，52，5,]x=β,有解，其他无解，应选(B)
+(2) 将（I）的通解代入（II）的各个方程，即可得出参数 $m,n,t$ 的值．
 
-4.4（C）解和，2，,等价的向量组不一定线性无关（此时向量个数大于秩），和3i，2，5,等秩的向量组中的向量不一定是解向量，由(-)+(2-5)+(3-)=0，知-2，2-3,3-,线性相关，故(A)，(B)，(D)均应排除.而
+**解** (1) 对（I）的增广矩阵 $\overline{\boldsymbol{A}}$ 作初等行变换，有
 
-[5, +52, 52 +53, 5, +5]]=[51, 52, 53  
-[0
+$$\overline{\boldsymbol{A}}=\begin{bmatrix}1&1&0&-2&\vdots&-6\\4&-1&-1&-1&\vdots&1\\3&-1&-1&0&\vdots&3\end{bmatrix}\to\begin{bmatrix}1&0&0&-1&\vdots&-2\\0&1&0&-1&\vdots&-4\\0&0&1&-2&\vdots&-5\end{bmatrix},$$
 
-又3，2，5,线性无关，则+2，2+3，5+线性无关，且均是解向量，故选(C)
+所以（I）的通解为
 
-4.5(C）解由于r(A)=3，故线性方程组Ax=0的基础解系的个数为4-r(A)=1.
+$$[x_1,x_2,x_3,x_4]^{\mathrm{T}}=C[1,1,2,1]^{\mathrm{T}}+[-2,-4,-5,0]^{\mathrm{T}},$$
 
-由于Aa,=b，Aa,=b，Aa,=b，故
+其中 $C$ 为任意常数．
 
-+a
+(2) 由 (1) 知 $x_1=C-2$，$x_2=C-4$，$x_3=2C-5$，$x_4=C$，将其代入（II）的各个方程，整理得
 
-所以2 az +a [2,3，4,5]T是Ax=0的解.
+$$\begin{cases}(m-2)C+(8-4m)=0,\\(n-4)C+(16-4n)=0,\\t-6=0,\end{cases}$$
 
-根据Ax=b的解的结构理论，选项(C)为Ax=b的通解.
+令 $C=0$，解得 $m=2$，$n=4$，$t=6$．
 
-4.6[-9,1,2,11]+[-10,6，-11，11]↑+k,[8,4，-11,-11]，其中k，k,为任意常数
+当 $m=2$，$n=4$，$t=6$ 时，代入方程组（II），有
 
-分析求Ax=b的通解关键是求Ax=0的基础解系，i-52，52-5,都是Ax=0 的解，关键是要求出r(A)，以确定基础解系中解向量的个数.
-
-解系数矩阵A是3×4矩阵，r(A)≤3，由于A中第2，3行不成比例，故r(A)≥2，又因
-
-n =§j -5, =[-10, 6, -11, 11]T, n2 =, -5, =[8, 4, -11, -11]T
-
-是Ax=0的两个线性无关的解，于是4-r(A)≥2，因此r(A)=2，所以,+kn+kznz是此方程组的通解，其中k，k,为任意常数.
-
-4.7[2,-6,8]解 将n=[2,a,b]'代人x +2x, +x, =-2，得2+2a+b=-2.
-
-又=[2,a,b]也是Ax=0的解，于是=[2,a,b]能由i,,表示，于是i,2,n线性相关,进而[51, 52, n= =0.于是α+b-2=0，解得a=-6,b=8，从而 n=[2,-6,8]T.
-
--2 bl
-
-4.8解对增广矩阵作初等行变换化成阶梯形矩阵，
-
--1 -1
-
-(-1)倍 (-3)倍
-
--2
-
-加至 加至 [A:b] =
-
--7  
--14  
-6-  
-[1 -1 -1  
--1  
--7
-
-Lo
-
-取自由未知量x,=k，x4=k²，代人得
-
-13 13  
-X =-1+k.
-
-## 得通解为
-
-13 13 13  
-13
-
-X2  
-+k, +k2  
-[x4]  
-k2
-
-13
-
-0,1 为对应的齐次线性方程组的基础解系其中k，k,是任意常数，
-
-4.9(1)解首先，对增广矩阵[A:5]作初等行变换：
-
--1 -1  
--1  
--4
-
-故得其基础解系为[1，-1,2]"，一个特解为其中C,为任意常数.
-
-[2
-
-其次，A²=-2 ，对增广矩阵「A?:5作初等行变换：
-
-[A?:S] -2 -2
-
-故得基础解系为[-1,1,o]T，[0,0,1]T，一个特解为
-
-5, =C,[-1, 1, 0] +C, [0, 0, 1]T  
-C2  
-C3
-
-其中C,，C,为任意常数.
-
-(2)证明只需证明行列式，2，+0即可.事实上，
-
-b+
-
-￥0
-
-C2  
--2  
-C3 -2  
-C3
-
-故，2，5线性无关.
-
-4.10分析(1)对（I）的增广矩阵作初等行变换，计算它的通解.
-
-(2)将（I）的通解代人（Ⅱ）的各个方程，即可得出参数m，n，t的值.
-
-解（1)对（I）的增广矩阵A作初等行变换，有
-
--2 [1  
-A- -1 -1 -1  
--1  
--1
-
-## 所以（I）的通解为
-
-[x, x2, x, x4] =C[1, 1, 2, 1] +[-2, -4, -5, 0]T
-
-## 其中C为任意常数
-
-(2)由(1)知x=C-2，x²=C-4，=2C-5，x=C，将其代人（I)的各个方程，整理得
-
-(m-2)C +(8-4m)=0,  
-(n-4)C +(16-4n)=0,  
-t-6=0,
-
-令C=0，解得m=2，n=4，t=6.
-
-当m=2，n=4，t=6时，代人方程组（IⅡ)，有
-
-X +2x2 -x -x4 =-5,  
-4x, -x, -2x4 =-11,  
-[ -2x4 =-5.
+$$\begin{cases}x_1+2x_2-x_3-x_4=-5,\\4x_2-x_3-2x_4=-11,\\x_3-2x_4=-5.\end{cases}$$
 
 对其增广矩阵作初等行变换，有
 
--11
+$$\begin{bmatrix}1&2&-1&-1&\vdots&-5\\0&4&-1&-2&\vdots&-11\\0&0&1&-2&\vdots&-5\end{bmatrix}\to\begin{bmatrix}1&0&0&-1&\vdots&-2\\0&1&0&-1&\vdots&-4\\0&0&1&-2&\vdots&-5\end{bmatrix},$$
 
-由此可知，当m=2，n=4，t=6时，方程组（I）与（I）同解.
-
-## 页边批注与图注残片
-
-> 以下为扫描页边的图注、思维导图标签与手写批注的 OCR 残片，非正文，已集中列于讲末，未按原位置排入正文。
-
-- 有解的条件
-- 解的性质
-- 基础解系和解的结构
-- 需要熟练掌握
-- ★★求解方法与步骤 属于必考知识点
-- \>通法
-- 需要熟练掌握求解步骤，
-- 求解方法与步骤 注重强化计算能力
-- 上一讲向量组已经解
-- 决了形式上的问题
-- 这一讲主要遂实到求
-- 解具体数字.
-- bm 》理论问题
-- 实际问题
-- 方法
-- 日的
-- 方便得出真实约束的个数并求未知数
-- 若只有,，,为 0
-- 时才为零向量，则称向量组
-- a,az，.",an线性无关.反之，
-- 如果， xz，,存在一组不
-- a，az，…，a,线性相关
-- 系数矩阵 解向量
-- VX扫此二维码
-- 免费获取最新27考研网课群
-- 多解无法一一列举，只有通过基础解系来表示，
-- 转化成求基础解系的问题
-- (仅数学一)表示“解空间
-- Ax=0的所有解的集合构成
-- 一个“解空间”
-- 阶梯数为真实约束个数，即为行向量组的秩←
-- 理解：矩阵的行向量组的
-- 秩与列向量组的秩是相等
-- 的，也等于矩阵的秩
-- 系数为非自由变量 系数为由变量
-- 消元代入法来做，
-- (-4)倍 -2
-- (-3)倍
-- 加至
-- -6 15 之加至
-- -4 (-2)倍
-- 1倍
-- -2 10 -5 加至
-- -7 加至
-- 目的：化成行阶梯形矩阵后，
-- 方便看出矩阵的秩和判断哪些
-- 2(-一)倍加至
-- 向量前的系数为自由变量
-- 阶梯数为3，即为真实约束的个数，矩阵的秩.
-- 自由变量
-- 而其余列位置的来知数为自由变量.
-- 故自由变量的个数为5-r(A)=5-3=2
-- →确定基础解系中有几个向量
-- 自由变量的取值是随
-- 意的，但为保证基础
-- 解系是线性无关的，
-- 故x，xs 的两次取值
-- 须不成比例，且为方
-- 一般先定一个为1,
-- 其余为0，如
-- (-1)倍加至
-- 2倍
-- 初等行变换后，确定
-- 飞加至
-- -1 矩阵的秩和自由变量
-- 这是我们的目标
-- b21 b22，若AB
-- 则齐次线性方程组Ax=0,
-- 向量个数s=n-r(A);
-- 向量是方程组的解.
-- 非齐次线性方程组的自由项不金为0
-- 系数矩阵
-- 将系数矩阵和自由项拼起来即为增广矩阵
-- ①A→行阶梯形矩阵
-- ③求出基础解系
-- 求解的主要工作
-- （k为任意常数），
-- (B)当r(A)=n时，方程组有唯一解
-- (D)当 r(A)<n时，方程组有无穷多解
-- r(A)=r([A, b)=n，唯一解;
-- r(A)r([A,bD，无解.
-- (B)有解
-- (D)必有无穷多解
-- 说明Ax=b有无穷多解
-- 互换
-- 互换 -1 1倍加至
-- 1倍加至
-- ，其中k，k²是任意常数.
-- (B)a不能由α,2,α,线性表示
-- (D)a不能由α，αz，,线性表示
-- \>将Ax=0，Bx=0联立求解即可
-- 求新方程组的解
-- (9[的解
-- -1 2倍
-- -2 飞加至
-- (-1)倍
-- k, = -l, =k -k²，得k, =2kz,
-- k, =l, =1 -12，得1 =212
-- 证r(A)≤r(B),常用向量组来证明
-- 证a≤.≤r(A)≤r(B)≤.≤a
-- 或Ax=0与Bx=0同解
-- \>（仅数学一）解空间完金一样
-- 此方法较方便
-- )(-1)倍
-- -1 -7 加至
-- 而不是[AT,B]]. 易销点
-- 由此,
-- =2 .究其原因,[AT,BT]并不
-- \>经常用到，要牢记
-- 习题
-- (B)31，52，5,的一个等秩向量组
-- 解答
-- (-2)倍
-- -1 加至
-- 3倍加至
-- -5 1倍
-- -9 匕加至
-- -9 (-1)倍
-- 加至 -5 10 -4
-- 5倍[1 -1
-- -5 加至 -1 -5
-- -5 互换→ -5 -2
-- -53倍
-- ，其中1 =2±0,
-- -11-17(-1)倍 [1
-- 加至 -7
-- (-1)倍 (-2)倍
-- 加至 加至
-- ，从而
-- ,0| +C[1, -1, 2] 或 5, =
-- 0, 0 ，从而
+由此可知，当 $m=2$，$n=4$，$t=6$ 时，方程组（I）与（II）同解．
