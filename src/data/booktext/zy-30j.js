@@ -2,7 +2,7 @@
 export default {
  "book": "zy-30j",
  "title": "2027 张宇考研数学基础30讲·高等数学分册",
- "chars": 797346,
+ "chars": 798436,
  "fmt": "markdown",
  "chapters": [
   {

@@ -185,7 +185,7 @@ $$B=\overline{A}\Leftrightarrow AB=\varnothing\ \text{且}\ A\cup B=\Omega.$$
 
 ④ **分配律** $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$，$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$，$A\cap(B-C)=(A\cap B)-(A\cap C)$．
 
-★⑤ **对偶律（德·摩根律）** $\overline{A\cup B}=\overline{A}\,\overline{B}$，$\overline{A\cap B}=\overline{A}\cup\overline{B}$．
+★⑤ **对偶律（德·摩根律）** $\overline{A\cup B}=\overline{A}\cap\overline{B}$，$\overline{A\cap B}=\overline{A}\cup\overline{B}$．
 
 口诀：长杠变短杠，开口换方向．如 $\overline{\overline{A}\cap B}=\overline{\overline{A}}\cup\overline{B}=A\cup\overline{B}$．
 
@@ -512,17 +512,17 @@ $$p_3=\frac{C_5^2-C_2^2}{C_5^2}=1-\frac{C_2^2}{C_5^2}=\frac{9}{10}.$$
 
 **分析** 在区间 $(0,1)$ 上随机取两个数，这两个数的取值范围就可构成一个可以度量的几何区域，实际上是二维平面上的一个正方形．理解为“馅饼落在操场任何一个点具有等可能性”．记事件
 
-$$A=\{(x,y)\mid|x-y|<0.5\}\cap\Omega,$$
+$$A=\{(x,y)\mid\lvert x-y\rvert<0.5\}\cap\Omega,$$
 
 则 $p=\dfrac{S_A}{S_\Omega}$．
 
 **解** 应填 0.75．
 
-设两个数分别为 $x$，$y$，则依题意 $(x,y)$ 的取值范围为正方形区域 $D=\{(x,y)\mid 0<x<1,0<y<1\}$．又 $|x-y|<0.5$，则所在区域如图 1-2 中阴影部分所示，于是所求概率为
+设两个数分别为 $x$，$y$，则依题意 $(x,y)$ 的取值范围为正方形区域 $D=\{(x,y)\mid 0<x<1,0<y<1\}$．又 $\lvert x-y\rvert<0.5$，则所在区域如图 1-2 中阴影部分所示，于是所求概率为
 
 $$p=\frac{1^2-0.5^2}{1^2}=0.75.$$
 
-> 图 1-2：单位正方形 $D$ 中满足 $|x-y|<0.5$ 的阴影区域．
+> 图 1-2：单位正方形 $D$ 中满足 $\lvert x-y\rvert<0.5$ 的阴影区域．
 
 ### 三、概率的性质与公式
 
@@ -1149,7 +1149,7 @@ $$P\{(x,y)\in D\}=\left(\frac{\pi a^2}{4}+\frac{a^2}{2}\right)\bigg/\frac{\pi a^
 
 > 图 1-3：上半圆 $0\le y\le\sqrt{2ax-x^2}$，与直线 $y=x$ 交于 $A(a,a)$；阴影区域 $D$ 为夹角 $\theta\le\pi/4$ 的部分，$x$ 轴上标 $a,2a$．
 
-**1.7** $\frac{15}{32}-\frac12\ln2$ **解** 从 $[0,1]$ 中随机地取两个数 $x$ 与 $y$，可以看成从图 1-4 所示正方形区域中任取一点，满足几何概型的两个特点. 记 $\Omega=\{(x,y)|0\le x\le1,\ 0\le y\le1\},\ A=\{(x,y)|x+y<\frac54,\ xy>\frac14\}$，对应图 1-4 中阴影部分.
+**1.7** $\frac{15}{32}-\frac12\ln2$ **解** 从 $[0,1]$ 中随机地取两个数 $x$ 与 $y$，可以看成从图 1-4 所示正方形区域中任取一点，满足几何概型的两个特点. 记 $\Omega=\{(x,y)\mid 0\le x\le1,\ 0\le y\le1\},\ A=\{(x,y)\mid x+y<\frac54,\ xy>\frac14\}$，对应图 1-4 中阴影部分.
 
 $$\begin{aligned}
 P(A)=\frac{S_A}{S_\Omega}&=\frac{\int_{\frac14}^1\left(\frac54-x-\frac1{4x}\right)\mathrm{d}x}{1}=\left.\left(\frac54x-\frac12x^2-\frac14\ln x\right)\right|_{\frac14}^1\\
