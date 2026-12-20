@@ -96,16 +96,74 @@ export function stripExerciseSection(html) {
   return html
 }
 
+const HEADING_PUNCT_RE = /[\s·．.、　]+/g
+const MATH_MARK = '§'
+
+/** 去掉行内公式后归一化文本：LaTeX 源码与 KaTeX 渲染结果逐字比对必然对不上，统一抽掉只留占位。 */
+function titleKey(title) {
+  return String(title || '')
+    .replace(/\$\$[\s\S]*?\$\$/g, MATH_MARK)
+    .replace(/\$[^$\n]*\$/g, MATH_MARK)
+    .replace(/\*\*|__|`/g, '')
+    .replace(HEADING_PUNCT_RE, '')
+}
+
+/** 剔除标题里的 KaTeX 输出（嵌套 span），每个公式位置留一个占位符与 titleKey 对齐。 */
+function stripKatex(html) {
+  let out = ''
+  let i = 0
+  const open = '<span class="katex'
+  while (i < html.length) {
+    const s = html.indexOf(open, i)
+    if (s < 0) { out += html.slice(i); break }
+    out += html.slice(i, s)
+    const tagRe = /<\/?span\b[^>]*>/gi
+    tagRe.lastIndex = s
+    let depth = 0
+    let end = -1
+    let m
+    while ((m = tagRe.exec(html))) {
+      depth += m[0][1] === '/' ? -1 : 1
+      if (depth === 0) { end = tagRe.lastIndex; break }
+    }
+    if (end < 0) { out += html.slice(s); break }
+    out += MATH_MARK
+    i = end
+  }
+  return out
+}
+
+function decodeBasicEntities(s) {
+  return String(s || '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+}
+
+function headingKey(inner) {
+  return decodeBasicEntities(stripKatex(inner).replace(/<[^>]*>/g, '')).replace(HEADING_PUNCT_RE, '')
+}
+
 /** 按目录顺序给标题写入锚点 id；在 v-html 渲染前完成，避免渲染后时机竞争。 */
 export function decorateHeadingIds(html, subs = []) {
   if (!html || !subs.length) return html
+  const keys = subs.map(s => titleKey(s.title))
   let k = 0
   return html.replace(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi, (m, level, attrs, inner) => {
     if (k >= subs.length) return m
-    const text = inner.replace(/<[^>]*>/g, '')
-    if (text.replace(/[\s·．.、　]+/g, '') !== String(subs[k].title || '').replace(/[\s·．.、　]+/g, '')) return m
-    const id = String(subs[k].id || '').replace(/[&"<>]/g, ch => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[ch]))
-    k += 1
+    const key = headingKey(inner)
+    let hit = key && keys[k] === key ? k : -1
+    // 目录里个别标题可能在正文被过滤或跳过，允许在紧随其后的几条里找对应项
+    if (hit < 0 && key) {
+      const limit = Math.min(subs.length, k + 4)
+      for (let j = k + 1; j < limit; j++) {
+        if (keys[j] === key) { hit = j; break }
+      }
+    }
+    if (hit < 0) return m
+    k = hit + 1
+    const id = String(subs[hit].id || '').replace(/[&"<>]/g, ch => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[ch]))
     return `<h${level}${attrs} id="${id}">${inner}</h${level}>`
   })
 }

@@ -1,6 +1,17 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { beginNav, endNav } from '../core/routeProgress.js'
 import { toast } from '../core/toast.js'
+import { resolveBookId } from '../data/bookAliases.js'
+
+// 旧书目 id（如基础30讲合并前的分册）直接跳到合并后的书目，节 id 保持不变。
+// 必须放在全局 beforeEach：同一路由记录只改 params（如从一书阅读页跳到另一旧书阅读页）时 beforeEnter 不会触发。
+function legacyBookRedirect(to) {
+  const legacy = to.params?.bookId
+  if (typeof legacy !== 'string') return null
+  const bookId = resolveBookId(legacy)
+  if (bookId === legacy) return null
+  return { name: to.name, params: { ...to.params, bookId }, query: to.query, hash: to.hash, replace: true }
+}
 
 const routes = [
   { path: '/', name: 'home', component: () => import('../views/Home.vue'), meta: { title: '总览', crumb: 'OVERVIEW' } },
@@ -64,6 +75,8 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from) => {
+  const redirect = legacyBookRedirect(to)
+  if (redirect) return redirect
   if (from.fullPath === to.fullPath) return true
   beginNav(to.path)
 })

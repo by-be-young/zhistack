@@ -832,6 +832,34 @@ test('书内阅读：本节目录标题锚点写入', () => {
   assert.equal((out.match(/id="a/g) || []).length, 2)
 })
 
+test('书内阅读：含 KaTeX 公式的标题也能写入锚点', () => {
+  const html = '<h4>1. 周期为 <span class="katex"><span class="katex-html"><span class="mord">2</span><span class="mord mathnormal">l</span></span></span>的傅里叶级数</h4><h4>2. 其他</h4>'
+  const subs = [
+    { id: 'f1', title: '1. 周期为 $2l$ 的傅里叶级数', level: 3 },
+    { id: 'f2', title: '2. 其他', level: 3 }
+  ]
+  const out = reading.decorateHeadingIds(html, subs)
+  assert.match(out, /<h4 id="f1">/)
+  assert.match(out, /<h4 id="f2">2\. 其他<\/h4>/)
+})
+
+test('书目：2027 张宇基础30讲三册合一，节内目录带层级', async () => {
+  const fs = await import('node:fs')
+  const book = data.books.find(b => b.id === 'book-zy-30j')
+  assert.ok(book && book.text)
+  assert.equal(book.chapters.length, 3)
+  assert.deepEqual(book.chapters.map(c => c.title), ['高等数学分册', '线性代数分册', '概率论与数理统计分册'])
+  assert.equal(book.chapters.reduce((n, c) => n + c.children.length, 0), 31)
+  assert.equal(data.books.some(b => b.id === 'book-zy-30j-xd' || b.id === 'book-zy-30j-gl'), false)
+  const toc = JSON.parse(fs.readFileSync(new URL('../public/booktext/zy-30j/toc.json', import.meta.url), 'utf8'))
+  const sections = toc.chapters.flatMap(c => c.sections)
+  assert.equal(sections.length, 31)
+  assert.ok(sections.every(s => s.subs.length > 0 && s.subs.every(x => x.level >= 1)))
+  const levels = new Set(sections.flatMap(s => s.subs.map(x => x.level)))
+  assert.deepEqual([...levels].sort(), [1, 2, 3])
+  assert.equal(data.knowledge && sections.every(s => data.chapterKnowledge[s.id]?.length > 0), true)
+})
+
 /* ============================== 书库收藏 ============================== */
 test('书库：收藏切换、最新置顶与不可收藏书目', () => {
   archiveMod.resetArchive({ keepSettings: true })

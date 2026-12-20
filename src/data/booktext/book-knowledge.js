@@ -238,7 +238,7 @@ const zyTestRules = [
   { kid: 'k-math-001', match: ['极限', '导数', '微分', '积分', '级数', '微分方程', '连续', '渐近线', '极值', '中值定理', '洛必达', '泰勒', '拐点'] }
 ]
 
-// 2027 张宇基础30讲·高等数学分册：按讲挂站内数学考点（k-math-*），数组顺序即优先级。
+// 2027 张宇基础30讲（三册合一：高数 1–18 讲 / 线代 0–6 讲 / 概率 1–6 讲）：按讲挂站内数学考点（k-math-*），数组顺序即优先级。
 const zy30 = {
   'zy30-1-1': ['k-math-001', 'k-math-002', 'k-math-003'],
   'zy30-1-2': ['k-math-022', 'k-math-001', 'k-math-002'],
@@ -257,22 +257,16 @@ const zy30 = {
   'zy30-1-15': ['k-math-015', 'k-math-016', 'k-math-032'],
   'zy30-1-16': ['k-math-013', 'k-math-014', 'k-math-033'],
   'zy30-1-17': ['k-math-029', 'k-math-030', 'k-math-031'],
-  'zy30-1-18': ['k-math-030', 'k-math-031', 'k-math-029']
-}
-
-// 2027 张宇基础30讲·线性代数分册（OCR 阅读稿）：第0–6讲
-const zy30xd = {
+  'zy30-1-18': ['k-math-030', 'k-math-031', 'k-math-029'],
+  // 线性代数分册：第 0–6 讲
   'zy30xd-0': ['k-math-034', 'k-math-017'],
   'zy30xd-1': ['k-math-017', 'k-math-034'],
   'zy30xd-2': ['k-math-034', 'k-math-035', 'k-math-017'],
   'zy30xd-3': ['k-math-036', 'k-math-035', 'k-math-018'],
   'zy30xd-4': ['k-math-018', 'k-math-035', 'k-math-036'],
   'zy30xd-5': ['k-math-019', 'k-math-034', 'k-math-018'],
-  'zy30xd-6': ['k-math-037', 'k-math-019', 'k-math-035']
-}
-
-// 2027 张宇基础30讲·概率论与数理统计分册（OCR 阅读稿）：第1–6讲
-const zy30gl = {
+  'zy30xd-6': ['k-math-037', 'k-math-019', 'k-math-035'],
+  // 概率论与数理统计分册：第 1–6 讲
   'zy30gl-1': ['k-math-038', 'k-math-020'],
   'zy30gl-2': ['k-math-039', 'k-math-038', 'k-math-020'],
   'zy30gl-3': ['k-math-040', 'k-math-039', 'k-math-020'],
@@ -287,9 +281,7 @@ export const bookKnowledgeBySection = {
   'book-cn-wd2025': cn,
   'book-co-wd2025': co,
   'book-zy-1000t': zy,
-  'book-zy-30j': zy30,
-  'book-zy-30j-xd': zy30xd,
-  'book-zy-30j-gl': zy30gl
+  'book-zy-30j': zy30
 }
 
 /** 取某节候选考点（按优先级）；没有登记则返回空数组。 */

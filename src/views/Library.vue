@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { books, bookMap, subjectMap, subjects, chapterKnowledge, chapterQuestions } from '../data/index.js'
+import { resolveBookId } from '../data/bookAliases.js'
 import { favoriteBooks, toggleFavorite } from '../core/library.js'
 import { archive } from '../storage/archive.js'
 import { masteryOf } from '../core/diagnose.js'
@@ -114,7 +115,7 @@ const sectionIndex = computed(() => {
 const reading = computed(() => {
   const r = archive.library?.reading
   if (!r?.bookId) return null
-  const book = bookMap[r.bookId]
+  const book = bookMap[resolveBookId(r.bookId)]
   if (!book?.text) return null
   const total = r.total || book.text.sections || 0
   const index = typeof r.index === 'number' ? r.index : 0

@@ -97,6 +97,65 @@ const subs = computed(() => current.value?.subs || [])
 const isMobileWidth = () => typeof window !== 'undefined' && window.innerWidth <= 900
 const tocActive = computed(() => (isMobileWidth() ? tocOpen.value : !tocCollapsed.value))
 
+// 本节标题按 level 拼成层级树（1 为节内最高级；老目录没有 level 时按单层平铺）
+const outlineTree = computed(() => {
+  const list = subs.value
+  if (!list.length) return []
+  const lvOf = s => (Number.isFinite(s.level) && s.level > 0 ? s.level : 1)
+  const minLv = Math.min(...list.map(lvOf))
+  const roots = []
+  const stack = []
+  for (const s of list) {
+    const lv = lvOf(s) - minLv + 1
+    const node = { ...s, level: lv, children: [] }
+    while (stack.length && stack[stack.length - 1].lv >= lv) stack.pop()
+    if (stack.length) stack[stack.length - 1].node.children.push(node)
+    else roots.push(node)
+    stack.push({ lv, node })
+  }
+  return roots
+})
+const hasOutlineChildren = computed(() => outlineTree.value.some(n => n.children.length))
+const collapsedSubs = ref(new Set())
+const outlineRows = computed(() => {
+  const rows = []
+  const walk = (nodes, depth) => {
+    for (const n of nodes) {
+      const hasChildren = n.children.length > 0
+      const collapsed = hasChildren && collapsedSubs.value.has(n.id)
+      rows.push({ ...n, depth, hasChildren, collapsed })
+      if (hasChildren && !collapsed) walk(n.children, depth + 1)
+    }
+  }
+  walk(outlineTree.value, 0)
+  return rows
+})
+const visibleSubIds = computed(() => new Set(outlineRows.value.map(r => r.id)))
+// 当前滚动位置对应的标题链（根 → … → 自身）
+const activeSubChain = computed(() => {
+  const id = activeSub.value
+  if (!id) return []
+  const chain = []
+  const walk = (nodes, trail) => {
+    for (const n of nodes) {
+      const next = [...trail, n.id]
+      if (n.id === id) { chain.push(...next); return true }
+      if (walk(n.children, next)) return true
+    }
+    return false
+  }
+  walk(outlineTree.value, [])
+  return chain
+})
+const activeSubPath = computed(() => new Set(activeSubChain.value))
+// 折叠状态下高亮可能藏在父级里，滚出定位就落到最近一层可见祖先
+const outlineAnchorId = computed(() => {
+  for (let i = activeSubChain.value.length - 1; i >= 0; i--) {
+    if (visibleSubIds.value.has(activeSubChain.value[i])) return activeSubChain.value[i]
+  }
+  return ''
+})
+
 function secShort(sec) {
   if (!sec) return ''
   const title = sec.title || ''
@@ -104,14 +163,20 @@ function secShort(sec) {
   return short || title
 }
 
-function subNo(s, i) {
+function subNo(s) {
   const m = /^(\d+(?:\.\d+)+)\s+/.exec(s.title || '')
-  return m ? m[1] : String(i + 1).padStart(2, '0')
+  return m ? m[1] : ''
 }
 function subTitle(s) {
   const title = s.title || ''
   const m = /^\d+(?:\.\d+)+\s+(.*)$/.exec(title)
   return (m && m[1]) || title
+}
+function toggleSub(id) {
+  const next = new Set(collapsedSubs.value)
+  if (next.has(id)) next.delete(id)
+  else next.add(id)
+  collapsedSubs.value = next
 }
 
 function chapterHasCurrent(ch) {
@@ -330,7 +395,8 @@ function scrollTocActive() {
 function scrollOutlineActive() {
   nextTick(() => {
     const box = outlineListRef.value
-    const el = box?.querySelector('.outline-sec.active')
+    const id = outlineAnchorId.value
+    const el = (id && box?.querySelector(`.outline-row[data-sub="${CSS.escape(id)}"]`)) || box?.querySelector('.outline-sec.active')
     if (!box || !el) return
     const br = box.getBoundingClientRect()
     const er = el.getBoundingClientRect()
@@ -378,6 +444,7 @@ function onScrollSpy() {
 watch(current, () => {
   activeSub.value = ''
   jumpLock = ''
+  collapsedSubs.value = new Set()
   clearTimeout(jumpTimer)
   jumpTimer = 0
   expandCurrentChapter()
@@ -601,16 +668,32 @@ onBeforeUnmount(() => {
           <template v-if="subs.length">
             <div class="outline-head">
               <span class="outline-sec-now">{{ current?.title }}</span>
-              <span class="outline-hint">随滚动高亮</span>
+              <span class="outline-hint">{{ hasOutlineChildren ? '多级目录 · 可折叠' : '随滚动高亮' }}</span>
             </div>
-            <button
-              v-for="(s, si) in subs" :key="s.id" type="button"
-              class="outline-sec" :class="{ active: activeSub === s.id }"
-              @click="jumpSub(s.id)"
-            >
-              <span class="outline-no mono">{{ subNo(s, si) }}</span>
-              <span class="outline-title">{{ subTitle(s) }}</span>
-            </button>
+            <div class="outline-tree" :class="{ 'is-multi': hasOutlineChildren }">
+              <div
+                v-for="row in outlineRows" :key="row.id"
+                class="outline-row" :class="[`d${Math.min(row.depth + 1, 3)}`, { active: activeSub === row.id, path: activeSubPath.has(row.id) && activeSub !== row.id, branch: row.hasChildren, collapsed: row.collapsed }]"
+                :style="{ '--lv': row.depth }" :data-sub="row.id"
+              >
+                <button
+                  v-if="row.hasChildren" type="button" class="outline-caret"
+                  :aria-expanded="!row.collapsed" :aria-label="row.collapsed ? '展开子目录' : '折叠子目录'"
+                  :title="row.collapsed ? '展开子目录' : '折叠子目录'" @click="toggleSub(row.id)"
+                >
+                  <AppIcon name="chevron-down" :size="13" class="outline-caret-ico" />
+                </button>
+                <span v-else class="outline-caret-sp" aria-hidden="true"></span>
+                <button
+                  type="button" class="outline-sec" :class="{ active: activeSub === row.id, path: activeSubPath.has(row.id) && activeSub !== row.id }"
+                  :aria-current="activeSub === row.id ? 'location' : undefined"
+                  @click="jumpSub(row.id)"
+                >
+                  <span v-if="subNo(row)" class="outline-no mono">{{ subNo(row) }}</span>
+                  <span class="outline-title">{{ subTitle(row) }}</span>
+                </button>
+              </div>
+            </div>
           </template>
           <p v-else class="toc-empty">本节没有小节标题</p>
         </div>
@@ -885,9 +968,29 @@ body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--t
 }
 .outline-sec-now { min-width: 0; font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .outline-hint { flex: none; font-size: 10px; color: var(--text-3); }
+.outline-tree { display: flex; flex-direction: column; gap: 1px; }
+.outline-row {
+  display: flex; align-items: flex-start; gap: 1px;
+  padding-left: calc(var(--lv, 0) * 13px);
+  border-radius: 8px;
+}
+.outline-caret {
+  flex: none; width: 20px; height: 28px; margin-top: 2px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 6px; background: transparent;
+  color: var(--text-3); cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+body:not(.ink-pen-lock) .outline-caret:hover { color: var(--text); background: var(--bg-2); }
+.outline-caret-ico { transition: transform .2s var(--ease); }
+.outline-row.collapsed .outline-caret-ico { transform: rotate(-90deg); }
+.outline-caret-sp { flex: none; width: 20px; height: 1px; }
+.outline-tree:not(.is-multi) .outline-caret-sp { display: none; }
+.outline-tree:not(.is-multi) .outline-row { padding-left: 0; }
 .outline-sec {
-  display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: baseline; gap: 6px;
-  width: 100%; padding: 9px 8px; margin: 1px 0;
+  flex: 1; min-width: 0;
+  display: flex; align-items: baseline; gap: 6px;
+  padding: 7px 8px; margin: 0;
   border: 0; border-radius: 8px; background: transparent;
   color: var(--text-2); cursor: pointer; text-align: left; font-size: 12.5px; line-height: 1.5;
   transition: background .15s var(--ease), color .15s var(--ease);
@@ -895,8 +998,15 @@ body:not(.ink-pen-lock) .toc-sec:hover { background: var(--bg-2); color: var(--t
 body:not(.ink-pen-lock) .outline-sec:hover { background: var(--bg-2); color: var(--text); }
 .outline-sec.active { background: color-mix(in srgb, var(--mint) 13%, transparent); color: var(--text); font-weight: 600; }
 .outline-sec.active .outline-no { color: var(--mint-ink); }
-.outline-no { font-size: 10.5px; color: var(--text-3); }
-.outline-title { min-width: 0; }
+/* 多级目录：一级加粗、二级常规、三级更紧凑；父级路径随滚动保持高亮 */
+.outline-row.d1 > .outline-sec { color: var(--text); font-weight: 600; padding-top: 8px; padding-bottom: 8px; }
+.outline-row.d2 > .outline-sec { font-size: 12px; font-weight: 500; padding-top: 6px; padding-bottom: 6px; }
+.outline-row.d3 > .outline-sec { font-size: 11.5px; color: color-mix(in srgb, var(--text-2) 76%, var(--text-3)); padding-top: 5px; padding-bottom: 5px; }
+.outline-row.path > .outline-sec { color: var(--text); }
+.outline-row.path > .outline-caret { color: var(--text-2); }
+.outline-row.path.collapsed > .outline-caret { color: var(--mint-ink); }
+.outline-no { flex: none; font-size: 10.5px; color: var(--text-3); }
+.outline-title { min-width: 0; overflow-wrap: anywhere; }
 .toc-empty { padding: 20px 6px; margin: 0; font-size: 12px; color: var(--text-3); text-align: center; }
 
 /* 正文排版全部由 styles/notes.css 的 .note-body 规则负责（见 docs/04 §3.1）。
@@ -988,7 +1098,7 @@ body:not(.ink-pen-lock) .pager-card:hover:not(.disabled) .pg-ico {
 @media (prefers-reduced-motion: reduce) {
   .reader-grid, .reader-toc, .toc-ch-body, .toc-ch-chev, .rb-track i,
   .reader-progress i, .pager-card, .pg-ico, .rs-step, .toc-sec, .toc-ch-btn,
-  .toc-tab, .rb-toc-btn, .outline-sec {
+  .toc-tab, .rb-toc-btn, .outline-sec, .outline-caret {
     transition: none !important;
   }
   .pop-enter-active, .pop-leave-active, .mask-enter-active, .mask-leave-active { transition: none !important; }
